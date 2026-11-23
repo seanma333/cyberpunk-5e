@@ -154,12 +154,15 @@ function buildModTab(flags) {
     // The declared change list this upgrade writes onto a weapon as a dnd5e
     // enchantment. A change carrying a `when` clause is only emitted for a weapon
     // that matches it, evaluated against the weapon's state before the install.
+    // A change carrying an `effect` name is written as its own separately
+    // toggleable effect, which is worth showing: it is what the GM will find in
+    // the weapon's Effects tab rather than one row named after the upgrade.
     const declaredChanges = props.enchant?.changes ?? [];
     const enchantChanges = declaredChanges.length > 0
         ? `<ul class="cp-mod-list">${declaredChanges.map(c => `
             <li class="hint"><code>${c.key}</code> ${c.mode} <code>${c.value}</code>${
                 c.when ? ` <em>when ${JSON.stringify(c.when)}</em>` : ""
-            }</li>`).join("")}</ul>`
+            }${c.effect ? ` <em>as "${c.effect}"</em>` : ""}</li>`).join("")}</ul>`
         : `<p class="hint">None — this upgrade's rules are played out at the table.</p>`;
 
     return `

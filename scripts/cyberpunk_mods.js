@@ -569,7 +569,7 @@ function getModOriginUuid(mod, weapon) {
 /**
  * Turns an upgrade's declared `enchant.changes` into Active Effect change data.
  *
- * Each declared change is `{ key, mode, value, priority?, when? }`:
+ * Each declared change is `{ key, mode, value, priority?, when?, effect? }`:
  *
  *   key       the path on the weapon document, e.g. "system.damage.parts"
  *   mode      a {@link CP_AE_MODES} name ("add", "multiply", "override", ...)
@@ -579,6 +579,9 @@ function getModOriginUuid(mod, weapon) {
  *             rather than as untyped damage.
  *   when      an optional {@link weaponMatchesPredicate} clause. The change is
  *             emitted only if the weapon matches.
+ *   effect    an optional name that splits this change out into its own
+ *             ActiveEffect, named "<upgrade>: <effect>" — see
+ *             {@link groupEnchantmentChanges}.
  *
  * **Why `when` is resolved here and not by a second enchantment profile.** The
  * predicate is evaluated against the weapon as it is *before* this upgrade is
@@ -589,7 +592,10 @@ function getModOriginUuid(mod, weapon) {
  *
  * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
  * @param {Item} weapon - The weapon as it stands before the upgrade is applied
- * @returns {Array<{key: string, mode: number, value: string, priority?: number}>}
+ * @returns {Array<{key: string, mode: number, value: string, priority?: number,
+ *                  effect?: string}>} Change data, each carrying through the
+ *          declared `effect` name for {@link groupEnchantmentChanges} to split on
+ *          and strip. Nothing writes these to Foundry without grouping them first.
  */
 function resolveEnchantmentChanges(modProps, weapon) {
     const declared = modProps?.enchant?.changes ?? [];
@@ -615,6 +621,7 @@ function resolveEnchantmentChanges(modProps, weapon) {
             value: String(declaredChange.value ?? "").replaceAll("{{damageType}}", damageType)
         };
         if (declaredChange.priority !== undefined) change.priority = declaredChange.priority;
+        if (declaredChange.effect) change.effect = String(declaredChange.effect);
 
         changes.push(change);
         return changes;
@@ -622,7 +629,57 @@ function resolveEnchantmentChanges(modProps, weapon) {
 }
 
 /**
+ * Splits an upgrade's resolved changes into the effects they should be written as.
+ *
+ * **Why an upgrade may want more than one effect.** A rider with a name of its own
+ * is a separate rule, and the GM should be able to reach it on its own. Mono-Edge
+ * is the case this exists for: its flat +1d10 slashing damage and its "Severing
+ * Strike" crit range are two different things the owner may want to tune or switch
+ * off independently, and dnd5e renders every enchantment on an item as its own
+ * toggleable row in the Effects tab. One effect holding both would make disabling
+ * the crit range also drop the damage die.
+ *
+ * This is the "surface rules, don't enforce them" line again: splitting Severing
+ * Strike out does not make the crit range stack with Improved Critical — nothing
+ * item-side can, because `Item5e#criticalThreshold` takes `Math.min` across the
+ * item, its ammo and the actor's `weaponCriticalThreshold` flag. What it buys is a
+ * row the GM can open and set to 18 by hand for a Champion, or disable outright,
+ * without touching the damage rider.
+ *
+ * A change with no `effect` goes into the base group, which is the effect named
+ * after the upgrade itself. That group is always returned, even empty: it is how
+ * the module records that the upgrade is installed at all, which is what keeps
+ * Scope, Carry Strap, Bayonet and Smartgun System visible on the weapon. A named
+ * group whose every change was excluded by a `when` clause is dropped instead —
+ * an effect with no changes and a rider's name claims a rule that isn't there.
+ *
+ * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
+ * @param {Item} weapon - The weapon as it stands before the upgrade is applied
+ * @returns {Array<[string|null, object[]]>} `[effectName, changes]` pairs, base
+ *          group first, each change stripped of its `effect` field
+ */
+function groupEnchantmentChanges(modProps, weapon) {
+    // Seeded with the base group so it exists even when every change is named.
+    const groups = new Map([[null, []]]);
+
+    for (const resolved of resolveEnchantmentChanges(modProps, weapon)) {
+        const { effect = null, ...change } = resolved;
+        if (!groups.has(effect)) groups.set(effect, []);
+        groups.get(effect).push(change);
+    }
+
+    return [...groups].filter(([effect, changes]) => effect === null || changes.length > 0);
+}
+
+/**
  * Builds the enchantment ActiveEffect data for installing or attaching an upgrade.
+ *
+ * One upgrade can produce several effects — see {@link groupEnchantmentChanges}
+ * for why — so this returns an array. Every effect in it shares the same `origin`
+ * and the same `flags.cyberpunk5e.prop_name`, which is what keeps them one
+ * upgrade as far as removal and slot accounting are concerned: slots are counted
+ * from `flags.cyberpunk5e.mods`, never from the effect list, so an upgrade writing
+ * two effects still costs exactly one slot.
  *
  * An upgrade with no stat changes at all (Scope, Carry Strap, Bayonet, Smartgun System)
  * still gets an effect, with an empty change list. It costs nothing, and it means
@@ -632,7 +689,7 @@ function resolveEnchantmentChanges(modProps, weapon) {
  * @param {Item} mod
  * @param {Item} weapon - The weapon as it stands before the upgrade is applied
  * @param {string} displayName - The mod's name, without any bracketed suffix
- * @returns {object|null} ActiveEffect creation data, or null if no valid origin
+ * @returns {object[]} ActiveEffect creation data, or empty if no valid origin
  */
 function buildModEnchantment(mod, weapon, displayName) {
     const modProps = mod.flags.cyberpunk5e.modification_props;
@@ -641,40 +698,43 @@ function buildModEnchantment(mod, weapon, displayName) {
     if (!origin) {
         console.error(`cyberpunk-5e | no usable origin for "${modProps.prop_name}";`
             + ` an enchantment without an origin is inert, so none was written.`);
-        return null;
+        return [];
     }
 
-    return {
-        name: displayName,
+    return groupEnchantmentChanges(modProps, weapon).map(([effectName, changes]) => ({
+        name: effectName ? `${displayName}: ${effectName}` : displayName,
         img: mod.img,
         origin,
         disabled: false,
         // An item effect with `transfer: true` is copied onto the actor. An
         // enchantment modifies the item it sits on and must not transfer.
         transfer: false,
-        changes: resolveEnchantmentChanges(modProps, weapon),
+        changes,
         flags: {
             // The entire marker dnd5e uses to recognise an enchantment.
             dnd5e: { type: "enchantment" },
             // How this module finds the effect again when the upgrade is removed.
+            // Shared by every effect of one upgrade, so removal takes them all.
             cyberpunk5e: { prop_name: modProps.prop_name }
         }
-    };
+    }));
 }
 
 /**
- * Writes an upgrade's enchantment onto a weapon.
+ * Writes an upgrade's enchantment(s) onto a weapon, in one create call so the
+ * weapon's data is only rebuilt once.
  * @param {Item} weapon
- * @param {object|null} effectData - From {@link buildModEnchantment}
- * @returns {Promise<boolean>} True if an effect was created
+ * @param {object[]|null} effectsData - From {@link buildModEnchantment}
+ * @returns {Promise<number>} How many effects were created
  */
-async function writeModEnchantment(weapon, effectData) {
-    if (!effectData) return false;
+async function writeModEnchantment(weapon, effectsData) {
+    const effects = (effectsData ?? []).filter(effect => effect);
+    if (effects.length === 0) return 0;
     // Created with default options: passing `keepOrigin: false` would make
     // `_preCreate` rewrite `origin` to the weapon's own uuid, which
     // `isAppliedEnchantment` rejects.
-    await weapon.createEmbeddedDocuments("ActiveEffect", [effectData]);
-    return true;
+    await weapon.createEmbeddedDocuments("ActiveEffect", effects);
+    return effects.length;
 }
 
 /**
@@ -718,9 +778,9 @@ async function installModification(actor, mod, weapon, { modName, weaponName, pr
 
     // Built from the weapon's pre-install state, which is what makes a `when`
     // clause see the weapon as it was.
-    const effectData = buildModEnchantment(mod, weapon, modName);
+    const effectsData = buildModEnchantment(mod, weapon, modName);
 
-    await writeModEnchantment(weapon, effectData);
+    await writeModEnchantment(weapon, effectsData);
     await weapon.update({
         "flags.cyberpunk5e.mods": installed,
         "name": buildWeaponDisplayName(weaponName, installed),
@@ -750,9 +810,9 @@ async function installModification(actor, mod, weapon, { modName, weaponName, pr
  */
 async function attachAttachment(actor, mod, weapon, { modName, weaponName, propName }) {
     const installed = (weapon.flags.cyberpunk5e.mods ?? []).concat([propName]);
-    const effectData = buildModEnchantment(mod, weapon, modName);
+    const effectsData = buildModEnchantment(mod, weapon, modName);
 
-    await writeModEnchantment(weapon, effectData);
+    await writeModEnchantment(weapon, effectsData);
     await weapon.update({
         "flags.cyberpunk5e.mods": installed,
         "name": buildWeaponDisplayName(weaponName, installed)
