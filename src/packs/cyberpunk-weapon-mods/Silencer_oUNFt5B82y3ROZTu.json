@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Attachment (requires firearm without the Scatter or Mounted properties)</strong></p><p>As an action, you can attach or detach a silencer to a firearm that does not have the Scatter or Mounted properties. While the silencer is attached to a firearm, it significantly muffles the sound of the gunshot, but dampens the velocity of the projectile. Ranged weapon attacks with a firearm with a silencer attached can only be heard from 40 feet away, but the firearm's normal range is halved.</p>",
+      "value": "<p><strong>Weapon Attachment (requires firearm without the Scatter or Mounted property)</strong></p><p>As an action, you can attach or detach a silencer to a firearm that does not have the Scatter or Mounted properties. While the silencer is attached to a firearm, it significantly muffles the sound but dampens the velocity of the projectile. Ranged weapon attacks with a firearm with a silencer attached can only be heard from 40 feet away, but the firearm's normal range is halved.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -107,34 +107,33 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "attachment",
         "reversible": true,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialR",
             "simpleR"
           ],
+          "baseItem": [],
           "properties": {
             "fir": true,
-            "scatter": false
+            "scatter": false,
+            "mounted": false
           },
-          "dmg": []
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
         },
-        "prop_name": "suppressed",
+        "prop_name": "silencer",
         "price_mult": 0,
-        "effects": {
-          "scale": [
-            [
-              "system.range.value",
-              0.5
-            ]
-          ]
-        },
-        "reverse": {
-          "scale": [
-            [
-              "system.range.value",
-              2
-            ]
+        "enchant": {
+          "changes": [
+            {
+              "key": "system.range.value",
+              "mode": "multiply",
+              "value": "0.5"
+            }
           ]
         }
       }

@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "War Pick",
       "nickname": "War Pick",
+      "mod_slots": 2,
       "mods": []
     }
   },

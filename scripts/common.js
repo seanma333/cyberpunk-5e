@@ -49,9 +49,12 @@ const CyberpunkCommon = {
 
     /**
      * Formats an internal key for display: splits on hyphens, underscores and
-     * whitespace, then capitalizes each word. Used for mod prop_name values,
-     * which are lowercase keys ("high-impact") but are shown to the user both
-     * in the mods list and in the weapon's name suffix.
+     * whitespace, then capitalizes each word. Used as the last-resort display
+     * name for a mod prop_name, which is a lowercase key ("high-impact").
+     *
+     * Note that the separator is lost, so "mono-edge" becomes "Mono Edge".
+     * Where the mod item itself is reachable, `getUpgradeDisplayName()` in
+     * cyberpunk_mods.js prefers its authored name over this.
      * @param {string} str - The key to format
      * @returns {string} The key as title-cased words ("High Impact")
      */

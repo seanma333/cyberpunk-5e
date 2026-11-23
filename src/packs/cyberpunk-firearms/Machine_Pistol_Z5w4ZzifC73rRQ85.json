@@ -221,6 +221,7 @@
       "reload": 10,
       "original_name": "Machine Pistol",
       "nickname": "Machine Pistol",
+      "mod_slots": 1,
       "mods": []
     }
   },

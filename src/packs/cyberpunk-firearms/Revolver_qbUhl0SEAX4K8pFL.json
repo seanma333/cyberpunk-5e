@@ -219,6 +219,7 @@
       "reload": 6,
       "original_name": "Revolver",
       "nickname": "Revolver",
+      "mod_slots": 1,
       "mods": []
     }
   },

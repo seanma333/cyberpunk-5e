@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (any firearm)</strong></p><p>You attach a scope to your firearm. As a bonus action, you can make your next attack with the firearm at long range without disadvantage.</p>",
+      "value": "<p><strong>Weapon Attachment (requires any ranged weapon)</strong></p><p>As an action, you can attach or detach a scope to a ranged weapon. You can use the scope as a bonus action. When you do so, your next attack roll with the weapon can be made at long range without disadvantage until the start of your next turn.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -107,21 +107,25 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "attachment",
         "reversible": true,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialR",
             "simpleR"
           ],
-          "properties": {
-            "fir": true
-          },
-          "dmg": []
+          "baseItem": [],
+          "properties": {},
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
         },
-        "prop_name": "scoped",
+        "prop_name": "scope",
         "price_mult": 0,
-        "effects": {},
-        "reverse": {}
+        "enchant": {
+          "changes": []
+        }
       }
     },
     "core": {

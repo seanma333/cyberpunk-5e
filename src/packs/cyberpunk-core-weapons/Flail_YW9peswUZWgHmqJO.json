@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "Flail",
       "nickname": "Flail",
+      "mod_slots": 2,
       "mods": []
     }
   },

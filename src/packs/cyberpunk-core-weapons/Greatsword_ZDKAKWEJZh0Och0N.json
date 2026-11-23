@@ -116,6 +116,7 @@
     "cyberpunk5e": {
       "original_name": "Greatsword",
       "nickname": "Greatsword",
+      "mod_slots": 3,
       "mods": []
     }
   },

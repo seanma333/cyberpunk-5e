@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (requires melee weapon that deals bludgeoning damage)</strong></p><p>This weapon emits hypersonic sound waves that can shatter objects it strikes. Objects, vehicles, and constructs are vulnerable to bludgeoning damage dealt by this weapon. When you score a critical hit with this weapon against a construct or a creature wearing armor, the armor is permanently damaged, lowering its AC by 1 until it is repaired.</p>",
+      "value": "<p><strong>Weapon Modification (requires melee weapon that deals bludgeoning damage)</strong></p><p>This weapon emits hypersonic sound waves that can shatter objects it strikes.</p><p>Whenever you deal bludgeoning damage with this weapon, you deal an additional 1d4 thunder damage.</p><p><strong>Sunder.</strong> When you score a critical hit with this weapon to deal bludgeoning damage against a construct or a creature wearing armor, the armor is permanently damaged, lowering its AC by 1 until it is repaired.</p><p><strong>Demolisher.</strong> Objects, vehicles, and constructs are vulnerable to the bludgeoning damage dealt by this weapon. This doesn't apply to the extra thunder damage.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -90,20 +90,33 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "modification",
         "reversible": false,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialM",
             "simpleM"
           ],
+          "baseItem": [],
           "properties": {},
           "dmg": [
             "bludgeoning"
-          ]
+          ],
+          "compare": [],
+          "conflicts": []
         },
         "prop_name": "siegetek",
         "price_mult": 0,
-        "effects": {}
+        "enchant": {
+          "changes": [
+            {
+              "key": "system.damage.parts",
+              "mode": "add",
+              "value": "[[\"1d4\",\"thunder\"]]"
+            }
+          ]
+        }
       }
     },
     "core": {

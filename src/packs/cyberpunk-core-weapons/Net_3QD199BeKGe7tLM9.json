@@ -123,6 +123,7 @@
     "cyberpunk5e": {
       "original_name": "Net",
       "nickname": "Net",
+      "mod_slots": 2,
       "mods": []
     }
   },

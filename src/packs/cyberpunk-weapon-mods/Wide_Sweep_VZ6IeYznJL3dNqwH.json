@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (requires firearm with Scatter property)</strong></p><p>When making an attack with this weapon against a creature within half the normal range of the weapon, you may also target a second creature within 5 feet of the original target with the same attack roll. If the attack hits the second target, they take damage equal to half the damage of the attack.</p>",
+      "value": "<p><strong>Weapon Modification (requires firearm with the Scatter property)</strong></p><p>When making an attack with this weapon against a creature within the normal range of the weapon, you may also target a second creature within 5 feet of the original target with the same attack roll. If the attack hits the second target, they take damage equal to half the damage of the attack.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -90,21 +90,28 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "modification",
         "reversible": false,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialR",
             "simpleR"
           ],
+          "baseItem": [],
           "properties": {
             "fir": true,
             "scatter": true
           },
-          "dmg": []
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
         },
-        "prop_name": "sweeper",
+        "prop_name": "wide-sweep",
         "price_mult": 1,
-        "effects": {}
+        "enchant": {
+          "changes": []
+        }
       }
     },
     "core": {

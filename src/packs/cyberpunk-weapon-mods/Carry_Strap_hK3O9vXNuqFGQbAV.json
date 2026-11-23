@@ -1,7 +1,7 @@
 {
-  "name": "Sling",
+  "name": "Carry Strap",
   "type": "equipment",
-  "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/sling.png",
+  "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/carry_strap.png",
   "folder": "Hd8p4esOW6GY2jbR",
   "sort": 0,
   "_id": "hK3O9vXNuqFGQbAV",
@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Attachment (any firearm)</strong></p><p>You can attach or detach a sling to a firearm as an action. When you drop the firearm, you can instead choose to have it hang its sling on your body. One one firearm can hang from a sling at once.</p>",
+      "value": "<p><strong>Weapon Attachment (requires any weapon)</strong></p><p>As an action, you can attach or detach a carry strap to a weapon. When you drop the weapon, you can instead choose to have it hang from its strap on your body. Only one weapon can hang from a carry strap at once.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -107,21 +107,22 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "attachment",
         "reversible": true,
+        "allow_magical": true,
         "requirements": {
-          "types": [
-            "martialR",
-            "simpleR"
-          ],
-          "properties": {
-            "fir": true
-          },
-          "dmg": false
+          "types": [],
+          "baseItem": [],
+          "properties": {},
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
         },
-        "prop_name": "slung",
+        "prop_name": "carry-strap",
         "price_mult": 0,
-        "effects": {},
-        "reverse": {}
+        "enchant": {
+          "changes": []
+        }
       }
     },
     "core": {

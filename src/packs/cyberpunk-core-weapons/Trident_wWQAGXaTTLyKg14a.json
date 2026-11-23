@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "Trident",
       "nickname": "Trident",
+      "mod_slots": 2,
       "mods": []
     }
   },

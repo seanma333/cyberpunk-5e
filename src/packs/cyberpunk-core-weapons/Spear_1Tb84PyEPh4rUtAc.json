@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "Spear",
       "nickname": "Spear",
+      "mod_slots": 1,
       "mods": []
     }
   },

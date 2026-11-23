@@ -125,9 +125,43 @@ jobs:
       - name: Package
         run: |
           zip -r module.zip \
-            module.json packs scripts assets README.md \
+            module.json packs scripts styles assets README.md \
             -x '*.DS_Store' '*/LOCK' '*/LOG' '*/LOG.old'
           unzip -l module.zip | tail -1
+
+      # Every path module.json declares has to survive into the zip above.
+      # Adding a script or stylesheet without extending that file list ships a
+      # manifest pointing at something the zip does not contain: invisible in a
+      # symlinked dev clone, broken for every install from the manifest URL.
+      # This is how `styles` shipped missing once already.
+      - name: Verify zip contains every declared path
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          module = json.load(open("module.json"))
+          declared = [("script", p) for p in module.get("scripts", [])]
+          declared += [("style", p) for p in module.get("styles", [])]
+          declared += [("pack", p["path"]) for p in module.get("packs", [])]
+          listed = set(subprocess.run(
+              ["unzip", "-Z1", "module.zip"], capture_output=True, text=True, check=True
+          ).stdout.splitlines())
+          status = 0
+          for kind, path in declared:
+              if not os.path.exists(path):
+                  print(f"::error::{kind} {path} is declared in module.json but is missing on disk")
+                  status = 1
+              elif os.path.isdir(path):
+                  # zip -r may omit explicit directory entries, so look beneath it
+                  if not any(e.startswith(path.rstrip("/") + "/") for e in listed):
+                      print(f"::error::{kind} {path} is declared in module.json but contributed nothing to module.zip")
+                      status = 1
+              elif path not in listed:
+                  print(f"::error::{kind} {path} is declared in module.json but is not in module.zip")
+                  status = 1
+          print(f"verified {len(declared)} declared paths against module.zip")
+          sys.exit(status)
+          PY
 
       # On the auto path the tag does not exist yet, so the release creates it
       # at this commit. Tags created with GITHUB_TOKEN do not trigger workflows,

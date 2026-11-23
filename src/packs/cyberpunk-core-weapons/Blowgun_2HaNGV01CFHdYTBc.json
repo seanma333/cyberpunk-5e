@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "Blowgun",
       "nickname": "Blowgun",
+      "mod_slots": 2,
       "mods": []
     }
   },

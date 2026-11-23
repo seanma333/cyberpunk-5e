@@ -115,6 +115,7 @@
     "cyberpunk5e": {
       "original_name": "Battleaxe",
       "nickname": "Battleaxe",
+      "mod_slots": 2,
       "mods": []
     }
   },

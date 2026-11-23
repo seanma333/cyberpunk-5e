@@ -128,6 +128,7 @@
     "cyberpunk5e": {
       "original_name": "Shortbow",
       "nickname": "Shortbow",
+      "mod_slots": 2,
       "mods": []
     }
   },

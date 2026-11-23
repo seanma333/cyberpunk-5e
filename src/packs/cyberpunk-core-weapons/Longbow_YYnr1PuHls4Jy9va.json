@@ -127,6 +127,7 @@
     "cyberpunk5e": {
       "original_name": "Longbow",
       "nickname": "Longbow",
+      "mod_slots": 3,
       "mods": []
     }
   },

@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "Warhammer",
       "nickname": "Warhammer",
+      "mod_slots": 2,
       "mods": []
     }
   },

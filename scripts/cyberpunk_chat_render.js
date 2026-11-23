@@ -35,7 +35,9 @@ async function modifyButtonListener(event) {
     const attachedWeapon = modProps.applied ? actor.items.get(modProps.applied_to) : null;
     const weaponsToSelect = attachedWeapon ? [attachedWeapon] : filterWeaponsForMod(actor, item);
 
-    const dialogTitle = modProps.applied ? `Detach ${item.name}` : `Attach ${item.name}`;
+    const dialogTitle = isAttachment(modProps)
+        ? (modProps.applied ? `Detach ${item.name}` : `Attach ${item.name}`)
+        : `Install ${item.name}`;
 
     button.disabled = true;
 

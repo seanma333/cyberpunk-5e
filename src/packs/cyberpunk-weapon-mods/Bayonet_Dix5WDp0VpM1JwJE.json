@@ -131,22 +131,28 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "attachment",
         "reversible": true,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialR",
             "simpleR"
           ],
+          "baseItem": [],
           "properties": {
             "fir": true,
             "two": true
           },
-          "dmg": []
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
         },
         "prop_name": "bayonet",
         "price_mult": 0,
-        "effects": {},
-        "reverse": {}
+        "enchant": {
+          "changes": []
+        }
       }
     },
     "core": {

@@ -221,6 +221,7 @@
       "reload": 6,
       "original_name": "Sniper Rifle",
       "nickname": "Sniper Rifle",
+      "mod_slots": 3,
       "mods": []
     }
   },

@@ -221,6 +221,7 @@
       "reload": 10,
       "original_name": "Handgun",
       "nickname": "Handgun",
+      "mod_slots": 1,
       "mods": []
     }
   },

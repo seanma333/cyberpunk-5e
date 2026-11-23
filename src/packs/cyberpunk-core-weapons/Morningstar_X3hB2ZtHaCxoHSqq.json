@@ -127,6 +127,7 @@
     "cyberpunk5e": {
       "original_name": "Morningstar",
       "nickname": "Morningstar",
+      "mod_slots": 2,
       "mods": []
     }
   },

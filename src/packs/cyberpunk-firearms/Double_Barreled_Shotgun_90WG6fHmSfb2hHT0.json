@@ -217,8 +217,10 @@
     "cyberpunk5e": {
       "ammo_type": "shells",
       "reload": 2,
+      "str_req": 9,
       "original_name": "Double-Barreled Shotgun",
       "nickname": "Double-Barreled Shotgun",
+      "mod_slots": 2,
       "mods": []
     }
   },

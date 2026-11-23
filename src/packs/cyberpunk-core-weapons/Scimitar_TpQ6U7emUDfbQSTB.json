@@ -116,6 +116,7 @@
     "cyberpunk5e": {
       "original_name": "Scimitar",
       "nickname": "Scimitar",
+      "mod_slots": 2,
       "mods": []
     }
   },

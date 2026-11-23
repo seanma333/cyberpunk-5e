@@ -1,19 +1,370 @@
 /**
  * Weapon modification logic for Cyberpunk 5e.
  * Handles filtering valid weapons for a mod, applying/detaching mods, and cost deduction.
+ *
+ * Upgrades come in two kinds, recorded on the mod item as
+ * `flags.cyberpunk5e.modification_props.upgrade_type`:
+ *
+ *   "attachment"    reversible, takes an action to attach/detach, the item is not
+ *                   consumed, and it does NOT consume a modification slot.
+ *                   A weapon may carry any number of attachments.
+ *   "modification"  permanent, consumes the item, and consumes one of the weapon's
+ *                   `flags.cyberpunk5e.mod_slots` modification slots.
+ *
+ * A weapon can never carry two of the same upgrade.
+ *
+ * ── How an upgrade changes a weapon ──────────────────────────────────────────
+ *
+ * Every stat change is carried by a dnd5e **enchantment**: an ActiveEffect living
+ * in the weapon's own `effects[]` array and carrying `flags.dnd5e.type ===
+ * "enchantment"`. dnd5e's `Item#applyActiveEffects()` applies those effects to the
+ * item itself, so the weapon's stored data is never touched — which means:
+ *
+ *   • Detaching is a delete, not an inverse operation. There is no arithmetic to
+ *     round-trip and nothing to get wrong on odd values (the old `scale 0.5` /
+ *     `scale 2` pair lost a point of range on anything odd).
+ *   • Several upgrades compose: `applyActiveEffects()` collects the changes from
+ *     every applicable enchantment, priority-sorts them and applies them all.
+ *   • `determineSuppression()` early-returns for enchantments, so a modified
+ *     weapon reads as modified even while unequipped.
+ *
+ * Three details of dnd5e 3.3.1 are load-bearing:
+ *
+ *   1. `ActiveEffect5e#isAppliedEnchantment` requires the enchantment flag AND a
+ *      non-empty `origin` AND `origin !== parent.uuid`. An effect with no origin
+ *      looks completely correct in the data and silently does nothing.
+ *   2. `origin` therefore points at the mod's **compendium** UUID. A modification
+ *      deletes its own item on install, so an actor-local UUID would dangle; the
+ *      compendium UUID resolves forever and doubles as a stable identity for the
+ *      upgrade.
+ *   3. `ActiveEffect#_preCreate` rewrites `origin` to the parent's UUID when it is
+ *      passed `keepOrigin: false`. The effect is therefore created with the
+ *      default options.
+ *
+ * dnd5e's own enchantment lifecycle (`enchantment.items.max/period`) and its
+ * `riders.item` are deliberately NOT used: both assume a persistent, re-bindable
+ * source item and riders add a feature item to the actor. A modification must
+ * leave no trace in inventory, so the effect is written onto the weapon here and
+ * the mod item is consumed.
  */
 
-// Mods that can be attached and detached (reversible, don't consume the item)
-const DETACHABLE_MODS = new Set(["suppressed", "scoped", "slung", "bayonet"]);
+/** Slots assumed for a weapon that has no `mod_slots` flag of its own. */
+const CP_DEFAULT_MOD_SLOTS = 2;
+
+/**
+ * prop_name -> "attachment" | "modification".
+ *
+ * A weapon's `flags.cyberpunk5e.mods` array stores bare prop_names, and a
+ * modification deletes its own item when installed, so the installed list cannot
+ * be classified from the actor's inventory alone. This registry is built from the
+ * weapon-mods compendium at startup so the mod items stay the single source of
+ * truth for which upgrades are attachments.
+ */
+const CP_UPGRADE_TYPES = new Map();
+
+/**
+ * prop_name -> the mod item's own name ("mono-edge" -> "Mono-Edge").
+ *
+ * `CyberpunkCommon.titleCase()` splits on hyphens, so a prop_name round-trips to
+ * a display name only for single-word upgrades: "mono-edge" would read as
+ * "Mono Edge". This registry is filled alongside {@link CP_UPGRADE_TYPES} so the
+ * mod item's authored name can be used wherever an upgrade is shown to a player.
+ */
+const CP_UPGRADE_NAMES = new Map();
+
+/**
+ * prop_name -> the mod document's compendium UUID.
+ *
+ * Used as the `origin` of the enchantment an upgrade writes onto a weapon. The
+ * compendium is preferred over the mod item's own `_stats.compendiumSource`,
+ * which is historical and in several of these documents points at an id the pack
+ * no longer contains.
+ */
+const CP_UPGRADE_ORIGINS = new Map();
+
+/**
+ * prop_name -> the prop_names it refuses to share a weapon with.
+ *
+ * `requirements.conflicts` is declared on one side of a pair only — Lightweight
+ * Design names Ballistic Blade and Momentum Flywheel, and neither of those names
+ * Lightweight Design back. Checking only the incoming mod's own list would let
+ * install order decide whether the conflict fires, so the check consults this
+ * registry for the other direction as well.
+ */
+const CP_UPGRADE_CONFLICTS = new Map();
+
+const CP_WEAPON_MODS_PACK = "cyberpunk-5e.cyberpunk-weapon-mods";
+
+/**
+ * Active Effect application modes, authored as names in the pack JSON so the
+ * source stays readable, and resolved to the `CONST.ACTIVE_EFFECT_MODES` numbers
+ * Foundry stores. The numbers are inlined rather than read from `CONST` so this
+ * table is valid at load time and in tests.
+ */
+const CP_AE_MODES = {
+    custom: 0,
+    multiply: 1,
+    add: 2,
+    downgrade: 3,
+    upgrade: 4,
+    override: 5
+};
+
+/**
+ * Resolves a mod's upgrade kind, falling back to the legacy `reversible` boolean
+ * for documents that predate `upgrade_type`.
+ * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
+ * @returns {"attachment"|"modification"}
+ */
+function getUpgradeType(modProps) {
+    const declared = modProps?.upgrade_type;
+    if (declared === "attachment" || declared === "modification") return declared;
+    return modProps?.reversible ? "attachment" : "modification";
+}
+
+/**
+ * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
+ * @returns {boolean} True for a reversible attachment, false for a permanent modification
+ */
+function isAttachment(modProps) {
+    return getUpgradeType(modProps) === "attachment";
+}
+
+/**
+ * Records a prop_name's upgrade kind, and its display name, compendium origin and
+ * declared conflicts when the mod document they came from is known.
+ * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
+ * @param {string} [displayName] - The mod item's own name
+ * @param {string} [originUuid] - The mod document's compendium UUID
+ */
+function registerUpgradeType(modProps, displayName, originUuid) {
+    if (!modProps?.prop_name) return;
+    CP_UPGRADE_TYPES.set(modProps.prop_name, getUpgradeType(modProps));
+    if (displayName) CP_UPGRADE_NAMES.set(modProps.prop_name, displayName);
+    if (originUuid) CP_UPGRADE_ORIGINS.set(modProps.prop_name, originUuid);
+    CP_UPGRADE_CONFLICTS.set(modProps.prop_name, modProps.requirements?.conflicts ?? []);
+}
+
+/** Populates the upgrade registry from the weapon-mods compendium. */
+async function buildUpgradeTypeRegistry() {
+    const pack = game.packs.get(CP_WEAPON_MODS_PACK);
+    if (!pack) return;
+    for (const doc of await pack.getDocuments()) {
+        registerUpgradeType(
+            doc.flags?.cyberpunk5e?.modification_props,
+            CyberpunkCommon.getBaseName(doc.name),
+            doc.uuid
+        );
+    }
+}
+
+Hooks.once("ready", buildUpgradeTypeRegistry);
+
+/**
+ * Counts the permanent modifications installed on a weapon. Attachments are
+ * unlimited and are not counted. An unrecognised prop_name is counted as a
+ * modification, which is the conservative reading.
+ * @param {Item} weapon
+ * @returns {number}
+ */
+function countInstalledModifications(weapon) {
+    return countModificationsIn(weapon.flags?.cyberpunk5e?.mods);
+}
+
+/**
+ * Counts the permanent modifications in a list of installed prop_names.
+ * @param {string[]} installed
+ * @returns {number}
+ */
+function countModificationsIn(installed) {
+    return (installed ?? []).filter(m => CP_UPGRADE_TYPES.get(m) !== "attachment").length;
+}
+
+/**
+ * @param {string} propName
+ * @returns {boolean} True if the prop_name is a known attachment
+ */
+function isAttachmentPropName(propName) {
+    return CP_UPGRADE_TYPES.get(propName) === "attachment";
+}
+
+/**
+ * The display name for an installed upgrade. Prefers the mod item's own name
+ * ("Mono-Edge"), since title-casing the prop_name loses its hyphens, and falls
+ * back to the title-cased prop_name for an upgrade the registry has not seen.
+ * @param {string} propName
+ * @returns {string}
+ */
+function getUpgradeDisplayName(propName) {
+    return CP_UPGRADE_NAMES.get(propName) ?? CyberpunkCommon.titleCase(propName);
+}
+
+/**
+ * True if the incoming upgrade and the already-installed ones are mutually
+ * exclusive, in either direction.
+ *
+ * @param {string} propName - The incoming upgrade's prop_name
+ * @param {string[]} installed - prop_names already on the weapon
+ * @param {string[]} [declaredConflicts] - The incoming upgrade's own conflicts list
+ * @returns {boolean}
+ */
+function upgradeConflicts(propName, installed, declaredConflicts) {
+    const own = declaredConflicts ?? CP_UPGRADE_CONFLICTS.get(propName) ?? [];
+    if (own.some(c => installed.includes(c))) return true;
+    return installed.some(m => (CP_UPGRADE_CONFLICTS.get(m) ?? []).includes(propName));
+}
+
+/**
+ * The weapon's category ("simpleM", "martialR", ...).
+ *
+ * dnd5e 3.x keeps this at `system.type.value`; the pack JSON is dnd5e 2.1.4-era
+ * and stores it at `system.weaponType` with `system.type` null. The system's
+ * `ItemTypeTemplate._migrateData` moves it on load, so a live document has
+ * `system.type.value` — but raw source data read straight out of a pack does not,
+ * so both paths are checked.
+ * @param {Item} weapon
+ * @returns {string|null}
+ */
+function getWeaponCategory(weapon) {
+    return weapon.system?.type?.value ?? weapon.system?.weaponType ?? null;
+}
+
+/**
+ * The weapon's base item identifier ("longbow", "handcrossbow", ...).
+ * Migrated from `system.baseItem` to `system.type.baseItem` in dnd5e 3.x; both
+ * are checked for the same reason as {@link getWeaponCategory}.
+ * @param {Item} weapon
+ * @returns {string}
+ */
+function getWeaponBaseItem(weapon) {
+    return weapon.system?.type?.baseItem ?? weapon.system?.baseItem ?? "";
+}
+
+/**
+ * Property lookup that works whether `system.properties` is a Set (dnd5e 3.x) or
+ * the old boolean-keyed object (dnd5e 2.x source data).
+ * @param {Item} weapon
+ * @param {string} key
+ * @returns {boolean}
+ */
+function weaponHasProperty(weapon, key) {
+    const props = weapon.system?.properties;
+    if (!props) return false;
+    if (typeof props.has === "function") return props.has(key);
+    return !!props[key];
+}
+
+/**
+ * @param {Item} weapon
+ * @param {string} type - A dnd5e damage type ("slashing", "thunder", ...)
+ * @returns {boolean} True if any of the weapon's damage parts deals that type
+ */
+function weaponDealsDamageType(weapon, type) {
+    return (weapon.system?.damage?.parts ?? []).some(part => part?.[1] === type);
+}
+
+/**
+ * The damage type of the weapon's first damage part, used to resolve the
+ * `{{damageType}}` placeholder in an enchantment change value.
+ * @param {Item} weapon
+ * @returns {string}
+ */
+function getPrimaryDamageType(weapon) {
+    return (weapon.system?.damage?.parts ?? [])[0]?.[1] ?? "";
+}
+
+/**
+ * Evaluates one numeric requirement of the form `{ path, op, value }`, where
+ * `path` is resolved against the weapon document (e.g. "flags.cyberpunk5e.reload"
+ * or "system.range.value").
+ * @param {Item} weapon
+ * @param {{path: string, op: string, value: number}} comparison
+ * @returns {boolean}
+ */
+function weaponSatisfiesComparison(weapon, comparison) {
+    if (!comparison?.path) return true;
+    const actual = Number(foundry.utils.getProperty(weapon, comparison.path));
+    const expected = Number(comparison.value);
+    if (Number.isNaN(actual)) return false;
+
+    switch (comparison.op) {
+        case ">=": return actual >= expected;
+        case ">": return actual > expected;
+        case "<=": return actual <= expected;
+        case "<": return actual < expected;
+        case "!=": return actual !== expected;
+        case "==":
+        case "=": return actual === expected;
+        default:
+            console.warn(`cyberpunk-5e | unknown comparison operator "${comparison.op}"`);
+            return false;
+    }
+}
+
+/**
+ * Tests a weapon against a declarative predicate.
+ *
+ * The same shape serves two jobs: `modification_props.requirements`, which decides
+ * whether a weapon is a legal target at all, and the optional `when` clause on a
+ * single enchantment change, which decides whether that one change is emitted.
+ * Both are evaluated against the weapon's state at that moment, which is what
+ * makes the conditional grants work (see {@link resolveEnchantmentChanges}).
+ *
+ * Every clause is optional, and an absent or empty clause imposes nothing:
+ *
+ *   types       {string[]} weapon categories, any of which satisfies
+ *   baseItem    {string[]} base item ids, any of which satisfies
+ *   dmg         {string[]} damage types, any of which satisfies
+ *   properties  {Object<string, boolean>} every entry must match exactly
+ *   compare     {Array} every numeric comparison must hold
+ *
+ * @param {Item} weapon
+ * @param {object} [predicate]
+ * @returns {boolean}
+ */
+function weaponMatchesPredicate(weapon, predicate) {
+    if (!predicate) return true;
+
+    const types = predicate.types ?? [];
+    if (types.length > 0 && !types.includes(getWeaponCategory(weapon))) return false;
+
+    const baseItems = predicate.baseItem ?? [];
+    if (baseItems.length > 0 && !baseItems.includes(getWeaponBaseItem(weapon))) return false;
+
+    const dmg = Array.isArray(predicate.dmg) ? predicate.dmg : [];
+    if (dmg.length > 0 && !dmg.some(type => weaponDealsDamageType(weapon, type))) return false;
+
+    const properties = predicate.properties ?? {};
+    if (Object.entries(properties).some(([key, value]) => weaponHasProperty(weapon, key) !== value)) {
+        return false;
+    }
+
+    const comparisons = predicate.compare ?? [];
+    if (comparisons.some(c => !weaponSatisfiesComparison(weapon, c))) return false;
+
+    return true;
+}
 
 /**
  * Returns weapons on the actor that are valid targets for the given mod.
+ *
+ * Every check reads the weapon's current state, not its pristine base state, so a
+ * property granted by an already-installed modification counts toward a later
+ * modification's requirements (wiki: a longsword with Lightweight Design gains
+ * finesse and so becomes eligible for Recoil Hilt). Enchantments make that free:
+ * the granted property is present on the prepared document.
+ *
  * @param {Actor} actor
  * @param {Item} mod
  * @returns {Item[]} Array of valid weapon items
  */
 function filterWeaponsForMod(actor, mod) {
-    const reqs = mod.flags.cyberpunk5e.modification_props.requirements;
+    const modProps = mod.flags.cyberpunk5e.modification_props;
+    const reqs = modProps.requirements ?? {};
+    const propName = modProps.prop_name;
+    const upgradeType = getUpgradeType(modProps);
+    const allowMagical = modProps.allow_magical !== false;
+    const reqConflicts = reqs.conflicts ?? [];
 
     return actor.items.filter(i => {
         if (i.type !== "weapon") return false;
@@ -21,34 +372,433 @@ function filterWeaponsForMod(actor, mod) {
         // Only work on weapons with cyberpunk flag
         if (!i.flags.hasOwnProperty("cyberpunk5e")) return false;
 
-        // Skip weapons that already have mods applied (they are modified copies)
+        // Skip mod items themselves (they are weapons carrying modification_props)
         if (i.flags.cyberpunk5e.hasOwnProperty("modification_props")) return false;
 
-        // Cannot duplicate a modification
-        if (i.flags.cyberpunk5e.mods.some(m => m === mod.flags.cyberpunk5e.modification_props.prop_name)) return false;
+        const installed = i.flags.cyberpunk5e.mods ?? [];
 
-        // Max 2 permanent modifications per weapon
-        if (i.flags.cyberpunk5e.mods.filter(m => !DETACHABLE_MODS.has(m)).length >= 3) return false;
+        // A weapon cannot have more than one of the same attachment or modification
+        if (installed.some(m => m === propName)) return false;
 
-        // Weapon type filter
-        if (reqs.types.length > 0 && reqs.types.every(r => r !== i.system.type.value)) return false;
+        // Modifications consume one of the weapon's slots; attachments are unlimited
+        if (upgradeType === "modification") {
+            const slots = i.flags.cyberpunk5e.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
+            if (countInstalledModifications(i) >= slots) return false;
+        }
 
-        // Damage type filter
-        if (reqs.dmg.length > 0 && reqs.dmg.every(r => {
-            return i.system.damage.parts.every(d => d[1] !== r);
-        })) return false;
+        // Mutually exclusive upgrades, in both directions
+        if (upgradeConflicts(propName, installed, reqConflicts)) return false;
 
-        // Property filter
-        if (Object.keys(reqs.properties).length > 0 && Object.entries(reqs.properties).some(
-            ([key, value]) => i.system.properties.has(key) !== value
-        )) return false;
+        // Upgrades that refuse an already-magical weapon (dnd5e enchantment
+        // restriction `allowMagical`), e.g. Mana Capacitor and Spellbreaker
+        if (!allowMagical && weaponHasProperty(i, "mgc")) return false;
+
+        // Weapon category, base item, damage type, property and numeric filters
+        if (!weaponMatchesPredicate(i, reqs)) return false;
 
         return true;
     });
 }
 
 /**
- * Applies or detaches a mod from a weapon, updating names, flags, and stats.
+ * Total cost in CP of installing a mod on a weapon.
+ *
+ * Mods are priced one of two ways: a multiple of the weapon's own cost
+ * (`price_mult`, e.g. Lightweight Design at 3x) or a flat price on the mod item
+ * itself (e.g. Mono-Edge at 20,000 cp). A `price_mult` of 0 means the mod uses
+ * its own price — without this fallback a flat-priced mod installed for free.
+ *
+ * @param {Item} mod
+ * @param {Item} weapon
+ * @returns {number} Cost in copper pieces
+ */
+function getModCostCP(mod, weapon) {
+    const priceMult = mod.flags.cyberpunk5e.modification_props.price_mult ?? 0;
+    const price = priceMult > 0 ? weapon.system.price : mod.system.price;
+    const value = (priceMult > 0 ? priceMult : 1) * (price?.value ?? 0);
+    const rate = CyberpunkCommon.CP_CONVERSION_RATES[price?.denomination] ?? 1;
+    return Math.round(value * rate);
+}
+
+/**
+ * The weapon's name without the bracketed attachment suffix this module adds.
+ *
+ * `CyberpunkCommon.getBaseName()` simply cuts at the last "[", which is right for
+ * the suffix but would also eat a bracket the user typed themselves — a nickname
+ * like "Betsy [The Hammer]" would be reduced to "Betsy". So the weapon's own
+ * `nickname` / `original_name` flags are preferred whenever the current name is
+ * that name, optionally followed by our suffix; only if neither matches (the user
+ * renamed the weapon freehand) is a single trailing "[...]" group stripped.
+ *
+ * @param {Item} weapon
+ * @returns {string}
+ */
+function getWeaponBaseName(weapon) {
+    const name = weapon.name ?? "";
+    const flags = weapon.flags?.cyberpunk5e ?? {};
+
+    for (const candidate of [flags.nickname, flags.original_name]) {
+        const base = (candidate ?? "").trim();
+        if (base && (name === base || name.startsWith(`${base} [`))) return base;
+    }
+
+    return name.replace(/\s*\[[^[\]]*\]\s*$/, "").trim() || name;
+}
+
+/**
+ * The weapon's display name for a given set of installed upgrades.
+ *
+ * Only attachments appear: they come and go in play, so the player needs to see
+ * them at a glance. Permanent modifications are part of the weapon from then on
+ * and live in its description instead.
+ *
+ * @param {string} baseName - The weapon's name without any bracketed suffix
+ * @param {string[]} installed - prop_names installed on the weapon
+ * @returns {string}
+ */
+function buildWeaponDisplayName(baseName, installed) {
+    const attachmentNames = (installed ?? [])
+        .filter(m => isAttachmentPropName(m))
+        .sort((a, b) => a.localeCompare(b))
+        .map(m => getUpgradeDisplayName(m));
+
+    return attachmentNames.length > 0
+        ? `${baseName} [${attachmentNames.join(", ")}]`
+        : baseName;
+}
+
+/**
+ * Strips the leading header paragraph(s) from a mod's description.
+ *
+ * A mod description opens with one or more wholly bold paragraphs naming the
+ * upgrade kind and its requirement, e.g.
+ * `<p><strong>Weapon Modification (requires melee weapon)</strong></p>`, and
+ * Silvered and Spellbreaker carry two (weapon and ammunition). Only those leading
+ * headers are removed: a bold run that introduces body text, such as
+ * `<p><strong>Cleave.</strong> Once per turn...</p>`, is not wholly bold and so is
+ * kept. A description with no header is returned unchanged.
+ *
+ * @param {string} html - The mod's `system.description.value`
+ * @returns {string} The description body
+ */
+function stripModDescriptionHeader(html) {
+    // <p> containing nothing but a <strong> run (plus whitespace), anchored at the
+    // start. The lazy match ends at the first </strong>, so the </p> that follows
+    // must be the paragraph's own.
+    const headerParagraph = /^\s*<p>\s*<strong>[\s\S]*?<\/strong>\s*<\/p>/i;
+    let body = String(html ?? "").trim();
+    while (headerParagraph.test(body)) {
+        body = body.replace(headerParagraph, "").trim();
+    }
+    return body;
+}
+
+/**
+ * Builds the collapsible block a permanent modification contributes to the
+ * weapon's description.
+ *
+ * Native `<details>` needs no JavaScript, so it behaves the same on the item sheet
+ * and on the dnd5e chat card (where the whole description is already wrapped in
+ * the system's own collapsible). It is closed by default, which keeps a weapon
+ * carrying several modifications from burying the card in text.
+ *
+ * @param {Item} mod
+ * @param {string} displayName - The mod's name, without any bracketed suffix
+ * @returns {string} HTML for one `<details class="cp-mod">` block
+ */
+function buildModDescriptionBlock(mod, displayName) {
+    const propName = mod.flags?.cyberpunk5e?.modification_props?.prop_name ?? "";
+    const body = stripModDescriptionHeader(mod.system?.description?.value);
+    return `<details class="cp-mod" data-cp-mod="${propName}">`
+        + `<summary>${displayName}</summary>`
+        + `<div class="cp-mod-body">${body}</div>`
+        + `</details>`;
+}
+
+/**
+ * Removes one modification's `<details class="cp-mod">` block from a weapon
+ * description. The blocks this module writes never nest and their bodies never
+ * contain a `</details>`, so the lazy match cannot overrun.
+ *
+ * @param {string} html - The weapon's `system.description.value`
+ * @param {string} propName
+ * @returns {string} The description with that block removed
+ */
+function removeModDescriptionBlock(html, propName) {
+    const escaped = String(propName ?? "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const block = new RegExp(
+        `<details class="cp-mod" data-cp-mod="${escaped}">[\\s\\S]*?<\\/details>`,
+        "gi"
+    );
+    return String(html ?? "").replace(block, "");
+}
+
+// ─── Enchantments ─────────────────────────────────────────────────────────────
+
+/**
+ * The UUID to use as the `origin` of an upgrade's enchantment.
+ *
+ * Preference order: the compendium document the registry saw at startup, then the
+ * mod item's recorded compendium source, then the mod item itself. The first two
+ * survive the mod item's deletion by construction; the third is a dangling but
+ * still non-empty origin, which is all `isAppliedEnchantment` requires.
+ *
+ * @param {Item} mod
+ * @param {Item} weapon - Only used to guarantee `origin !== weapon.uuid`
+ * @returns {string|null} A UUID, or null if none could be produced
+ */
+function getModOriginUuid(mod, weapon) {
+    const propName = mod.flags?.cyberpunk5e?.modification_props?.prop_name;
+    const candidates = [
+        propName ? CP_UPGRADE_ORIGINS.get(propName) : null,
+        mod._stats?.compendiumSource,
+        mod.flags?.core?.sourceId,
+        mod.uuid
+    ];
+
+    for (const candidate of candidates) {
+        if (!candidate) continue;
+        // An origin equal to the enchanted item's own uuid is rejected by
+        // `isAppliedEnchantment`, which would make the effect silently inert.
+        if (candidate === weapon?.uuid) continue;
+        return candidate;
+    }
+    return null;
+}
+
+/**
+ * Turns an upgrade's declared `enchant.changes` into Active Effect change data.
+ *
+ * Each declared change is `{ key, mode, value, priority?, when? }`:
+ *
+ *   key       the path on the weapon document, e.g. "system.damage.parts"
+ *   mode      a {@link CP_AE_MODES} name ("add", "multiply", "override", ...)
+ *   value     the change value; always stored as a string, as Foundry requires.
+ *             `{{damageType}}` is replaced with the weapon's primary damage type,
+ *             which is how Power Shot's bonus lands on the weapon's own type
+ *             rather than as untyped damage.
+ *   when      an optional {@link weaponMatchesPredicate} clause. The change is
+ *             emitted only if the weapon matches.
+ *
+ * **Why `when` is resolved here and not by a second enchantment profile.** The
+ * predicate is evaluated against the weapon as it is *before* this upgrade is
+ * installed, and the whole change list is then emitted together. Lightweight
+ * Design both strips `hvy` and grants `fin` only to a weapon that did not have
+ * `hvy`; resolving the condition first is what stops a greatsword from losing
+ * heavy and then qualifying for finesse in the same breath.
+ *
+ * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
+ * @param {Item} weapon - The weapon as it stands before the upgrade is applied
+ * @returns {Array<{key: string, mode: number, value: string, priority?: number}>}
+ */
+function resolveEnchantmentChanges(modProps, weapon) {
+    const declared = modProps?.enchant?.changes ?? [];
+    const damageType = getPrimaryDamageType(weapon);
+
+    return declared.reduce((changes, declaredChange) => {
+        if (!declaredChange?.key) return changes;
+        if (!weaponMatchesPredicate(weapon, declaredChange.when)) return changes;
+
+        const mode = typeof declaredChange.mode === "number"
+            ? declaredChange.mode
+            : CP_AE_MODES[declaredChange.mode];
+
+        if (mode === undefined) {
+            console.warn(`cyberpunk-5e | unknown effect mode "${declaredChange.mode}"`
+                + ` on "${modProps.prop_name}"`);
+            return changes;
+        }
+
+        const change = {
+            key: declaredChange.key,
+            mode,
+            value: String(declaredChange.value ?? "").replaceAll("{{damageType}}", damageType)
+        };
+        if (declaredChange.priority !== undefined) change.priority = declaredChange.priority;
+
+        changes.push(change);
+        return changes;
+    }, []);
+}
+
+/**
+ * Builds the enchantment ActiveEffect data for installing or attaching an upgrade.
+ *
+ * An upgrade with no stat changes at all (Scope, Carry Strap, Bayonet, Smartgun System)
+ * still gets an effect, with an empty change list. It costs nothing, and it means
+ * the weapon's effects list shows every upgrade it carries — including the ones
+ * whose rules are played out at the table.
+ *
+ * @param {Item} mod
+ * @param {Item} weapon - The weapon as it stands before the upgrade is applied
+ * @param {string} displayName - The mod's name, without any bracketed suffix
+ * @returns {object|null} ActiveEffect creation data, or null if no valid origin
+ */
+function buildModEnchantment(mod, weapon, displayName) {
+    const modProps = mod.flags.cyberpunk5e.modification_props;
+    const origin = getModOriginUuid(mod, weapon);
+
+    if (!origin) {
+        console.error(`cyberpunk-5e | no usable origin for "${modProps.prop_name}";`
+            + ` an enchantment without an origin is inert, so none was written.`);
+        return null;
+    }
+
+    return {
+        name: displayName,
+        img: mod.img,
+        origin,
+        disabled: false,
+        // An item effect with `transfer: true` is copied onto the actor. An
+        // enchantment modifies the item it sits on and must not transfer.
+        transfer: false,
+        changes: resolveEnchantmentChanges(modProps, weapon),
+        flags: {
+            // The entire marker dnd5e uses to recognise an enchantment.
+            dnd5e: { type: "enchantment" },
+            // How this module finds the effect again when the upgrade is removed.
+            cyberpunk5e: { prop_name: modProps.prop_name }
+        }
+    };
+}
+
+/**
+ * Writes an upgrade's enchantment onto a weapon.
+ * @param {Item} weapon
+ * @param {object|null} effectData - From {@link buildModEnchantment}
+ * @returns {Promise<boolean>} True if an effect was created
+ */
+async function writeModEnchantment(weapon, effectData) {
+    if (!effectData) return false;
+    // Created with default options: passing `keepOrigin: false` would make
+    // `_preCreate` rewrite `origin` to the weapon's own uuid, which
+    // `isAppliedEnchantment` rejects.
+    await weapon.createEmbeddedDocuments("ActiveEffect", [effectData]);
+    return true;
+}
+
+/**
+ * Deletes the enchantment(s) a given upgrade wrote onto a weapon.
+ *
+ * This is the whole of "undoing" an upgrade: the weapon's stored data was never
+ * modified, so there is no inverse arithmetic and nothing to round-trip.
+ *
+ * @param {Item} weapon
+ * @param {string} propName
+ * @returns {Promise<number>} How many effects were deleted
+ */
+async function removeModEnchantment(weapon, propName) {
+    const ids = weapon.effects
+        .filter(effect =>
+            effect.getFlag("dnd5e", "type") === "enchantment"
+            && effect.getFlag("cyberpunk5e", "prop_name") === propName)
+        .map(effect => effect.id);
+
+    if (ids.length > 0) await weapon.deleteEmbeddedDocuments("ActiveEffect", ids);
+    return ids.length;
+}
+
+// ─── Install / attach / detach ────────────────────────────────────────────────
+
+/**
+ * Installs a permanent modification: writes its enchantment, appends its
+ * description block, records its prop_name, and consumes the mod item.
+ *
+ * Nothing is left in inventory — no granted feature, no source item. The weapon
+ * is modified, and that's it.
+ *
+ * @param {Actor} actor
+ * @param {Item} mod
+ * @param {Item} weapon
+ * @param {{modName: string, weaponName: string, propName: string}} names
+ * @returns {Promise<string>} Chat message describing what happened
+ */
+async function installModification(actor, mod, weapon, { modName, weaponName, propName }) {
+    const installed = (weapon.flags.cyberpunk5e.mods ?? []).concat([propName]);
+
+    // Built from the weapon's pre-install state, which is what makes a `when`
+    // clause see the weapon as it was.
+    const effectData = buildModEnchantment(mod, weapon, modName);
+
+    await writeModEnchantment(weapon, effectData);
+    await weapon.update({
+        "flags.cyberpunk5e.mods": installed,
+        "name": buildWeaponDisplayName(weaponName, installed),
+        "system.description.value":
+            (weapon.system.description.value ?? "") + buildModDescriptionBlock(mod, modName)
+    });
+
+    if (mod.system.quantity > 1) {
+        await mod.update({ "system.quantity": mod.system.quantity - 1 });
+    } else {
+        await mod.delete();
+    }
+
+    return `${actor.name} installed ${modName} onto ${weaponName}.`;
+}
+
+/**
+ * Attaches an attachment: writes its enchantment, records its prop_name, and
+ * renames both the weapon and the attachment item, which stays in inventory
+ * because it is a physical object you detach and keep.
+ *
+ * @param {Actor} actor
+ * @param {Item} mod
+ * @param {Item} weapon
+ * @param {{modName: string, weaponName: string, propName: string}} names
+ * @returns {Promise<string>} Chat message describing what happened
+ */
+async function attachAttachment(actor, mod, weapon, { modName, weaponName, propName }) {
+    const installed = (weapon.flags.cyberpunk5e.mods ?? []).concat([propName]);
+    const effectData = buildModEnchantment(mod, weapon, modName);
+
+    await writeModEnchantment(weapon, effectData);
+    await weapon.update({
+        "flags.cyberpunk5e.mods": installed,
+        "name": buildWeaponDisplayName(weaponName, installed)
+    });
+    await mod.update({
+        "flags.cyberpunk5e.modification_props.applied": true,
+        "flags.cyberpunk5e.modification_props.applied_to": weapon.id,
+        "name": `${modName} [Attached to ${weaponName}]`
+    });
+
+    return `${actor.name} attached ${modName} to ${weaponName}.`;
+}
+
+/**
+ * Detaches an attachment: deletes its enchantment, drops its prop_name, and
+ * restores both names. No inverse operation is performed on any stat, so the
+ * weapon returns to exactly its prior state.
+ *
+ * @param {Actor} actor
+ * @param {Item} mod
+ * @param {Item} weapon
+ * @param {{modName: string, weaponName: string, propName: string}} names
+ * @returns {Promise<string>} Chat message describing what happened
+ */
+async function detachAttachment(actor, mod, weapon, { modName, weaponName, propName }) {
+    const installed = (weapon.flags.cyberpunk5e.mods ?? []).filter(m => m !== propName);
+
+    await removeModEnchantment(weapon, propName);
+    await weapon.update({
+        "flags.cyberpunk5e.mods": installed,
+        "name": buildWeaponDisplayName(weaponName, installed)
+    });
+    await mod.update({
+        "flags.cyberpunk5e.modification_props.applied": false,
+        "flags.cyberpunk5e.modification_props.applied_to": null,
+        "name": modName
+    });
+
+    return `${actor.name} detached ${modName} from ${weaponName}.`;
+}
+
+/**
+ * Applies or detaches an upgrade, updating the weapon's enchantments, flags and
+ * name. Routes to one of {@link installModification}, {@link attachAttachment} or
+ * {@link detachAttachment}.
+ *
  * @param {Actor} actor
  * @param {Item} mod
  * @param {Item} weapon
@@ -56,117 +806,79 @@ function filterWeaponsForMod(actor, mod) {
  */
 async function applyModToWeapon(actor, mod, weapon) {
     const modProps = mod.flags.cyberpunk5e.modification_props;
-    const weaponName = CyberpunkCommon.getBaseName(weapon.name);
+    const propName = modProps.prop_name;
+    const weaponName = getWeaponBaseName(weapon);
     const modName = CyberpunkCommon.getBaseName(mod.name);
 
-    const modUpdates = {};
-    let message;
-    let effectsToApply;
+    registerUpgradeType(modProps, modName, getModOriginUuid(mod, weapon));
 
-    if (modProps.reversible && modProps.applied) {
-        message = `${actor.name} detached ${modName} from ${weaponName}.`;
-        effectsToApply = modProps.reverse;
-        modUpdates["flags.cyberpunk5e.modification_props.applied"] = false;
-        modUpdates["flags.cyberpunk5e.modification_props.applied_to"] = null;
-        modUpdates["name"] = modName;
-    } else {
-        effectsToApply = modProps.effects;
-        if (modProps.reversible) {
-            message = `${actor.name} attached ${modName} to ${weaponName}.`;
-            modUpdates["flags.cyberpunk5e.modification_props.applied"] = true;
-            modUpdates["flags.cyberpunk5e.modification_props.applied_to"] = weapon.id;
-            modUpdates["name"] = `${modName} [Attached to ${weaponName}]`;
-        } else {
-            message = `${actor.name} installed ${modName} onto ${weaponName}.`;
-        }
-    }
+    const names = { modName, weaponName, propName };
+    const installed = weapon.flags.cyberpunk5e.mods ?? [];
 
-    // Build weapon updates by applying each effect
-    const weaponUpdates = {
-        'flags.cyberpunk5e.mods': weapon.flags.cyberpunk5e.mods.concat([modProps.prop_name])
+    if (!isAttachment(modProps)) return installModification(actor, mod, weapon, names);
+    if (installed.includes(propName)) return detachAttachment(actor, mod, weapon, names);
+    return attachAttachment(actor, mod, weapon, names);
+}
+
+/**
+ * Removes an installed upgrade from a weapon without going through the mod item.
+ *
+ * This is the GM repair path behind the item sheet's remove button, not a
+ * legitimate player action — a modification is permanent, and the item sheet only
+ * offers the button for one to a GM. Nothing is refunded and no item is handed
+ * back; what it does is make the weapon consistent again: the enchantment goes,
+ * the description block goes, the prop_name goes, and if the upgrade was an
+ * attachment whose item is still sitting in inventory flagged as attached, that
+ * item is released too.
+ *
+ * @param {Item} weapon
+ * @param {string} propName
+ * @returns {Promise<void>}
+ */
+async function removeInstalledUpgrade(weapon, propName) {
+    await removeModEnchantment(weapon, propName);
+
+    const installed = (weapon.flags.cyberpunk5e?.mods ?? []).filter(m => m !== propName);
+    const updates = {
+        "flags.cyberpunk5e.mods": installed,
+        "name": buildWeaponDisplayName(getWeaponBaseName(weapon), installed)
     };
 
-    if (modProps.reversible && weapon.flags.cyberpunk5e.mods.includes(modProps.prop_name)) {
-        weaponUpdates['flags.cyberpunk5e.mods'] = weapon.flags.cyberpunk5e.mods.filter(p => p !== modProps.prop_name);
-    }
+    const description = weapon.system?.description?.value ?? "";
+    const stripped = removeModDescriptionBlock(description, propName);
+    if (stripped !== description) updates["system.description.value"] = stripped;
 
-    Object.entries(effectsToApply).forEach(([effect, data]) => {
-        data.forEach(([key, value]) => {
-            let origValue;
-            if (weaponUpdates.hasOwnProperty(key)) {
-                origValue = weaponUpdates[key];
-            } else {
-                const path = key.split('.');
-                let obj = weapon;
-                while (path.length > 1) {
-                    obj = obj[path.shift()];
-                }
-                origValue = obj[path.shift()];
-            }
-
-            switch (effect) {
-                case 'update':
-                    if (weaponUpdates.hasOwnProperty(key)) {
-                        Object.assign(weaponUpdates[key], value);
-                    } else {
-                        weaponUpdates[key] = value;
-                    }
-                    break;
-                case 'scale':
-                    weaponUpdates[key] = origValue * value;
-                    break;
-                case 'append':
-                    weaponUpdates[key] = origValue.concat([value]);
-                    break;
-                case 'remove':
-                    value.forEach(v => origValue.delete(v));
-                    weaponUpdates[key] = origValue;
-                    break;
-                case 'add':
-                    if (key === 'system.damage.parts') {
-                        const newValue = origValue;
-                        newValue[0][0] = `${origValue[0][0]}+${value}`;
-                        weaponUpdates[key] = newValue;
-                    } else if (origValue) {
-                        weaponUpdates[key] = `${origValue}+${value}`;
-                    }
-                    break;
-                default:
-                    break;
-            }
-        });
-    });
-
-    // Update weapon name to reflect current mods
-    if (weaponUpdates['flags.cyberpunk5e.mods'].length > 0) {
-        const modList = weaponUpdates['flags.cyberpunk5e.mods']
-            .sort((a, b) => a.localeCompare(b))
-            .map(m => CyberpunkCommon.titleCase(m));
-        weaponUpdates['name'] = `${weaponName} [${modList.join(', ')}]`;
-    } else {
-        weaponUpdates['name'] = weaponName;
-    }
-
-    if (modProps.reversible) {
-        await mod.update(modUpdates);
-    } else {
-        // Append mod description to weapon description
-        const description = mod.system.description.value;
-        const extracted = description.substring(description.lastIndexOf("</strong></p>") + 13).trim();
-        let weaponDescription = weapon.system.description.value;
-        weaponDescription += `<p><strong>${mod.name}</strong></p>${extracted}`;
-        weaponUpdates['system.description.value'] = weaponDescription;
-
-        if (mod.system.quantity > 1) {
-            await mod.update({ 'system.quantity': mod.system.quantity - 1 });
-        } else {
-            await mod.delete();
-        }
-    }
-
-    await weapon.update(weaponUpdates);
-    return message;
+    await weapon.update(updates);
+    await releaseAttachmentItem(weapon, propName);
 }
+
+/**
+ * Clears the attached state from any mod item on the weapon's actor that still
+ * believes it is bolted to this weapon. Only reachable from
+ * {@link removeInstalledUpgrade}; the normal detach path updates the item itself.
+ *
+ * @param {Item} weapon
+ * @param {string} propName
+ * @returns {Promise<void>}
+ */
+async function releaseAttachmentItem(weapon, propName) {
+    const actor = weapon.actor;
+    if (!actor) return;
+
+    for (const item of actor.items) {
+        const props = item.flags?.cyberpunk5e?.modification_props;
+        if (props?.prop_name !== propName) continue;
+        if (!props.applied || props.applied_to !== weapon.id) continue;
+
+        await item.update({
+            "flags.cyberpunk5e.modification_props.applied": false,
+            "flags.cyberpunk5e.modification_props.applied_to": null,
+            "name": CyberpunkCommon.getBaseName(item.name)
+        });
+    }
+}
+
+// ─── Dialog ───────────────────────────────────────────────────────────────────
 
 /**
  * Handles the Apply Mod dialog confirmation — checks funds, applies mod, deducts cost.
@@ -179,7 +891,11 @@ async function applyModDialog(html, actor, mod) {
     if (!mod || !selectedWeaponId) return;
 
     const selectedWeapon = actor.items.get(selectedWeaponId);
-    const costToApplyCP = parseInt(html.find('[id="modCost"]')[0].value);
+    if (!selectedWeapon) return;
+
+    // Recomputed rather than read back from the readonly display field, so the
+    // deduction cannot silently fall out of step with the mod's pricing model.
+    const costToApplyCP = getModCostCP(mod, selectedWeapon);
     const actorTotalCP = CyberpunkCommon.getTotalCP(actor.system.currency);
 
     if (costToApplyCP > actorTotalCP) {
@@ -201,16 +917,18 @@ async function applyModDialog(html, actor, mod) {
 function updateModCostDisplay(html, actor, mod) {
     const weaponId = html.find('[name="weaponSelect"]')[0].value;
     const weapon = actor.items.get(weaponId);
+    if (!weapon) return;
 
-    const costToApply = mod.flags.cyberpunk5e.modification_props.price_mult * weapon.system.price.value;
-    const costCP = costToApply * CyberpunkCommon.CP_CONVERSION_RATES[weapon.system.price.denomination];
+    const costCP = getModCostCP(mod, weapon);
     html.find('[id="modCost"]')[0].value = costCP;
 
     const warningLabel = html.find('[id="warningLabel"]')[0];
     if (CyberpunkCommon.getTotalCP(actor.system.currency) < costCP) {
         warningLabel.innerHTML = '<p>Not enough money to apply modification!</p>';
-    } else if (!mod.flags.cyberpunk5e.modification_props.reversible) {
-        warningLabel.innerHTML = '<p>Warning: This modification is permanent!</p>';
+    } else if (!isAttachment(mod.flags.cyberpunk5e.modification_props)) {
+        const slots = weapon.flags.cyberpunk5e.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
+        const used = countInstalledModifications(weapon);
+        warningLabel.innerHTML = `<p>Warning: This modification is permanent! (slot ${used + 1} of ${slots})</p>`;
     } else {
         warningLabel.innerHTML = '<p></p>';
     }

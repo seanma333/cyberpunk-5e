@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "Greatclub",
       "nickname": "Greatclub",
+      "mod_slots": 2,
       "mods": []
     }
   },

@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (any ranged weapon)</strong></p><p>This weapon has been modified to fire a devastating shot that is difficult to aim. When you make an attack with this weapon, you may choose to take a -5 penalty to the attack roll. If that attack hits, you may add +10 to the attack's damage.</p>",
+      "value": "<p><strong>Weapon Modification (requires any firearm)</strong></p><p>This weapon has been modified to fire with extra precision and power. When you make an attack with this weapon, you may add a bonus to the damage roll equal to half of the ability modifier you used to attack with it (rounded up, minimum +1).</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -26,7 +26,7 @@
     "quantity": 1,
     "weight": 0,
     "price": {
-      "value": 15000,
+      "value": 20000,
       "denomination": "cp"
     },
     "attunement": 0,
@@ -107,48 +107,30 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "modification",
         "reversible": false,
-        "keep": true,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialR",
             "simpleR"
           ],
-          "properties": {},
-          "dmg": []
+          "baseItem": [],
+          "properties": {
+            "fir": true
+          },
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
         },
         "prop_name": "power-shot",
         "price_mult": 0,
-        "effects": {
-          "change_mod": [
+        "enchant": {
+          "changes": [
             {
-              "copy": "system.actionType"
-            },
-            {
-              "copy": "system.range"
-            },
-            {
-              "copy": "system.consume"
-            },
-            {
-              "copy": "system.ability"
-            },
-            {
-              "copy": "system.attackBonus"
-            },
-            {
-              "copy": "system.damage"
-            },
-            {
-              "copy": "system.weaponType"
-            },
-            {
-              "concat": {
-                "attackBonus": "-5"
-              }
-            },
-            {
-              "updateDamage": "+10"
+              "key": "system.damage.parts",
+              "mode": "add",
+              "value": "[[\"max(1, ceil(@mod / 2))\",\"{{damageType}}\"]]"
             }
           ]
         }

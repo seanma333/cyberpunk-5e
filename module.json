@@ -22,6 +22,9 @@
     "scripts/cyberpunk_item_sheet.js",
     "scripts/cyberpunk_chat_render.js"
   ],
+  "styles": [
+    "styles/cyberpunk-5e.css"
+  ],
   "packs": [
     {
       "name": "cyberpunk-macros",

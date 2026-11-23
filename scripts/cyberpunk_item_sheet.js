@@ -5,22 +5,79 @@
 
 const AMMO_TYPES = ["bullets", "shells", "arrows", "bolts"];
 
+/**
+ * Renders the installed-upgrade list plus the "Installed Mods" header. Only
+ * permanent modifications count against the weapon's slots; attachments are
+ * unlimited, so they are listed but not counted.
+ *
+ * The remove button is a repair tool, not a player action. An attachment is meant
+ * to come off — but through the Detach button on the attachment's own chat card,
+ * which is what hands the item back; the button here is the way out when that
+ * item has been lost. A permanent modification is not meant to come off at all,
+ * so its button is shown to a GM only, and clicking it asks first.
+ *
+ * @param {object} flags - The item's `flags.cyberpunk5e`
+ * @returns {{modSlots: number, header: string, list: string}}
+ */
+function buildModSlotSection(flags) {
+    const modSlots = flags.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
+    const installedMods = flags.mods ?? [];
+    const usedSlots = countModificationsIn(installedMods);
+    const isGM = game.user?.isGM ?? false;
+
+    const list = installedMods.length > 0
+        ? installedMods.map(m => {
+            const attachment = isAttachmentPropName(m);
+            const removable = attachment || isGM;
+            const title = attachment ? "Detach (GM repair)" : "Uninstall permanently (GM only)";
+            const remove = removable
+                ? `<a class="cp-remove-mod" data-mod="${m}" data-permanent="${!attachment}"
+                      title="${title}"><i class="fas fa-times"></i></a>`
+                : `<span class="hint" title="A modification is permanent.">
+                      <i class="fas fa-lock"></i></span>`;
+            return `
+            <li class="flexrow">
+                <span>${getUpgradeDisplayName(m)}</span>
+                <span class="hint">${attachment ? "attachment" : "modification"}</span>
+                ${remove}
+            </li>`;
+        }).join("")
+        : `<li class="hint">No mods installed.</li>`;
+
+    return {
+        modSlots,
+        header: `Installed Mods (${usedSlots}/${modSlots} slots used)`,
+        list
+    };
+}
+
+/**
+ * True if one of the item's enchantments is currently overriding this path, in
+ * which case the field is displayed read-only: editing it would write the
+ * enchanted value back as the weapon's base value. This mirrors how dnd5e locks
+ * fields an enchantment has overridden.
+ * @param {Item} item
+ * @param {string} path - e.g. "flags.cyberpunk5e.str_req"
+ * @returns {boolean}
+ */
+function isOverriddenByEnchantment(item, path) {
+    return foundry.utils.getProperty(item.overrides ?? {}, path) !== undefined;
+}
+
 // ─── Tab HTML builders ────────────────────────────────────────────────────────
 
-function buildFirearmTab(flags) {
+function buildFirearmTab(item, flags) {
     const ammoOptions = AMMO_TYPES.map(t =>
         `<option value="${t}" ${flags.ammo_type === t ? "selected" : ""}>${CyberpunkCommon.capitalize(t)}</option>`
     ).join("");
 
-    const modSlots = flags.mod_slots ?? 2;
-    const installedMods = (flags.mods ?? []);
-    const modList = installedMods.length > 0
-        ? installedMods.map(m => `
-            <li class="flexrow">
-                <span>${CyberpunkCommon.titleCase(m)}</span>
-                <a class="cp-remove-mod" data-mod="${m}" title="Remove mod"><i class="fas fa-times"></i></a>
-            </li>`).join("")
-        : `<li class="hint">No mods installed.</li>`;
+    const { modSlots, header, list: modList } = buildModSlotSection(flags);
+
+    // The `strreq` weapon property is a bare boolean: it records that a Strength
+    // requirement exists, which the requirements schema and the Bipod rules key
+    // off, but carries no number. The number lives here so that High Impact Shots
+    // can add 2 to it.
+    const strReqLocked = isOverriddenByEnchantment(item, "flags.cyberpunk5e.str_req");
 
     return `
         <div class="form-group">
@@ -34,6 +91,14 @@ function buildFirearmTab(flags) {
             <input type="number" class="cp-flag-field" data-flag="reload" value="${flags.reload ?? 0}" min="0" />
         </div>
         <div class="form-group">
+            <label>Strength Requirement</label>
+            <input type="number" class="cp-flag-field" data-flag="str_req"
+                   value="${flags.str_req ?? 0}" min="0" ${strReqLocked ? "disabled" : ""} />
+            <p class="hint">${strReqLocked
+                ? "Raised by an installed modification."
+                : "0 for none. The <em>strength</em> weapon property marks that a requirement exists."}</p>
+        </div>
+        <div class="form-group">
             <label>Mod Slots</label>
             <input type="number" class="cp-flag-field" data-flag="mod_slots" value="${modSlots}" min="0" max="10" />
         </div>
@@ -41,21 +106,13 @@ function buildFirearmTab(flags) {
             <label>Nickname</label>
             <input type="text" class="cp-flag-field" data-flag="nickname" value="${flags.nickname ?? ""}" />
         </div>
-        <h3 class="form-header">Installed Mods (${installedMods.length}/${modSlots})</h3>
+        <h3 class="form-header">${header}</h3>
         <ul class="cp-mod-list">${modList}</ul>
     `;
 }
 
 function buildWeaponTab(flags) {
-    const modSlots = flags.mod_slots ?? 2;
-    const installedMods = (flags.mods ?? []);
-    const modList = installedMods.length > 0
-        ? installedMods.map(m => `
-            <li class="flexrow">
-                <span>${CyberpunkCommon.titleCase(m)}</span>
-                <a class="cp-remove-mod" data-mod="${m}" title="Remove mod"><i class="fas fa-times"></i></a>
-            </li>`).join("")
-        : `<li class="hint">No mods installed.</li>`;
+    const { modSlots, header, list: modList } = buildModSlotSection(flags);
 
     return `
         <div class="form-group">
@@ -66,21 +123,44 @@ function buildWeaponTab(flags) {
             <label>Mod Slots</label>
             <input type="number" class="cp-flag-field" data-flag="mod_slots" value="${modSlots}" min="0" max="10" />
         </div>
-        <h3 class="form-header">Installed Mods (${installedMods.length}/${modSlots})</h3>
+        <h3 class="form-header">${header}</h3>
         <ul class="cp-mod-list">${modList}</ul>
     `;
 }
 
 function buildModTab(flags) {
     const props = flags.modification_props ?? {};
-    const reqs = props.requirements ?? { types: [], dmg: [], properties: {} };
+    const reqs = props.requirements ?? {};
     const appliedTo = props.applied_to ?? "—";
 
-    const reqTypes = reqs.types.length > 0 ? reqs.types.join(", ") : "Any";
-    const reqDmg = reqs.dmg.length > 0 ? reqs.dmg.join(", ") : "Any";
-    const reqProps = Object.keys(reqs.properties).length > 0
+    // `upgrade_type` replaced the `reversible` boolean; fall back to it for
+    // documents that predate the field.
+    const upgradeType = (props.upgrade_type === "attachment" || props.upgrade_type === "modification")
+        ? props.upgrade_type
+        : (props.reversible ? "attachment" : "modification");
+
+    const list = (arr, empty) => (arr ?? []).length > 0 ? arr.join(", ") : empty;
+    const reqTypes = list(reqs.types, "Any");
+    const reqBaseItems = list(reqs.baseItem, "Any");
+    const reqDmg = list(Array.isArray(reqs.dmg) ? reqs.dmg : [], "Any");
+    const reqProps = Object.keys(reqs.properties ?? {}).length > 0
         ? Object.entries(reqs.properties).map(([k, v]) => `${k}: ${v}`).join(", ")
         : "None";
+    const reqCompare = (reqs.compare ?? []).length > 0
+        ? reqs.compare.map(c => `${c.path} ${c.op} ${c.value}`).join(", ")
+        : "None";
+    const reqConflicts = list(reqs.conflicts, "None");
+
+    // The declared change list this upgrade writes onto a weapon as a dnd5e
+    // enchantment. A change carrying a `when` clause is only emitted for a weapon
+    // that matches it, evaluated against the weapon's state before the install.
+    const declaredChanges = props.enchant?.changes ?? [];
+    const enchantChanges = declaredChanges.length > 0
+        ? `<ul class="cp-mod-list">${declaredChanges.map(c => `
+            <li class="hint"><code>${c.key}</code> ${c.mode} <code>${c.value}</code>${
+                c.when ? ` <em>when ${JSON.stringify(c.when)}</em>` : ""
+            }</li>`).join("")}</ul>`
+        : `<p class="hint">None — this upgrade's rules are played out at the table.</p>`;
 
     return `
         <div class="form-group">
@@ -88,17 +168,29 @@ function buildModTab(flags) {
             <input type="text" class="cp-flag-field" data-flag-path="modification_props.prop_name" value="${props.prop_name ?? ""}" />
         </div>
         <div class="form-group">
-            <label>Reversible (Attachment)</label>
-            <input type="checkbox" class="cp-flag-field" data-flag-path="modification_props.reversible" ${props.reversible ? "checked" : ""} />
+            <label>Upgrade Type</label>
+            <select class="cp-flag-field" data-flag-path="modification_props.upgrade_type">
+                <option value="attachment" ${upgradeType === "attachment" ? "selected" : ""}>Attachment (reversible, no slot)</option>
+                <option value="modification" ${upgradeType === "modification" ? "selected" : ""}>Modification (permanent, uses a slot)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Allowed on Magical Weapons</label>
+            <input type="checkbox" class="cp-flag-field" data-flag-path="modification_props.allow_magical" ${props.allow_magical !== false ? "checked" : ""} />
         </div>
         <div class="form-group">
             <label>Price Multiplier</label>
             <input type="number" class="cp-flag-field" data-flag-path="modification_props.price_mult" value="${props.price_mult ?? 0}" min="0" step="0.1" />
+            <p class="hint">0 means the mod's own price is charged instead of a multiple of the weapon's.</p>
         </div>
         <h3 class="form-header">Requirements</h3>
         <div class="form-group">
             <label>Weapon Types</label>
             <p class="hint">${reqTypes}</p>
+        </div>
+        <div class="form-group">
+            <label>Base Weapons</label>
+            <p class="hint">${reqBaseItems}</p>
         </div>
         <div class="form-group">
             <label>Damage Types</label>
@@ -107,6 +199,21 @@ function buildModTab(flags) {
         <div class="form-group">
             <label>Properties</label>
             <p class="hint">${reqProps}</p>
+        </div>
+        <div class="form-group">
+            <label>Comparisons</label>
+            <p class="hint">${reqCompare}</p>
+        </div>
+        <div class="form-group">
+            <label>Conflicts With</label>
+            <p class="hint">${reqConflicts}</p>
+            <p class="hint">Checked in both directions — an upgrade that names this
+            one blocks it too, whichever is installed first.</p>
+        </div>
+        <h3 class="form-header">Enchantment</h3>
+        <div class="form-group">
+            <label>Changes</label>
+            ${enchantChanges}
         </div>
         <h3 class="form-header">Status</h3>
         <div class="form-group">
@@ -145,7 +252,7 @@ function getCyberpunkTabContent(item, flags) {
     if (flags.modification_props) return buildModTab(flags);
 
     // Firearm (has reload/ammo_type)
-    if (flags.hasOwnProperty("reload")) return buildFirearmTab(flags);
+    if (flags.hasOwnProperty("reload")) return buildFirearmTab(item, flags);
 
     // Core melee/ranged weapon (has mods but no ammo)
     if (flags.hasOwnProperty("mods")) return buildWeaponTab(flags);
@@ -168,26 +275,56 @@ function bindTabListeners(html, item) {
             if (flagKey) {
                 await item.update({ [`flags.cyberpunk5e.${flagKey}`]: value });
             } else if (flagPath) {
-                // Deep path like "modification_props.reversible"
+                // Deep path like "modification_props.upgrade_type"
                 const parts = flagPath.split(".");
                 const topKey = parts[0];
                 const existing = foundry.utils.deepClone(item.flags.cyberpunk5e[topKey] ?? {});
                 let obj = existing;
                 for (let i = 1; i < parts.length - 1; i++) obj = obj[parts[i]];
                 obj[parts[parts.length - 1]] = value;
+
+                // `reversible` is kept only as a fallback for pre-`upgrade_type`
+                // documents; keep the two in step when either is edited here.
+                if (flagPath === "modification_props.upgrade_type") {
+                    existing.reversible = value === "attachment";
+                } else if (flagPath === "modification_props.reversible") {
+                    existing.upgrade_type = value ? "attachment" : "modification";
+                }
+
                 await item.update({ [`flags.cyberpunk5e.${topKey}`]: existing });
             }
         });
     });
 
-    // Remove mod buttons
+    // Remove mod buttons.
+    //
+    // This used to strip the prop_name from the array and nothing else, leaving
+    // every stat change the upgrade had made behind. `removeInstalledUpgrade()`
+    // deletes the upgrade's enchantment, its `<details class="cp-mod">` block and
+    // its prop_name together, and releases the attachment item if one is still
+    // flagged as attached to this weapon.
     html.querySelectorAll(".cp-remove-mod").forEach(btn => {
         btn.addEventListener("click", async (e) => {
             e.preventDefault();
-            const modName = btn.dataset.mod;
-            const currentMods = foundry.utils.deepClone(item.flags.cyberpunk5e.mods ?? []);
-            const updated = currentMods.filter(m => m !== modName);
-            await item.update({ "flags.cyberpunk5e.mods": updated });
+            const propName = btn.dataset.mod;
+            const permanent = btn.dataset.permanent === "true";
+
+            if (permanent) {
+                // A modification is permanent in the rules; getting one off a
+                // weapon is a GM fixing a mistake, so make that explicit.
+                const confirmed = await Dialog.confirm({
+                    title: "Uninstall Modification",
+                    content: `<p>Uninstall <strong>${getUpgradeDisplayName(propName)}</strong>
+                        from ${item.name}?</p>
+                        <p>Modifications are permanent — this is a GM repair, not a
+                        detach. The modification's item is not returned and its cost
+                        is not refunded.</p>`,
+                    defaultYes: false
+                });
+                if (!confirmed) return;
+            }
+
+            await removeInstalledUpgrade(item, propName);
         });
     });
 }

@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "Rapier",
       "nickname": "Rapier",
+      "mod_slots": 2,
       "mods": []
     }
   },

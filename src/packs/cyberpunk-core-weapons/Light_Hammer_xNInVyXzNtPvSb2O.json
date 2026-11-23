@@ -138,6 +138,7 @@
     "cyberpunk5e": {
       "original_name": "Light Hammer",
       "nickname": "Light Hammer",
+      "mod_slots": 1,
       "mods": []
     }
   },
