@@ -1,0 +1,131 @@
+{
+  "name": "Arc Point",
+  "type": "consumable",
+  "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/arc_point.png",
+  "folder": "Hd8p4esOW6GY2jbR",
+  "sort": 0,
+  "_id": "PnTtwyKHg8pIxqQD",
+  "effects": [],
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "2.1.4",
+    "coreVersion": "12.343",
+    "createdTime": 1667802130001,
+    "modifiedTime": 1681883502590,
+    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.PnTtwyKHg8pIxqQD",
+    "duplicateSource": null
+  },
+  "system": {
+    "description": {
+      "value": "<p><strong>Weapon Modification (requires melee weapon that deals piercing damage)</strong></p><p>The weapon's point houses a high-voltage capacitor that discharges into whatever it pierces.</p><p>Whenever you deal piercing damage with this weapon, you deal an additional 1d6 lightning damage.</p><p><strong>Overload.</strong> When you score a critical hit with this weapon that deals piercing damage, the target can't take reactions and has disadvantage on attack rolls until the end of your next turn.</p><p><strong>Armor-Piercing.</strong> Piercing damage dealt by this weapon ignores resistance to piercing damage. In addition, you have advantage on attack rolls with this weapon that deal piercing damage against creatures with the Electronics feature.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "quantity": 1,
+    "weight": 0,
+    "price": {
+      "value": 20000,
+      "denomination": "cp"
+    },
+    "attunement": 0,
+    "equipped": false,
+    "rarity": "common",
+    "identified": true,
+    "activation": {
+      "type": "",
+      "cost": 0,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "target": {
+      "value": null,
+      "width": null,
+      "units": "",
+      "type": ""
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "units": ""
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": "",
+      "autoDestroy": false
+    },
+    "consume": {
+      "type": "",
+      "target": null,
+      "amount": null
+    },
+    "ability": null,
+    "actionType": "",
+    "attackBonus": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "consumableType": "trinket"
+  },
+  "flags": {
+    "cyberpunk5e": {
+      "modification_props": {
+        "applied": false,
+        "upgrade_type": "modification",
+        "reversible": false,
+        "allow_magical": true,
+        "requirements": {
+          "types": [
+            "martialM",
+            "simpleM"
+          ],
+          "baseItem": [],
+          "properties": {},
+          "dmg": [
+            "piercing"
+          ],
+          "compare": [],
+          "conflicts": []
+        },
+        "prop_name": "arc-point",
+        "price_mult": 0,
+        "enchant": {
+          "changes": [
+            {
+              "key": "system.damage.parts",
+              "mode": "add",
+              "value": "[[\"1d6\",\"lightning\"]]"
+            }
+          ]
+        }
+      }
+    },
+    "core": {
+      "sourceId": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.PnTtwyKHg8pIxqQD"
+    }
+  },
+  "ownership": {
+    "default": 0,
+    "35XmDJHnBMPCEkei": 3
+  },
+  "_key": "!items!PnTtwyKHg8pIxqQD"
+}

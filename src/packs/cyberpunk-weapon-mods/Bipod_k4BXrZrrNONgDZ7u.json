@@ -1,0 +1,142 @@
+{
+  "name": "Bipod",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bipod.png",
+  "folder": "Hd8p4esOW6GY2jbR",
+  "sort": 0,
+  "_id": "k4BXrZrrNONgDZ7u",
+  "effects": [],
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "2.1.4",
+    "coreVersion": "12.343",
+    "createdTime": 1667802130001,
+    "modifiedTime": 1681883502590,
+    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.k4BXrZrrNONgDZ7u",
+    "duplicateSource": null
+  },
+  "system": {
+    "description": {
+      "value": "<p><strong>Weapon Attachment (requires firearm with the heavy property or a Strength requirement)</strong></p><p>As an action, you can attach or detach a bipod to your firearm. Its folding legs let you brace the weapon against the ground or a solid surface.</p><p>If you haven't moved during this turn, you can use a bonus action to deploy the bipod against the ground or a solid surface next to you, such as a low wall or the hood of a car. Deploying the bipod reduces your speed to 0 until the end of the current turn. While the bipod is deployed, you ignore the weapon's heavy property and Strength requirement, being prone doesn't impose disadvantage on your attack rolls with the weapon, and the weapon counts as mounted for the purpose of the Mounted property. The bipod folds up if you move, or are moved, out of the space where you deployed it.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "quantity": 1,
+    "weight": 0,
+    "price": {
+      "value": 500,
+      "denomination": "cp"
+    },
+    "attunement": 0,
+    "equipped": false,
+    "rarity": "common",
+    "identified": true,
+    "activation": {
+      "type": "",
+      "cost": 0,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "target": {
+      "value": null,
+      "width": null,
+      "units": "",
+      "type": ""
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "units": ""
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": ""
+    },
+    "consume": {
+      "type": "",
+      "target": null,
+      "amount": null
+    },
+    "ability": null,
+    "actionType": "",
+    "attackBonus": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "armor": {
+      "value": null,
+      "type": "trinket",
+      "dex": null
+    },
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "baseItem": "",
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": 0,
+    "stealth": false,
+    "proficient": true
+  },
+  "flags": {
+    "cyberpunk5e": {
+      "modification_props": {
+        "applied": false,
+        "upgrade_type": "attachment",
+        "reversible": true,
+        "allow_magical": true,
+        "requirements": {
+          "types": [
+            "martialR",
+            "simpleR"
+          ],
+          "baseItem": [],
+          "properties": {
+            "fir": true
+          },
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
+        },
+        "prop_name": "bipod",
+        "price_mult": 0,
+        "enchant": {
+          "changes": []
+        }
+      }
+    },
+    "core": {
+      "sourceId": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.k4BXrZrrNONgDZ7u"
+    }
+  },
+  "ownership": {
+    "default": 0,
+    "35XmDJHnBMPCEkei": 3
+  },
+  "_key": "!items!k4BXrZrrNONgDZ7u"
+}

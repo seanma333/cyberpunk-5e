@@ -1,0 +1,138 @@
+{
+  "name": "Mag-Sling",
+  "type": "consumable",
+  "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/mag-sling.png",
+  "folder": "Hd8p4esOW6GY2jbR",
+  "sort": 0,
+  "_id": "xwvWG1WAEu8hdKum",
+  "effects": [],
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "2.1.4",
+    "coreVersion": "12.343",
+    "createdTime": 1667802130001,
+    "modifiedTime": 1681883502590,
+    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.xwvWG1WAEu8hdKum",
+    "duplicateSource": null
+  },
+  "system": {
+    "description": {
+      "value": "<p><strong>Weapon Modification (requires sling)</strong></p><p>Magnetic coils woven into the sling's pouch accelerate each bullet to lethal speeds as it's released.</p><p>The sling's damage die becomes 1d8 instead of 1d4, and its range becomes 60/240 feet.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "quantity": 1,
+    "weight": 0,
+    "price": {
+      "value": 10000,
+      "denomination": "cp"
+    },
+    "attunement": 0,
+    "equipped": false,
+    "rarity": "common",
+    "identified": true,
+    "activation": {
+      "type": "",
+      "cost": 0,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "target": {
+      "value": null,
+      "width": null,
+      "units": "",
+      "type": ""
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "units": ""
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": "",
+      "autoDestroy": false
+    },
+    "consume": {
+      "type": "",
+      "target": null,
+      "amount": null
+    },
+    "ability": null,
+    "actionType": "",
+    "attackBonus": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "consumableType": "trinket"
+  },
+  "flags": {
+    "cyberpunk5e": {
+      "modification_props": {
+        "applied": false,
+        "upgrade_type": "modification",
+        "reversible": false,
+        "allow_magical": true,
+        "requirements": {
+          "types": [],
+          "baseItem": [
+            "sling"
+          ],
+          "properties": {},
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
+        },
+        "prop_name": "mag-sling",
+        "price_mult": 0,
+        "enchant": {
+          "changes": [
+            {
+              "key": "system.damage.parts",
+              "mode": "override",
+              "value": "[[\"1d8 + @mod\",\"bludgeoning\"]]"
+            },
+            {
+              "key": "system.range.value",
+              "mode": "override",
+              "value": "60"
+            },
+            {
+              "key": "system.range.long",
+              "mode": "override",
+              "value": "240"
+            }
+          ]
+        }
+      }
+    },
+    "core": {
+      "sourceId": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.xwvWG1WAEu8hdKum"
+    }
+  },
+  "ownership": {
+    "default": 0,
+    "35XmDJHnBMPCEkei": 3
+  },
+  "_key": "!items!xwvWG1WAEu8hdKum"
+}
