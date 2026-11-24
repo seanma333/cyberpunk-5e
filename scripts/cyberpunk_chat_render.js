@@ -31,13 +31,12 @@ async function modifyButtonListener(event) {
 
     if (!item) return;
 
-    const modProps = item.flags.cyberpunk5e.modification_props;
-    const attachedWeapon = modProps.applied ? actor.items.get(modProps.applied_to) : null;
-    const weaponsToSelect = attachedWeapon ? [attachedWeapon] : filterWeaponsForMod(actor, item);
-
-    const dialogTitle = isAttachment(modProps)
-        ? (modProps.applied ? `Detach ${item.name}` : `Attach ${item.name}`)
-        : `Install ${item.name}`;
+    // filterWeaponsForMod answers both halves of this now: for an attachment that
+    // is already on a weapon it returns that weapon, as a detach target. This
+    // used to re-derive that from `applied_to` here, which left the module's own
+    // filter believing an attached attachment had no valid target at all.
+    const weaponsToSelect = filterWeaponsForMod(actor, item);
+    const dialogTitle = `${applyActionLabel(item)} ${item.name}`;
 
     button.disabled = true;
 
@@ -75,7 +74,9 @@ async function modifyButtonListener(event) {
         content: dialogHtml,
         buttons: {
             apply: {
-                label: "Apply Mod",
+                // Named for what this mod will do; updateModCostDisplay narrows
+                // it once a weapon is picked.
+                label: applyActionLabel(item),
                 callback: (html) => applyModDialog(html, actor, item)
             }
         },

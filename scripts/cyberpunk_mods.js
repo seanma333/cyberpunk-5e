@@ -346,6 +346,68 @@ function weaponMatchesPredicate(weapon, predicate) {
 }
 
 /**
+ * The weapon an attachment is currently bolted to, or null when it is loose (or
+ * is a permanent modification, which is never attached to anything).
+ *
+ * Read from the mod item's own `applied_to` rather than by scanning weapons for
+ * the prop_name, because only the item can tell two copies of the same
+ * attachment apart — one on a gun, one still in the bag. The weapon's `mods`
+ * list records a prop_name, not which item it came from.
+ *
+ * @param {Actor} actor
+ * @param {Item} mod
+ * @returns {Item|null}
+ */
+function getAttachedWeapon(actor, mod) {
+    const props = mod.flags?.cyberpunk5e?.modification_props;
+    if (!props?.applied || !isAttachment(props)) return null;
+    return actor.items.get(props.applied_to) ?? null;
+}
+
+/**
+ * True when applying `mod` to `weapon` would take the attachment *off* rather
+ * than put one on. This is the single place that question is answered: the
+ * dialog needs it for its label and its price, and {@link applyModToWeapon}
+ * needs it to pick a branch, and those two must never disagree.
+ *
+ * It therefore requires both halves of the attached state to agree — the item
+ * pointing at this weapon, and the weapon carrying the prop_name, which is what
+ * applyModToWeapon actually routes on. If a hand-edited or half-written flag
+ * leaves them out of step, this reads false, the dialog offers an attach, and
+ * attaching re-syncs both sides.
+ *
+ * @param {Item} mod
+ * @param {Item} weapon
+ * @returns {boolean}
+ */
+function isDetachTarget(mod, weapon) {
+    const props = mod.flags?.cyberpunk5e?.modification_props;
+    if (!props?.applied || !isAttachment(props)) return false;
+    if (props.applied_to !== weapon.id) return false;
+    return (weapon.flags?.cyberpunk5e?.mods ?? []).includes(props.prop_name);
+}
+
+/**
+ * The verb for what applying `mod` to `weapon` will do, for a dialog title or a
+ * confirm button: "Install", "Attach" or "Detach". Exists so the chat card, the
+ * Modify Weapon macro and the cost display all name the action the same way
+ * instead of each re-deriving it from `applied`.
+ *
+ * With no weapon — a mod picker that has not chosen a target yet — it falls back
+ * to the mod item's own attached state.
+ *
+ * @param {Item} mod
+ * @param {Item} [weapon]
+ * @returns {"Install"|"Attach"|"Detach"}
+ */
+function applyActionLabel(mod, weapon = null) {
+    const props = mod.flags.cyberpunk5e.modification_props;
+    if (!isAttachment(props)) return "Install";
+    const detaching = weapon ? isDetachTarget(mod, weapon) : !!props.applied;
+    return detaching ? "Detach" : "Attach";
+}
+
+/**
  * Returns weapons on the actor that are valid targets for the given mod.
  *
  * Every check reads the weapon's current state, not its pristine base state, so a
@@ -354,11 +416,27 @@ function weaponMatchesPredicate(weapon, predicate) {
  * finesse and so becomes eligible for Recoil Hilt). Enchantments make that free:
  * the granted property is present on the prepared document.
  *
+ * An attachment that is already on a weapon is a special case handled up front:
+ * its one valid target is the weapon it is on, to come off again. The callers
+ * used to each derive that themselves from `applied_to`, which left this
+ * function believing an attached attachment had nowhere to go at all.
+ *
+ * The returned items are plain weapons, as they always were — ask
+ * {@link isDetachTarget} which way a given pair goes rather than reading an
+ * action off the list's shape.
+ *
  * @param {Actor} actor
  * @param {Item} mod
  * @returns {Item[]} Array of valid weapon items
  */
 function filterWeaponsForMod(actor, mod) {
+    // Where it is attached is the only place it can be acted on: an attachment is
+    // one physical object, so it cannot be bolted to a second gun while it is
+    // still on the first. Detaching takes an action in combat, so this is
+    // ordinary play, not a repair — it must be reachable from the dialog.
+    const attachedTo = getAttachedWeapon(actor, mod);
+    if (attachedTo) return [attachedTo];
+
     const modProps = mod.flags.cyberpunk5e.modification_props;
     const reqs = modProps.requirements ?? {};
     const propName = modProps.prop_name;
@@ -377,7 +455,12 @@ function filterWeaponsForMod(actor, mod) {
 
         const installed = i.flags.cyberpunk5e.mods ?? [];
 
-        // A weapon cannot have more than one of the same attachment or modification
+        // A weapon cannot take a second copy of the same upgrade. Only reached
+        // for a loose mod item — an attached one returned above as its own detach
+        // target — so this rejects a spare Scope for a gun that already wears
+        // one, and rejects for good any weapon carrying this modification, since
+        // a modification is permanent and comes off only by the GM-only button
+        // on the weapon sheet.
         if (installed.some(m => m === propName)) return false;
 
         // Modifications consume one of the weapon's slots; attachments are unlimited
@@ -418,6 +501,37 @@ function getModCostCP(mod, weapon) {
     const value = (priceMult > 0 ? priceMult : 1) * (price?.value ?? 0);
     const rate = CyberpunkCommon.CP_CONVERSION_RATES[price?.denomination] ?? 1;
     return Math.round(value * rate);
+}
+
+/**
+ * What applying this mod to this weapon actually costs *now*, which is what the
+ * dialog displays and charges. {@link getModCostCP} is the mod's price; this is
+ * the bill.
+ *
+ * The money buys the attachment, not the act of bolting it on. There is no
+ * separate "buy" step in the module — an attachment arrives in inventory and the
+ * first attach is where it gets paid for — so that first attach stamps the item
+ * `purchased` and nothing after it ever charges again: detaching is free, and so
+ * is re-attaching the same physical object later, which is the whole point of an
+ * attachment. Without that stamp a character who pulled their own magazine off
+ * would be billed for it again on the way back on.
+ *
+ * The detach check is not redundant with the stamp: an attachment that went onto
+ * a weapon in an existing world, before the stamp existed, carries no `purchased`
+ * flag, and taking it off again still has to be free.
+ *
+ * Installing a modification always charges, because the mod item is consumed:
+ * there is never a second time.
+ *
+ * @param {Item} mod
+ * @param {Item} weapon
+ * @returns {number} Cost in copper pieces
+ */
+function getApplyCostCP(mod, weapon) {
+    const props = mod.flags.cyberpunk5e.modification_props;
+    if (!isAttachment(props)) return getModCostCP(mod, weapon);
+    if (props.purchased || isDetachTarget(mod, weapon)) return 0;
+    return getModCostCP(mod, weapon);
 }
 
 /**
@@ -802,6 +916,9 @@ async function installModification(actor, mod, weapon, { modName, weaponName, pr
  * renames both the weapon and the attachment item, which stays in inventory
  * because it is a physical object you detach and keep.
  *
+ * Also stamps the item `purchased`, which is what keeps every later attach of
+ * this same object free — see {@link getApplyCostCP}.
+ *
  * @param {Actor} actor
  * @param {Item} mod
  * @param {Item} weapon
@@ -820,6 +937,7 @@ async function attachAttachment(actor, mod, weapon, { modName, weaponName, propN
     await mod.update({
         "flags.cyberpunk5e.modification_props.applied": true,
         "flags.cyberpunk5e.modification_props.applied_to": weapon.id,
+        "flags.cyberpunk5e.modification_props.purchased": true,
         "name": `${modName} [Attached to ${weaponName}]`
     });
 
@@ -845,6 +963,8 @@ async function detachAttachment(actor, mod, weapon, { modName, weaponName, propN
         "flags.cyberpunk5e.mods": installed,
         "name": buildWeaponDisplayName(weaponName, installed)
     });
+    // `purchased` is deliberately left standing: the character still owns the
+    // thing, so putting it back on later must not bill them twice.
     await mod.update({
         "flags.cyberpunk5e.modification_props.applied": false,
         "flags.cyberpunk5e.modification_props.applied_to": null,
@@ -955,21 +1075,48 @@ async function applyModDialog(html, actor, mod) {
 
     // Recomputed rather than read back from the readonly display field, so the
     // deduction cannot silently fall out of step with the mod's pricing model.
-    const costToApplyCP = getModCostCP(mod, selectedWeapon);
+    const costToApplyCP = getApplyCostCP(mod, selectedWeapon);
     const actorTotalCP = CyberpunkCommon.getTotalCP(actor.system.currency);
 
-    if (costToApplyCP > actorTotalCP) {
+    // A free action is never gated on funds. Detaching costs nothing, so a broke
+    // character can still pull their own magazine off — and a negative balance,
+    // which getTotalCP will happily report, must not turn a zero bill into a
+    // refusal either.
+    if (costToApplyCP > 0 && costToApplyCP > actorTotalCP) {
         await ChatMessage.create({ content: `${actor.name} does not have enough money to apply ${mod.name} to ${selectedWeapon.name}!` });
         return;
     }
 
     const message = await applyModToWeapon(actor, mod, selectedWeapon);
-    await actor.update({ 'system.currency': CyberpunkCommon.subtractCP(actor.system.currency, costToApplyCP) });
+    if (costToApplyCP > 0) {
+        await actor.update({ 'system.currency': CyberpunkCommon.subtractCP(actor.system.currency, costToApplyCP) });
+    }
     await ChatMessage.create({ content: message });
 }
 
 /**
- * Updates the cost input and warning label when the weapon selection changes.
+ * Relabels the dialog's confirm button, so a button that is about to take an
+ * attachment off does not read "Apply Mod".
+ *
+ * The buttons live in the dialog's frame, outside the content jQuery handed to
+ * `render`, hence the walk up to the application element. Both lookups are
+ * tolerated as missing: a relabelled button is a nicety, and the module must not
+ * throw out of a change handler if Foundry's dialog markup moves.
+ *
+ * @param {jQuery} html - Dialog HTML
+ * @param {string} label
+ */
+function setApplyButtonLabel(html, label) {
+    const selector = 'button[data-button="apply"]';
+    const button = html.closest?.(".app")?.find?.(selector)?.[0] ?? html.find(selector)?.[0];
+    if (button) button.textContent = label;
+}
+
+/**
+ * Updates the cost input, the confirm button and the warning label when the
+ * weapon selection changes — so the dialog says what it is about to do before
+ * the player commits to it.
+ *
  * @param {jQuery} html - Dialog HTML
  * @param {Actor} actor
  * @param {Item} mod
@@ -979,11 +1126,17 @@ function updateModCostDisplay(html, actor, mod) {
     const weapon = actor.items.get(weaponId);
     if (!weapon) return;
 
-    const costCP = getModCostCP(mod, weapon);
+    const costCP = getApplyCostCP(mod, weapon);
     html.find('[id="modCost"]')[0].value = costCP;
+    setApplyButtonLabel(html, applyActionLabel(mod, weapon));
 
     const warningLabel = html.find('[id="warningLabel"]')[0];
-    if (CyberpunkCommon.getTotalCP(actor.system.currency) < costCP) {
+    if (isDetachTarget(mod, weapon)) {
+        // Nothing to warn about: a detach is free and it is the reversible half
+        // of a reversible upgrade. Clearing the label matters because the player
+        // may have just been looking at a permanence warning for another weapon.
+        warningLabel.innerHTML = '<p></p>';
+    } else if (CyberpunkCommon.getTotalCP(actor.system.currency) < costCP) {
         warningLabel.innerHTML = '<p>Not enough money to apply modification!</p>';
     } else if (!isAttachment(mod.flags.cyberpunk5e.modification_props)) {
         const slots = weapon.flags.cyberpunk5e.mod_slots ?? CP_DEFAULT_MOD_SLOTS;

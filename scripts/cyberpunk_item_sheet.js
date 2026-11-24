@@ -10,11 +10,12 @@ const AMMO_TYPES = ["bullets", "shells", "arrows", "bolts"];
  * permanent modifications count against the weapon's slots; attachments are
  * unlimited, so they are listed but not counted.
  *
- * The remove button is a repair tool, not a player action. An attachment is meant
- * to come off — but through the Detach button on the attachment's own chat card,
- * which is what hands the item back; the button here is the way out when that
- * item has been lost. A permanent modification is not meant to come off at all,
- * so its button is shown to a GM only, and clicking it asks first.
+ * An attachment is meant to come off, and either way out is a normal player
+ * action: the Detach button on the attachment's own chat card, which hands the
+ * item back, or this button, which is the way out when that item has been lost.
+ * A permanent modification is a different matter — it is not meant to come off at
+ * all, so its button is a GM repair tool, shown to a GM only, and clicking it
+ * asks first.
  *
  * @param {object} flags - The item's `flags.cyberpunk5e`
  * @returns {{modSlots: number, header: string, list: string}}
@@ -29,7 +30,7 @@ function buildModSlotSection(flags) {
         ? installedMods.map(m => {
             const attachment = isAttachmentPropName(m);
             const removable = attachment || isGM;
-            const title = attachment ? "Detach (GM repair)" : "Uninstall permanently (GM only)";
+            const title = attachment ? "Detach" : "Uninstall permanently (GM only)";
             const remove = removable
                 ? `<a class="cp-remove-mod" data-mod="${m}" data-permanent="${!attachment}"
                       title="${title}"><i class="fas fa-times"></i></a>`
