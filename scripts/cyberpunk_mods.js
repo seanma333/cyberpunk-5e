@@ -274,6 +274,37 @@ function getPrimaryDamageType(weapon) {
 }
 
 /**
+ * Half the weapon's reload capacity, rounded down, used to resolve the
+ * `{{reloadHalf}}` placeholder in an enchantment change value.
+ *
+ * **Why the rounding happens here and not in the effect.** Extended Magazine
+ * raises a firearm's reload capacity "by half (rounded down)", and there is no
+ * floor or round mode in {@link CP_AE_MODES} — a `multiply` of 1.5 would leave the
+ * Hunting Rifle's reload (5) at 7.5. That is not a display wart: `reloadWeapon()`
+ * writes `flags.cyberpunk5e.reload` straight into the ammo item's
+ * `system.quantity`, so the player would be handed 7.5 rounds. Resolving the
+ * arithmetic per weapon at install time is the one place it can be made exact,
+ * and it is the same trick `{{damageType}}` already uses.
+ *
+ * Returned as a string because that is what a change `value` is, and always as a
+ * whole number: a weapon with no `reload` flag, or a non-numeric one, yields "0"
+ * so the `add` is a no-op rather than writing NaN, undefined or a fraction onto
+ * the flag. No legal target can reach that branch — the mod's own
+ * `reload >= 5` requirement rejects a missing or unparseable reload — but
+ * `resolveEnchantmentChanges()` is also called speculatively, with whatever weapon
+ * a picker happens to be pointing at, so the degenerate answer has to be harmless
+ * rather than merely unreachable.
+ *
+ * @param {Item} weapon
+ * @returns {string} A non-negative integer, as a string
+ */
+function getReloadHalf(weapon) {
+    const reload = Number(weapon?.flags?.cyberpunk5e?.reload);
+    if (!Number.isFinite(reload) || reload <= 0) return "0";
+    return String(Math.floor(reload / 2));
+}
+
+/**
  * Evaluates one numeric requirement of the form `{ path, op, value }`, where
  * `path` is resolved against the weapon document (e.g. "flags.cyberpunk5e.reload"
  * or "system.range.value").
@@ -683,9 +714,19 @@ function getModOriginUuid(mod, weapon) {
  *   key       the path on the weapon document, e.g. "system.damage.parts"
  *   mode      a {@link CP_AE_MODES} name ("add", "multiply", "override", ...)
  *   value     the change value; always stored as a string, as Foundry requires.
- *             `{{damageType}}` is replaced with the weapon's primary damage type,
- *             which is how Power Shot's bonus lands on the weapon's own type
- *             rather than as untyped damage.
+ *             Two weapon-derived placeholders are substituted, both so that a
+ *             single declared change can say something the Active Effect modes
+ *             cannot express on their own:
+ *               `{{damageType}}`  the weapon's primary damage type, which is how
+ *                                 Power Shot's bonus lands on the weapon's own
+ *                                 type rather than as untyped damage.
+ *               `{{reloadHalf}}`  half the weapon's reload capacity, rounded down
+ *                                 — see {@link getReloadHalf}. Extended Magazine
+ *                                 adds it to `flags.cyberpunk5e.reload`, which is
+ *                                 the only way to floor the result, as there is no
+ *                                 rounding mode to multiply by 1.5 with.
+ *             These are named substitutions and deliberately nothing more: the
+ *             value is never parsed, compiled or evaluated as an expression.
  *   when      an optional {@link weaponMatchesPredicate} clause. The change is
  *             emitted only if the weapon matches.
  *   effect    an optional name that splits this change out into its own
@@ -709,6 +750,7 @@ function getModOriginUuid(mod, weapon) {
 function resolveEnchantmentChanges(modProps, weapon) {
     const declared = modProps?.enchant?.changes ?? [];
     const damageType = getPrimaryDamageType(weapon);
+    const reloadHalf = getReloadHalf(weapon);
 
     return declared.reduce((changes, declaredChange) => {
         if (!declaredChange?.key) return changes;
@@ -727,7 +769,9 @@ function resolveEnchantmentChanges(modProps, weapon) {
         const change = {
             key: declaredChange.key,
             mode,
-            value: String(declaredChange.value ?? "").replaceAll("{{damageType}}", damageType)
+            value: String(declaredChange.value ?? "")
+                .replaceAll("{{damageType}}", damageType)
+                .replaceAll("{{reloadHalf}}", reloadHalf)
         };
         if (declaredChange.priority !== undefined) change.priority = declaredChange.priority;
         if (declaredChange.effect) change.effect = String(declaredChange.effect);

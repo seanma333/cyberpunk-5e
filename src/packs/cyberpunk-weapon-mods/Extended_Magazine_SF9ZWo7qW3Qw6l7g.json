@@ -131,7 +131,13 @@
         },
         "prop_name": "extended-magazine",
         "enchant": {
-          "changes": []
+          "changes": [
+            {
+              "key": "flags.cyberpunk5e.reload",
+              "mode": "add",
+              "value": "{{reloadHalf}}"
+            }
+          ]
         }
       }
     },

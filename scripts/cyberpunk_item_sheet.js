@@ -80,6 +80,13 @@ function buildFirearmTab(item, flags) {
     // can add 2 to it.
     const strReqLocked = isOverriddenByEnchantment(item, "flags.cyberpunk5e.str_req");
 
+    // Same reasoning for the reload capacity, which Extended Magazine raises by
+    // half while it is attached. The number shown here is the enchanted one, so
+    // leaving the field editable means any stray edit saves the boosted capacity
+    // as the weapon's base — and then detaching subtracts from that inflated
+    // figure instead of restoring the original.
+    const reloadLocked = isOverriddenByEnchantment(item, "flags.cyberpunk5e.reload");
+
     return `
         <div class="form-group">
             <label>Ammo Type</label>
@@ -89,7 +96,11 @@ function buildFirearmTab(item, flags) {
         </div>
         <div class="form-group">
             <label>Reload Capacity</label>
-            <input type="number" class="cp-flag-field" data-flag="reload" value="${flags.reload ?? 0}" min="0" />
+            <input type="number" class="cp-flag-field" data-flag="reload"
+                   value="${flags.reload ?? 0}" min="0" ${reloadLocked ? "disabled" : ""} />
+            ${reloadLocked
+                ? `<p class="hint">Raised by an attached upgrade.</p>`
+                : ""}
         </div>
         <div class="form-group">
             <label>Strength Requirement</label>
