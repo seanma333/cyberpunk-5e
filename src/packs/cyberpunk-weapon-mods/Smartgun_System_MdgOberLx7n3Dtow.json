@@ -26,7 +26,7 @@
     "quantity": 1,
     "weight": 0,
     "price": {
-      "value": 0,
+      "value": 3000,
       "denomination": "cp"
     },
     "attunement": 0,
@@ -107,7 +107,6 @@
           "conflicts": []
         },
         "prop_name": "smartgun",
-        "price_mult": 1,
         "enchant": {
           "changes": []
         }

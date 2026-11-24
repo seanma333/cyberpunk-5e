@@ -1,6 +1,6 @@
 /**
  * Chat card rendering and button listeners for Cyberpunk 5e.
- * Adds Reload and Apply Mod buttons to item chat cards.
+ * Adds Reload and weapon upgrade buttons to item chat cards.
  */
 
 // ─── Reload ───────────────────────────────────────────────────────────────────
@@ -59,10 +59,6 @@ async function modifyButtonListener(event) {
                 <label>Select weapon to modify:</label>
                 <select id="weaponSelect" name="weaponSelect">${weaponOptions}</select>
             </div>
-            <div>
-                <label>Cost to Apply (CP):</label>
-                <input type="number" id="modCost" name="modCost" value="0" readonly />
-            </div>
             <div style="min-height:30px">
                 <label id="warningLabel" style="color:red;font-weight:bold"><p /></label>
             </div>
@@ -74,7 +70,7 @@ async function modifyButtonListener(event) {
         content: dialogHtml,
         buttons: {
             apply: {
-                // Named for what this mod will do; updateModCostDisplay narrows
+                // Named for what this mod will do; updateApplyModDisplay narrows
                 // it once a weapon is picked.
                 label: applyActionLabel(item),
                 callback: (html) => applyModDialog(html, actor, item)
@@ -82,7 +78,7 @@ async function modifyButtonListener(event) {
         },
         default: "apply",
         render: (html) => {
-            html.find('[name="weaponSelect"]').on("change", () => updateModCostDisplay(html, actor, item));
+            html.find('[name="weaponSelect"]').on("change", () => updateApplyModDisplay(html, actor, item));
         }
     });
 
@@ -146,7 +142,10 @@ function renderChatButtons(chatItem, html) {
         const icon = document.createElement("i");
         icon.className = "fas fa-screwdriver-wrench";
         btn.appendChild(icon);
-        btn.append(" Apply Mod");
+        // "Modify Weapon" / "Attach to Weapon" / "Detach from Weapon": the card's
+        // button is the only thing on screen naming the action, so it says which
+        // kind of upgrade this is and, for an attachment, which way it will go.
+        btn.append(` ${applyChatButtonLabel(item)}`);
         buttonDiv.append(btn);
         btn.addEventListener("click", modifyButtonListener);
     }

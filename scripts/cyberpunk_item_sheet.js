@@ -182,11 +182,6 @@ function buildModTab(flags) {
             <label>Allowed on Magical Weapons</label>
             <input type="checkbox" class="cp-flag-field" data-flag-path="modification_props.allow_magical" ${props.allow_magical !== false ? "checked" : ""} />
         </div>
-        <div class="form-group">
-            <label>Price Multiplier</label>
-            <input type="number" class="cp-flag-field" data-flag-path="modification_props.price_mult" value="${props.price_mult ?? 0}" min="0" step="0.1" />
-            <p class="hint">0 means the mod's own price is charged instead of a multiple of the weapon's.</p>
-        </div>
         <h3 class="form-header">Requirements</h3>
         <div class="form-group">
             <label>Weapon Types</label>
@@ -321,8 +316,7 @@ function bindTabListeners(html, item) {
                     content: `<p>Uninstall <strong>${getUpgradeDisplayName(propName)}</strong>
                         from ${item.name}?</p>
                         <p>Modifications are permanent — this is a GM repair, not a
-                        detach. The modification's item is not returned and its cost
-                        is not refunded.</p>`,
+                        detach. The modification's item is not returned.</p>`,
                     defaultYes: false
                 });
                 if (!confirmed) return;

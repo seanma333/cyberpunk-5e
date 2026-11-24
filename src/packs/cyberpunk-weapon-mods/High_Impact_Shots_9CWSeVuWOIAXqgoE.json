@@ -26,7 +26,7 @@
     "quantity": 1,
     "weight": 0,
     "price": {
-      "value": 0,
+      "value": 15000,
       "denomination": "cp"
     },
     "attunement": 0,
@@ -108,7 +108,6 @@
           "conflicts": []
         },
         "prop_name": "high-impact",
-        "price_mult": 2,
         "enchant": {
           "changes": [
             {
