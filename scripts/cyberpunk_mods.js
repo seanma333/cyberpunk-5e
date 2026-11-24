@@ -857,6 +857,16 @@ async function writeModEnchantment(weapon, effectsData) {
  * This is the whole of "undoing" an upgrade: the weapon's stored data was never
  * modified, so there is no inverse arithmetic and nothing to round-trip.
  *
+ * **Why the flags are read directly rather than with `getFlag`.** Foundry
+ * validates a flag scope against the active package ids, and this module's id is
+ * `cyberpunk-5e` while its flag namespace is `cyberpunk5e` — no hyphen. So
+ * `getFlag("cyberpunk5e", ...)` throws "Flag scope is not valid or not currently
+ * active", which took out every removal path at once: the chat card's Detach, the
+ * weapon sheet's ✕, and the GM's permanent uninstall. Writing the flag is not
+ * validated the same way, so it only ever failed on the way back out. Every other
+ * read in this module already goes through the document's own `flags` object;
+ * these were the only two `getFlag` calls in the codebase.
+ *
  * @param {Item} weapon
  * @param {string} propName
  * @returns {Promise<number>} How many effects were deleted
@@ -864,8 +874,8 @@ async function writeModEnchantment(weapon, effectsData) {
 async function removeModEnchantment(weapon, propName) {
     const ids = weapon.effects
         .filter(effect =>
-            effect.getFlag("dnd5e", "type") === "enchantment"
-            && effect.getFlag("cyberpunk5e", "prop_name") === propName)
+            effect.flags?.dnd5e?.type === "enchantment"
+            && effect.flags?.cyberpunk5e?.prop_name === propName)
         .map(effect => effect.id);
 
     if (ids.length > 0) await weapon.deleteEmbeddedDocuments("ActiveEffect", ids);
