@@ -523,7 +523,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/pump_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 9 (2d6 + 2) piercing damage. This weapon has the reload (10), scatter (2d8), two-handed, and strength 13 properties.</p><p><strong>High Impact Shots.</strong> When the sergeant attacks a creature within 30 feet, the attack deals an extra 3 (1d6) damage, and the sergeant may push the target up to 5 feet away if it is Large or smaller.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
+          "value": "<p>Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 9 (2d6 + 2) piercing damage. This weapon has the reload (10), scatter (2d10), two-handed, and strength 13 properties.</p><p><strong>High Impact Shots.</strong> When the sergeant attacks a creature within 30 feet, the attack deals an extra 3 (1d6) damage, and the sergeant may push the target up to 5 feet away if it is Large or smaller.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
           "chat": ""
         },
         "source": {

@@ -570,7 +570,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/pump_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +10 to hit, range 80/320 ft., one target. Hit: 10 (2d6 + 3) piercing damage. This weapon has the scatter property.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's DEX modifier (rounded up) to damage.</p>",
+          "value": "<p>Ranged Weapon Attack: +10 to hit, range 80/320 ft., one target. Hit: 10 (2d6 + 3) piercing damage. This weapon has the reload (10), scatter (2d10), two-handed, strength 11 properties.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's DEX modifier (rounded up) to damage.</p>",
           "chat": ""
         },
         "source": {
@@ -591,7 +591,10 @@
           "baseItem": ""
         },
         "properties": [
-          "scatter"
+          "rel",
+          "scatter",
+          "two",
+          "strreq"
         ],
         "target": {
           "value": 1,
