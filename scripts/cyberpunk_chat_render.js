@@ -60,6 +60,15 @@ async function fireBulletStorm(actor, weapon) {
     const { ammo } = getBulletStormAmmoStatus(actor, weapon);
 
     const temporary = new Item.implementation(data, { parent: actor });
+
+    // The save DC is derived data, and nothing has derived it. An item's own
+    // `prepareDerivedData()` runs `prepareFinalAttributes()` only when the item
+    // is NOT owned; an owned one is done later by the actor, which walks
+    // `actor.items` — and this item is deliberately not in there. Left alone it
+    // reaches the card with `save.dc` still null, printing "DC NULL". Calling it
+    // here is what the system does for a cloned item mid-`use()`.
+    temporary.prepareFinalAttributes();
+
     const card = await temporary.use({}, {
         configureDialog: false,
         flags: { dnd5e: { itemData: data } }
@@ -218,7 +227,10 @@ function renderChatButtons(chatItem, html) {
             btn.type = "button";
             btn.dataset.action = "bulletStorm";
             const icon = document.createElement("i");
-            icon.className = "fas fa-burst";
+            // Explosion rather than burst: the Scatter button below reuses
+            // fa-burst in its regular weight, and the two read as the same glyph
+            // on a card that can show both at once.
+            icon.className = "fas fa-explosion";
             btn.appendChild(icon);
             btn.append(" Bullet Storm (Action)");
             buttonDiv.append(btn);

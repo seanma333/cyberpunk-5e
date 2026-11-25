@@ -1401,6 +1401,11 @@ function buildBulletStormItemData(weapon) {
                 value: `<p>You empty ${weapon.name}'s magazine in a ${cone}-foot`
                     + ` cone in front of you.</p>${CP_BULLET_STORM_RULE}`
             },
+            // dnd5e's ConsumableData declares `type` as an ItemTypeField whose
+            // initial value is "potion", so leaving it out does not give a blank
+            // subtitle — it gives a card headed "Potion". "trinket" is the same
+            // catch-all the weapon upgrade items themselves use.
+            type: { value: "trinket", subtype: "", baseItem: "" },
             quantity: 1,
             activation: { type: "action", cost: 1, condition: "" },
             target: { value: cone, width: null, units: "ft", type: "cone", prompt: true },
