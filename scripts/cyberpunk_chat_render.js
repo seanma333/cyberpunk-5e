@@ -318,7 +318,7 @@ function renderChatButtons(chatItem, html) {
             const icon = document.createElement("i");
             icon.className = "fas fa-fire";
             btn.appendChild(icon);
-            btn.append(" Spray (Replaces an Attack)");
+            btn.append(" Spray (Attack)");
             buttonDiv.append(btn);
             btn.addEventListener("click", sprayButtonListener);
         }
