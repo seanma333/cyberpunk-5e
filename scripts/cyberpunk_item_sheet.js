@@ -252,6 +252,89 @@ function buildAmmoContainerTab(flags) {
     `;
 }
 
+// ─── Setup ────────────────────────────────────────────────────────────────────
+
+/**
+ * The flags each kind of cyberpunk item is recognised by, and the defaults that
+ * make an item one. Keyed by the `data-cp-setup` value its button carries.
+ *
+ * `original_name` and `nickname` are filled in from the item's current name at
+ * click time; everything else is a starting value the player then edits in the
+ * normal tab. Firearms deliberately start at reload 1 rather than 0, because a
+ * reload of 0 is indistinguishable from "no reload" to {@link reloadWeapon}.
+ */
+const CP_SETUP_KINDS = {
+    firearm: {
+        label: "Firearm",
+        hint: "Reload capacity, ammo type, Strength requirement and mod slots.",
+        types: ["weapon"],
+        flags: { ammo_type: "bullets", reload: 1, str_req: 0, mod_slots: 1, mods: [] }
+    },
+    weapon: {
+        label: "Melee or ranged weapon",
+        hint: "Mod slots only — no magazine.",
+        types: ["weapon"],
+        flags: { mod_slots: 1, mods: [] }
+    },
+    container: {
+        label: "Ammo container",
+        hint: "Holds ammunition of one type.",
+        types: ["equipment", "consumable", "backpack"],
+        flags: { item_type: "container", ammo_type: "bullets", capacity: 20 }
+    },
+    upgrade: {
+        label: "Weapon upgrade",
+        hint: "An attachment or a permanent modification.",
+        types: ["equipment", "consumable", "weapon"],
+        flags: {
+            modification_props: {
+                applied: false,
+                upgrade_type: "attachment",
+                reversible: true,
+                allow_magical: true,
+                requirements: {
+                    types: [], baseItem: [], properties: {},
+                    dmg: [], compare: [], conflicts: []
+                },
+                prop_name: "",
+                enchant: { changes: [] }
+            }
+        }
+    }
+};
+
+/**
+ * The panel shown when an item carries no cyberpunk flags this module
+ * recognises.
+ *
+ * Without it the tab is unreachable for anything not authored in `src/packs/`:
+ * the render hook bails when `flags.cyberpunk5e` is missing, and the content
+ * builder below picks its layout by sniffing for the very fields the tab exists
+ * to edit. Every shipped item arrives with them already set, so a weapon created
+ * in Foundry could never grow them from the UI — there was nothing to click.
+ *
+ * @param {Item} item
+ * @returns {string|null} HTML, or null when no kind suits this item type
+ */
+function buildSetupTab(item) {
+    const choices = Object.entries(CP_SETUP_KINDS)
+        .filter(([, kind]) => kind.types.includes(item.type))
+        .map(([key, kind]) => `
+            <div class="form-group">
+                <button type="button" class="cp-setup" data-cp-setup="${key}">${kind.label}</button>
+                <p class="hint">${kind.hint}</p>
+            </div>`)
+        .join("");
+
+    if (!choices) return null;
+
+    return `
+        <p class="hint">This item has no Cyberpunk fields yet. Choose what it is
+        and its defaults will be filled in — you can edit them here afterwards.</p>
+        ${choices}
+    `;
+}
+
 // ─── Tab detection ────────────────────────────────────────────────────────────
 
 function getCyberpunkTabContent(item, flags) {
@@ -267,7 +350,8 @@ function getCyberpunkTabContent(item, flags) {
     // Core melee/ranged weapon (has mods but no ammo)
     if (flags.hasOwnProperty("mods")) return buildWeaponTab(flags);
 
-    return null;
+    // Nothing recognisable yet: offer to make it one of the above.
+    return buildSetupTab(item);
 }
 
 // ─── Event listeners ──────────────────────────────────────────────────────────
@@ -336,14 +420,40 @@ function bindTabListeners(html, item) {
             await removeInstalledUpgrade(item, propName);
         });
     });
+
+    // Setup buttons, shown only while the item has no recognised cyberpunk
+    // fields. Writing the flags is the whole action: the sheet re-renders, the
+    // detection below now matches a real kind, and the normal tab replaces this
+    // one.
+    html.querySelectorAll(".cp-setup").forEach(btn => {
+        btn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            const kind = CP_SETUP_KINDS[btn.dataset.cpSetup];
+            if (!kind) return;
+
+            const baseName = CyberpunkCommon.getBaseName(item.name);
+            const flags = foundry.utils.deepClone(kind.flags);
+            // Only the weapon kinds carry a name pair; a container has no
+            // nickname and an upgrade is renamed by the install itself.
+            if (flags.hasOwnProperty("mods")) {
+                flags.original_name = baseName;
+                flags.nickname = baseName;
+            }
+
+            await item.update({ "flags.cyberpunk5e": flags });
+        });
+    });
 }
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 Hooks.on("renderItemSheet", (app, [html], _data) => {
     const item = app.item;
-    const flags = item.flags?.cyberpunk5e;
-    if (!flags) return;
+    // An item with no cyberpunk flags at all is exactly the case the setup
+    // panel exists for, so the absent-flags case has to reach the builder
+    // rather than bail here. `getCyberpunkTabContent` still returns null for an
+    // item type none of the kinds suit, and that is what skips the tab.
+    const flags = item.flags?.cyberpunk5e ?? {};
 
     const tabContent = getCyberpunkTabContent(item, flags);
     if (!tabContent) return;
