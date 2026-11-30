@@ -9,7 +9,9 @@ async function reloadButtonListener(event) {
     event.preventDefault();
     const button = event.currentTarget;
     const card = button.closest('.chat-card');
-    const { actor, item } = await CyberpunkCommon.getActorAndItemFromCard(card);
+    const resolved = await CyberpunkCommon.requireActorAndItemFromCard(card);
+    if (!resolved) return;
+    const { actor, item } = resolved;
 
     button.disabled = true;
     await Dialog.confirm({
@@ -95,8 +97,9 @@ async function bulletStormButtonListener(event) {
     event.preventDefault();
     const button = event.currentTarget;
     const card = button.closest('.chat-card');
-    const { actor, item } = await CyberpunkCommon.getActorAndItemFromCard(card);
-    if (!actor || !item) return;
+    const resolved = await CyberpunkCommon.requireActorAndItemFromCard(card);
+    if (!resolved) return;
+    const { actor, item } = resolved;
 
     const { cone, warnings } = buildBulletStormItemData(item);
     const { current, capacity, required, sufficient } = getBulletStormAmmoStatus(actor, item);
@@ -127,9 +130,9 @@ async function modifyButtonListener(event) {
     event.preventDefault();
     const button = event.currentTarget;
     const card = button.closest('.chat-card');
-    const { actor, item } = await CyberpunkCommon.getActorAndItemFromCard(card);
-
-    if (!item) return;
+    const resolved = await CyberpunkCommon.requireActorAndItemFromCard(card);
+    if (!resolved) return;
+    const { actor, item } = resolved;
 
     // filterWeaponsForMod answers both halves of this now: for an attachment that
     // is already on a weapon it returns that weapon, as a detach target. This
