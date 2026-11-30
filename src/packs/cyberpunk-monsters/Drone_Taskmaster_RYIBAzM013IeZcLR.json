@@ -487,7 +487,7 @@
       "_id": "C2oXMYGzPlRRWVOL",
       "name": "Shock Baton",
       "type": "weapon",
-      "img": "icons/commodities/tech/tube-chamber-lightning.webp",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/shock_baton.png",
       "system": {
         "description": {
           "value": "<p>Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) lightning damage. A creature reduced to 0 hit points by this weapon falls unconscious and is stable.</p>",

@@ -367,13 +367,52 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "MPGKRMzDTVh0Zxja",
+      "_id": "7ZXXspiimmXwfcDx",
+      "name": "Point Blank",
+      "type": "feat",
+      "img": "icons/skills/melee/strike-weapon-polearm-ice-blue.webp",
+      "system": {
+        "description": {
+          "value": "<p>Being within 5 feet of a hostile creature doesn't impose disadvantage on the punk's ranged attack rolls.</p>",
+          "chat": ""
+        },
+        "source": {
+          "book": "Technomancer's Textbook",
+          "page": "219"
+        },
+        "activation": {
+          "type": "",
+          "cost": null,
+          "condition": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "sort": 100000,
+      "_key": "!actors.items!fkkQO3a0ylf4HGJy.7ZXXspiimmXwfcDx"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_id": "gcy5rcox7csmUCpn",
       "name": "Multiattack",
       "type": "feat",
       "img": "icons/skills/melee/blade-tips-triple-steel.webp",
       "system": {
         "description": {
-          "value": "<p>The punk makes two attacks with its heavy chain or machine pistol, or one bola attack.</p>",
+          "value": "<p>The punk makes two attacks with its heavy chain or machine pistol, or one net attack.</p>",
           "chat": ""
         },
         "source": {
@@ -390,8 +429,8 @@
           "subtype": ""
         }
       },
-      "sort": 100000,
-      "_key": "!actors.items!fkkQO3a0ylf4HGJy.MPGKRMzDTVh0Zxja"
+      "sort": 200000,
+      "_key": "!actors.items!fkkQO3a0ylf4HGJy.gcy5rcox7csmUCpn"
     },
     {
       "effects": [],
@@ -406,7 +445,7 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "36NpbSiVQ4j733pE",
+      "_id": "x4ntgfUWAk2afcD3",
       "name": "Heavy Chain",
       "type": "weapon",
       "img": "icons/skills/melee/strike-chain-whip-blue.webp",
@@ -462,8 +501,8 @@
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 200000,
-      "_key": "!actors.items!fkkQO3a0ylf4HGJy.36NpbSiVQ4j733pE"
+      "sort": 300000,
+      "_key": "!actors.items!fkkQO3a0ylf4HGJy.x4ntgfUWAk2afcD3"
     },
     {
       "effects": [],
@@ -478,7 +517,7 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "hBQjAbc9No0bPex7",
+      "_id": "4iXhDQRx4iCE3Hha",
       "name": "Machine Pistol",
       "type": "weapon",
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/machine_pistol.png",
@@ -539,8 +578,8 @@
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 300000,
-      "_key": "!actors.items!fkkQO3a0ylf4HGJy.hBQjAbc9No0bPex7"
+      "sort": 400000,
+      "_key": "!actors.items!fkkQO3a0ylf4HGJy.4iXhDQRx4iCE3Hha"
     },
     {
       "effects": [],
@@ -555,13 +594,13 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "iMAnCwao3zlqQ2Hc",
-      "name": "Bola",
+      "_id": "k15mvfjJJNtSpC29",
+      "name": "Net",
       "type": "weapon",
-      "img": "icons/weapons/thrown/bolas-steel.webp",
+      "img": "icons/tools/fishing/net-simple-tan.webp",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +4 to hit, range 40/120 ft., one Large or smaller creature. Hit: The target is restrained. A creature can use its action to make a DC 10 Strength check to free itself or another creature in a bola, ending the effect on a success. Dealing 5 slashing damage to the bola (AC 10) frees the target without harming it and destroys the bola.</p>",
+          "value": "<p>Ranged Weapon Attack: +4 to hit, range 5/15 ft., one Large or smaller creature. Hit: The target is restrained. A creature can use its action to make a DC 10 Strength check to free itself or another creature within its reach, ending the effect on a success. Dealing 5 slashing damage to the net (AC 10) frees the target without harming it, ending the effect and destroying the net. The net has no effect on creatures that are formless.</p>",
           "chat": ""
         },
         "source": {
@@ -589,8 +628,8 @@
           "type": "creature"
         },
         "range": {
-          "value": null,
-          "long": null,
+          "value": 5,
+          "long": 15,
           "units": "ft"
         },
         "ability": "dex",
@@ -606,8 +645,8 @@
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 400000,
-      "_key": "!actors.items!fkkQO3a0ylf4HGJy.iMAnCwao3zlqQ2Hc"
+      "sort": 500000,
+      "_key": "!actors.items!fkkQO3a0ylf4HGJy.k15mvfjJJNtSpC29"
     }
   ],
   "effects": [],

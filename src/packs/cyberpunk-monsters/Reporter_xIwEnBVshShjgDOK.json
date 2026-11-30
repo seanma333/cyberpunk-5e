@@ -409,7 +409,7 @@
       "_id": "CktKyZeXeVBmckk8",
       "name": "Stun Gun",
       "type": "weapon",
-      "img": "icons/commodities/tech/tube-chamber-lightning.webp",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/stun_gun.png",
       "system": {
         "description": {
           "value": "<p>Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 3 (1d6) lightning damage.</p>",

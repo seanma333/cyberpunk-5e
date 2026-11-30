@@ -692,7 +692,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/sawed_off_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +11 to hit, range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage and 2 (1d4) fire damage. This weapon has the scatter property. It is attached to the juggernaut's gatling gun.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
+          "value": "<p>Ranged Weapon Attack: +11 to hit, range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage, or 12 (2d8 + 3) piercing damage if the target is within 10 feet, plus 2 (1d4) fire damage. This weapon has the scatter (2d8) property. It is attached to the juggernaut's gatling gun.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
           "chat": ""
         },
         "source": {
@@ -713,7 +713,8 @@
           "baseItem": ""
         },
         "properties": [
-          "scatter"
+          "scatter",
+          "ver"
         ],
         "target": {
           "value": 1,
@@ -743,7 +744,7 @@
               "fire"
             ]
           ],
-          "versatile": ""
+          "versatile": "2d8 + 3"
         },
         "formula": "",
         "chatFlavor": ""

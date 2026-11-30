@@ -471,7 +471,9 @@
           "value": "martialM",
           "baseItem": ""
         },
-        "properties": [],
+        "properties": [
+          "ver"
+        ],
         "target": {
           "value": 1,
           "width": null,
@@ -496,7 +498,7 @@
               "slashing"
             ]
           ],
-          "versatile": ""
+          "versatile": "1d10 + 4"
         },
         "formula": "",
         "chatFlavor": ""

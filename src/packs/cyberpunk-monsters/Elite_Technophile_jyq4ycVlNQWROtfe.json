@@ -531,7 +531,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/pump_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 7 (2d6) piercing damage. This weapon has the reload (10), scatter (2d10), two-handed, strength 11 properties.</p>",
+          "value": "<p>Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 7 (2d6) piercing damage, or 11 (2d10) piercing damage if the target is within 40 feet. This weapon has the reload (10), scatter (2d10), two-handed, strength 11 properties.</p>",
           "chat": ""
         },
         "source": {
@@ -555,7 +555,8 @@
           "rel",
           "scatter",
           "two",
-          "strreq"
+          "strreq",
+          "ver"
         ],
         "target": {
           "value": 1,
@@ -581,7 +582,7 @@
               "piercing"
             ]
           ],
-          "versatile": ""
+          "versatile": "2d10"
         },
         "formula": "",
         "chatFlavor": ""

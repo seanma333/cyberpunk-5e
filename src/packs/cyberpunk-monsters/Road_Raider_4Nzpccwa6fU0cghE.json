@@ -445,8 +445,8 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "Qisqz3gAdx3GTsUS",
-      "name": "Long Blade",
+      "_id": "uFXShaBQC1zCT7iM",
+      "name": "Longsword",
       "type": "weapon",
       "img": "icons/weapons/swords/greatsword-crossguard-steel.webp",
       "system": {
@@ -471,7 +471,9 @@
           "value": "martialM",
           "baseItem": ""
         },
-        "properties": [],
+        "properties": [
+          "ver"
+        ],
         "target": {
           "value": 1,
           "width": null,
@@ -494,19 +496,15 @@
             [
               "1d8 + 3",
               "slashing"
-            ],
-            [
-              "1d10 + 3",
-              "slashing"
             ]
           ],
-          "versatile": ""
+          "versatile": "1d10 + 3"
         },
         "formula": "",
         "chatFlavor": ""
       },
       "sort": 300000,
-      "_key": "!actors.items!4Nzpccwa6fU0cghE.Qisqz3gAdx3GTsUS"
+      "_key": "!actors.items!4Nzpccwa6fU0cghE.uFXShaBQC1zCT7iM"
     },
     {
       "effects": [],

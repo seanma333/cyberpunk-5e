@@ -490,7 +490,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/double_barrel_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +5 to hit, range 40/120 ft., one target. Hit: 7 (2d6) piercing damage. This weapon has the scatter property.</p>",
+          "value": "<p>Ranged Weapon Attack: +5 to hit, range 40/120 ft., one target. Hit: 7 (2d6) piercing damage, or 9 (2d8) piercing damage if the target is within 20 feet. This weapon has the scatter (2d8) property.</p>",
           "chat": ""
         },
         "source": {
@@ -511,7 +511,8 @@
           "baseItem": ""
         },
         "properties": [
-          "scatter"
+          "scatter",
+          "ver"
         ],
         "target": {
           "value": 1,
@@ -537,7 +538,7 @@
               "piercing"
             ]
           ],
-          "versatile": ""
+          "versatile": "2d8"
         },
         "formula": "",
         "chatFlavor": ""
