@@ -38,6 +38,27 @@ const AMMO_DATA = {
             "consumableType": "ammo",
             "rarity": "common"
         }
+    },
+    "fuel": {
+        "type": "consumable",
+        "img": "modules/cyberpunk-5e/assets/macro_icons/fuel.svg",
+        "system": {
+            "description": { "value": "<p>Pressurized fuel for a flamethrower.</p>" },
+            "consumableType": "ammo",
+            "rarity": "common"
+        }
+    },
+    "rockets": {
+        "type": "consumable",
+        "img": "modules/cyberpunk-5e/assets/macro_icons/rocket.svg",
+        "system": {
+            "description": { "value": "<p>A self-propelled explosive rocket, fired from a rocket launcher.</p>" },
+            "consumableType": "ammo",
+            // The only ammunition the Weapons table prices individually, which is
+            // worth carrying so a reload is visibly expensive.
+            "price": { "value": 1000, "denomination": "cp" },
+            "rarity": "common"
+        }
     }
 };
 

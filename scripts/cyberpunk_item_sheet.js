@@ -3,7 +3,10 @@
  * Supports: firearms, core weapons, weapon mods, ammo containers.
  */
 
-const AMMO_TYPES = ["bullets", "shells", "arrows", "bolts"];
+// Must stay in step with AMMO_DATA in cyberpunk_ammo.js: this list is only what
+// the Cyberpunk tab offers, while that one is what reloading actually builds, so
+// a type in this list with no entry there produces a broken ammo item.
+const AMMO_TYPES = ["bullets", "shells", "arrows", "bolts", "fuel", "rockets"];
 
 /**
  * Renders the installed-upgrade list plus the "Installed Mods" header. Only
