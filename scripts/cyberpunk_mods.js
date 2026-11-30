@@ -1391,40 +1391,144 @@ function buildBulletStormItemData(weapon) {
             + " damage on its own.");
     }
 
-    const data = {
+    const data = buildConeSaveItemData(weapon, {
         name: `Bullet Storm [${CyberpunkCommon.getBaseName(weapon.name)}]`,
-        type: "consumable",
         img: CP_BULLET_STORM_ICON,
+        cone,
+        ability,
+        parts,
+        activation: "action",
+        intro: `<p>You empty ${weapon.name}'s magazine in a ${cone}-foot`
+            + ` cone in front of you.</p>`,
+        rule: CP_BULLET_STORM_RULE,
+        flagKey: "bullet_storm"
+    });
+
+    return { data, cone, ability, warnings };
+}
+
+/**
+ * The item data shared by every cone-and-save card this module builds in memory
+ * — Bullet Storm and the flamethrower's Spray. They differ only in their name,
+ * icon, prose, cone length, damage parts and activation; everything that makes
+ * the card behave is the same, and had to stay that way, so it lives here once.
+ *
+ * The field choices that carry the rules are documented on
+ * {@link buildBulletStormItemData}; the short version is that `actionType:
+ * "save"` removes the attack roll, `save.scaling` names an ability so dnd5e
+ * computes 8 + mod + proficiency itself, `activation.type` has to be non-empty
+ * or `hasAreaTarget` is false and the cone disappears, and `uses`/`consume` stay
+ * empty because `Item5e#consume` would try to `update()` a document that has no
+ * row to update.
+ *
+ * @param {Item} weapon - The host weapon, with derived data prepared
+ * @param {object} spec
+ * @returns {object} ActiveEffect-free item data, ready for a temporary Item
+ */
+function buildConeSaveItemData(weapon, spec) {
+    return {
+        name: spec.name,
+        type: "consumable",
+        img: spec.img,
         effects: [],
         system: {
-            description: {
-                value: `<p>You empty ${weapon.name}'s magazine in a ${cone}-foot`
-                    + ` cone in front of you.</p>${CP_BULLET_STORM_RULE}`
-            },
+            description: { value: `${spec.intro}${spec.rule}` },
             // dnd5e's ConsumableData declares `type` as an ItemTypeField whose
             // initial value is "potion", so leaving it out does not give a blank
             // subtitle — it gives a card headed "Potion". "trinket" is the same
             // catch-all the weapon upgrade items themselves use.
             type: { value: "trinket", subtype: "", baseItem: "" },
             quantity: 1,
-            activation: { type: "action", cost: 1, condition: "" },
-            target: { value: cone, width: null, units: "ft", type: "cone", prompt: true },
+            activation: { type: spec.activation, cost: 1, condition: "" },
+            target: { value: spec.cone, width: null, units: "ft", type: "cone", prompt: true },
             range: { value: null, long: null, units: "self" },
             uses: { value: null, max: "", per: null, recovery: "", autoDestroy: false },
             consume: { type: "", target: null, amount: null },
             ability: null,
             actionType: "save",
             attackBonus: "",
-            damage: { parts, versatile: "" },
+            damage: { parts: spec.parts, versatile: "" },
             formula: "",
-            save: { ability: "dex", dc: null, scaling: ability }
+            save: { ability: "dex", dc: null, scaling: spec.ability }
         },
         flags: {
             // Stamped so another module — or a later version of this one — can
             // tell this card apart from a real consumable being used.
-            cyberpunk5e: { bullet_storm: { weaponId: weapon.id ?? null } }
+            cyberpunk5e: { [spec.flagKey]: { weaponId: weapon.id ?? null } }
         }
     };
+}
+
+// ─── Flamethrower spray ───────────────────────────────────────────────────────
+
+/**
+ * The flamethrower's cone is a flat 15 feet in the rules, not a fraction of the
+ * weapon's range. Half of the flamethrower's own 30-foot range happens to be the
+ * same number, but that is a coincidence and deriving it would quietly change
+ * the rule for any weapon whose range was edited.
+ */
+const CP_SPRAY_CONE_FT = 15;
+
+const CP_SPRAY_ICON = "modules/cyberpunk-5e/assets/macro_icons/fuel.svg";
+
+const CP_SPRAY_RULE = "<p>Each creature in the cone must make a Dexterity saving"
+    + " throw. On a failed save, a creature takes the weapon's damage in fire and"
+    + " gains one level of <strong>burning</strong>. On a successful save, it takes"
+    + " half as much damage and doesn't gain a level of burning.</p>"
+    + "<p><em>The DC may be set by your Strength modifier instead of your"
+    + " Dexterity, whichever you prefer. Spraying replaces one of your attacks,"
+    + " once per turn, and uses one shot of fuel.</em></p>";
+
+/**
+ * True when this weapon can spray — the `spray` weapon property, registered
+ * alongside the module's other custom properties.
+ *
+ * Keyed on a property rather than the weapon's name because a name is the one
+ * thing players rename; `scatter` already drives the Scatter button the same
+ * way, so this is the module's existing idiom for "this weapon does something
+ * extra".
+ *
+ * @param {Item} weapon
+ * @returns {boolean}
+ */
+function weaponCanSpray(weapon) {
+    return weapon?.type === "weapon" && weaponHasProperty(weapon, "spray");
+}
+
+/**
+ * Builds the in-memory item for one spray.
+ *
+ * Unlike Bullet Storm the dice are the weapon's own, undoubled — the rule says
+ * the spray deals the weapon's damage, not twice it — and the activation is a
+ * bonus action only in the sense that it replaces an attack, which no activation
+ * type models, so it is left as an action for the card's sake and the rule text
+ * says what it really costs.
+ *
+ * @param {Item} weapon - The host weapon, with derived data prepared
+ * @returns {{data: object, cone: number, ability: string, warnings: string[]}}
+ */
+function buildSprayItemData(weapon) {
+    const warnings = [];
+    const cone = CP_SPRAY_CONE_FT;
+    const ability = getBulletStormSaveAbility(weapon);
+    const parts = (weapon?.system?.damage?.parts ?? []).map(([formula, type]) => [formula, type]);
+
+    if (!parts.length) {
+        warnings.push("This weapon has no damage parts, so the spray deals no damage on its own.");
+    }
+
+    const data = buildConeSaveItemData(weapon, {
+        name: `Spray [${CyberpunkCommon.getBaseName(weapon.name)}]`,
+        img: CP_SPRAY_ICON,
+        cone,
+        ability,
+        parts,
+        activation: "action",
+        intro: `<p>You spray fire from ${weapon.name} in a ${cone}-foot cone in`
+            + ` front of you.</p>`,
+        rule: CP_SPRAY_RULE,
+        flagKey: "spray"
+    });
 
     return { data, cone, ability, warnings };
 }
