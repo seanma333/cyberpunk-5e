@@ -1,6 +1,5 @@
 {
   "_id": "YMsfE4BXQGctrNSR",
-  "_key": "!actors!YMsfE4BXQGctrNSR",
   "name": "Ascendant Technophile",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1309,5 +1308,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!YMsfE4BXQGctrNSR"
 }

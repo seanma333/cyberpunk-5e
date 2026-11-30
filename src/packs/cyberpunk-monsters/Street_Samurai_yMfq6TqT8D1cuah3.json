@@ -1,6 +1,5 @@
 {
   "_id": "yMfq6TqT8D1cuah3",
-  "_key": "!actors!yMfq6TqT8D1cuah3",
   "name": "Street Samurai",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -630,5 +629,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!yMfq6TqT8D1cuah3"
 }

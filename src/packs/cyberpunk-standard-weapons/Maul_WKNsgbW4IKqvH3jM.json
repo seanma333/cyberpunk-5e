@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/hammers/hammer-double-steel-embossed.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 1500000,
   "_id": "WKNsgbW4IKqvH3jM",
   "effects": [],
   "system": {
@@ -126,8 +126,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233528,
-    "modifiedTime": 1676095680661,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.DizirD7eqjh8n95A",
     "duplicateSource": null
   },

@@ -1,6 +1,5 @@
 {
   "_id": "jyq4ycVlNQWROtfe",
-  "_key": "!actors!jyq4ycVlNQWROtfe",
   "name": "Elite Technophile",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -843,5 +842,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!jyq4ycVlNQWROtfe"
 }

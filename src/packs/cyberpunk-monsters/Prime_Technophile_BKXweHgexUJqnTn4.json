@@ -1,6 +1,5 @@
 {
   "_id": "BKXweHgexUJqnTn4",
-  "_key": "!actors!BKXweHgexUJqnTn4",
   "name": "Prime Technophile",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -950,5 +949,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!BKXweHgexUJqnTn4"
 }

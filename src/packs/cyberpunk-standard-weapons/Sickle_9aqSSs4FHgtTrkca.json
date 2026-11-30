@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/sickles/sickle-curved.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 600000,
   "_id": "9aqSSs4FHgtTrkca",
   "effects": [],
   "system": {
@@ -116,8 +116,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233819,
-    "modifiedTime": 1676095680667,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.i4NeNZ30ycwPDHMx",
     "duplicateSource": null
   },

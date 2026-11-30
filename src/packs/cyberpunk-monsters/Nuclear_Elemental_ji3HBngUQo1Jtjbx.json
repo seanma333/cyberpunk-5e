@@ -1,6 +1,5 @@
 {
   "_id": "ji3HBngUQo1Jtjbx",
-  "_key": "!actors!ji3HBngUQo1Jtjbx",
   "name": "Nuclear Elemental",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -571,5 +570,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!ji3HBngUQo1Jtjbx"
 }

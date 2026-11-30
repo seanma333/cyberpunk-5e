@@ -1,6 +1,5 @@
 {
   "_id": "xWPQMtIpHBTyocih",
-  "_key": "!actors!xWPQMtIpHBTyocih",
   "name": "Rocker",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1840,5 +1839,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!xWPQMtIpHBTyocih"
 }

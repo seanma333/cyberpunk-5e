@@ -1,6 +1,5 @@
 {
   "_id": "1HdwFRbcoJzxCLOb",
-  "_key": "!actors!1HdwFRbcoJzxCLOb",
   "name": "Razorgirl",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -628,5 +627,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!1HdwFRbcoJzxCLOb"
 }

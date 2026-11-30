@@ -1,6 +1,5 @@
 {
   "_id": "hXNo1uD3cGjoMQa9",
-  "_key": "!actors!hXNo1uD3cGjoMQa9",
   "name": "Gangster King",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -758,5 +757,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!hXNo1uD3cGjoMQa9"
 }

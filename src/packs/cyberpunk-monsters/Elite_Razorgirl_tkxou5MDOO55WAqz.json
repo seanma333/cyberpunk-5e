@@ -1,6 +1,5 @@
 {
   "_id": "tkxou5MDOO55WAqz",
-  "_key": "!actors!tkxou5MDOO55WAqz",
   "name": "Elite Razorgirl",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -749,5 +748,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!tkxou5MDOO55WAqz"
 }

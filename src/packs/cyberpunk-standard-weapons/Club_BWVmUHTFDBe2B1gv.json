@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/clubs/club-baton-blue.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 700000,
   "_id": "BWVmUHTFDBe2B1gv",
   "effects": [],
   "system": {
@@ -126,8 +126,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233863,
-    "modifiedTime": 1676095680652,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.nfIRTECQIG81CvM4",
     "duplicateSource": null
   },

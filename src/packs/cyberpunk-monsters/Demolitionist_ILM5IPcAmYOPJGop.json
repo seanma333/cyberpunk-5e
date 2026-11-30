@@ -1,6 +1,5 @@
 {
   "_id": "ILM5IPcAmYOPJGop",
-  "_key": "!actors!ILM5IPcAmYOPJGop",
   "name": "Demolitionist",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -667,5 +666,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!ILM5IPcAmYOPJGop"
 }

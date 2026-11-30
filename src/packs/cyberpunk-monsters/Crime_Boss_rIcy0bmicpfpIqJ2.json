@@ -1,6 +1,5 @@
 {
   "_id": "rIcy0bmicpfpIqJ2",
-  "_key": "!actors!rIcy0bmicpfpIqJ2",
   "name": "Crime Boss",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -667,5 +666,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!rIcy0bmicpfpIqJ2"
 }

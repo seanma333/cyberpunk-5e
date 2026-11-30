@@ -1,6 +1,5 @@
 {
   "_id": "YBM2TXcTIDL89U43",
-  "_key": "!actors!YBM2TXcTIDL89U43",
   "name": "Bully",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -550,5 +549,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!YBM2TXcTIDL89U43"
 }

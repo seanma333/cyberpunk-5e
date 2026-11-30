@@ -1,6 +1,5 @@
 {
   "_id": "t3vbJg0j4jhuZQFC",
-  "_key": "!actors!t3vbJg0j4jhuZQFC",
   "name": "Elite Gunslinger",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -706,5 +705,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!t3vbJg0j4jhuZQFC"
 }

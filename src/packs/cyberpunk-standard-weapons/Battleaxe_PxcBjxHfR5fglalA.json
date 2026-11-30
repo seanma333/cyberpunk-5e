@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/polearms/halberd-crescent-engraved-steel.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 1100000,
   "_id": "PxcBjxHfR5fglalA",
   "effects": [],
   "system": {
@@ -103,8 +103,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233568,
-    "modifiedTime": 1676095680669,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.I0WocDSuNpGJayPb",
     "duplicateSource": null
   },

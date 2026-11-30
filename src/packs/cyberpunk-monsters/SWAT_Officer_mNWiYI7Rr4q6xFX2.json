@@ -1,6 +1,5 @@
 {
   "_id": "mNWiYI7Rr4q6xFX2",
-  "_key": "!actors!mNWiYI7Rr4q6xFX2",
   "name": "SWAT Officer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -657,5 +656,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!mNWiYI7Rr4q6xFX2"
 }

@@ -1,6 +1,5 @@
 {
   "_id": "bNFAYIs1HA3yxXmJ",
-  "_key": "!actors!bNFAYIs1HA3yxXmJ",
   "name": "Unstoppable Juggernaut",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -840,5 +839,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!bNFAYIs1HA3yxXmJ"
 }

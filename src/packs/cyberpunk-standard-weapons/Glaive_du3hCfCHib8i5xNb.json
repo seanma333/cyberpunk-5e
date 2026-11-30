@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/polearms/glaive-hooked-steel.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 2700000,
   "_id": "du3hCfCHib8i5xNb",
   "effects": [],
   "system": {
@@ -126,8 +126,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233889,
-    "modifiedTime": 1676095680649,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.rOG1OM2ihgPjOvFW",
     "duplicateSource": null
   },

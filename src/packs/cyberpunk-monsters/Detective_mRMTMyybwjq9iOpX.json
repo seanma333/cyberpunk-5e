@@ -1,6 +1,5 @@
 {
   "_id": "mRMTMyybwjq9iOpX",
-  "_key": "!actors!mRMTMyybwjq9iOpX",
   "name": "Detective",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -726,5 +725,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!mRMTMyybwjq9iOpX"
 }

@@ -89,32 +89,12 @@
     },
     "weaponType": "simpleR",
     "baseItem": "",
-    "properties": {
-      "amm": true,
-      "lgt": true,
-      "hvy": false,
-      "fin": false,
-      "fir": true,
-      "foc": false,
-      "rch": false,
-      "rel": true,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false,
-      "lod": false,
-      "ada": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "strreq": false,
-      "scatter": false,
-      "sighted": false,
-      "actionreload": false
-    },
+    "properties": [
+      "amm",
+      "fir",
+      "lgt",
+      "rel"
+    ],
     "proficient": false
   },
   "ownership": {
@@ -123,11 +103,11 @@
   },
   "_stats": {
     "systemId": "dnd5e",
-    "systemVersion": "2.1.4",
+    "systemVersion": "3.3.1",
     "coreVersion": "12.343",
     "createdTime": 1665477247197,
-    "modifiedTime": 1676095653427,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796073391511,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.qaSro7kFhxD6INbZ",
     "duplicateSource": null
   },

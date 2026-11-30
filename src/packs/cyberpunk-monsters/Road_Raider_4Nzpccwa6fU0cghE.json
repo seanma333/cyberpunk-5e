@@ -1,6 +1,5 @@
 {
   "_id": "4Nzpccwa6fU0cghE",
-  "_key": "!actors!4Nzpccwa6fU0cghE",
   "name": "Road Raider",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -634,5 +633,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!4Nzpccwa6fU0cghE"
 }

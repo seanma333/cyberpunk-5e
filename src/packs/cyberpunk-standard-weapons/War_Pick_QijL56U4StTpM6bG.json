@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/axes/pickaxe-double-brown.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 1200000,
   "_id": "QijL56U4StTpM6bG",
   "effects": [],
   "system": {
@@ -126,8 +126,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233447,
-    "modifiedTime": 1676095680670,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.2YdfjN1PIIrSHZii",
     "duplicateSource": null
   },

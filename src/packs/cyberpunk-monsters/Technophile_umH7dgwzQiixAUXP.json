@@ -1,6 +1,5 @@
 {
   "_id": "umH7dgwzQiixAUXP",
-  "_key": "!actors!umH7dgwzQiixAUXP",
   "name": "Technophile",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -799,5 +798,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!umH7dgwzQiixAUXP"
 }

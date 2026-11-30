@@ -1,6 +1,5 @@
 {
   "_id": "a15eJg0GFViIvvCp",
-  "_key": "!actors!a15eJg0GFViIvvCp",
   "name": "Juggernaut",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -708,5 +707,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!a15eJg0GFViIvvCp"
 }

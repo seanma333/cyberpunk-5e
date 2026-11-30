@@ -1,6 +1,5 @@
 {
   "_id": "xIwEnBVshShjgDOK",
-  "_key": "!actors!xIwEnBVshShjgDOK",
   "name": "Reporter",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -644,5 +643,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!xIwEnBVshShjgDOK"
 }

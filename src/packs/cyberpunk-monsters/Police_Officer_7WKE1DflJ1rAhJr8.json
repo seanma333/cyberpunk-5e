@@ -1,6 +1,5 @@
 {
   "_id": "7WKE1DflJ1rAhJr8",
-  "_key": "!actors!7WKE1DflJ1rAhJr8",
   "name": "Police Officer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -667,5 +666,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!7WKE1DflJ1rAhJr8"
 }

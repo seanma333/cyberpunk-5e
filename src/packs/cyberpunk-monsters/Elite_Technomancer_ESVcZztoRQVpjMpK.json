@@ -1,6 +1,5 @@
 {
   "_id": "ESVcZztoRQVpjMpK",
-  "_key": "!actors!ESVcZztoRQVpjMpK",
   "name": "Elite Technomancer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -3776,5 +3775,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!ESVcZztoRQVpjMpK"
 }

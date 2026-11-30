@@ -1,6 +1,5 @@
 {
   "_id": "Sce7qo2RzxmsIRRe",
-  "_key": "!actors!Sce7qo2RzxmsIRRe",
   "name": "Prime Gunslinger",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -706,5 +705,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!Sce7qo2RzxmsIRRe"
 }

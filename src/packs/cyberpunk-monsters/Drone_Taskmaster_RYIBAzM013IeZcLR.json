@@ -1,6 +1,5 @@
 {
   "_id": "RYIBAzM013IeZcLR",
-  "_key": "!actors!RYIBAzM013IeZcLR",
   "name": "Drone Taskmaster",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -708,5 +707,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!RYIBAzM013IeZcLR"
 }

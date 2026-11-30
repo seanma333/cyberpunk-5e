@@ -1,6 +1,5 @@
 {
   "_id": "P69LBLdO5tEf4DLF",
-  "_key": "!actors!P69LBLdO5tEf4DLF",
   "name": "Elite Security Officer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -693,5 +692,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!P69LBLdO5tEf4DLF"
 }

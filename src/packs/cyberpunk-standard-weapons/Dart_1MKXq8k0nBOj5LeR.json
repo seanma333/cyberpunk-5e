@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/ammunition/arrows-bodkin-yellow-red.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 200000,
   "_id": "1MKXq8k0nBOj5LeR",
   "effects": [],
   "system": {
@@ -126,8 +126,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233460,
-    "modifiedTime": 1676095680670,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.3rCO8MTIdPGSW6IJ",
     "duplicateSource": null
   },

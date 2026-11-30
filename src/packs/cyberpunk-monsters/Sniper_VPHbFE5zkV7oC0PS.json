@@ -1,6 +1,5 @@
 {
   "_id": "VPHbFE5zkV7oC0PS",
-  "_key": "!actors!VPHbFE5zkV7oC0PS",
   "name": "Sniper",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -672,5 +671,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!VPHbFE5zkV7oC0PS"
 }

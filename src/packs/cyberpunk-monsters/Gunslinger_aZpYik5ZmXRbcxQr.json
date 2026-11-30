@@ -1,6 +1,5 @@
 {
   "_id": "aZpYik5ZmXRbcxQr",
-  "_key": "!actors!aZpYik5ZmXRbcxQr",
   "name": "Gunslinger",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -667,5 +666,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!aZpYik5ZmXRbcxQr"
 }

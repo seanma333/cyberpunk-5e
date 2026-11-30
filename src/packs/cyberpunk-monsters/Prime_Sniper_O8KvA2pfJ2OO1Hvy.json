@@ -1,6 +1,5 @@
 {
   "_id": "O8KvA2pfJ2OO1Hvy",
-  "_key": "!actors!O8KvA2pfJ2OO1Hvy",
   "name": "Prime Sniper",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -754,5 +753,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!O8KvA2pfJ2OO1Hvy"
 }

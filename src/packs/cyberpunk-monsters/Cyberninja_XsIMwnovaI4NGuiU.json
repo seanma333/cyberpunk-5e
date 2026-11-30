@@ -1,6 +1,5 @@
 {
   "_id": "XsIMwnovaI4NGuiU",
-  "_key": "!actors!XsIMwnovaI4NGuiU",
   "name": "Cyberninja",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -790,5 +789,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!XsIMwnovaI4NGuiU"
 }

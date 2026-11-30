@@ -1,6 +1,5 @@
 {
   "_id": "oSaHHMtsIZLHBlRV",
-  "_key": "!actors!oSaHHMtsIZLHBlRV",
   "name": "Mercenary",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -599,5 +598,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!oSaHHMtsIZLHBlRV"
 }

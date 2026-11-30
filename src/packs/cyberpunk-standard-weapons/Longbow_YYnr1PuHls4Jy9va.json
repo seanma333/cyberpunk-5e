@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/bows/longbow-leather-green.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 1900000,
   "_id": "YYnr1PuHls4Jy9va",
   "effects": [],
   "system": {
@@ -115,8 +115,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233458,
-    "modifiedTime": 1676095680650,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.3cymOVja8jXbzrdT",
     "duplicateSource": null
   },

@@ -1,6 +1,5 @@
 {
   "_id": "wrFeqtbLFv96sfgj",
-  "_key": "!actors!wrFeqtbLFv96sfgj",
   "name": "Radioactive Ooze",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -607,5 +606,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!wrFeqtbLFv96sfgj"
 }

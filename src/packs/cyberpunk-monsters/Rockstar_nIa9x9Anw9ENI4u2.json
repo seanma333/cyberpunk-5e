@@ -1,6 +1,5 @@
 {
   "_id": "nIa9x9Anw9ENI4u2",
-  "_key": "!actors!nIa9x9Anw9ENI4u2",
   "name": "Rockstar",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -2385,5 +2384,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!nIa9x9Anw9ENI4u2"
 }

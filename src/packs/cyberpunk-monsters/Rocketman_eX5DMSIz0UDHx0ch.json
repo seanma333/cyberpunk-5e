@@ -1,6 +1,5 @@
 {
   "_id": "eX5DMSIz0UDHx0ch",
-  "_key": "!actors!eX5DMSIz0UDHx0ch",
   "name": "Rocketman",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -668,5 +667,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!eX5DMSIz0UDHx0ch"
 }

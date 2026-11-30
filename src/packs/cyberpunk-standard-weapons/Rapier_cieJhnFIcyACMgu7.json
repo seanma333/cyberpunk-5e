@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/swords/swords-sharp-worn.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 2600000,
   "_id": "cieJhnFIcyACMgu7",
   "effects": [],
   "system": {
@@ -126,8 +126,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233673,
-    "modifiedTime": 1676095680657,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.Tobce1hexTnDk4sV",
     "duplicateSource": null
   },

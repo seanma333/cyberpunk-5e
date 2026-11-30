@@ -1,6 +1,5 @@
 {
   "_id": "No3WYAzaFiodeb5N",
-  "_key": "!actors!No3WYAzaFiodeb5N",
   "name": "Walking Inferno",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -857,5 +856,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!No3WYAzaFiodeb5N"
 }

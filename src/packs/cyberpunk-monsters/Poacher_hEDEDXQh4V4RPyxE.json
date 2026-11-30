@@ -1,6 +1,5 @@
 {
   "_id": "hEDEDXQh4V4RPyxE",
-  "_key": "!actors!hEDEDXQh4V4RPyxE",
   "name": "Poacher",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -628,5 +627,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!hEDEDXQh4V4RPyxE"
 }

@@ -1,6 +1,5 @@
 {
   "_id": "72UjMmYTpkdMTbv5",
-  "_key": "!actors!72UjMmYTpkdMTbv5",
   "name": "Elite Samurai",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -712,5 +711,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!72UjMmYTpkdMTbv5"
 }

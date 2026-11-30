@@ -1,6 +1,5 @@
 {
   "_id": "cMJh9Wu3HU0vU0SC",
-  "_key": "!actors!cMJh9Wu3HU0vU0SC",
   "name": "Gangster",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -589,5 +588,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!cMJh9Wu3HU0vU0SC"
 }

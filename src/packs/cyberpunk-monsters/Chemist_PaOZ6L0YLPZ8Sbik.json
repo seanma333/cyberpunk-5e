@@ -1,6 +1,5 @@
 {
   "_id": "PaOZ6L0YLPZ8Sbik",
-  "_key": "!actors!PaOZ6L0YLPZ8Sbik",
   "name": "Chemist",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -744,5 +743,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!PaOZ6L0YLPZ8Sbik"
 }

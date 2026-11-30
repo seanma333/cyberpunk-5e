@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/polearms/spear-flared-worn-grey.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 300000,
   "_id": "1Tb84PyEPh4rUtAc",
   "effects": [],
   "system": {
@@ -126,8 +126,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233636,
-    "modifiedTime": 1676095680651,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.OG4nBBydvmfWYXIk",
     "duplicateSource": null
   },

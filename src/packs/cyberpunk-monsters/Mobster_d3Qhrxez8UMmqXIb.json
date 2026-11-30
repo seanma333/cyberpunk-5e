@@ -1,6 +1,5 @@
 {
   "_id": "d3Qhrxez8UMmqXIb",
-  "_key": "!actors!d3Qhrxez8UMmqXIb",
   "name": "Mobster",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -595,5 +594,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!d3Qhrxez8UMmqXIb"
 }

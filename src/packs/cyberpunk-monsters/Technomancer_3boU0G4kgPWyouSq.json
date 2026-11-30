@@ -1,6 +1,5 @@
 {
   "_id": "3boU0G4kgPWyouSq",
-  "_key": "!actors!3boU0G4kgPWyouSq",
   "name": "Technomancer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -3030,5 +3029,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!3boU0G4kgPWyouSq"
 }

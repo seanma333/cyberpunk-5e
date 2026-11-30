@@ -1,6 +1,5 @@
 {
   "_id": "AO9HiqXekaMm48He",
-  "_key": "!actors!AO9HiqXekaMm48He",
   "name": "Elite Sniper",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -715,5 +714,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!AO9HiqXekaMm48He"
 }

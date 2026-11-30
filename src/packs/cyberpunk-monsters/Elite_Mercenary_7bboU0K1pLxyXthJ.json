@@ -1,6 +1,5 @@
 {
   "_id": "7bboU0K1pLxyXthJ",
-  "_key": "!actors!7bboU0K1pLxyXthJ",
   "name": "Elite Mercenary",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -654,5 +653,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!7bboU0K1pLxyXthJ"
 }

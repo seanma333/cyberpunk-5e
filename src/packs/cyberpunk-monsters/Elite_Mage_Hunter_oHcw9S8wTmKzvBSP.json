@@ -1,6 +1,5 @@
 {
   "_id": "oHcw9S8wTmKzvBSP",
-  "_key": "!actors!oHcw9S8wTmKzvBSP",
   "name": "Elite Mage Hunter",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -835,5 +834,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!oHcw9S8wTmKzvBSP"
 }

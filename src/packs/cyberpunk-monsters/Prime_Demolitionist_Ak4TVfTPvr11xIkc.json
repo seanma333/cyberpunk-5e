@@ -1,6 +1,5 @@
 {
   "_id": "Ak4TVfTPvr11xIkc",
-  "_key": "!actors!Ak4TVfTPvr11xIkc",
   "name": "Prime Demolitionist",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -767,5 +766,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!Ak4TVfTPvr11xIkc"
 }

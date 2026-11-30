@@ -1,6 +1,5 @@
 {
   "_id": "n8IlN8L5IvddSk7o",
-  "_key": "!actors!n8IlN8L5IvddSk7o",
   "name": "SWAT Bruiser",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -666,5 +665,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!n8IlN8L5IvddSk7o"
 }

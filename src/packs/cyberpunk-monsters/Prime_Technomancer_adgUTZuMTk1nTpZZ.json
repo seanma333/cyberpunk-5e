@@ -1,6 +1,5 @@
 {
   "_id": "adgUTZuMTk1nTpZZ",
-  "_key": "!actors!adgUTZuMTk1nTpZZ",
   "name": "Prime Technomancer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -4217,5 +4216,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!adgUTZuMTk1nTpZZ"
 }

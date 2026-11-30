@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/swords/sword-guard-brown.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 2300000,
   "_id": "b133yD4Elit7IYNl",
   "effects": [],
   "system": {
@@ -116,8 +116,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233871,
-    "modifiedTime": 1676095680672,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.osLzOwQdPtrK3rQH",
     "duplicateSource": null
   },

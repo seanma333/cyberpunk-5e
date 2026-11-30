@@ -1,6 +1,5 @@
 {
   "_id": "KHLovNLIRa9eI3fU",
-  "_key": "!actors!KHLovNLIRa9eI3fU",
   "name": "Enforcer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -644,5 +643,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!KHLovNLIRa9eI3fU"
 }

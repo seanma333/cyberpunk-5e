@@ -1,6 +1,5 @@
 {
   "_id": "PJaOpw7oAMwLtM6l",
-  "_key": "!actors!PJaOpw7oAMwLtM6l",
   "name": "Corporate Security Officer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -599,5 +598,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!PJaOpw7oAMwLtM6l"
 }

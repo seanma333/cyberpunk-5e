@@ -1,6 +1,5 @@
 {
   "_id": "eh7f8CT3hl4GHUPC",
-  "_key": "!actors!eh7f8CT3hl4GHUPC",
   "name": "Unstable Isotope",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -605,5 +604,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!eh7f8CT3hl4GHUPC"
 }

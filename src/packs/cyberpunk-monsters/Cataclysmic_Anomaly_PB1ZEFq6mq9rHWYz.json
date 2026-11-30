@@ -1,6 +1,5 @@
 {
   "_id": "PB1ZEFq6mq9rHWYz",
-  "_key": "!actors!PB1ZEFq6mq9rHWYz",
   "name": "Cataclysmic Anomaly",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -2082,5 +2081,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!PB1ZEFq6mq9rHWYz"
 }

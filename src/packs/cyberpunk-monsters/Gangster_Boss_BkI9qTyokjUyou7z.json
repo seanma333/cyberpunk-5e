@@ -1,6 +1,5 @@
 {
   "_id": "BkI9qTyokjUyou7z",
-  "_key": "!actors!BkI9qTyokjUyou7z",
   "name": "Gangster Boss",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -628,5 +627,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!BkI9qTyokjUyou7z"
 }

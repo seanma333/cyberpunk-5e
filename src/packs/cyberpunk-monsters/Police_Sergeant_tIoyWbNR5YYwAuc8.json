@@ -1,6 +1,5 @@
 {
   "_id": "tIoyWbNR5YYwAuc8",
-  "_key": "!actors!tIoyWbNR5YYwAuc8",
   "name": "Police Sergeant",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -634,5 +633,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!tIoyWbNR5YYwAuc8"
 }

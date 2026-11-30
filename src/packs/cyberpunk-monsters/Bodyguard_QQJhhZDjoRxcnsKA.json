@@ -1,6 +1,5 @@
 {
   "_id": "QQJhhZDjoRxcnsKA",
-  "_key": "!actors!QQJhhZDjoRxcnsKA",
   "name": "Bodyguard",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -628,5 +627,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!QQJhhZDjoRxcnsKA"
 }

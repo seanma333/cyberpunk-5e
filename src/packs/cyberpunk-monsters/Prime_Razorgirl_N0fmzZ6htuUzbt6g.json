@@ -1,6 +1,5 @@
 {
   "_id": "N0fmzZ6htuUzbt6g",
-  "_key": "!actors!N0fmzZ6htuUzbt6g",
   "name": "Prime Razorgirl",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -792,5 +791,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!N0fmzZ6htuUzbt6g"
 }

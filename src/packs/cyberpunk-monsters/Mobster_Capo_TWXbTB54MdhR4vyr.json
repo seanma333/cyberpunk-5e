@@ -1,6 +1,5 @@
 {
   "_id": "TWXbTB54MdhR4vyr",
-  "_key": "!actors!TWXbTB54MdhR4vyr",
   "name": "Mobster Capo",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -680,5 +679,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!TWXbTB54MdhR4vyr"
 }

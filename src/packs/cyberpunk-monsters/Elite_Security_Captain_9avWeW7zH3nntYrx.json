@@ -1,6 +1,5 @@
 {
   "_id": "9avWeW7zH3nntYrx",
-  "_key": "!actors!9avWeW7zH3nntYrx",
   "name": "Elite Security Captain",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -728,5 +727,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!9avWeW7zH3nntYrx"
 }

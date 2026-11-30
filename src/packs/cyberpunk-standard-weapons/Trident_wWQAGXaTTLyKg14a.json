@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/polearms/trident-silver-blue.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 3700000,
   "_id": "wWQAGXaTTLyKg14a",
   "effects": [],
   "system": {
@@ -126,8 +126,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233540,
-    "modifiedTime": 1676095680659,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.F65ANO66ckP8FDMa",
     "duplicateSource": null
   },

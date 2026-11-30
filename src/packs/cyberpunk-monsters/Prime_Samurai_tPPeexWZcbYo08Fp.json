@@ -1,6 +1,5 @@
 {
   "_id": "tPPeexWZcbYo08Fp",
-  "_key": "!actors!tPPeexWZcbYo08Fp",
   "name": "Prime Samurai",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -767,5 +766,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!tPPeexWZcbYo08Fp"
 }

@@ -1,6 +1,5 @@
 {
   "_id": "SdjlEZGfpM5wWG01",
-  "_key": "!actors!SdjlEZGfpM5wWG01",
   "name": "Pyromaniac",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -714,5 +713,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!SdjlEZGfpM5wWG01"
 }

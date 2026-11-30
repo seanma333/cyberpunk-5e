@@ -1,6 +1,5 @@
 {
   "_id": "RFgf9OqeewxEfIrm",
-  "_key": "!actors!RFgf9OqeewxEfIrm",
   "name": "Combat Medic",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -747,5 +746,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!RFgf9OqeewxEfIrm"
 }

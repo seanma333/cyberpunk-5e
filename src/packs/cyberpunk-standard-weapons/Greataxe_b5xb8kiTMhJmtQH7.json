@@ -3,7 +3,7 @@
   "type": "weapon",
   "img": "icons/weapons/axes/axe-double.webp",
   "folder": "ty5aSfPipVgIxHvj",
-  "sort": 0,
+  "sort": 2400000,
   "_id": "b5xb8kiTMhJmtQH7",
   "effects": [],
   "system": {
@@ -116,8 +116,8 @@
     "systemVersion": "2.1.4",
     "coreVersion": "12.343",
     "createdTime": 1661787233440,
-    "modifiedTime": 1676095680668,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX",
     "compendiumSource": "Compendium.dnd5e.items.1Lxk6kmoRhG8qQ0u",
     "duplicateSource": null
   },

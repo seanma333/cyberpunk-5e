@@ -1,6 +1,5 @@
 {
   "_id": "fkkQO3a0ylf4HGJy",
-  "_key": "!actors!fkkQO3a0ylf4HGJy",
   "name": "Biker Punk",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -661,5 +660,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!fkkQO3a0ylf4HGJy"
 }

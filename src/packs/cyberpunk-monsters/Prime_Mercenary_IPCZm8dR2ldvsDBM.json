@@ -1,6 +1,5 @@
 {
   "_id": "IPCZm8dR2ldvsDBM",
-  "_key": "!actors!IPCZm8dR2ldvsDBM",
   "name": "Prime Mercenary",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -738,5 +737,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!IPCZm8dR2ldvsDBM"
 }

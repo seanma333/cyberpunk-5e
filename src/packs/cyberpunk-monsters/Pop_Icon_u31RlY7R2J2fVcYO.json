@@ -1,6 +1,5 @@
 {
   "_id": "u31RlY7R2J2fVcYO",
-  "_key": "!actors!u31RlY7R2J2fVcYO",
   "name": "Pop Icon",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -3705,5 +3704,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!u31RlY7R2J2fVcYO"
 }

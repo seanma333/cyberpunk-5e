@@ -1,6 +1,5 @@
 {
   "_id": "naENiebQmcv3Qmgi",
-  "_key": "!actors!naENiebQmcv3Qmgi",
   "name": "Blazing Pyromaniac",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -753,5 +752,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!naENiebQmcv3Qmgi"
 }

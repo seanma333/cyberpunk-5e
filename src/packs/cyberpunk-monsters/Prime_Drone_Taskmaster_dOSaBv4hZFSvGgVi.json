@@ -1,6 +1,5 @@
 {
   "_id": "dOSaBv4hZFSvGgVi",
-  "_key": "!actors!dOSaBv4hZFSvGgVi",
   "name": "Prime Drone Taskmaster",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -962,5 +961,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!dOSaBv4hZFSvGgVi"
 }

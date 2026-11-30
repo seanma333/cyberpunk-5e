@@ -1,6 +1,5 @@
 {
   "_id": "bUyBoQ3lgY3iOXh7",
-  "_key": "!actors!bUyBoQ3lgY3iOXh7",
   "name": "Corporate Security Captain",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -636,5 +635,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!bUyBoQ3lgY3iOXh7"
 }

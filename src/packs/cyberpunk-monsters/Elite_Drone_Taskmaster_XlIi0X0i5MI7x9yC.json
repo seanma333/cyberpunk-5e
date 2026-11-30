@@ -1,6 +1,5 @@
 {
   "_id": "XlIi0X0i5MI7x9yC",
-  "_key": "!actors!XlIi0X0i5MI7x9yC",
   "name": "Elite Drone Taskmaster",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -816,5 +815,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!XlIi0X0i5MI7x9yC"
 }

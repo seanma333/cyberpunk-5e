@@ -1,6 +1,5 @@
 {
   "_id": "ATx03QuHwxhdF6q7",
-  "_key": "!actors!ATx03QuHwxhdF6q7",
   "name": "Elite Demolitionist",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -721,5 +720,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!ATx03QuHwxhdF6q7"
 }

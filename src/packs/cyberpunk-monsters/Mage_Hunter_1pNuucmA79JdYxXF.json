@@ -1,6 +1,5 @@
 {
   "_id": "1pNuucmA79JdYxXF",
-  "_key": "!actors!1pNuucmA79JdYxXF",
   "name": "Mage Hunter",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -690,5 +689,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!1pNuucmA79JdYxXF"
 }

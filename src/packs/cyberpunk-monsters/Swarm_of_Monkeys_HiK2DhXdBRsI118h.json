@@ -1,6 +1,5 @@
 {
   "_id": "HiK2DhXdBRsI118h",
-  "_key": "!actors!HiK2DhXdBRsI118h",
   "name": "Swarm of Monkeys",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -534,5 +533,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!HiK2DhXdBRsI118h"
 }

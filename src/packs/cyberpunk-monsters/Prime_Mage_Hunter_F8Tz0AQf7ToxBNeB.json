@@ -1,6 +1,5 @@
 {
   "_id": "F8Tz0AQf7ToxBNeB",
-  "_key": "!actors!F8Tz0AQf7ToxBNeB",
   "name": "Prime Mage Hunter",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1004,5 +1003,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!F8Tz0AQf7ToxBNeB"
 }

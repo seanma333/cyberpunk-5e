@@ -1,6 +1,5 @@
 {
   "_id": "oG4ny61dY4f30g3K",
-  "_key": "!actors!oG4ny61dY4f30g3K",
   "name": "Street Shaman",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -3389,5 +3388,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!oG4ny61dY4f30g3K"
 }
