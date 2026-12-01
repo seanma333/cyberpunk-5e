@@ -1,5 +1,6 @@
 {
   "_id": "BKXweHgexUJqnTn4",
+  "_key": "!actors!BKXweHgexUJqnTn4",
   "name": "Prime Technophile",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -101,11 +102,11 @@
       },
       "environment": "",
       "cr": 13,
-      "spellLevel": 0,
-      "source": {
-        "book": "Technomancer's Textbook",
-        "page": "230"
-      }
+      "spellLevel": 0
+    },
+    "source": {
+      "book": "Technomancer's Textbook",
+      "page": "230"
     },
     "traits": {
       "size": "med",
@@ -360,7 +361,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -381,15 +382,18 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 100000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.N3W3ovfDbVacka6C"
@@ -399,7 +403,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -420,15 +424,18 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 200000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.ev8DI3Enmls6eVH5"
@@ -438,7 +445,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -459,15 +466,18 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 300000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.d0d9gT4gK0SpsTgY"
@@ -477,7 +487,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -498,15 +508,18 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 400000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.OflPLjo9PROoxFvC"
@@ -516,7 +529,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -537,15 +550,85 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "eu8SmNDtM4VH5XYR": {
+            "_id": "eu8SmNDtM4VH5XYR",
+            "type": "utility",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 500000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.mgP6qfEENmZGuBvc"
@@ -555,7 +638,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -576,15 +659,107 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "b5SsEekwNUzybw4g": {
+            "_id": "b5SsEekwNUzybw4g",
+            "type": "attack",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "attack": {
+              "ability": "none",
+              "bonus": "10",
+              "critical": {
+                "threshold": null
+              },
+              "flat": true,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
         },
         "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "attunement": "",
+        "attuned": false,
         "equipped": true,
         "identified": true,
         "proficient": 1,
+        "magicalBonus": null,
         "type": {
           "value": "martialR",
           "baseItem": ""
@@ -596,34 +771,46 @@
           "strreq",
           "ver"
         ],
-        "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature"
+        "damage": {
+          "base": {
+            "number": 2,
+            "denomination": 6,
+            "bonus": "3",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          },
+          "versatile": {
+            "number": 2,
+            "denomination": 10,
+            "bonus": "3",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          }
         },
         "range": {
           "value": 80,
           "long": 320,
+          "reach": null,
           "units": "ft"
-        },
-        "ability": "dex",
-        "actionType": "rwak",
-        "attack": {
-          "bonus": "10",
-          "flat": true
-        },
-        "damage": {
-          "parts": [
-            [
-              "2d6 + 3",
-              "piercing"
-            ]
-          ],
-          "versatile": "2d10 + 3"
-        },
-        "formula": "",
-        "chatFlavor": ""
+        }
       },
       "sort": 600000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.kCRCJPchNjCtXpGy"
@@ -633,7 +820,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -654,15 +841,107 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "5FbLjx3eID891OvR": {
+            "_id": "5FbLjx3eID891OvR",
+            "type": "attack",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "attack": {
+              "ability": "none",
+              "bonus": "10",
+              "critical": {
+                "threshold": null
+              },
+              "flat": true,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
         },
         "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "attunement": "",
+        "attuned": false,
         "equipped": true,
         "identified": true,
         "proficient": 1,
+        "magicalBonus": null,
         "type": {
           "value": "martialR",
           "baseItem": ""
@@ -670,34 +949,46 @@
         "properties": [
           "automatic"
         ],
-        "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature"
+        "damage": {
+          "base": {
+            "number": 2,
+            "denomination": 12,
+            "bonus": "3",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          }
         },
         "range": {
           "value": 100,
           "long": 400,
+          "reach": null,
           "units": "ft"
-        },
-        "ability": "dex",
-        "actionType": "rwak",
-        "attack": {
-          "bonus": "10",
-          "flat": true
-        },
-        "damage": {
-          "parts": [
-            [
-              "2d12 + 3",
-              "piercing"
-            ]
-          ],
-          "versatile": ""
-        },
-        "formula": "",
-        "chatFlavor": ""
+        }
       },
       "sort": 700000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.JNu0uNxdmRvPPO4U"
@@ -707,7 +998,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -728,41 +1019,111 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "save": {
-          "ability": "con",
-          "dc": 18,
-          "scaling": "flat"
+        "activities": {
+          "HFahQEk6A1urrE6g": {
+            "_id": "HFahQEk6A1urrE6g",
+            "type": "save",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "ft",
+              "special": "",
+              "override": true,
+              "value": "120"
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "sphere",
+                "size": "30",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 8,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "cold"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "save": {
+              "ability": [
+                "con"
+              ],
+              "dc": {
+                "calculation": "",
+                "formula": "18"
+              }
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
-        "actionType": "save",
-        "damage": {
-          "parts": [
-            [
-              "8d6",
-              "cold"
-            ]
-          ],
-          "versatile": ""
-        },
-        "target": {
-          "value": 30,
-          "width": null,
-          "units": "ft",
-          "type": "sphere"
-        },
-        "range": {
-          "value": 120,
-          "long": null,
-          "units": "ft"
-        }
+        "properties": [],
+        "requirements": ""
       },
       "sort": 800000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.DQfhAJEX1pfB2Ce3"
@@ -772,7 +1133,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -793,41 +1154,110 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "save": {
-          "ability": "dex",
-          "dc": 18,
-          "scaling": "flat"
+        "activities": {
+          "K4WUFMOAklQzjt8b": {
+            "_id": "K4WUFMOAklQzjt8b",
+            "type": "save",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "special": "",
+              "override": true
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "cone",
+                "size": "60",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 8,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "fire"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "",
+                "formula": "18"
+              }
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
-        "actionType": "save",
-        "damage": {
-          "parts": [
-            [
-              "8d6",
-              "fire"
-            ]
-          ],
-          "versatile": ""
-        },
-        "target": {
-          "value": 60,
-          "width": null,
-          "units": "ft",
-          "type": "cone"
-        },
-        "range": {
-          "value": null,
-          "long": null,
-          "units": "self"
-        }
+        "properties": [],
+        "requirements": ""
       },
       "sort": 900000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.pftNZ4xZINz7JmN7"
@@ -837,7 +1267,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -858,41 +1288,110 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "save": {
-          "ability": "dex",
-          "dc": 18,
-          "scaling": "flat"
+        "activities": {
+          "bDWa5qFkj6t57U7N": {
+            "_id": "bDWa5qFkj6t57U7N",
+            "type": "save",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "special": "",
+              "override": true
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "line",
+                "size": "120",
+                "width": "5",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 8,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "lightning"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "",
+                "formula": "18"
+              }
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
-        "actionType": "save",
-        "damage": {
-          "parts": [
-            [
-              "8d6",
-              "lightning"
-            ]
-          ],
-          "versatile": ""
-        },
-        "target": {
-          "value": 120,
-          "width": 5,
-          "units": "ft",
-          "type": "line"
-        },
-        "range": {
-          "value": null,
-          "long": null,
-          "units": "self"
-        }
+        "properties": [],
+        "requirements": ""
       },
       "sort": 1000000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.L6vrjUzdCuRrM7cS"
@@ -902,7 +1401,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -923,15 +1422,85 @@
           "book": "Technomancer's Textbook",
           "page": "230"
         },
-        "activation": {
-          "type": "reaction",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "w151KBV9nGaqAgrG": {
+            "_id": "w151KBV9nGaqAgrG",
+            "type": "utility",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "reaction",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 1100000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.f9cGrRcaewbJMWU1"
@@ -941,7 +1510,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -956,93 +1525,47 @@
       "system": {
         "description": {
           "value": "<p><span id=\"docs-internal-guid-46d0b4cf-7fff-0a72-e567-7bb3640e53a5\">A combat vest with much of its fabric layers replaced with stab-proof ballistic metal plates that form a solid barrier.</span></p>",
-          "chat": "",
-          "unidentified": ""
+          "chat": ""
         },
-        "source": "PHB pg. 145",
+        "source": {
+          "custom": "PHB pg. 145"
+        },
         "quantity": 1,
-        "weight": 15,
+        "weight": {
+          "value": 15,
+          "units": "lb"
+        },
         "price": {
           "value": 40000,
           "denomination": "cp"
         },
         "attunement": "",
+        "attuned": false,
         "equipped": true,
-        "rarity": "common",
         "identified": true,
-        "activation": {
-          "type": "",
-          "cost": 0,
-          "condition": ""
-        },
-        "duration": {
-          "value": "",
-          "units": ""
-        },
-        "cover": null,
-        "target": {
-          "value": null,
-          "width": null,
-          "units": "",
-          "type": ""
-        },
-        "range": {
-          "value": null,
-          "long": null,
-          "units": ""
-        },
-        "uses": {
-          "value": 0,
-          "max": "",
-          "per": null,
-          "recovery": ""
-        },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null
-        },
-        "ability": null,
-        "actionType": "",
-        "attackBonus": "",
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "formula": "",
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
+        "rarity": "common",
+        "type": {
+          "value": "medium",
+          "baseItem": ""
         },
         "armor": {
           "value": 14,
           "magicalBonus": null,
           "dex": 2
         },
-        "hp": {
-          "value": 0,
-          "max": 0,
-          "dt": null,
-          "conditions": ""
-        },
+        "properties": [],
+        "strength": null,
         "speed": {
           "value": null,
           "conditions": ""
         },
-        "strength": null,
         "proficient": 1,
-        "type": {
-          "value": "medium",
-          "baseItem": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "properties": [],
-        "attuned": false
+        "activities": {}
       },
       "sort": 1200000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.TwmtzaVgmySAEKvh"
@@ -1052,7 +1575,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1067,93 +1590,47 @@
       "system": {
         "description": {
           "value": "<p>This hand-held shield is made from clear plasteel or metallic plating. Typically used in riot policing and SWAT raids, the shield remains relevant in the modern battlefield. Wielding a shield increases your Armor Class by 2. You can benefit from only one shield at a time.</p>",
-          "chat": "",
-          "unidentified": ""
+          "chat": ""
         },
-        "source": "PHB pg. 144",
+        "source": {
+          "custom": "PHB pg. 144"
+        },
         "quantity": 1,
-        "weight": 6,
+        "weight": {
+          "value": 6,
+          "units": "lb"
+        },
         "price": {
           "value": 1000,
           "denomination": "cp"
         },
         "attunement": "",
+        "attuned": false,
         "equipped": true,
-        "rarity": "common",
         "identified": true,
-        "activation": {
-          "type": "",
-          "cost": 0,
-          "condition": ""
-        },
-        "duration": {
-          "value": "",
-          "units": ""
-        },
-        "cover": null,
-        "target": {
-          "value": null,
-          "width": null,
-          "units": "",
-          "type": ""
-        },
-        "range": {
-          "value": null,
-          "long": null,
-          "units": ""
-        },
-        "uses": {
-          "value": 0,
-          "max": "",
-          "per": null,
-          "recovery": ""
-        },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null
-        },
-        "ability": null,
-        "actionType": "",
-        "attackBonus": "",
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "formula": "",
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
+        "rarity": "common",
+        "type": {
+          "value": "shield",
+          "baseItem": ""
         },
         "armor": {
           "value": 2,
           "magicalBonus": null,
           "dex": null
         },
-        "hp": {
-          "value": 0,
-          "max": 0,
-          "dt": null,
-          "conditions": ""
-        },
+        "properties": [],
+        "strength": null,
         "speed": {
           "value": null,
           "conditions": ""
         },
-        "strength": null,
         "proficient": 1,
-        "type": {
-          "value": "shield",
-          "baseItem": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "properties": [],
-        "attuned": false
+        "activities": {}
       },
       "sort": 1300000,
       "_key": "!actors.items!BKXweHgexUJqnTn4.RimC6gjXv3zAm6tu"
@@ -1164,13 +1641,12 @@
   "flags": {},
   "_stats": {
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "coreVersion": "12.343",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  },
-  "_key": "!actors!BKXweHgexUJqnTn4"
+  }
 }

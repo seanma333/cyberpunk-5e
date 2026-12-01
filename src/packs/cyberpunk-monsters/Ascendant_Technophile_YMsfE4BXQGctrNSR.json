@@ -1,5 +1,6 @@
 {
   "_id": "YMsfE4BXQGctrNSR",
+  "_key": "!actors!YMsfE4BXQGctrNSR",
   "name": "Ascendant Technophile",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -101,11 +102,11 @@
       },
       "environment": "",
       "cr": 18,
-      "spellLevel": 0,
-      "source": {
-        "book": "Technomancer's Textbook",
-        "page": "228"
-      }
+      "spellLevel": 0
+    },
+    "source": {
+      "book": "Technomancer's Textbook",
+      "page": "228"
     },
     "traits": {
       "size": "med",
@@ -372,7 +373,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -393,15 +394,18 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 100000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.lZtSEpPYeJKUEAEY"
@@ -411,7 +415,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -432,15 +436,18 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 200000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.il9VqxLXkHLCZldR"
@@ -450,7 +457,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -471,15 +478,18 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 300000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.tCWYUcE1zKC5dFAd"
@@ -489,7 +499,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -510,15 +520,18 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 400000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.Pgb9o8BZhpnzG9Il"
@@ -528,7 +541,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -549,15 +562,18 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 500000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.Aqda27VnpCN2t6a8"
@@ -567,7 +583,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -588,15 +604,85 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "lQuXiM5SOXwdecht": {
+            "_id": "lQuXiM5SOXwdecht",
+            "type": "utility",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 600000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.pMJQ7E3ynSjVoMVg"
@@ -606,7 +692,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -627,48 +713,152 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "ToIzZz5RfX0HIgJn": {
+            "_id": "ToIzZz5RfX0HIgJn",
+            "type": "attack",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "attack": {
+              "ability": "dex",
+              "bonus": "12",
+              "critical": {
+                "threshold": null
+              },
+              "flat": true,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
         },
         "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "attunement": "",
+        "attuned": false,
         "equipped": true,
         "identified": true,
         "proficient": 1,
+        "magicalBonus": null,
         "type": {
           "value": "martialR",
           "baseItem": ""
         },
         "properties": [],
-        "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature"
+        "damage": {
+          "base": {
+            "number": 2,
+            "denomination": 12,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          }
         },
         "range": {
           "value": 120,
           "long": 480,
+          "reach": null,
           "units": "ft"
-        },
-        "ability": "dex",
-        "actionType": "rwak",
-        "attack": {
-          "bonus": "12",
-          "flat": true
-        },
-        "damage": {
-          "parts": [
-            [
-              "2d12 + 6",
-              "piercing"
-            ]
-          ],
-          "versatile": ""
-        },
-        "formula": "",
-        "chatFlavor": ""
+        }
       },
       "sort": 700000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.dbHZUfdOGcIFCb7Q"
@@ -678,7 +868,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -699,15 +889,107 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "QP5FtDoOavSuO1Q7": {
+            "_id": "QP5FtDoOavSuO1Q7",
+            "type": "attack",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "attack": {
+              "ability": "none",
+              "bonus": "12",
+              "critical": {
+                "threshold": null
+              },
+              "flat": true,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
         },
         "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "attunement": "",
+        "attuned": false,
         "equipped": true,
         "identified": true,
         "proficient": 1,
+        "magicalBonus": null,
         "type": {
           "value": "martialR",
           "baseItem": ""
@@ -716,34 +998,46 @@
           "scatter",
           "ver"
         ],
-        "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature"
+        "damage": {
+          "base": {
+            "number": 2,
+            "denomination": 6,
+            "bonus": "3",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          },
+          "versatile": {
+            "number": 2,
+            "denomination": 8,
+            "bonus": "3",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          }
         },
         "range": {
           "value": 20,
           "long": 60,
+          "reach": null,
           "units": "ft"
-        },
-        "ability": "dex",
-        "actionType": "rwak",
-        "attack": {
-          "bonus": "12",
-          "flat": true
-        },
-        "damage": {
-          "parts": [
-            [
-              "2d6 + 3",
-              "piercing"
-            ]
-          ],
-          "versatile": "2d8 + 3"
-        },
-        "formula": "",
-        "chatFlavor": ""
+        }
       },
       "sort": 800000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.EaFktwrhoFOtJzBe"
@@ -753,7 +1047,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -774,41 +1068,110 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "save": {
-          "ability": "dex",
-          "dc": 20,
-          "scaling": "flat"
+        "activities": {
+          "46aCbtDXvo2JXXpu": {
+            "_id": "46aCbtDXvo2JXXpu",
+            "type": "save",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "special": "",
+              "override": true
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "line",
+                "size": "120",
+                "width": "5",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 12,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "radiant"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "",
+                "formula": "20"
+              }
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
         },
-        "actionType": "save",
-        "damage": {
-          "parts": [
-            [
-              "12d6",
-              "radiant"
-            ]
-          ],
-          "versatile": ""
-        },
-        "target": {
-          "value": 120,
-          "width": 5,
-          "units": "ft",
-          "type": "line"
-        },
-        "range": {
-          "value": null,
-          "long": null,
-          "units": "self"
-        }
+        "properties": [],
+        "requirements": ""
       },
       "sort": 900000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.rW29AwaEGyCKkygq"
@@ -818,7 +1181,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -839,21 +1202,100 @@
           "book": "Technomancer's Textbook",
           "page": "228"
         },
-        "activation": {
-          "type": "reaction",
-          "cost": 1,
-          "condition": ""
-        },
         "uses": {
-          "value": 1,
+          "spent": 0,
           "max": "1",
-          "per": "day",
-          "recovery": ""
+          "recovery": [
+            {
+              "period": "day",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "activities": {
+          "Vs6apka7H5VxMUx4": {
+            "_id": "Vs6apka7H5VxMUx4",
+            "type": "utility",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "reaction",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "target": "",
+                  "value": "1",
+                  "scaling": {
+                    "mode": "",
+                    "formula": ""
+                  }
+                }
+              ],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 1000000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.mHHHucM0oyR4E0Yj"
@@ -863,7 +1305,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -876,16 +1318,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "260",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space that you can see.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 2,
         "school": "con",
         "properties": [
@@ -898,69 +1341,94 @@
           "supply": 0
         },
         "target": {
-          "value": 30,
-          "width": null,
-          "units": "ft",
-          "type": "space",
-          "prompt": true
+          "affects": {
+            "type": "space",
+            "count": "30",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 0,
-          "long": null,
+          "value": "0",
           "units": "self"
         },
         "activation": {
           "type": "bonus",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "",
           "units": "inst"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "atwill",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "misty-step"
       },
       "img": "icons/magic/water/projectile-ice-impact-stone.webp",
       "sort": 1100000,
@@ -971,7 +1439,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -984,16 +1452,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "214",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You create linked teleportation portals that remain open for the duration. Choose two points on the ground that you can see, one point within 10 feet of you and one point within 500 feet of you. A circular portal, 10 feet in diameter, opens over each point. If the portal would open in the space occupied by a creature, the spell fails, and the casting is lost.</p><p>The portals are two-dimensional glowing rings filled with mist, hovering inches from the ground and perpendicular to it at the points you choose. A ring is visible only from one side (your choice), which is the side that functions as a portal.</p><p>Any creature or object entering the portal exits from the other portal as if the two were adjacent to each other; passing through a portal from the nonportal side has no effect. The mist that fills each portal is opaque and blocks vision through it. On your turn, you can rotate the rings as a bonus action so that the active side faces in a different direction.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 6,
         "school": "con",
         "properties": [
@@ -1008,68 +1477,109 @@
           "supply": 0
         },
         "target": {
-          "value": 10,
-          "width": null,
-          "units": "ft",
-          "type": "wall",
-          "prompt": true
+          "affects": {
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "type": "wall",
+            "size": "10",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 500,
-          "long": null,
+          "value": "500",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "10",
           "units": "minute"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": 3,
+          "spent": 0,
           "max": "3",
-          "per": "day",
-          "recovery": ""
+          "recovery": [
+            {
+              "period": "day",
+              "type": "recoverAll"
+            }
+          ]
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "innate",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "target": "",
+                  "value": "1",
+                  "scaling": {
+                    "mode": "",
+                    "formula": ""
+                  }
+                }
+              ],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "arcane-gate"
       },
       "img": "icons/magic/fire/orb-vortex.webp",
       "sort": 1200000,
@@ -1080,7 +1590,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1093,16 +1603,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "219",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>Roll a [[/r d20]] at the end of each of your turns for the duration of the spell. On a roll of 11 or higher, you vanish from your current plane of existence and appear in the Ethereal Plane (the spell fails and the casting is wasted if you were already on that plane). At the start of your next turn, and when the spell ends if you are on the Ethereal Plane, you return to an unoccupied space of your choice that you can see within 10 feet of the space you vanished from. If no unoccupied space is available within that range, you appear in the nearest unoccupied space (chosen at random if more than one space is equally near). You can dismiss this spell as an action.</p><p>While on the Ethereal Plane, you can see and hear the plane you originated from, which is cast in shades of gray, and you can't see anything there more than 60 feet away. You can only affect and be affected by other creatures on the Ethereal Plane. Creatures that aren't there can't perceive you or interact with you, unless they have the ability to do so.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 3,
         "school": "trs",
         "properties": [
@@ -1116,68 +1627,109 @@
           "supply": 0
         },
         "target": {
-          "value": 0,
-          "width": null,
-          "units": "self",
-          "type": "self",
-          "prompt": true
+          "affects": {
+            "type": "self",
+            "count": "0",
+            "choice": false
+          },
+          "template": {
+            "units": "self",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 0,
-          "long": null,
+          "value": "0",
           "units": "self"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "minute"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": 3,
+          "spent": 0,
           "max": "3",
-          "per": "day",
-          "recovery": ""
+          "recovery": [
+            {
+              "period": "day",
+              "type": "recoverAll"
+            }
+          ]
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "innate",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "target": "",
+                  "value": "1",
+                  "scaling": {
+                    "mode": "",
+                    "formula": ""
+                  }
+                }
+              ],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "blink"
       },
       "img": "icons/magic/control/hypnosis-mesmerism-eye-tan.webp",
       "sort": 1300000,
@@ -1188,7 +1740,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1201,16 +1753,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "233",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You teleport yourself from your current location to any other spot within range. You arrive at exactly the spot desired. It can be a place you can see, one you can visualize, or one you can describe by stating distance and direction, such as \"200 feet straight downward\" or \"upward to the northwest at a 45-degree angle, 300 feet.\"</p><p>You can bring along objects as long as their weight doesn't exceed what you can carry. You can also bring one willing creature of your size or smaller who is carrying gear up to its carrying capacity. The creature must be within 5 feet of you when you cast this spell.</p><p>If you would arrive in a place already occupied by an object or a creature, you and any creature traveling with you each take [[/damage 4d6 type=force]] damage, and the spell fails to teleport you.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 4,
         "school": "con",
         "properties": [
@@ -1223,73 +1776,128 @@
           "supply": 0
         },
         "target": {
-          "value": 0,
-          "width": null,
-          "units": "",
-          "type": "self",
-          "prompt": true
+          "affects": {
+            "type": "self",
+            "count": "0",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 500,
-          "long": null,
+          "value": "500",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "",
           "units": "inst"
         },
-        "damage": {
-          "parts": [
-            [
-              "4d6",
-              "force"
-            ]
-          ],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": 3,
+          "spent": 0,
           "max": "3",
-          "per": "day",
-          "recovery": ""
+          "recovery": [
+            {
+              "period": "day",
+              "type": "recoverAll"
+            }
+          ]
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "innate",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "damage",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [
+                {
+                  "type": "itemUses",
+                  "target": "",
+                  "value": "1",
+                  "scaling": {
+                    "mode": "",
+                    "formula": ""
+                  }
+                }
+              ],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "critical": {
+                "allow": false,
+                "bonus": ""
+              },
+              "parts": [
+                {
+                  "number": 4,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "force"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "dimension-door"
       },
       "img": "icons/commodities/treasure/stone-cracked-lightning-blue.webp",
       "sort": 1400000,
@@ -1300,7 +1908,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1315,93 +1923,47 @@
       "system": {
         "description": {
           "value": "<p><span id=\"docs-internal-guid-46d0b4cf-7fff-0a72-e567-7bb3640e53a5\">A combat vest with much of its fabric layers replaced with stab-proof ballistic metal plates that form a solid barrier.</span></p>",
-          "chat": "",
-          "unidentified": ""
+          "chat": ""
         },
-        "source": "PHB pg. 145",
+        "source": {
+          "custom": "PHB pg. 145"
+        },
         "quantity": 1,
-        "weight": 15,
+        "weight": {
+          "value": 15,
+          "units": "lb"
+        },
         "price": {
           "value": 40000,
           "denomination": "cp"
         },
         "attunement": "",
+        "attuned": false,
         "equipped": true,
-        "rarity": "common",
         "identified": true,
-        "activation": {
-          "type": "",
-          "cost": 0,
-          "condition": ""
-        },
-        "duration": {
-          "value": "",
-          "units": ""
-        },
-        "cover": null,
-        "target": {
-          "value": null,
-          "width": null,
-          "units": "",
-          "type": ""
-        },
-        "range": {
-          "value": null,
-          "long": null,
-          "units": ""
-        },
-        "uses": {
-          "value": 0,
-          "max": "",
-          "per": null,
-          "recovery": ""
-        },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null
-        },
-        "ability": null,
-        "actionType": "",
-        "attackBonus": "",
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "formula": "",
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
+        "rarity": "common",
+        "type": {
+          "value": "medium",
+          "baseItem": ""
         },
         "armor": {
           "value": 14,
           "magicalBonus": null,
           "dex": 2
         },
-        "hp": {
-          "value": 0,
-          "max": 0,
-          "dt": null,
-          "conditions": ""
-        },
+        "properties": [],
+        "strength": null,
         "speed": {
           "value": null,
           "conditions": ""
         },
-        "strength": null,
         "proficient": 1,
-        "type": {
-          "value": "medium",
-          "baseItem": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "properties": [],
-        "attuned": false
+        "activities": {}
       },
       "sort": 1500000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.qHwRdLD2BXr5DWay"
@@ -1411,7 +1973,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1426,93 +1988,47 @@
       "system": {
         "description": {
           "value": "<p>This hand-held shield is made from clear plasteel or metallic plating. Typically used in riot policing and SWAT raids, the shield remains relevant in the modern battlefield. Wielding a shield increases your Armor Class by 2. You can benefit from only one shield at a time.</p>",
-          "chat": "",
-          "unidentified": ""
+          "chat": ""
         },
-        "source": "PHB pg. 144",
+        "source": {
+          "custom": "PHB pg. 144"
+        },
         "quantity": 1,
-        "weight": 6,
+        "weight": {
+          "value": 6,
+          "units": "lb"
+        },
         "price": {
           "value": 1000,
           "denomination": "cp"
         },
         "attunement": "",
+        "attuned": false,
         "equipped": true,
-        "rarity": "common",
         "identified": true,
-        "activation": {
-          "type": "",
-          "cost": 0,
-          "condition": ""
-        },
-        "duration": {
-          "value": "",
-          "units": ""
-        },
-        "cover": null,
-        "target": {
-          "value": null,
-          "width": null,
-          "units": "",
-          "type": ""
-        },
-        "range": {
-          "value": null,
-          "long": null,
-          "units": ""
-        },
-        "uses": {
-          "value": 0,
-          "max": "",
-          "per": null,
-          "recovery": ""
-        },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null
-        },
-        "ability": null,
-        "actionType": "",
-        "attackBonus": "",
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "formula": "",
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
+        "rarity": "common",
+        "type": {
+          "value": "shield",
+          "baseItem": ""
         },
         "armor": {
           "value": 2,
           "magicalBonus": null,
           "dex": null
         },
-        "hp": {
-          "value": 0,
-          "max": 0,
-          "dt": null,
-          "conditions": ""
-        },
+        "properties": [],
+        "strength": null,
         "speed": {
           "value": null,
           "conditions": ""
         },
-        "strength": null,
         "proficient": 1,
-        "type": {
-          "value": "shield",
-          "baseItem": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "properties": [],
-        "attuned": false
+        "activities": {}
       },
       "sort": 1600000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.u5O52YkOlnHxYtkK"
@@ -1523,13 +2039,12 @@
   "flags": {},
   "_stats": {
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "coreVersion": "12.343",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  },
-  "_key": "!actors!YMsfE4BXQGctrNSR"
+  }
 }

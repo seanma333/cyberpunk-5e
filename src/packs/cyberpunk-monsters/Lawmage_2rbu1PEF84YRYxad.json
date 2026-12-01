@@ -1,5 +1,6 @@
 {
   "_id": "2rbu1PEF84YRYxad",
+  "_key": "!actors!2rbu1PEF84YRYxad",
   "name": "Lawmage",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -101,10 +102,10 @@
       },
       "environment": "",
       "cr": 6,
-      "spellLevel": 9,
-      "source": {
-        "custom": "Custom (campaign)"
-      }
+      "spellLevel": 9
+    },
+    "source": {
+      "custom": "Custom (campaign)"
     },
     "traits": {
       "size": "med",
@@ -369,7 +370,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -389,15 +390,18 @@
         "source": {
           "custom": "Custom (campaign)"
         },
-        "activation": {
-          "type": "",
-          "cost": null,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
+        "activities": {},
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 100000,
       "_key": "!actors.items!2rbu1PEF84YRYxad.jZxPTMrnaf60z893"
@@ -407,7 +411,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -427,15 +431,85 @@
         "source": {
           "custom": "Custom (campaign)"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "DHN93Rs4lUqIqgbp": {
+            "_id": "DHN93Rs4lUqIqgbp",
+            "type": "utility",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 200000,
       "_key": "!actors.items!2rbu1PEF84YRYxad.gFgOS3QvqHgJypuM"
@@ -445,7 +519,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -465,15 +539,107 @@
         "source": {
           "custom": "Custom (campaign)"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "EhgffOGr8GJCDYi1": {
+            "_id": "EhgffOGr8GJCDYi1",
+            "type": "attack",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "attack": {
+              "ability": "none",
+              "bonus": "4",
+              "critical": {
+                "threshold": null
+              },
+              "flat": true,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
         },
         "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "attunement": "",
+        "attuned": false,
         "equipped": true,
         "identified": true,
         "proficient": 1,
+        "magicalBonus": null,
         "type": {
           "value": "martialR",
           "baseItem": ""
@@ -481,34 +647,46 @@
         "properties": [
           "rel"
         ],
-        "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature"
+        "damage": {
+          "base": {
+            "number": 2,
+            "denomination": 6,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          }
         },
         "range": {
           "value": 60,
           "long": 180,
+          "reach": null,
           "units": "ft"
-        },
-        "ability": "dex",
-        "actionType": "rwak",
-        "attack": {
-          "bonus": "4",
-          "flat": true
-        },
-        "damage": {
-          "parts": [
-            [
-              "2d6",
-              "piercing"
-            ]
-          ],
-          "versatile": ""
-        },
-        "formula": "",
-        "chatFlavor": ""
+        }
       },
       "sort": 300000,
       "_key": "!actors.items!2rbu1PEF84YRYxad.U5vUl0rjOnj1QE7X"
@@ -518,7 +696,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -538,48 +716,152 @@
         "source": {
           "custom": "Custom (campaign)"
         },
-        "activation": {
-          "type": "action",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "KOOa0A5d9aM2cfsQ": {
+            "_id": "KOOa0A5d9aM2cfsQ",
+            "type": "attack",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "1",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "attack": {
+              "ability": "str",
+              "bonus": "4",
+              "critical": {
+                "threshold": null
+              },
+              "flat": true,
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
         },
         "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "gp"
+        },
+        "attunement": "",
+        "attuned": false,
         "equipped": true,
         "identified": true,
         "proficient": 1,
+        "magicalBonus": null,
         "type": {
           "value": "martialM",
           "baseItem": ""
         },
         "properties": [],
-        "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature"
+        "damage": {
+          "base": {
+            "number": 1,
+            "denomination": 8,
+            "bonus": "",
+            "types": [
+              "lightning"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "mode": "",
+              "number": null,
+              "formula": ""
+            }
+          }
         },
         "range": {
-          "value": 5,
+          "value": null,
           "long": null,
+          "reach": 5,
           "units": "ft"
-        },
-        "ability": "str",
-        "actionType": "mwak",
-        "attack": {
-          "bonus": "4",
-          "flat": true
-        },
-        "damage": {
-          "parts": [
-            [
-              "1d8 + 1",
-              "lightning"
-            ]
-          ],
-          "versatile": ""
-        },
-        "formula": "",
-        "chatFlavor": ""
+        }
       },
       "sort": 400000,
       "_key": "!actors.items!2rbu1PEF84YRYxad.en6w4FuF4Dkw4tSN"
@@ -589,7 +871,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -609,15 +891,85 @@
         "source": {
           "custom": "Custom (campaign)"
         },
-        "activation": {
-          "type": "bonus",
-          "cost": 1,
-          "condition": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "activities": {
+          "pwnGGmiGK1LsB3AE": {
+            "_id": "pwnGGmiGK1LsB3AE",
+            "type": "utility",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "bonus",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "",
+                "size": "",
+                "width": "",
+                "height": "",
+                "units": ""
+              },
+              "affects": {
+                "count": "",
+                "type": "",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            }
+          }
         },
         "type": {
           "value": "monster",
           "subtype": ""
-        }
+        },
+        "properties": [],
+        "requirements": ""
       },
       "sort": 500000,
       "_key": "!actors.items!2rbu1PEF84YRYxad.vH6aOeLKUgzT5U6f"
@@ -627,7 +979,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -640,16 +992,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "242",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You hurl a mote of fire at a creature or object within range. Make a ranged spell attack against the target. On a hit, the target takes [[/damage 1d10 type=fire]] damage. A flammable object hit by this spell ignites if it isn't being worn or carried.</p><p>This spell's damage increases by [[/r 1d10]] when you reach 5th level ([[/damage 2d10]]), 11th level ([[/damage 3d10]]), and 17th level ([[/damage 4d10]]).</p></div>",
           "chat": ""
         },
-        "actionType": "rsak",
         "level": 0,
         "school": "evo",
         "properties": [
@@ -663,74 +1016,125 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 120,
-          "long": null,
+          "value": "120",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "",
           "units": "inst"
         },
-        "damage": {
-          "parts": [
-            [
-              "1d10",
-              "fire"
-            ]
-          ],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "cantrip",
-          "formula": "1d10"
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "attack",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "ranged",
+                "classification": "spell"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 10,
+                  "bonus": "",
+                  "types": [
+                    "fire"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "whole",
+                    "number": 1,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "fire-bolt"
       },
       "img": "icons/magic/fire/projectile-bolt-zigzag-orange.webp",
       "sort": 600000,
@@ -741,7 +1145,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -754,16 +1158,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "255",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You touch one object that is no larger than 10 feet in any dimension. Until the spell ends, the object sheds bright light in a 20-foot radius and dim light for an additional 20 feet. The light can be colored as you like. Completely covering the object with something opaque blocks the light. The spell ends if you cast it again or dismiss it as an action.</p><p>If you target an object held or worn by a hostile creature, that creature must succeed on a Dexterity saving throw to avoid the spell.</p></div>",
           "chat": ""
         },
-        "actionType": "save",
         "level": 0,
         "school": "evo",
         "properties": [
@@ -777,69 +1182,101 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "touch",
-          "type": "object",
-          "prompt": true
+          "affects": {
+            "type": "object",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "touch",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 0,
-          "long": null,
+          "value": "0",
           "units": "touch"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "hour"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "dex",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "none",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "spellcasting",
+                "formula": ""
+              }
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "light"
       },
       "img": "icons/magic/light/orb-lightbulb-gray.webp",
       "sort": 700000,
@@ -850,7 +1287,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -863,16 +1300,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "259",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You point your finger toward a creature within range and whisper a message. The target (and only the target) hears the message and can reply in a whisper that only you can hear.</p><p>You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier. Magical silence, 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood blocks the spell. The spell doesn't have to follow a straight line and can travel freely around corners or through openings.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 0,
         "school": "trs",
         "properties": [
@@ -887,69 +1325,94 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 120,
-          "long": null,
+          "value": "120",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "round"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "message"
       },
       "img": "icons/skills/social/diplomacy-writing-letter.webp",
       "sort": 800000,
@@ -960,7 +1423,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -973,16 +1436,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "271",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>A frigid beam of blue-white light streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes [[/damage 1d8 type=cold]] damage, and its speed is reduced by 10 feet until the start of your next turn.</p><p>The spell's damage increases by [[/r 1d8]] when you reach 5th level ([[/damage 2d8]]), 11th level ([[/damage 3d8]]), and 17th level ([[/damage 4d8]]).</p></div>",
           "chat": ""
         },
-        "actionType": "rsak",
         "level": 0,
         "school": "evo",
         "properties": [
@@ -996,74 +1460,125 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 60,
-          "long": null,
+          "value": "60",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "",
           "units": "inst"
         },
-        "damage": {
-          "parts": [
-            [
-              "1d8",
-              "cold"
-            ]
-          ],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "cantrip",
-          "formula": "1d8"
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "attack",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "ranged",
+                "classification": "spell"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 8,
+                  "bonus": "",
+                  "types": [
+                    "cold"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "whole",
+                    "number": 1,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "ray-of-frost"
       },
       "img": "icons/magic/light/beam-rays-blue.webp",
       "sort": 900000,
@@ -1074,7 +1589,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1087,16 +1602,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "211",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You set an alarm against unwanted intrusion. Choose a door, a window, or an area within range that is no larger than a 20-foot cube. Until the spell ends, an alarm alerts you whenever a Tiny or larger creature touches or enters the warded area. When you cast the spell, you can designate creatures that won't set off the alarm. You also choose whether the alarm is mental or audible.</p><p>A mental alarm alerts you with a ping in your mind if you are within 1 mile of the warded area. This ping awakens you if you are sleeping.</p><p>An audible alarm produces the sound of a hand bell for 10 seconds within 60 feet.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 1,
         "school": "abj",
         "properties": [
@@ -1112,69 +1628,94 @@
           "supply": 0
         },
         "target": {
-          "value": 20,
-          "width": null,
-          "units": "ft",
-          "type": "cube",
-          "prompt": true
+          "affects": {
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "type": "cube",
+            "size": "20",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 30,
-          "long": null,
+          "value": "30",
           "units": "ft"
         },
         "activation": {
           "type": "minute",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "8",
           "units": "hour"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "alarm"
       },
       "img": "icons/magic/time/clock-analog-gray.webp",
       "sort": 1000000,
@@ -1185,7 +1726,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1198,16 +1739,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "223",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You speak a one-word command to a creature you can see within range. The target must succeed on a Wisdom saving throw or follow the command on its next turn. The spell has no effect if the target is undead, if it doesn't understand your language, or if your command is directly harmful to it.</p><p>Some typical commands and their effects follow. You might issue a command other than one described here. If you do so, the DM determines how the target behaves. If the target can't follow your command, the spell ends.</p><div data-roll-name-ancestor=\"Approach\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner\">Approach.</span></span> <p>The target moves toward you by the shortest and most direct route, ending its turn if it moves within 5 feet of you.</p></div><div data-roll-name-ancestor=\"Drop\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"2\"> <span class=\"entry-title-inner\">Drop.</span></span> <p>The target drops whatever it is holding and then ends its turn.</p></div><div data-roll-name-ancestor=\"Flee\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"3\"> <span class=\"entry-title-inner\">Flee.</span></span> <p>The target spends its turn moving away from you by the fastest available means.</p></div><div data-roll-name-ancestor=\"Grovel\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"4\"> <span class=\"entry-title-inner\">Grovel.</span></span> <p>The target falls &amp;Reference[condition=prone] and then ends its turn.</p></div><div data-roll-name-ancestor=\"Halt\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"5\"> <span class=\"entry-title-inner\">Halt.</span></span> <p>The target doesn't move and takes no actions. A flying creature stays aloft, provided that it is able to do so. If it must move to stay aloft, it flies the minimum distance needed to remain in the air.</p></div></div><div class=\"rd__b  rd__b--3\"><div data-roll-name-ancestor=\"At Higher Levels\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner\">At Higher Levels.</span></span> <p>When you cast this spell using a spell slot of 2nd level or higher, you can affect one additional creature for each slot level above 1st. The creatures must be within 30 feet of each other when you target them.</p></div></div>",
           "chat": ""
         },
-        "actionType": "save",
         "level": 1,
         "school": "enc",
         "properties": [
@@ -1220,69 +1762,101 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 60,
-          "long": null,
+          "value": "60",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "round"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "wis",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "spellcasting",
+                "formula": ""
+              }
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "command"
       },
       "img": "icons/magic/control/control-influence-puppet.webp",
       "sort": 1100000,
@@ -1337,7 +1911,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1350,16 +1924,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "275",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from @spell[magic missile].</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 1,
         "school": "abj",
         "properties": [
@@ -1373,69 +1948,98 @@
           "supply": 0
         },
         "target": {
-          "value": 0,
-          "width": null,
-          "units": "self",
-          "type": "self",
-          "prompt": true
+          "affects": {
+            "type": "self",
+            "count": "0",
+            "choice": false
+          },
+          "template": {
+            "units": "self",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 0,
-          "long": null,
+          "value": "0",
           "units": "self"
         },
         "activation": {
           "type": "reaction",
-          "cost": 1,
+          "value": 1,
           "condition": "which you take when you are hit by an attack or targeted by the magic missile spell"
         },
         "duration": {
           "value": "1",
           "units": "round"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "6pbotGIvqQkraPva"
+              }
+            ],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "shield"
       },
       "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
       "sort": 1200000,
@@ -1446,7 +2050,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1459,16 +2063,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "SCC",
           "page": "38",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You magically distract the triggering creature and turn its momentary uncertainty into encouragement for another creature. The triggering creature must reroll the [[/r d20]] and use the lower roll.</p><p>You can then choose a different creature you can see within range (you can choose yourself). The chosen creature has advantage on the next attack roll, ability check, or saving throw it makes within 1 minute. A creature can be empowered by only one use of this spell at a time.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 1,
         "school": "enc",
         "properties": [
@@ -1481,69 +2086,92 @@
           "supply": 0
         },
         "target": {
-          "value": 0,
-          "width": null,
-          "units": "",
-          "type": "",
-          "prompt": true
+          "affects": {
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 60,
-          "long": null,
+          "value": "60",
           "units": "ft"
         },
         "activation": {
           "type": "reaction",
-          "cost": 1,
+          "value": 1,
           "condition": "which you take when a creature you can see within 60 feet of yourself succeeds on an attack roll, an ability check, or a saving throw"
         },
         "duration": {
           "value": "",
           "units": "inst"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "d20",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "d20",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "silvery-barbs"
       },
       "img": "icons/magic/control/energy-stream-link-white.webp",
       "sort": 1300000,
@@ -1554,7 +2182,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1567,16 +2195,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "215",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You touch a closed door, window, gate, chest, or other entryway, and it becomes locked for the duration. You and the creatures you designate when you cast this spell can open the object normally. You can also set a password that, when spoken within 5 feet of the object, suppresses this spell for 1 minute. Otherwise, it is impassable until it is broken or the spell is dispelled or suppressed. Casting @spell[knock] on the object suppresses @spell[arcane lock] for 10 minutes.</p><p>While affected by this spell, the object is more difficult to break or force open; the DC to break it or pick any locks on it increases by 10.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 2,
         "school": "abj",
         "properties": [
@@ -1591,69 +2220,94 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "spec",
-          "type": "object",
-          "prompt": true
+          "affects": {
+            "type": "object",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "spec",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 0,
-          "long": null,
+          "value": "0",
           "units": "touch"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "",
           "units": "perm"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "arcane-lock"
       },
       "img": "icons/sundries/misc/lock-open-yellow.webp",
       "sort": 1400000,
@@ -1664,7 +2318,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1677,16 +2331,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "231",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>For the duration, you can read the thoughts of certain creatures. When you cast the spell and as your action on each turn until the spell ends, you can focus your mind on any one creature that you can see within 30 feet of you. If the creature you choose has an Intelligence of 3 or lower or doesn't speak any language, the creature is unaffected.</p><p>You initially learn the surface thoughts of the creature—what is most on its mind in that moment. As an action, you can either shift your attention to another creature's thoughts or attempt to probe deeper into the same creature's mind. If you probe deeper, the target must make a Wisdom saving throw. If it fails, you gain insight into its reasoning (if any), its emotional state, and something that looms large in its mind (such as something it worries over, loves, or hates). If it succeeds, the spell ends. Either way, the target knows that you are probing into its mind, and unless you shift your attention to another creature's thoughts, the creature can use its action on its turn to make an Intelligence check contested by your Intelligence check; if it succeeds, the spell ends.</p><p>Questions verbally directed at the target creature naturally shape the course of its thoughts, so this spell is particularly effective as part of an interrogation.</p><p>You can also use this spell to detect the presence of thinking creatures you can't see. When you cast the spell or as your action during the duration, you can search for thoughts within 30 feet of you. The spell can penetrate barriers, but 2 feet of rock, 2 inches of any metal other than lead, or a thin sheet of lead blocks you. You can't detect a creature with an Intelligence of 3 or lower or one that doesn't speak any language.</p><p>Once you detect the presence of a creature in this way, you can read its thoughts for the rest of the duration as described above, even if you can't see it, but it must still be within range.</p></div>",
           "chat": ""
         },
-        "actionType": "save",
         "level": 2,
         "school": "div",
         "properties": [
@@ -1702,69 +2357,101 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "self",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "self",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 0,
-          "long": null,
+          "value": "0",
           "units": "self"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "minute"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "wis",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "spellcasting",
+                "formula": ""
+              }
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "detect-thoughts"
       },
       "img": "icons/magic/lightning/bolt-strike-purple.webp",
       "sort": 1500000,
@@ -1815,7 +2502,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1828,16 +2515,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "251",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>Choose a humanoid that you can see within range. The target must succeed on a Wisdom saving throw or be &amp;Reference[condition=paralyzed] for the duration. At the end of each of its turns, the target can make another Wisdom saving throw. On a success, the spell ends on the target.</p></div><div class=\"rd__b  rd__b--3\"><div data-roll-name-ancestor=\"At Higher Levels\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner\">At Higher Levels.</span></span> <p>When you cast this spell using a spell slot of 3rd level or higher, you can target one additional humanoid for each slot level above 2nd. The humanoids must be within 30 feet of each other when you target them.</p></div></div>",
           "chat": ""
         },
-        "actionType": "save",
         "level": 2,
         "school": "enc",
         "properties": [
@@ -1853,69 +2541,106 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 60,
-          "long": null,
+          "value": "60",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "minute"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "wis",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "HH5YVjzxkwXpDZS0",
+                "onSave": false
+              }
+            ],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "spellcasting",
+                "formula": ""
+              }
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "hold-person"
       },
       "img": "icons/magic/control/debuff-chains-shackle-movement-red.webp",
       "sort": 1600000,
@@ -1926,7 +2651,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -1939,16 +2664,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "275",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>For the duration, no sound can be created within or pass through a 20-foot-radius sphere centered on a point you choose within range. Any creature or object entirely inside the sphere is immune to thunder damage, and creatures are &amp;Reference[condition=deafened] while entirely inside it. Casting a spell that includes a verbal component is impossible there.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 2,
         "school": "ill",
         "properties": [
@@ -1964,69 +2690,94 @@
           "supply": 0
         },
         "target": {
-          "value": 20,
-          "width": null,
-          "units": "ft",
-          "type": "sphere",
-          "prompt": true
+          "affects": {
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "type": "sphere",
+            "size": "20",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 120,
-          "long": null,
+          "value": "120",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "10",
           "units": "minute"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "silence"
       },
       "img": "icons/creatures/magical/humanoid-silhoette-alien-gray.webp",
       "sort": 1700000,
@@ -2037,7 +2788,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -2050,16 +2801,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "TCE",
           "page": "115",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You psychically lash out at one creature you can see within range. The target must make an Intelligence saving throw. On a failed save, the target takes [[/damage 3d6 type=psychic]] damage, and it can't take a reaction until the end of its next turn. Moreover, on its next turn, it must choose whether it gets a move, an action, or a bonus action; it gets only one of the three. On a successful save, the target takes half as much damage and suffers none of the spell's other effects.</p></div><div class=\"rd__b  rd__b--3\"><div data-roll-name-ancestor=\"At Higher Levels\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner\">At Higher Levels.</span></span> <p>When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd. The creatures must be within 30 feet of each other when you target them.</p></div></div>",
           "chat": ""
         },
-        "actionType": "save",
         "level": 2,
         "school": "enc",
         "properties": [
@@ -2072,74 +2824,117 @@
           "supply": 0
         },
         "target": {
-          "value": 0,
-          "width": null,
-          "units": "",
-          "type": "",
-          "prompt": true
+          "affects": {
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 90,
-          "long": null,
+          "value": "90",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "round"
         },
-        "damage": {
-          "parts": [
-            [
-              "3d6",
-              "psychic"
-            ]
-          ],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "int",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 3,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "psychic"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "save": {
+              "ability": [
+                "int"
+              ],
+              "dc": {
+                "calculation": "spellcasting",
+                "formula": ""
+              }
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "tashas-mind-whip"
       },
       "img": "icons/weapons/misc/whip-red-yellow.webp",
       "sort": 1800000,
@@ -2150,7 +2945,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -2163,16 +2958,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "287",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You conjure a mass of thick, sticky webbing at a point of your choice within range. The webs fill a 20-foot cube from that point for the duration. The webs are &amp;Reference[rule=difficultterrain]{difficult terrain} and lightly obscure their area.</p><p>If the webs aren't anchored between two solid masses (such as walls or trees) or layered across a floor, wall, or ceiling, the conjured web collapses on itself, and the spell ends at the start of your next turn. Webs layered over a flat surface have a depth of 5 feet.</p><p>Each creature that starts its turn in the webs or that enters them during its turn must make a Dexterity saving throw. On a failed save, the creature is &amp;Reference[condition=restrained] as long as it remains in the webs or until it breaks free.</p><p>A creature &amp;Reference[condition=restrained] by the webs can use its action to make a Strength check against your spell save DC. If it succeeds, it is no longer &amp;Reference[condition=restrained].</p><p>The webs are flammable. Any 5-foot cube of webs exposed to fire burns away in 1 round, dealing [[/damage 2d4 type=fire]] damage to any creature that starts its turn in the fire.</p></div>",
           "chat": ""
         },
-        "actionType": "save",
         "level": 2,
         "school": "con",
         "properties": [
@@ -2188,69 +2984,101 @@
           "supply": 0
         },
         "target": {
-          "value": 20,
-          "width": null,
-          "units": "ft",
-          "type": "cube",
-          "prompt": true
+          "affects": {
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "type": "cube",
+            "size": "20",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 60,
-          "long": null,
+          "value": "60",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "hour"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "dex",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "spellcasting",
+                "formula": ""
+              }
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "web"
       },
       "img": "icons/creatures/webs/web-spider-pink.webp",
       "sort": 1900000,
@@ -2261,7 +3089,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -2274,16 +3102,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "228",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You attempt to interrupt a creature in the process of casting a spell. If the creature is casting a spell of 3rd level or lower, its spell fails and has no effect. If it is casting a spell of 4th level or higher, make an ability check using your spellcasting ability. The DC equals 10 + the spell's level. On a success, the creature's spell fails and has no effect.</p></div><div class=\"rd__b  rd__b--3\"><div data-roll-name-ancestor=\"At Higher Levels\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner\">At Higher Levels.</span></span> <p>When you cast this spell using a spell slot of 4th level or higher, the interrupted spell has no effect if its level is less than or equal to the level of the spell slot you used.</p></div></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 3,
         "school": "abj",
         "properties": [
@@ -2296,69 +3125,94 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 60,
-          "long": null,
+          "value": "60",
           "units": "ft"
         },
         "activation": {
           "type": "reaction",
-          "cost": 1,
+          "value": 1,
           "condition": "which you take when you see a creature within 60 feet of you casting a spell"
         },
         "duration": {
           "value": "",
           "units": "inst"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "counterspell"
       },
       "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
       "sort": 2000000,
@@ -2369,7 +3223,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -2382,16 +3236,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "234",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>Choose one creature, object, or magical effect within range. Any spell of 3rd level or lower on the target ends. For each spell of 4th level or higher on the target, make an ability check using your spellcasting ability. The DC equals 10 + the spell's level. On a successful check, the spell ends.</p></div><div class=\"rd__b  rd__b--3\"><div data-roll-name-ancestor=\"At Higher Levels\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner\">At Higher Levels.</span></span> <p>When you cast this spell using a spell slot of 4th level or higher, you automatically end the effects of a spell on the target if the spell's level is equal to or less than the level of the spell slot you used.</p></div></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 3,
         "school": "abj",
         "properties": [
@@ -2405,69 +3260,94 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 120,
-          "long": null,
+          "value": "120",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "",
           "units": "inst"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": "",
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "dispel-magic"
       },
       "img": "icons/magic/nature/plant-sprout-hand-blue.webp",
       "sort": 2100000,
@@ -2552,7 +3432,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -2565,16 +3445,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "277",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>You alter time around up to six creatures of your choice in a 40-foot cube within range. Each target must succeed on a Wisdom saving throw or be affected by this spell for the duration.</p><p>An affected target's speed is halved, it takes a −2 penalty to AC and Dexterity saving throws, and it can't use reactions. On its turn, it can use either an action or a bonus action, not both. Regardless of the creature's abilities or magic items, it can't make more than one melee or ranged attack during its turn.</p><p>If the creature attempts to cast a spell with a casting time of 1 action, roll a [[/r d20]]. On an 11 or higher, the spell doesn't take effect until the creature's next turn, and the creature must use its action on that turn to complete the spell. If it can't, the spell is wasted.</p><p>A creature affected by this spell makes another Wisdom saving throw at the end of each of its turns. On a successful save, the effect ends for it.</p></div>",
           "chat": ""
         },
-        "actionType": "save",
         "level": 3,
         "school": "trs",
         "properties": [
@@ -2590,69 +3471,106 @@
           "supply": 0
         },
         "target": {
-          "value": 40,
-          "width": null,
-          "units": "ft",
-          "type": "cube",
-          "prompt": true
+          "affects": {
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "type": "cube",
+            "size": "40",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 120,
-          "long": null,
+          "value": "120",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "minute"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "wis",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "YtN8kTDQyxFaxpEx",
+                "onSave": false
+              }
+            ],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "spellcasting",
+                "formula": ""
+              }
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "slow"
       },
       "img": "icons/creatures/invertebrates/snail-movement-green.webp",
       "sort": 2200000,
@@ -2663,7 +3581,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -2676,16 +3594,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "256",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>Describe or name a creature that is familiar to you. You sense the direction to the creature's location, as long as that creature is within 1,000 feet of you. If the creature is moving, you know the direction of its movement.</p><p>The spell can locate a specific creature known to you, or the nearest creature of a specific kind (such as a human or a @creature[unicorn]), so long as you have seen such a creature up close—within 30 feet—at least once. If the creature you described or named is in a different form, such as being under the effects of a @spell[polymorph] spell, this spell doesn't locate the creature.</p><p>This spell can't locate a creature if running water at least 10 feet wide blocks a direct path between you and the creature.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 4,
         "school": "div",
         "properties": [
@@ -2701,69 +3620,94 @@
           "supply": 0
         },
         "target": {
-          "value": 0,
-          "width": null,
-          "units": "self",
-          "type": "self",
-          "prompt": true
+          "affects": {
+            "type": "self",
+            "count": "0",
+            "choice": false
+          },
+          "template": {
+            "units": "self",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 0,
-          "long": null,
+          "value": "0",
           "units": "self"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "hour"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "locate-creature"
       },
       "img": "icons/creatures/birds/corvid-watchful-glowing-green.webp",
       "sort": 2300000,
@@ -2836,7 +3780,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -2849,16 +3793,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "278",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>This spell turns the flesh of a willing creature you touch as hard as stone. Until the spell ends, the target has resistance to nonmagical bludgeoning, piercing, and slashing damage.</p></div>",
           "chat": ""
         },
-        "actionType": "util",
         "level": 4,
         "school": "abj",
         "properties": [
@@ -2874,69 +3819,98 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "touch",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "touch",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 0,
-          "long": null,
+          "value": "0",
           "units": "touch"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "hour"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "utility",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "cSVCA9h5OEo5lfBE"
+              }
+            ],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "roll": {
+              "formula": "",
+              "name": "",
+              "prompt": false,
+              "visible": false
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "stoneskin"
       },
       "img": "icons/magic/earth/strike-fist-stone-gray.webp",
       "sort": 2400000,
@@ -2987,7 +3961,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -3000,16 +3974,17 @@
       "type": "spell",
       "system": {
         "source": {
+          "custom": "",
           "book": "PHB",
           "page": "251",
-          "custom": "",
-          "license": ""
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "description": {
           "value": "<div class=\"rd__b  rd__b--3\"><p>Choose a creature that you can see within range. The target must succeed on a Wisdom saving throw or be &amp;Reference[condition=paralyzed] for the duration. This spell has no effect on undead. At the end of each of its turns, the target can make another Wisdom saving throw. On a success, the spell ends on the target.</p></div><div class=\"rd__b  rd__b--3\"><div data-roll-name-ancestor=\"At Higher Levels\" class=\"rd__b  rd__b--3\"><span class=\"rd__h rd__h--3\" data-title-index=\"1\"> <span class=\"entry-title-inner\">At Higher Levels.</span></span> <p>When you cast this spell using a spell slot of 6th level or higher, you can target one additional creature for each slot level above 5th. The creatures must be within 30 feet of each other when you target them.</p></div></div>",
           "chat": ""
         },
-        "actionType": "save",
         "level": 5,
         "school": "enc",
         "properties": [
@@ -3025,69 +4000,106 @@
           "supply": 0
         },
         "target": {
-          "value": 1,
-          "width": null,
-          "units": "",
-          "type": "creature",
-          "prompt": true
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "",
+            "contiguous": false
+          }
         },
         "range": {
-          "value": 90,
-          "long": null,
+          "value": "90",
           "units": "ft"
         },
         "activation": {
           "type": "action",
-          "cost": 1,
+          "value": 1,
           "condition": ""
         },
         "duration": {
           "value": "1",
           "units": "minute"
         },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "scaling": {
-          "mode": "none",
-          "formula": ""
-        },
-        "save": {
-          "ability": "wis",
-          "dc": null,
-          "scaling": "spell"
-        },
-        "ability": null,
         "uses": {
-          "value": null,
+          "spent": 0,
           "max": "",
-          "per": null,
-          "recovery": "",
-          "prompt": true
+          "recovery": []
         },
-        "attack": {
-          "bonus": "",
-          "flat": false
-        },
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "formula": "",
         "preparation": {
           "mode": "prepared",
           "prepared": true
         },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null,
-          "scale": false
+        "activities": {
+          "dnd5eactivity000": {
+            "_id": "dnd5eactivity000",
+            "type": "save",
+            "activation": {
+              "type": "action",
+              "value": null,
+              "override": false
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "1nGyCW9SEQ2TusXw",
+                "onSave": false
+              }
+            ],
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "prompt": true,
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": []
+            },
+            "save": {
+              "ability": [
+                "wis"
+              ],
+              "dc": {
+                "calculation": "spellcasting",
+                "formula": ""
+              }
+            },
+            "sort": 0
+          }
         },
-        "cover": null,
-        "crewed": false
+        "identifier": "hold-monster"
       },
       "img": "icons/sundries/misc/pet-collar-spiked-brown.webp",
       "sort": 2500000,
@@ -3098,7 +4110,7 @@
       "flags": {},
       "_stats": {
         "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
+        "systemVersion": "4.4.4",
         "coreVersion": "12.343",
         "createdTime": null,
         "modifiedTime": null,
@@ -3113,93 +4125,47 @@
       "system": {
         "description": {
           "value": "<p><span id=\"docs-internal-guid-46d0b4cf-7fff-0a72-e567-7bb3640e53a5\">A combat vest with much of its fabric layers replaced with stab-proof ballistic metal plates that form a solid barrier.</span></p>",
-          "chat": "",
-          "unidentified": ""
+          "chat": ""
         },
-        "source": "PHB pg. 145",
+        "source": {
+          "custom": "PHB pg. 145"
+        },
         "quantity": 1,
-        "weight": 15,
+        "weight": {
+          "value": 15,
+          "units": "lb"
+        },
         "price": {
           "value": 40000,
           "denomination": "cp"
         },
         "attunement": "",
+        "attuned": false,
         "equipped": true,
-        "rarity": "common",
         "identified": true,
-        "activation": {
-          "type": "",
-          "cost": 0,
-          "condition": ""
-        },
-        "duration": {
-          "value": "",
-          "units": ""
-        },
-        "cover": null,
-        "target": {
-          "value": null,
-          "width": null,
-          "units": "",
-          "type": ""
-        },
-        "range": {
-          "value": null,
-          "long": null,
-          "units": ""
-        },
-        "uses": {
-          "value": 0,
-          "max": "",
-          "per": null,
-          "recovery": ""
-        },
-        "consume": {
-          "type": "",
-          "target": null,
-          "amount": null
-        },
-        "ability": null,
-        "actionType": "",
-        "attackBonus": "",
-        "chatFlavor": "",
-        "critical": {
-          "threshold": null,
-          "damage": ""
-        },
-        "damage": {
-          "parts": [],
-          "versatile": ""
-        },
-        "formula": "",
-        "save": {
-          "ability": "",
-          "dc": null,
-          "scaling": "spell"
+        "rarity": "common",
+        "type": {
+          "value": "medium",
+          "baseItem": ""
         },
         "armor": {
           "value": 14,
           "magicalBonus": null,
           "dex": 2
         },
-        "hp": {
-          "value": 0,
-          "max": 0,
-          "dt": null,
-          "conditions": ""
-        },
+        "properties": [],
+        "strength": null,
         "speed": {
           "value": null,
           "conditions": ""
         },
-        "strength": null,
         "proficient": 1,
-        "type": {
-          "value": "medium",
-          "baseItem": ""
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
         },
-        "properties": [],
-        "attuned": false
+        "activities": {}
       },
       "sort": 2600000,
       "_key": "!actors.items!2rbu1PEF84YRYxad.Que8kLBKhmayCgPh"
@@ -3210,13 +4176,12 @@
   "flags": {},
   "_stats": {
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "coreVersion": "12.343",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  },
-  "_key": "!actors!2rbu1PEF84YRYxad"
+  }
 }
