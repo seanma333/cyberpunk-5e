@@ -137,17 +137,6 @@
       }
     },
     {
-      "name": "cyberpunk-ammo-containers",
-      "label": "Cyberpunk Ammo Containers",
-      "path": "packs/cyberpunk-ammo-containers",
-      "type": "Item",
-      "system": "dnd5e",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
       "name": "cyberpunk-core-adventuring-gear",
       "label": "Cyberpunk Core Adventuring Gear",
       "path": "packs/cyberpunk-core-adventuring-gear",
