@@ -110,12 +110,12 @@
         "enchant": {
           "changes": [
             {
-              "key": "system.damage.parts",
+              "key": "activities[attack].damage.parts",
               "mode": "add",
               "value": "[[\"1d10\",\"slashing\"]]"
             },
             {
-              "key": "system.critical.threshold",
+              "key": "activities[attack].attack.critical.threshold",
               "mode": "downgrade",
               "value": "19",
               "effect": "Severing Strike"

@@ -707,11 +707,93 @@ function getModOriginUuid(mod, weapon) {
 }
 
 /**
+ * Converts an authored `[formula, type]` damage tuple into the object dnd5e 4.x
+ * wants, e.g. `["1d6", "lightning"]` into
+ * `{number: 1, denomination: 6, types: ["lightning"], ...}`.
+ *
+ * Upgrades still *declare* damage as tuples, because that is how the wiki writes
+ * it and it survives being read by a human. The conversion happens here, at
+ * apply time, using dnd5e's own `transformDamagePartData()` — the same function
+ * the system uses to migrate 3.x items — rather than a copy of its parser, which
+ * would drift. It handles the cases this pack actually needs: plain dice for Arc
+ * Point and Siegetek, and a fallback to `custom.formula` for Power Shot's
+ * `max(1, ceil(@mod / 2))` and Titanstring's `max(0, @abilities.str.mod)`,
+ * neither of which is a die expression.
+ *
+ * `scaling.mode: "none"` is passed because these are flat riders, not spell
+ * damage that grows; without it the transform assumes whole-level scaling.
+ *
+ * @param {[string, string]} tuple - `[formula, damageType]`
+ * @param {{stripAbilityBonus?: boolean}} [options]
+ * @returns {object|null} 4.x damage part data, or null if dnd5e is unavailable
+ */
+function toDamagePartData(tuple, { stripAbilityBonus = false } = {}) {
+    const BaseActivityData = globalThis.dnd5e?.dataModels?.activity?.BaseActivityData;
+    if (!BaseActivityData?.transformDamagePartData) {
+        console.error("cyberpunk-5e | dnd5e's damage transform is unavailable;"
+            + " refusing to write a malformed damage change.");
+        return null;
+    }
+
+    const part = BaseActivityData.transformDamagePartData(
+        { system: { scaling: { mode: "none" } } }, tuple
+    );
+
+    // A weapon's base damage gets the ability modifier from the attack activity
+    // itself in 4.x, so a literal `@mod` bonus would double it. dnd5e's own
+    // `WeaponData.#migrateDamage()` strips it for exactly this reason. Added
+    // parts keep whatever bonus they declare, because nothing adds it for them.
+    if (stripAbilityBonus && part.bonus === "@mod") part.bonus = "";
+
+    return part;
+}
+
+/**
+ * Rewrites a declared damage change's value into 4.x shape, leaving every other
+ * change untouched.
+ *
+ * Two shapes, because 4.x split what 3.x kept in one field. `system.damage.parts`
+ * on a weapon is gone: a weapon now has a single `system.damage.base` object, and
+ * *extra* damage lives on the attack activity's `damage.parts` array. So an
+ * upgrade that replaces a weapon's damage die (Mag-Sling) targets the base and
+ * gets one object, while an upgrade that adds a rider (Arc Point, Mono-Edge,
+ * Power Shot, Siegetek, Titanstring) targets the activity and gets an array.
+ *
+ * @param {string} key - The resolved change key
+ * @param {string} value - The resolved change value, placeholders already filled
+ * @returns {string|null} The value to write, or null to drop the change
+ */
+function convertDamageChangeValue(key, value) {
+    const isBase = key === "system.damage.base";
+    const isParts = key.endsWith("damage.parts");
+    if (!isBase && !isParts) return value;
+
+    let tuples;
+    try {
+        tuples = JSON.parse(value);
+    } catch {
+        console.error(`cyberpunk-5e | damage change value is not JSON: ${value}`);
+        return null;
+    }
+    if (!Array.isArray(tuples)) return null;
+    // A bare ["1d6", "lightning"] is one tuple, not a list of two.
+    if (typeof tuples[0] === "string") tuples = [tuples];
+
+    const parts = tuples
+        .map(t => toDamagePartData(t, { stripAbilityBonus: isBase }))
+        .filter(Boolean);
+    if (parts.length !== tuples.length) return null;
+
+    return JSON.stringify(isBase ? parts[0] : parts);
+}
+
+/**
  * Turns an upgrade's declared `enchant.changes` into Active Effect change data.
  *
  * Each declared change is `{ key, mode, value, priority?, when?, effect? }`:
  *
- *   key       the path on the weapon document, e.g. "system.damage.parts"
+ *   key       the path on the weapon document, e.g.
+ *             "activities[attack].damage.parts"
  *   mode      a {@link CP_AE_MODES} name ("add", "multiply", "override", ...)
  *   value     the change value; always stored as a string, as Foundry requires.
  *             Two weapon-derived placeholders are substituted, both so that a
@@ -766,13 +848,20 @@ function resolveEnchantmentChanges(modProps, weapon) {
             return changes;
         }
 
-        const change = {
-            key: declaredChange.key,
-            mode,
-            value: String(declaredChange.value ?? "")
-                .replaceAll("{{damageType}}", damageType)
-                .replaceAll("{{reloadHalf}}", reloadHalf)
-        };
+        const substituted = String(declaredChange.value ?? "")
+            .replaceAll("{{damageType}}", damageType)
+            .replaceAll("{{reloadHalf}}", reloadHalf);
+
+        // Placeholders first: `{{damageType}}` is part of the tuple being
+        // converted, so it has to be filled in before the tuple is parsed.
+        const value = convertDamageChangeValue(declaredChange.key, substituted);
+        if (value === null) {
+            console.warn(`cyberpunk-5e | dropped an unconvertible damage change on`
+                + ` "${modProps.prop_name}": ${substituted}`);
+            return changes;
+        }
+
+        const change = { key: declaredChange.key, mode, value };
         if (declaredChange.priority !== undefined) change.priority = declaredChange.priority;
         if (declaredChange.effect) change.effect = String(declaredChange.effect);
 

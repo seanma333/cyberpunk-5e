@@ -110,7 +110,7 @@
         "enchant": {
           "changes": [
             {
-              "key": "system.damage.parts",
+              "key": "activities[attack].damage.parts",
               "mode": "add",
               "value": "[[\"1d6\",\"lightning\"]]"
             }

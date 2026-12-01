@@ -107,9 +107,9 @@
         "enchant": {
           "changes": [
             {
-              "key": "system.damage.parts",
+              "key": "system.damage.base",
               "mode": "override",
-              "value": "[[\"1d8 + @mod\",\"bludgeoning\"]]"
+              "value": "[[\"1d8\",\"bludgeoning\"]]"
             },
             {
               "key": "system.range.value",
