@@ -1437,7 +1437,7 @@ function getBulletStormConeLength(weapon) {
  * the `+ 1` on top of `getReloadHalf()`. The player is shown both numbers and
  * then decides; see `bulletStormButtonListener()`.
  *
- * Current ammo is the quantity of the ammo item the weapon consumes, which is
+ * Current ammo is the quantity of the magazine bound to the weapon, which is
  * where `reloadWeapon()` writes capacity, so the two agree by construction.
  *
  * @param {Actor} actor
@@ -1445,8 +1445,7 @@ function getBulletStormConeLength(weapon) {
  * @returns {{ammo: Item|null, current: number, capacity: number, required: number, sufficient: boolean}}
  */
 function getBulletStormAmmoStatus(actor, weapon) {
-    const targetId = weapon?.system?.consume?.target;
-    const ammo = targetId ? (actor?.items?.get(targetId) ?? null) : null;
+    const ammo = getWeaponMagazine(actor, weapon);
 
     const current = Number(ammo?.system?.quantity) || 0;
     const capacity = Number(weapon?.flags?.cyberpunk5e?.reload) || 0;

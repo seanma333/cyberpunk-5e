@@ -51,8 +51,8 @@ async function reloadButtonListener(event) {
  * The magazine is emptied only once the card exists, so a cancelled or blocked
  * use does not cost the player their ammo. Zeroing the ammo item's quantity is
  * the same channel `reloadWeapon()` fills — the module owns the magazine through
- * `system.consume.target` — so "the weapon's magazine is then empty" reads the
- * same to the sheet as a weapon fired dry.
+ * `flags.cyberpunk5e.magazine` — so "the weapon's magazine is then empty" reads
+ * the same to the sheet as a weapon fired dry.
  *
  * @param {Actor} actor
  * @param {Item} weapon
@@ -335,28 +335,10 @@ async function renderChatButtons(chatItem, html) {
             btn.addEventListener("click", sprayButtonListener);
         }
 
-        // Rename Versatile button to Scatter for scatter weapons.
-        //
-        // INERT ON dnd5e 4.x, pending the attack-mode rewrite. There is no
-        // longer a versatile button to rename: 4.x dropped `data-action
-        // ="versatile"` entirely and turned the choice into an *attack mode*
-        // (`oneHanded` / `twoHanded`, from `WeaponData#attackModes`) picked in
-        // the attack roll dialog. Relabelling it means rewriting
-        // `dialog.options.attackModeOptions` in `dnd5e.preRollAttackV2`, because
-        // `CONFIG.DND5E.attackModes` labels are global and a rename there would
-        // hit every weapon in the world. That hook is the same one the
-        // ammunition work adds, so the two land together. Until then the
-        // selector matches nothing and this block does nothing.
-        if (item.system.properties.has("scatter")) {
-            const versatileButton = html.querySelector("[data-action^='versatile']");
-            if (versatileButton) {
-                versatileButton.innerHTML = '';
-                const icon = document.createElement("i");
-                icon.className = "fa-regular fa-burst";
-                versatileButton.appendChild(icon);
-                versatileButton.append(" Scatter ");
-            }
-        }
+        // Scatter used to be a renamed Versatile button here. dnd5e 4.x has no
+        // such button — the choice became an attack mode — so the rename now
+        // happens in `relabelScatterAttackMode()`, on the roll dialog's mode
+        // options, where the choice actually lives.
     }
 
     // ── Weapon mod button ──
