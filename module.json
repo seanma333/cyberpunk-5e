@@ -10,7 +10,7 @@
   ],
   "compatibility": {
     "minimum": "12",
-    "verified": "12.331"
+    "verified": "12.343"
   },
   "scripts": [
     "scripts/common.js",
@@ -212,7 +212,9 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
-          "verified": "3.3.1"
+          "minimum": "4.2.0",
+          "verified": "4.4.4",
+          "maximum": "4.9.99"
         }
       }
     ]

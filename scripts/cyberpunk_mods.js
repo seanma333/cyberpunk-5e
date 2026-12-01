@@ -891,6 +891,25 @@ async function writeModEnchantment(weapon, effectsData) {
 }
 
 /**
+ * Is this ActiveEffect an enchantment?
+ *
+ * dnd5e 3.x marked enchantments with `flags.dnd5e.type === "enchantment"`. dnd5e
+ * 4.x promoted them to a real document subtype, and `ActiveEffect5e
+ * ._initializeSource()` rewrites the flag form into `type` on construction —
+ * *deleting the flag as it goes*. So an effect this module wrote with the flag
+ * comes back carrying `type` and no flag, and a predicate that only knows the
+ * flag matches nothing. Both forms are accepted because the flag is still what
+ * gets written at creation time; the system translates it, we do not.
+ *
+ * @param {ActiveEffect} effect
+ * @returns {boolean}
+ */
+function isEnchantment(effect) {
+    return effect?.type === "enchantment"
+        || effect?.flags?.dnd5e?.type === "enchantment";
+}
+
+/**
  * Deletes the enchantment(s) a given upgrade wrote onto a weapon.
  *
  * This is the whole of "undoing" an upgrade: the weapon's stored data was never
@@ -913,7 +932,7 @@ async function writeModEnchantment(weapon, effectsData) {
 async function removeModEnchantment(weapon, propName) {
     const ids = weapon.effects
         .filter(effect =>
-            effect.flags?.dnd5e?.type === "enchantment"
+            isEnchantment(effect)
             && effect.flags?.cyberpunk5e?.prop_name === propName)
         .map(effect => effect.id);
 

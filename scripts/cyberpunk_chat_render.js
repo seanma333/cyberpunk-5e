@@ -255,21 +255,33 @@ async function modifyButtonListener(event) {
 
     await d.render(true);
 
-    if (actor.items.get(card.dataset.itemId)) {
+    // Re-enable only if the mod item is still on the actor: installing a
+    // modification consumes it, and a button that re-enables itself over a
+    // deleted item invites a second click that cannot work. The item id comes
+    // from the resolved document now — a 4.x activity card has no dataset to
+    // read it from.
+    if (actor.items.get(item.id)) {
         button.disabled = false;
     }
 }
 
 // ─── Chat Card Rendering ──────────────────────────────────────────────────────
 
-function renderChatButtons(chatItem, html) {
-    const actor = game.actors.get(chatItem.speaker.actor);
-    if (!actor) return;
+async function renderChatButtons(chatItem, html) {
+    const { actor, item } = await CyberpunkCommon.getActorAndItemFromMessage(chatItem);
+    if (!actor || !item || !item.flags.cyberpunk5e) return;
 
-    const item = actor.items.get(chatItem.flags.dnd5e.use.itemId);
-    if (!item || !item.flags.cyberpunk5e) return;
-
-    let buttonDiv = html.querySelector('.card-buttons');
+    // An activity card only renders `.card-buttons` when the activity gave it
+    // buttons of its own, so every branch below has to be prepared to create it.
+    const buttons = () => {
+        let div = html.querySelector('.card-buttons');
+        if (!div) {
+            div = document.createElement("div");
+            div.className = "card-buttons";
+            html.querySelector(".card-header").after(div);
+        }
+        return div;
+    };
 
     // ── Weapon buttons ──
     if (item.type === 'weapon') {
@@ -283,7 +295,7 @@ function renderChatButtons(chatItem, html) {
             icon.className = "fas fa-gun";
             btn.appendChild(icon);
             btn.append(` ${reloadLabel}`);
-            buttonDiv.append(btn);
+            buttons().append(btn);
             btn.addEventListener("click", reloadButtonListener);
         }
 
@@ -304,7 +316,7 @@ function renderChatButtons(chatItem, html) {
             icon.className = "fas fa-explosion";
             btn.appendChild(icon);
             btn.append(" Bullet Storm (Action)");
-            buttonDiv.append(btn);
+            buttons().append(btn);
             btn.addEventListener("click", bulletStormButtonListener);
         }
 
@@ -319,11 +331,22 @@ function renderChatButtons(chatItem, html) {
             icon.className = "fas fa-fire";
             btn.appendChild(icon);
             btn.append(" Spray (Attack)");
-            buttonDiv.append(btn);
+            buttons().append(btn);
             btn.addEventListener("click", sprayButtonListener);
         }
 
-        // Rename Versatile button to Scatter for scatter weapons
+        // Rename Versatile button to Scatter for scatter weapons.
+        //
+        // INERT ON dnd5e 4.x, pending the attack-mode rewrite. There is no
+        // longer a versatile button to rename: 4.x dropped `data-action
+        // ="versatile"` entirely and turned the choice into an *attack mode*
+        // (`oneHanded` / `twoHanded`, from `WeaponData#attackModes`) picked in
+        // the attack roll dialog. Relabelling it means rewriting
+        // `dialog.options.attackModeOptions` in `dnd5e.preRollAttackV2`, because
+        // `CONFIG.DND5E.attackModes` labels are global and a rename there would
+        // hit every weapon in the world. That hook is the same one the
+        // ammunition work adds, so the two land together. Until then the
+        // selector matches nothing and this block does nothing.
         if (item.system.properties.has("scatter")) {
             const versatileButton = html.querySelector("[data-action^='versatile']");
             if (versatileButton) {
@@ -338,11 +361,6 @@ function renderChatButtons(chatItem, html) {
 
     // ── Weapon mod button ──
     if (item.flags.cyberpunk5e.modification_props) {
-        if (!buttonDiv) {
-            buttonDiv = document.createElement("div");
-            buttonDiv.className = "card-buttons";
-            html.querySelector(".card-header").after(buttonDiv);
-        }
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.action = "modifyWeapon";
@@ -353,7 +371,7 @@ function renderChatButtons(chatItem, html) {
         // button is the only thing on screen naming the action, so it says which
         // kind of upgrade this is and, for an attachment, which way it will go.
         btn.append(` ${applyChatButtonLabel(item)}`);
-        buttonDiv.append(btn);
+        buttons().append(btn);
         btn.addEventListener("click", modifyButtonListener);
     }
 }
@@ -362,7 +380,12 @@ function renderChatButtons(chatItem, html) {
 
 Hooks.once("setup", () => {
     Hooks.on("renderChatMessage", async (chatItem, [html]) => {
-        if (!chatItem.flags.dnd5e?.use) return;
-        renderChatButtons(chatItem, html);
+        // `messageType` tells a usage card apart from the roll messages an
+        // activity posts afterwards. 3.x only ever had the one card per use, so
+        // the presence of `flags.dnd5e.use` was enough to identify it; in 4.x an
+        // attack posts a usage card and then separate attack and damage roll
+        // messages, and only the first of those should grow our buttons.
+        if (chatItem.flags.dnd5e?.messageType !== "usage") return;
+        await renderChatButtons(chatItem, html);
     });
 });

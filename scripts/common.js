@@ -17,16 +17,22 @@ const CyberpunkCommon = {
     /**
      * Resolves actor and item from a chat card element.
      *
-     * The buttons on a card are drawn by `renderChatButtons()`, which resolves
-     * its actor from `message.speaker.actor` and its item from
-     * `message.flags.dnd5e.use.itemId`. This used to resolve both from the
-     * card's own dataset instead, so a card whose dataset and flags disagreed
-     * drew a button that then threw on click. Reading the message first keeps
-     * the two in step; the dataset stays as a fallback for a card this module
-     * did not draw the buttons for.
+     * The buttons on a card are drawn by `renderChatButtons()`, so this has to
+     * resolve the same item those buttons were drawn for.
      *
-     * Either half can come back undefined — a card outlives the item it was
-     * made from — so every caller has to handle a miss rather than assume.
+     * **Why the message flags are the only source.** dnd5e 3.x put the actor and
+     * item on the card element itself (`data-actor-id`, `data-item-id`,
+     * `data-token-id`) and named the item in `flags.dnd5e.use.itemId`. dnd5e 4.x
+     * posts activity cards from `activity-card.hbs`, whose root div carries *no*
+     * dataset attributes at all, and moved the identity into
+     * `flags.dnd5e.item.uuid` / `flags.dnd5e.activity.uuid` (see the activity
+     * mixin's `messageFlags`). Every dataset fallback this function used to have
+     * is therefore dead on a 4.x card, and reading the item uuid through
+     * `fromUuid()` resolves a token's synthetic actor for free — which is what
+     * the old `data-token-id` branch existed to do by hand.
+     *
+     * Either half can come back undefined — a card outlives the item it was made
+     * from — so every caller has to handle a miss rather than assume.
      *
      * @param {HTMLElement} card - The chat card DOM element
      * @returns {Promise<{actor: Actor|undefined, item: Item|undefined}>}
@@ -34,15 +40,29 @@ const CyberpunkCommon = {
     async getActorAndItemFromCard(card) {
         const messageId = card.closest(".message")?.dataset.messageId;
         const message = messageId ? game.messages.get(messageId) : null;
+        return this.getActorAndItemFromMessage(message);
+    },
 
-        // A token's synthetic actor is not in game.actors, so the token uuid
-        // wins where there is one.
-        const actor = card.dataset.tokenId
-            ? (await fromUuid(card.dataset.tokenId))?.actor
-            : game.actors.get(message?.speaker?.actor ?? card.dataset.actorId);
+    /**
+     * Resolves actor and item from a chat message, which is where a 4.x card
+     * keeps them. Both the card listeners and the renderer go through here so
+     * the button a player clicks always acts on the item it was drawn for.
+     *
+     * @param {ChatMessage|null} message
+     * @returns {Promise<{actor: Actor|undefined, item: Item|undefined}>}
+     */
+    async getActorAndItemFromMessage(message) {
+        const flags = message?.flags?.dnd5e ?? {};
 
-        const itemId = message?.flags?.dnd5e?.use?.itemId ?? card.dataset.itemId;
-        const item = itemId ? actor?.items.get(itemId) : undefined;
+        // The item uuid is relative to whatever owns it, so resolving it hands
+        // back the embedded document on the right actor — a token's synthetic
+        // actor included — without having to pick the actor out first.
+        const item = flags.item?.uuid ? await fromUuid(flags.item.uuid) : undefined;
+
+        // Speaker is the fallback for a card with no item left to resolve, so a
+        // caller can still name the owner in its warning.
+        const actor = item?.actor ?? game.actors.get(message?.speaker?.actor);
+
         return { actor, item };
     },
 
