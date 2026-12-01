@@ -1,0 +1,66 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * Cyberpunk 5e module styles
+ *
+ * Installed weapon modifications are written into a weapon's description as
+ * native <details class="cp-mod"> blocks, closed by default. The same markup is
+ * rendered on the item sheet and on the dnd5e chat card (where it sits inside the
+ * system's own collapsible description), so these rules are deliberately scoped
+ * to .cp-mod only and inherit the surrounding typography. dnd5e custom
+ * properties are used where they exist, with plain fallbacks for contexts that
+ * do not define them.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.cp-mod {
+  margin: 4px 0;
+  border: 1px solid var(--dnd5e-color-gold, #9f9275);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.cp-mod > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 6px;
+  cursor: pointer;
+  font-weight: bold;
+  /* Hide the native disclosure triangle in favour of the ::before marker, which
+     sits where the flex layout puts it rather than outside the padding box. */
+  list-style: none;
+}
+
+.cp-mod > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cp-mod > summary::before {
+  content: "\25B8"; /* ▸ */
+  font-size: 0.9em;
+  color: var(--dnd5e-color-gold, #9f9275);
+}
+
+.cp-mod[open] > summary::before {
+  content: "\25BE"; /* ▾ */
+}
+
+.cp-mod > summary:hover {
+  text-shadow: 0 0 6px var(--color-shadow-primary, rgba(255, 100, 0, 0.6));
+}
+
+.cp-mod[open] > summary {
+  border-bottom: 1px solid var(--dnd5e-color-gold, #9f9275);
+}
+
+.cp-mod .cp-mod-body {
+  padding: 4px 8px;
+}
+
+/* The mod's text is authored as <p> elements; drop the outer margins so a block
+   does not open with a gap against its own summary. */
+.cp-mod .cp-mod-body > :first-child {
+  margin-top: 0;
+}
+
+.cp-mod .cp-mod-body > :last-child {
+  margin-bottom: 0;
+}

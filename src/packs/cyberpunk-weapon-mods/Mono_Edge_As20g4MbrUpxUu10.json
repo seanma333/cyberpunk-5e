@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (requires melee weapon that deals slashing damage)</strong></p><p>Monomolecular edges, or \"mono-edges\", refer to blades that have been precision sharpened by lasers to the point where the cutting edge is measured in terms of molecules. In actuality, the term is more marketing than scientific, but the blades are still sharp enough to cause severe damage. However, the blades are also easy to dull and must be maintained.</p><p>Whenever you deal slashing damage with this weapon, you deal an additional 1d8 slashing damage. Once per turn, if you kill an enemy with an attack with this weapon, you may immediately make another attack with the same weapon against a different enemy within reach.</p>",
+      "value": "<p><strong>Weapon Modification (requires melee weapon that deals slashing damage)</strong></p><p>Monomolecular edges, or \"mono-edges\", refer to blades that have been precision sharpened by lasers to the point where the cutting edge is measured in terms of molecules. In actuality, the term is more marketing than scientific, but the blades are still sharp enough to cause severe damage.</p><p>Whenever you deal slashing damage with this weapon, you deal an additional 1d10 slashing damage.</p><p><strong>Severing Strike.</strong> The critical hit range of your attacks with this weapon that deal slashing damage increases by 1 (normally from 20 to 19&ndash;20). This stacks with other features that expand your critical hit range, such as the Champion fighter's Improved Critical. When you score a critical hit with this weapon that deals slashing damage, roll the Mono-Edge's extra damage die one additional time.</p><p><strong>Cleave.</strong> Once per turn, if you reduce a creature to 0 hit points with an attack using this weapon that deals slashing damage, you can immediately make another attack with the same weapon against a different creature within reach.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -90,28 +90,36 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "modification",
         "reversible": false,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialM",
             "simpleM"
           ],
+          "baseItem": [],
           "properties": {},
           "dmg": [
             "slashing"
-          ]
+          ],
+          "compare": [],
+          "conflicts": []
         },
-        "prop_name": "mono-edged",
-        "price_mult": 0,
-        "effects": {
-          "append": [
-            [
-              "system.damage.parts",
-              [
-                "1d8",
-                "slashing"
-              ]
-            ]
+        "prop_name": "mono-edge",
+        "enchant": {
+          "changes": [
+            {
+              "key": "system.damage.parts",
+              "mode": "add",
+              "value": "[[\"1d10\",\"slashing\"]]"
+            },
+            {
+              "key": "system.critical.threshold",
+              "mode": "downgrade",
+              "value": "19",
+              "effect": "Severing Strike"
+            }
           ]
         }
       }

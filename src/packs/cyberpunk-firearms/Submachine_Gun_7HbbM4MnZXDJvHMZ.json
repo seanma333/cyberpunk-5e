@@ -221,6 +221,7 @@
       "reload": 20,
       "original_name": "Submachine Gun",
       "nickname": "Submachine Gun",
+      "mod_slots": 2,
       "mods": []
     }
   },

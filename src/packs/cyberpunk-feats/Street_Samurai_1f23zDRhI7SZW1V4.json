@@ -2,10 +2,10 @@
   "name": "Street Samurai",
   "type": "feat",
   "_id": "1f23zDRhI7SZW1V4",
-  "img": "icons/skills/melee/maneuver-sword-katana-yellow.webp",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/street_samurai.png",
   "system": {
     "description": {
-      "value": "<p>You have rigorously trained your body and mind in the ways of melee combat, allowing you to unsheathe your weapons at incredible speeds and deflect attacks. You gain the following benefits:</p><ul><li><p>Increase your Strength or Dexterity score by 1, to a maximum of 20.</p></li><li><p>The first time you draw a melee weapon in combat, you gain advantage on the first attack with that weapon, and if that attack hits, it deals extra damage equal to 1d8 + your proficiency bonus.</p></li><li><p>When you make a melee weapon attack as part of the Attack action on your turn, you gain a +2 bonus to your AC against ranged attacks until the start of your next turn, as long as you are holding a melee weapon and are not incapacitated. You do not gain this benefit if you are wielding a shield.</p></li><li><p>If a creature within 5 feet of you makes a ranged attack, you may use your reaction to make a melee weapon attack against that creature.</p></li></ul>",
+      "value": "<p>You have rigorously trained your body and mind in the ways of melee combat, allowing you to unsheathe your weapons at incredible speeds and deflect attacks. You gain the following benefits:</p><ul><li>Increase your Strength or Dexterity score by 1, to a maximum of 20.</li><li>The first time you draw a melee weapon in combat, you gain advantage on the first attack with that weapon, and if that attack hits, it deals extra damage equal to 1d8 + your proficiency bonus.</li><li>When you make a melee weapon attack as part of the Attack action on your turn, you gain a +2 bonus to your AC against ranged attacks until the start of your next turn, as long as you are holding a melee weapon and are not incapacitated. You do not gain this benefit if you are wielding a shield.</li><li>If a creature within 5 feet of you makes a ranged attack, you may use your reaction to make a melee weapon attack against that creature.</li></ul>",
       "chat": ""
     },
     "source": {
@@ -116,7 +116,7 @@
           "overlay": false
         }
       },
-      "img": "icons/skills/melee/maneuver-sword-katana-yellow.webp",
+      "img": "modules/cyberpunk-5e/assets/feat_icons/street_samurai.png",
       "_id": "TxlFYZiFQjP7zjqs",
       "type": "base",
       "system": {},
@@ -136,12 +136,12 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "12.331",
+        "coreVersion": "12.343",
         "systemId": "dnd5e",
         "systemVersion": "3.3.1",
         "createdTime": 1751520815298,
-        "modifiedTime": 1751520843700,
-        "lastModifiedBy": "fuLxZwZsNcCilPoh"
+        "modifiedTime": 1796090301759,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
       },
       "_key": "!items.effects!1f23zDRhI7SZW1V4.TxlFYZiFQjP7zjqs"
     },
@@ -171,7 +171,7 @@
           "overlay": false
         }
       },
-      "img": "icons/skills/melee/maneuver-sword-katana-yellow.webp",
+      "img": "modules/cyberpunk-5e/assets/feat_icons/street_samurai.png",
       "_id": "ASWxRjaWgmMSyATX",
       "type": "base",
       "system": {},
@@ -191,18 +191,18 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "12.331",
+        "coreVersion": "12.343",
         "systemId": "dnd5e",
         "systemVersion": "3.3.1",
         "createdTime": 1751520815882,
-        "modifiedTime": 1751520858243,
-        "lastModifiedBy": "fuLxZwZsNcCilPoh"
+        "modifiedTime": 1796090323554,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
       },
       "_key": "!items.effects!1f23zDRhI7SZW1V4.ASWxRjaWgmMSyATX"
     }
   ],
   "folder": null,
-  "sort": 0,
+  "sort": 100000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
@@ -211,12 +211,12 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
     "systemVersion": "3.3.1",
     "createdTime": 1751520761771,
-    "modifiedTime": 1751520884414,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1796091121944,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
   },
   "_key": "!items!1f23zDRhI7SZW1V4"
 }

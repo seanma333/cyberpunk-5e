@@ -1,6 +1,5 @@
 {
   "_id": "nIa9x9Anw9ENI4u2",
-  "_key": "!actors!nIa9x9Anw9ENI4u2",
   "name": "Rockstar",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -57,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 15,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -89,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> combat suit</p><p>XP: 1800</p>",
+        "value": "<p>XP: 1800</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -459,11 +458,50 @@
       },
       "_id": "RnxMXO17ngGr3E8C",
       "name": "Multiattack",
-      "type": "weapon",
+      "type": "feat",
       "img": "icons/skills/melee/blade-tips-triple-steel.webp",
       "system": {
         "description": {
-          "value": "<p>The rockstar makes two weapon attacks. Axe Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage.</p>",
+          "value": "<p>The rockstar makes two weapon attacks.</p>",
+          "chat": ""
+        },
+        "source": {
+          "book": "Technomancer's Textbook",
+          "page": "212"
+        },
+        "activation": {
+          "type": "action",
+          "cost": 1,
+          "condition": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "sort": 300000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.RnxMXO17ngGr3E8C"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_id": "jgNVUAU1gbPbBKoF",
+      "name": "Battleaxe (Lightweight Design)",
+      "type": "weapon",
+      "img": "icons/weapons/polearms/halberd-crescent-engraved-steel.webp",
+      "system": {
+        "description": {
+          "value": "<p>Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d8 + 3) slashing damage, or 8 (1d10 + 3) slashing damage if used with two hands. This weapon has the finesse and versatile (1d10) properties.</p><p><strong>Lightweight Design.</strong> The weapon's metal and wooden parts are replaced with plasteel. It doesn't set off metal detectors, isn't affected by metal-targeting effects, weighs half as much, and has the finesse property.</p>",
           "chat": ""
         },
         "source": {
@@ -483,7 +521,10 @@
           "value": "martialM",
           "baseItem": ""
         },
-        "properties": [],
+        "properties": [
+          "fin",
+          "ver"
+        ],
         "target": {
           "value": 1,
           "width": null,
@@ -508,13 +549,13 @@
               "slashing"
             ]
           ],
-          "versatile": ""
+          "versatile": "1d10 + 3"
         },
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 300000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.RnxMXO17ngGr3E8C"
+      "sort": 400000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.jgNVUAU1gbPbBKoF"
     },
     {
       "effects": [],
@@ -529,7 +570,7 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "pkUNMRLXJ0HFcWsP",
+      "_id": "o689Gl77FXTFNnUJ",
       "name": "Assault Rifle",
       "type": "weapon",
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/assault_rifle.png",
@@ -587,8 +628,8 @@
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 400000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.pkUNMRLXJ0HFcWsP"
+      "sort": 500000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.o689Gl77FXTFNnUJ"
     },
     {
       "effects": [],
@@ -603,7 +644,7 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "UtjAMwUULMtbURGO",
+      "_id": "hrMm03yAOgYPE3vD",
       "name": "Riot",
       "type": "feat",
       "img": "icons/skills/wounds/injury-face-impact-orange.webp",
@@ -636,8 +677,8 @@
           "versatile": ""
         }
       },
-      "sort": 500000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.UtjAMwUULMtbURGO"
+      "sort": 600000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.hrMm03yAOgYPE3vD"
     },
     {
       "effects": [],
@@ -652,7 +693,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.ZTJA0swxJowGSns1",
         "duplicateSource": null
       },
-      "_id": "jzzdpAEmHZACXyVe",
+      "_id": "jr5WkModfeCcqOWA",
       "name": "Friends",
       "type": "spell",
       "system": {
@@ -746,8 +787,8 @@
         "crewed": false
       },
       "img": "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
-      "sort": 600000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.jzzdpAEmHZACXyVe"
+      "sort": 700000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.jr5WkModfeCcqOWA"
     },
     {
       "effects": [],
@@ -762,7 +803,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.YIIScTreZbmGX71P",
         "duplicateSource": null
       },
-      "_id": "EwvFdSpFYu1jWnfC",
+      "_id": "jJYSfegVZM99JAxA",
       "name": "Prestidigitation",
       "type": "spell",
       "system": {
@@ -855,8 +896,8 @@
         "crewed": false
       },
       "img": "icons/magic/light/hand-sparks-smoke-green.webp",
-      "sort": 700000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.EwvFdSpFYu1jWnfC"
+      "sort": 800000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.jJYSfegVZM99JAxA"
     },
     {
       "effects": [],
@@ -871,7 +912,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.lRExn8QVCoElyrYT",
         "duplicateSource": null
       },
-      "_id": "iCVkoCYEbkWIcL5U",
+      "_id": "5bpePIV26vFi4XRj",
       "name": "Vicious Mockery",
       "type": "spell",
       "system": {
@@ -968,8 +1009,8 @@
         "crewed": false
       },
       "img": "icons/creatures/magical/spirit-poison-smoke-green.webp",
-      "sort": 800000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.iCVkoCYEbkWIcL5U"
+      "sort": 900000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.5bpePIV26vFi4XRj"
     },
     {
       "effects": [
@@ -1009,7 +1050,7 @@
           "system": {},
           "sort": 0,
           "flags": {},
-          "_key": "!actors.items.effects!nIa9x9Anw9ENI4u2.7iT7rRcDMqTZ6iGn.1QhUB3231btaCO0b"
+          "_key": "!actors.items.effects!nIa9x9Anw9ENI4u2.8ckplxGfHim1ClQa.1QhUB3231btaCO0b"
         }
       ],
       "flags": {},
@@ -1023,7 +1064,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.gxtwIgqXNZOPathK",
         "duplicateSource": null
       },
-      "_id": "7iT7rRcDMqTZ6iGn",
+      "_id": "8ckplxGfHim1ClQa",
       "name": "Charm Person",
       "type": "spell",
       "system": {
@@ -1116,8 +1157,8 @@
         "crewed": false
       },
       "img": "icons/magic/life/heart-shadow-red.webp",
-      "sort": 900000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.7iT7rRcDMqTZ6iGn"
+      "sort": 1000000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.8ckplxGfHim1ClQa"
     },
     {
       "effects": [],
@@ -1132,7 +1173,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.zNtFZT00NmQwClue",
         "duplicateSource": null
       },
-      "_id": "bqOIz9KYQveTF2xn",
+      "_id": "7ICxXpCrTnPYablb",
       "name": "Heroism",
       "type": "spell",
       "system": {
@@ -1231,8 +1272,8 @@
         "crewed": false
       },
       "img": "icons/magic/control/buff-strength-muscle-damage-orange.webp",
-      "sort": 1000000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.bqOIz9KYQveTF2xn"
+      "sort": 1100000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.7ICxXpCrTnPYablb"
     },
     {
       "effects": [],
@@ -1247,7 +1288,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.TInaUfR7U5g1JWxa",
         "duplicateSource": null
       },
-      "_id": "2nh8TTwcOtcvuDix",
+      "_id": "arbiFOvKDlGcfTvV",
       "name": "Thunderwave",
       "type": "spell",
       "system": {
@@ -1345,8 +1386,8 @@
         "crewed": false
       },
       "img": "icons/magic/lightning/barrier-wall-shield-gray.webp",
-      "sort": 1100000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.2nh8TTwcOtcvuDix"
+      "sort": 1200000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.arbiFOvKDlGcfTvV"
     },
     {
       "effects": [],
@@ -1361,7 +1402,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.Q75nZDpAZPYzYICi",
         "duplicateSource": null
       },
-      "_id": "0iVt6DkluFsK4ivj",
+      "_id": "uWnLwAOs980J0bGy",
       "name": "Enhance Ability",
       "type": "spell",
       "system": {
@@ -1461,8 +1502,8 @@
         "crewed": false
       },
       "img": "icons/magic/control/buff-strength-muscle-damage-red.webp",
-      "sort": 1200000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.0iVt6DkluFsK4ivj"
+      "sort": 1300000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.uWnLwAOs980J0bGy"
     },
     {
       "effects": [],
@@ -1477,7 +1518,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.NcCTSR659GgxdOck",
         "duplicateSource": null
       },
-      "_id": "3L2iGfFy119SB6U0",
+      "_id": "Uz0C9PMeKjwW7TC5",
       "name": "Shatter",
       "type": "spell",
       "system": {
@@ -1576,8 +1617,8 @@
         "crewed": false
       },
       "img": "icons/magic/earth/explosion-lava-stone-yellow.webp",
-      "sort": 1300000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.3L2iGfFy119SB6U0"
+      "sort": 1400000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.Uz0C9PMeKjwW7TC5"
     },
     {
       "effects": [],
@@ -1592,7 +1633,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.fVwFDI94XvR3W6AD",
         "duplicateSource": null
       },
-      "_id": "smd3rVo89d0asaze",
+      "_id": "5qAaSV4WX8zoX0dJ",
       "name": "Suggestion",
       "type": "spell",
       "system": {
@@ -1686,8 +1727,8 @@
         "crewed": false
       },
       "img": "icons/magic/nature/elemental-plant-humanoid.webp",
-      "sort": 1400000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.smd3rVo89d0asaze"
+      "sort": 1500000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.5qAaSV4WX8zoX0dJ"
     },
     {
       "effects": [],
@@ -1702,7 +1743,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.JkdhFMD3ZiPsom4v",
         "duplicateSource": null
       },
-      "_id": "sQatmuZoTKMMZMsc",
+      "_id": "Zu08BkikqcMrOZ30",
       "name": "Dispel Magic",
       "type": "spell",
       "system": {
@@ -1795,8 +1836,8 @@
         "crewed": false
       },
       "img": "icons/magic/nature/plant-sprout-hand-blue.webp",
-      "sort": 1500000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.sQatmuZoTKMMZMsc"
+      "sort": 1600000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.Zu08BkikqcMrOZ30"
     },
     {
       "effects": [
@@ -1836,7 +1877,7 @@
           "system": {},
           "sort": 0,
           "flags": {},
-          "_key": "!actors.items.effects!nIa9x9Anw9ENI4u2.KPst2MchSDlwtzmc.4QpReACTSQTg2KTw"
+          "_key": "!actors.items.effects!nIa9x9Anw9ENI4u2.eoI0pUbR4bTS0eLm.4QpReACTSQTg2KTw"
         }
       ],
       "flags": {},
@@ -1850,7 +1891,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.I08tvFptaTAg9OOy",
         "duplicateSource": null
       },
-      "_id": "KPst2MchSDlwtzmc",
+      "_id": "eoI0pUbR4bTS0eLm",
       "name": "Fear",
       "type": "spell",
       "system": {
@@ -1945,8 +1986,8 @@
         "crewed": false
       },
       "img": "icons/creatures/slimes/slime-face-hollow-green.webp",
-      "sort": 1600000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.KPst2MchSDlwtzmc"
+      "sort": 1700000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.eoI0pUbR4bTS0eLm"
     },
     {
       "effects": [],
@@ -1961,7 +2002,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.glxGOyZO2091gTtU",
         "duplicateSource": null
       },
-      "_id": "pyQ2c7dfi58LW7Kx",
+      "_id": "WyFgR4CpoXyJhKPM",
       "name": "Major Image",
       "type": "spell",
       "system": {
@@ -2056,8 +2097,8 @@
         "crewed": false
       },
       "img": "icons/magic/nature/mushrooms-fire-glow-blue.webp",
-      "sort": 1700000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.pyQ2c7dfi58LW7Kx"
+      "sort": 1800000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.WyFgR4CpoXyJhKPM"
     },
     {
       "effects": [],
@@ -2072,7 +2113,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.WsKG711noGrUeFHc",
         "duplicateSource": null
       },
-      "_id": "bi2TMKQlkXc27xic",
+      "_id": "9NS6cMoxT7JCoOcu",
       "name": "Confusion",
       "type": "spell",
       "system": {
@@ -2167,8 +2208,8 @@
         "crewed": false
       },
       "img": "icons/creatures/amphibians/frog-confused-green-blue.webp",
-      "sort": 1800000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.bi2TMKQlkXc27xic"
+      "sort": 1900000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.9NS6cMoxT7JCoOcu"
     },
     {
       "effects": [
@@ -2219,7 +2260,7 @@
           "system": {},
           "sort": 0,
           "flags": {},
-          "_key": "!actors.items.effects!nIa9x9Anw9ENI4u2.eKnU3OisN4Xf00QN.OnWa3f4IQ3pneB5T"
+          "_key": "!actors.items.effects!nIa9x9Anw9ENI4u2.5cKbkkIW5CbzJ6tf.OnWa3f4IQ3pneB5T"
         }
       ],
       "flags": {},
@@ -2233,7 +2274,7 @@
         "compendiumSource": "Compendium.dnd5e-full-character-options.spells.Item.OFdc37tZrRxcyTOJ",
         "duplicateSource": null
       },
-      "_id": "eKnU3OisN4Xf00QN",
+      "_id": "5cKbkkIW5CbzJ6tf",
       "name": "Freedom of Movement",
       "type": "spell",
       "system": {
@@ -2327,8 +2368,119 @@
         "crewed": false
       },
       "img": "icons/magic/control/debuff-chains-shackles-movement-purple.webp",
-      "sort": 1900000,
-      "_key": "!actors.items!nIa9x9Anw9ENI4u2.eKnU3OisN4Xf00QN"
+      "sort": 2000000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.5cKbkkIW5CbzJ6tf"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.2tC3sGrF2K2yx92C",
+        "duplicateSource": null
+      },
+      "_id": "998gy34J4dz24sP0",
+      "name": "Combat Suit",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/combat_suit.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-12212d2a-7fff-5104-a0c2-2c72e1715c6a\">This form-fitting armor covers the body in thin, flexible material that holds up decently against small arms fire, but provides little protection against blunt force trauma. It fits snugly enough that other clothes can be worn over it, making it difficult to</span><span id=\"docs-internal-guid-12212d2a-7fff-5104-a0c2-2c72e1715c6a\"> detect.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 144",
+        "quantity": 1,
+        "weight": 8,
+        "price": {
+          "value": 4500,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 12,
+          "magicalBonus": null,
+          "dex": null
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "light",
+          "baseItem": ""
+        },
+        "properties": [],
+        "attuned": false
+      },
+      "sort": 2100000,
+      "_key": "!actors.items!nIa9x9Anw9ENI4u2.998gy34J4dz24sP0"
     }
   ],
   "effects": [],
@@ -2343,5 +2495,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!nIa9x9Anw9ENI4u2"
 }

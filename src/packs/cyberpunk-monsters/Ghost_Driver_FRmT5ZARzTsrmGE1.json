@@ -1,6 +1,5 @@
 {
   "_id": "FRmT5ZARzTsrmGE1",
-  "_key": "!actors!FRmT5ZARzTsrmGE1",
   "name": "Ghost Driver",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -670,5 +669,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!FRmT5ZARzTsrmGE1"
 }

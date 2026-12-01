@@ -1,6 +1,5 @@
 {
   "_id": "YMsfE4BXQGctrNSR",
-  "_key": "!actors!YMsfE4BXQGctrNSR",
   "name": "Ascendant Technophile",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -57,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 18,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -89,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> plated vest, ballistic shield</p><p>XP: 20000</p>",
+        "value": "<p>XP: 20000</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -693,7 +692,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/sawed_off_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +12 to hit, range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage. This weapon has the scatter property. This is attached to the technophile's assault cannon.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's DEX modifier (rounded up) to damage.</p>",
+          "value": "<p>Ranged Weapon Attack: +12 to hit, range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage, or 12 (2d8 + 3) piercing damage if the target is within 10 feet. This weapon has the scatter (2d8) property. This is attached to the technophile's assault cannon.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's DEX modifier (rounded up) to damage.</p>",
           "chat": ""
         },
         "source": {
@@ -714,7 +713,8 @@
           "baseItem": ""
         },
         "properties": [
-          "scatter"
+          "scatter",
+          "ver"
         ],
         "target": {
           "value": 1,
@@ -740,7 +740,7 @@
               "piercing"
             ]
           ],
-          "versatile": ""
+          "versatile": "2d8 + 3"
         },
         "formula": "",
         "chatFlavor": ""
@@ -1294,6 +1294,228 @@
       "img": "icons/commodities/treasure/stone-cracked-lightning-blue.webp",
       "sort": 1400000,
       "_key": "!actors.items!YMsfE4BXQGctrNSR.jJ9rKDfzDXWeq4JK"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.pcUcv1AN61EH0L4T",
+        "duplicateSource": null
+      },
+      "_id": "qHwRdLD2BXr5DWay",
+      "name": "Plated Vest",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/plated_vest.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-46d0b4cf-7fff-0a72-e567-7bb3640e53a5\">A combat vest with much of its fabric layers replaced with stab-proof ballistic metal plates that form a solid barrier.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 145",
+        "quantity": 1,
+        "weight": 15,
+        "price": {
+          "value": 40000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 14,
+          "magicalBonus": null,
+          "dex": 2
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "medium",
+          "baseItem": ""
+        },
+        "properties": [],
+        "attuned": false
+      },
+      "sort": 1500000,
+      "_key": "!actors.items!YMsfE4BXQGctrNSR.qHwRdLD2BXr5DWay"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.PQBnMELTjqSENXhW",
+        "duplicateSource": null
+      },
+      "_id": "u5O52YkOlnHxYtkK",
+      "name": "Ballistic Shield",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/ballistic_shield.png",
+      "system": {
+        "description": {
+          "value": "<p>This hand-held shield is made from clear plasteel or metallic plating. Typically used in riot policing and SWAT raids, the shield remains relevant in the modern battlefield. Wielding a shield increases your Armor Class by 2. You can benefit from only one shield at a time.</p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 144",
+        "quantity": 1,
+        "weight": 6,
+        "price": {
+          "value": 1000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 2,
+          "magicalBonus": null,
+          "dex": null
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "shield",
+          "baseItem": ""
+        },
+        "properties": [],
+        "attuned": false
+      },
+      "sort": 1600000,
+      "_key": "!actors.items!YMsfE4BXQGctrNSR.u5O52YkOlnHxYtkK"
     }
   ],
   "effects": [],
@@ -1308,5 +1530,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!YMsfE4BXQGctrNSR"
 }

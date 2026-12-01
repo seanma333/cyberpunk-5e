@@ -1,0 +1,150 @@
+{
+  "name": "Flamethrower",
+  "type": "weapon",
+  "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/flamethrower.png",
+  "system": {
+    "description": {
+      "value": "<p>A tank of pressurized fuel feeds a nozzle that sprays a jet of sticky, burning liquid.</p><p>When you hit a creature with an attack from the flamethrower, it gains one level of burning.</p><p>Alternatively, once per turn when you take the Attack action, you can replace one of your attacks with a spray of fire in a 15-foot cone. Each creature in the cone must make a Dexterity saving throw (DC 8 + your proficiency bonus + your Dexterity or Strength modifier). On a failed save, a creature takes 2d6 fire damage and gains one level of burning. On a successful save, it takes half as much damage and doesn't gain a level of burning.</p><p>Each attack or spray uses one shot of fuel.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": ""
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 25,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "activation": {
+      "type": "action",
+      "cost": null,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "crewed": false,
+    "target": {
+      "value": "1",
+      "width": null,
+      "units": "",
+      "type": "creatureOrObject",
+      "prompt": true
+    },
+    "range": {
+      "value": 30,
+      "long": 90,
+      "units": "ft"
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": "",
+      "prompt": true
+    },
+    "consume": {
+      "type": "ammo",
+      "target": "",
+      "amount": 1,
+      "scale": false
+    },
+    "ability": "",
+    "actionType": "rwak",
+    "attack": {
+      "bonus": "",
+      "flat": false
+    },
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [
+        [
+          "2d6",
+          "fire"
+        ]
+      ],
+      "versatile": ""
+    },
+    "enchantment": null,
+    "formula": "",
+    "save": {
+      "ability": "dex",
+      "dc": null,
+      "scaling": "dex"
+    },
+    "summons": null,
+    "armor": {
+      "value": null
+    },
+    "hp": {
+      "value": null,
+      "max": null,
+      "dt": null,
+      "conditions": ""
+    },
+    "type": {
+      "value": "martialR",
+      "baseItem": ""
+    },
+    "magicalBonus": null,
+    "properties": [
+      "amm",
+      "fir",
+      "hvy",
+      "actionreload",
+      "spray",
+      "strreq",
+      "two"
+    ],
+    "proficient": null
+  },
+  "effects": [],
+  "folder": "XXgiQ9TLQPzDvctb",
+  "ownership": {
+    "default": 0,
+    "r6YOkilXu6N98TFX": 3
+  },
+  "flags": {
+    "cyberpunk5e": {
+      "ammo_type": "fuel",
+      "reload": 3,
+      "str_req": 13,
+      "mod_slots": 0,
+      "mods": [],
+      "original_name": "New Item",
+      "nickname": "Flamethrower"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "3.3.1",
+    "createdTime": 1796078357204,
+    "modifiedTime": 1796079123804,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
+  },
+  "_id": "4CM1tfQGgzaIR9TK",
+  "sort": 0,
+  "_key": "!items!4CM1tfQGgzaIR9TK"
+}

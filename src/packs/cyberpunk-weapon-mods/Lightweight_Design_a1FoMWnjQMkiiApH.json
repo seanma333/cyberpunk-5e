@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (any weapon)</strong></p><p>The weapon’s metal and wooden parts are replaced with plasteel, a tempered plastic. The weapon no longer sets off metal detectors and it is no longer affected by metal targeting effects. This weapon weighs half its normal weight, and the heavy property is removed if it is present.</p>",
+      "value": "<p><strong>Weapon Modification (requires any weapon)</strong></p><p>The weapon's metal and wooden parts are replaced with plasteel, a tempered plastic. The weapon no longer sets off metal detectors and it is no longer affected by metal targeting effects. This weapon weighs half its normal weight and loses the heavy property if it had it. If the weapon didn't have the heavy property and is a melee weapon, it gains the finesse property.</p><p>A weapon with a modification that requires the heavy property, such as Ballistic Blade or Momentum Flywheel, can't also have Lightweight Design.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -26,7 +26,7 @@
     "quantity": 1,
     "weight": 0,
     "price": {
-      "value": 0,
+      "value": 10000,
       "denomination": "cp"
     },
     "attunement": 0,
@@ -90,28 +90,47 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "modification",
         "reversible": false,
+        "allow_magical": true,
         "requirements": {
           "types": [],
+          "baseItem": [],
           "properties": {},
-          "dmg": []
+          "dmg": [],
+          "compare": [],
+          "conflicts": [
+            "ballistic-blade",
+            "momentum-flywheel"
+          ]
         },
         "prop_name": "lightweight",
-        "price_mult": 2,
-        "effects": {
-          "update": [
-            [
-              "system.properties",
-              {
-                "hvy": false
+        "enchant": {
+          "changes": [
+            {
+              "key": "system.weight.value",
+              "mode": "multiply",
+              "value": "0.5"
+            },
+            {
+              "key": "system.properties",
+              "mode": "add",
+              "value": "-hvy"
+            },
+            {
+              "key": "system.properties",
+              "mode": "add",
+              "value": "fin",
+              "when": {
+                "types": [
+                  "simpleM",
+                  "martialM"
+                ],
+                "properties": {
+                  "hvy": false
+                }
               }
-            ]
-          ],
-          "scale": [
-            [
-              "system.weight",
-              0.5
-            ]
+            }
           ]
         }
       }

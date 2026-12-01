@@ -1,0 +1,141 @@
+{
+  "name": "Stun Gun",
+  "type": "weapon",
+  "img": "modules/cyberpunk-5e/assets/weapon_icons/stun_gun.png",
+  "system": {
+    "description": {
+      "value": "<p>A compact, handheld taser with two exposed prongs that deliver a crippling jolt on contact. It's small enough to hide in a pocket and a favorite of anyone who'd rather not explain a body.</p><p dir=\"ltr\"><strong>Special.</strong> When an attack with this weapon reduces a creature to 0 hit points, the creature is automatically stabilized. Additionally, when you hit a creature with this weapon, you can choose to deal no damage and instead make the target unable to take reactions until the start of its next turn.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": ""
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 1,
+      "units": "lb"
+    },
+    "price": {
+      "value": 300,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "activation": {
+      "type": "action",
+      "cost": null,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "crewed": false,
+    "target": {
+      "value": "",
+      "width": null,
+      "units": "",
+      "type": "",
+      "prompt": true
+    },
+    "range": {
+      "value": 5,
+      "long": null,
+      "units": "ft"
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": "",
+      "prompt": true
+    },
+    "consume": {
+      "type": "",
+      "target": null,
+      "amount": null,
+      "scale": false
+    },
+    "ability": "",
+    "actionType": "mwak",
+    "attack": {
+      "bonus": "",
+      "flat": false
+    },
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [
+        [
+          "1d6 + @mod",
+          "lightning"
+        ]
+      ],
+      "versatile": ""
+    },
+    "enchantment": null,
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "summons": null,
+    "armor": {
+      "value": null
+    },
+    "hp": {
+      "value": null,
+      "max": null,
+      "dt": null,
+      "conditions": ""
+    },
+    "type": {
+      "value": "simpleM",
+      "baseItem": ""
+    },
+    "magicalBonus": null,
+    "properties": [
+      "spc"
+    ],
+    "proficient": null
+  },
+  "effects": [],
+  "folder": "ty5aSfPipVgIxHvj",
+  "ownership": {
+    "default": 0,
+    "r6YOkilXu6N98TFX": 3
+  },
+  "flags": {
+    "cyberpunk5e": {
+      "mod_slots": 1,
+      "mods": [],
+      "original_name": "Stun Gun",
+      "nickname": "Stun Gun"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "3.3.1",
+    "createdTime": 1796079680759,
+    "modifiedTime": 1796079680886,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
+  },
+  "_id": "vH77pLtFpZcJdOTH",
+  "sort": 2000000,
+  "_key": "!items!vH77pLtFpZcJdOTH"
+}

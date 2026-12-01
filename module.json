@@ -22,6 +22,9 @@
     "scripts/cyberpunk_item_sheet.js",
     "scripts/cyberpunk_chat_render.js"
   ],
+  "styles": [
+    "styles/cyberpunk-5e.css"
+  ],
   "packs": [
     {
       "name": "cyberpunk-macros",
@@ -101,9 +104,9 @@
       }
     },
     {
-      "name": "cyberpunk-core-weapons",
-      "label": "Cyberpunk Core Weapons",
-      "path": "packs/cyberpunk-core-weapons",
+      "name": "cyberpunk-standard-weapons",
+      "label": "Cyberpunk Standard Weapons",
+      "path": "packs/cyberpunk-standard-weapons",
       "type": "Item",
       "system": "dnd5e",
       "ownership": {

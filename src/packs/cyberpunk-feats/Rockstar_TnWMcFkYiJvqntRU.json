@@ -1,0 +1,111 @@
+{
+  "name": "Rockstar",
+  "type": "feat",
+  "_id": "TnWMcFkYiJvqntRU",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/rockstar.png",
+  "system": {
+    "description": {
+      "value": "<p><em>Prerequisite: Proficiency with a musical instrument</em><br />Your music doesn't just entertain a crowd; it moves them, hypes them up, and makes them ready to burn the city down. You gain the following benefits:</p><ul><li><strong>Encore.</strong> You can spend 10 minutes performing with a musical instrument you are proficient with. When you do, choose up to six friendly creatures (which can include yourself) within 30 feet of you that heard the entire performance. Each creature gains temporary hit points equal to your character level + your Charisma modifier. A creature can't gain temporary hit points from this feat again until it finishes a short or long rest.</li><li><strong>Stage Presence.</strong> You have advantage on Charisma (Performance) checks made while playing a musical instrument you are proficient with. You also have advantage on Charisma (Persuasion) checks against creatures that watched you perform within the last hour.</li></ul>",
+      "chat": ""
+    },
+    "source": {
+      "custom": ""
+    },
+    "activation": {
+      "type": "minute",
+      "cost": 10,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "crewed": false,
+    "target": {
+      "value": "6",
+      "width": null,
+      "units": "",
+      "type": "creature",
+      "prompt": true
+    },
+    "range": {
+      "value": 30,
+      "long": null,
+      "units": "ft"
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": "",
+      "prompt": true
+    },
+    "consume": {
+      "type": "",
+      "target": null,
+      "amount": null,
+      "scale": false
+    },
+    "ability": "cha",
+    "actionType": "heal",
+    "attack": {
+      "bonus": "",
+      "flat": false
+    },
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [
+        [
+          "@details.level + @mod",
+          "temphp"
+        ]
+      ],
+      "versatile": ""
+    },
+    "enchantment": null,
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "summons": null,
+    "type": {
+      "value": "feat",
+      "subtype": ""
+    },
+    "prerequisites": {
+      "level": null
+    },
+    "properties": [],
+    "requirements": "Musical Instrument",
+    "recharge": {
+      "value": null,
+      "charged": false
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "r6YOkilXu6N98TFX": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "3.3.1",
+    "createdTime": 1796091179871,
+    "modifiedTime": 1796091347681,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
+  },
+  "_key": "!items!TnWMcFkYiJvqntRU"
+}

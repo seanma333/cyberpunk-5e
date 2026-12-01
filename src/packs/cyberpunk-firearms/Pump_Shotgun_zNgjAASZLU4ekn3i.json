@@ -219,8 +219,10 @@
     "cyberpunk5e": {
       "ammo_type": "shells",
       "reload": 10,
+      "str_req": 11,
       "original_name": "Pump Shotgun",
       "nickname": "Pump Shotgun",
+      "mod_slots": 3,
       "mods": []
     }
   },

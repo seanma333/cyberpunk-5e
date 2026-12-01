@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (requires melee weapon)</strong></p><p><strong>Ammunition Modification (40 pieces of ammo)</strong></p><p>Some monsters that have immunity or resistance to nonmagical weapons are susceptible to silver weapons.</p>",
+      "value": "<p><strong>Weapon Modification (requires melee weapon)</strong></p><p><strong>Ammunition Modification (requires 20 pieces of ammunition)</strong></p><p>The weapon or ammunition gains the silvered property: some monsters that have immunity or resistance to nonmagical weapons are susceptible to silver weapons. (PHB 148)</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -90,27 +90,30 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "modification",
         "reversible": false,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialM",
             "simpleM"
           ],
+          "baseItem": [],
           "properties": {
             "sil": false
           },
-          "dmg": []
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
         },
         "prop_name": "silvered",
-        "price_mult": 0,
-        "effects": {
-          "update": [
-            [
-              "system.properties",
-              {
-                "sil": true
-              }
-            ]
+        "enchant": {
+          "changes": [
+            {
+              "key": "system.properties",
+              "mode": "add",
+              "value": "sil"
+            }
           ]
         }
       }

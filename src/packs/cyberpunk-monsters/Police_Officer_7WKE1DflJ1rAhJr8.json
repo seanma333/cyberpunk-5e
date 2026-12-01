@@ -1,6 +1,5 @@
 {
   "_id": "7WKE1DflJ1rAhJr8",
-  "_key": "!actors!7WKE1DflJ1rAhJr8",
   "name": "Police Officer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -57,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 14,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -89,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> security armor</p><p>XP: 700</p>",
+        "value": "<p>XP: 700</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -367,13 +366,91 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "sfeya78cRbBb773t",
+      "_id": "g503B3t0tMHrxbb8",
+      "name": "Pack Tactics",
+      "type": "feat",
+      "img": "icons/creatures/abilities/paw-print-orange.webp",
+      "system": {
+        "description": {
+          "value": "<p>The officer has advantage on an attack roll against a creature if at least one of the officer's allies is within 5 feet of the creature and the ally isn't incapacitated.</p>",
+          "chat": ""
+        },
+        "source": {
+          "book": "Technomancer's Textbook",
+          "page": "200"
+        },
+        "activation": {
+          "type": "",
+          "cost": null,
+          "condition": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "sort": 100000,
+      "_key": "!actors.items!7WKE1DflJ1rAhJr8.g503B3t0tMHrxbb8"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_id": "dJO3owovswykBYeI",
       "name": "Multiattack",
-      "type": "weapon",
+      "type": "feat",
       "img": "icons/skills/melee/blade-tips-triple-steel.webp",
       "system": {
         "description": {
-          "value": "<p>The officer makes three weapon attacks. Shock Baton Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) lightning damage. A creature reduced to 0 hit points by this weapon falls unconscious and is stable.</p>",
+          "value": "<p>The officer makes three weapon attacks.</p>",
+          "chat": ""
+        },
+        "source": {
+          "book": "Technomancer's Textbook",
+          "page": "200"
+        },
+        "activation": {
+          "type": "action",
+          "cost": 1,
+          "condition": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "sort": 200000,
+      "_key": "!actors.items!7WKE1DflJ1rAhJr8.dJO3owovswykBYeI"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_id": "P7TVkKRNRp3IGfw2",
+      "name": "Shock Baton",
+      "type": "weapon",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/shock_baton.png",
+      "system": {
+        "description": {
+          "value": "<p>Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) lightning damage. A creature reduced to 0 hit points by this weapon falls unconscious and is stable.</p>",
           "chat": ""
         },
         "source": {
@@ -423,8 +500,8 @@
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 100000,
-      "_key": "!actors.items!7WKE1DflJ1rAhJr8.sfeya78cRbBb773t"
+      "sort": 300000,
+      "_key": "!actors.items!7WKE1DflJ1rAhJr8.P7TVkKRNRp3IGfw2"
     },
     {
       "effects": [],
@@ -439,13 +516,13 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "W50dYYGzY2GRyrW3",
+      "_id": "9ZcWz5FB20vxNc8p",
       "name": "Pump Shotgun",
       "type": "weapon",
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/pump_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +6 to hit, range 80/320 ft., one target. Hit: 7 (2d6) piercing damage. This weapon has the reload (10), scatter (2d8), two-handed, strength 11 properties.</p>",
+          "value": "<p>Ranged Weapon Attack: +6 to hit, range 80/320 ft., one target. Hit: 7 (2d6) piercing damage, or 11 (2d10) piercing damage if the target is within 40 feet. This weapon has the reload (10), scatter (2d10), two-handed, strength 11 properties.</p>",
           "chat": ""
         },
         "source": {
@@ -469,7 +546,8 @@
           "rel",
           "scatter",
           "two",
-          "strreq"
+          "strreq",
+          "ver"
         ],
         "target": {
           "value": 1,
@@ -495,13 +573,13 @@
               "piercing"
             ]
           ],
-          "versatile": ""
+          "versatile": "2d10"
         },
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 200000,
-      "_key": "!actors.items!7WKE1DflJ1rAhJr8.W50dYYGzY2GRyrW3"
+      "sort": 400000,
+      "_key": "!actors.items!7WKE1DflJ1rAhJr8.9ZcWz5FB20vxNc8p"
     },
     {
       "effects": [],
@@ -516,7 +594,7 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "rn7S2tWY6yb3xofZ",
+      "_id": "KRIrcKbvLiwBW8lA",
       "name": "Magnum",
       "type": "weapon",
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/magnum.png",
@@ -572,8 +650,121 @@
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 300000,
-      "_key": "!actors.items!7WKE1DflJ1rAhJr8.rn7S2tWY6yb3xofZ"
+      "sort": 500000,
+      "_key": "!actors.items!7WKE1DflJ1rAhJr8.KRIrcKbvLiwBW8lA"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.6RR2k7VPIlLZOfgt",
+        "duplicateSource": null
+      },
+      "_id": "sxGGJ2eyqzprkzKZ",
+      "name": "Security Armor",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/security_armor.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-7b9dec3e-7fff-9982-43cb-29e8b6a645ac\">Thick pads of ballistic fabric cover the body from neck to foot while metal plate inserts protect the torso, neck, and shoulders. This armor is easily mass-produced, making it the body armor of choice for outfitting security guards and cops.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 145",
+        "quantity": 1,
+        "weight": 40,
+        "price": {
+          "value": 3000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 14,
+          "magicalBonus": null,
+          "dex": 0
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": 0,
+        "proficient": 1,
+        "type": {
+          "value": "heavy",
+          "baseItem": ""
+        },
+        "properties": [
+          "stealthDisadvantage"
+        ],
+        "attuned": false
+      },
+      "sort": 600000,
+      "_key": "!actors.items!7WKE1DflJ1rAhJr8.sxGGJ2eyqzprkzKZ"
     }
   ],
   "effects": [],
@@ -588,5 +779,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!7WKE1DflJ1rAhJr8"
 }

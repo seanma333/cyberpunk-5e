@@ -1,6 +1,5 @@
 {
   "_id": "idVUjXA7a8i7fVdA",
-  "_key": "!actors!idVUjXA7a8i7fVdA",
   "name": "Goon",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -57,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 11,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -511,5 +510,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!idVUjXA7a8i7fVdA"
 }

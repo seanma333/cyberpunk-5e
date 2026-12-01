@@ -1,6 +1,5 @@
 {
   "_id": "gsJe2ko7FejJkAU0",
-  "_key": "!actors!gsJe2ko7FejJkAU0",
   "name": "Radioactive Zombie",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -57,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 8,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -580,5 +579,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!gsJe2ko7FejJkAU0"
 }

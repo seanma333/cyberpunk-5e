@@ -1,6 +1,5 @@
 {
   "_id": "go4vGUI0R8PnyqYy",
-  "_key": "!actors!go4vGUI0R8PnyqYy",
   "name": "Radioactive Hydra",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -732,5 +731,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!go4vGUI0R8PnyqYy"
 }

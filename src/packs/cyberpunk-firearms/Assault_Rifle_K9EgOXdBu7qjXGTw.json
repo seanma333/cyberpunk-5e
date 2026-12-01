@@ -221,6 +221,7 @@
       "reload": 20,
       "original_name": "Assault Rifle",
       "nickname": "Assault Rifle",
+      "mod_slots": 3,
       "mods": []
     }
   },

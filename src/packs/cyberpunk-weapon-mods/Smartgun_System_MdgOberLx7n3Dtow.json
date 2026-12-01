@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (any firearm)</strong></p><p>A weapon with a smartgun system installed can link with its user's Smartgun Augment, allowing them to use the benefits of the augment while using this weapon.</p>",
+      "value": "<p><strong>Weapon Modification (requires any firearm)</strong></p><p>A weapon with a smartgun system installed can link with its user's Smartgun Augment, allowing them to use the benefits of the augment when using this weapon.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -26,7 +26,7 @@
     "quantity": 1,
     "weight": 0,
     "price": {
-      "value": 0,
+      "value": 3000,
       "denomination": "cp"
     },
     "attunement": 0,
@@ -90,20 +90,26 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "modification",
         "reversible": false,
+        "allow_magical": true,
         "requirements": {
           "types": [
             "martialR",
             "simpleR"
           ],
+          "baseItem": [],
           "properties": {
             "fir": true
           },
-          "dmg": []
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
         },
         "prop_name": "smartgun",
-        "price_mult": 1,
-        "effects": {}
+        "enchant": {
+          "changes": []
+        }
       }
     },
     "core": {

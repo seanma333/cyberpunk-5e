@@ -1,0 +1,122 @@
+{
+  "name": "Deadeye Stabilizer",
+  "type": "consumable",
+  "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/deadeye_stabilizer.png",
+  "folder": "Hd8p4esOW6GY2jbR",
+  "sort": 0,
+  "_id": "jFeZkRi894iCmu6m",
+  "effects": [],
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "2.1.4",
+    "coreVersion": "12.343",
+    "createdTime": 1667802130001,
+    "modifiedTime": 1681883502590,
+    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.jFeZkRi894iCmu6m",
+    "duplicateSource": null
+  },
+  "system": {
+    "description": {
+      "value": "<p><strong>Weapon Modification (requires any ranged weapon)</strong></p><p>Weighted stabilizer rods and a gyroscopic dampener steady the weapon, rewarding a shooter with the patience to stay perfectly still.</p><p>If you haven't moved during this turn, you can brace before attacking. Until the end of the turn, when you hit with a ranged attack using this weapon, you can roll the weapon's damage dice twice and use either total. Bracing reduces your speed to 0 until the end of the current turn.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "quantity": 1,
+    "weight": 0,
+    "price": {
+      "value": 15000,
+      "denomination": "cp"
+    },
+    "attunement": 0,
+    "equipped": false,
+    "rarity": "common",
+    "identified": true,
+    "activation": {
+      "type": "",
+      "cost": 0,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "target": {
+      "value": null,
+      "width": null,
+      "units": "",
+      "type": ""
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "units": ""
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": "",
+      "autoDestroy": false
+    },
+    "consume": {
+      "type": "",
+      "target": null,
+      "amount": null
+    },
+    "ability": null,
+    "actionType": "",
+    "attackBonus": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "consumableType": "trinket"
+  },
+  "flags": {
+    "cyberpunk5e": {
+      "modification_props": {
+        "applied": false,
+        "upgrade_type": "modification",
+        "reversible": false,
+        "allow_magical": true,
+        "requirements": {
+          "types": [
+            "martialR",
+            "simpleR"
+          ],
+          "baseItem": [],
+          "properties": {},
+          "dmg": [],
+          "compare": [],
+          "conflicts": []
+        },
+        "prop_name": "deadeye-stabilizer",
+        "enchant": {
+          "changes": []
+        }
+      }
+    },
+    "core": {
+      "sourceId": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.jFeZkRi894iCmu6m"
+    }
+  },
+  "ownership": {
+    "default": 0,
+    "35XmDJHnBMPCEkei": 3
+  },
+  "_key": "!items!jFeZkRi894iCmu6m"
+}

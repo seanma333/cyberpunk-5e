@@ -217,8 +217,10 @@
     "cyberpunk5e": {
       "ammo_type": "bullets",
       "reload": 40,
+      "str_req": 15,
       "original_name": "Gatling Gun",
       "nickname": "Gatling Gun",
+      "mod_slots": 3,
       "mods": []
     }
   },

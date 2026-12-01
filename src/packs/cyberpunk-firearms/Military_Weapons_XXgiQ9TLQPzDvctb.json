@@ -1,0 +1,22 @@
+{
+  "name": "Military Weapons",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "_id": "XXgiQ9TLQPzDvctb",
+  "description": "",
+  "sort": 0,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "3.3.1",
+    "createdTime": 1796078351568,
+    "modifiedTime": 1796078351568,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
+  },
+  "_key": "!folders!XXgiQ9TLQPzDvctb"
+}

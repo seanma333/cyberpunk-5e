@@ -18,7 +18,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (any non-magical melee weapon)</strong></p><p><strong>Ammo Modification (40 pieces of non-magical ammunition)</strong></p><p>Spellbreaker technology refers to a special kind of non-magical tech that bypasses the defenses of magic users. If you make an attack with a weapon or ammunition with the spellbreaker property, it ignores AC bonuses, resistances, and immunities from spells (examples: Shield, Blade Ward, Mage Armor, and Stoneskin). Also, when a creature that is concentrating on a spell is damaged by a weapon attack using a spellbreaker weapon or ammunition, it has disadvantage on the saving throw that it makes to maintain its concentration.</p><p>Once a weapon is modified with spellbreaker tech, it cannot be enchanted or infused (such as through the Artificer's Item Infusions), or be used as a material component for a spell.</p>",
+      "value": "<p><strong>Weapon Modification (requires non-magical weapon)</strong></p><p><strong>Ammunition Modification (requires 20 pieces of non-magical ammunition)</strong></p><p>Spellbreaker technology refers to a special kind of non-magical tech that bypasses the defenses of magic users. If you make an attack with a weapon with the Spellbreaker modification, it ignores AC bonuses, resistances, and immunities from spells (examples: Shield, Blade Ward, Mage Armor, and Stoneskin). Also, when a creature that is concentrating on a spell is damaged by a weapon attack using a spellbreaker weapon or ammunition, it has disadvantage on the saving throw that it makes to maintain its concentration. Attacks with a Spellbreaker weapon count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.</p><p>Once a weapon is modified with spellbreaker tech, it cannot be enchanted or infused (such as through the Artificer's Item Infusions), or be used as a material component for a spell. A Spellbreaker weapon cannot also have the Mana Capacitor modification.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -26,7 +26,7 @@
     "quantity": 1,
     "weight": 0,
     "price": {
-      "value": 100000,
+      "value": 40000,
       "denomination": "cp"
     },
     "attunement": 0,
@@ -90,20 +90,25 @@
     "cyberpunk5e": {
       "modification_props": {
         "applied": false,
+        "upgrade_type": "modification",
         "reversible": false,
+        "allow_magical": false,
         "requirements": {
-          "types": [
-            "martialM",
-            "simpleM"
-          ],
+          "types": [],
+          "baseItem": [],
           "properties": {
             "mgc": false
           },
-          "dmg": []
+          "dmg": [],
+          "compare": [],
+          "conflicts": [
+            "mana-capacitor"
+          ]
         },
         "prop_name": "spellbreaker",
-        "price_mult": 0,
-        "effects": {}
+        "enchant": {
+          "changes": []
+        }
       }
     },
     "core": {

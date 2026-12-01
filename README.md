@@ -14,7 +14,7 @@ Inspired by games like Shadowrun and Cyberpunk 2020, but designed to feel like a
 - **Gear & Tools** — modern equipment, hacking tools, vehicles, and more
 - **Backgrounds** — cyberpunk-flavored alternatives to core 5e backgrounds
 - **Custom Conditions** — expanded status icon set
-- **Chat Card Buttons** — Reload and Apply Mod buttons directly on item chat cards
+- **Chat Card Buttons** — Reload and weapon upgrade buttons directly on item chat cards
 
 ## Compatibility
 

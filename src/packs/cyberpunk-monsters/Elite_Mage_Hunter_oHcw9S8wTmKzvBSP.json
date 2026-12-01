@@ -1,6 +1,5 @@
 {
   "_id": "oHcw9S8wTmKzvBSP",
-  "_key": "!actors!oHcw9S8wTmKzvBSP",
   "name": "Elite Mage Hunter",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -11,7 +10,7 @@
         "proficient": 0,
         "bonuses": {
           "check": "",
-          "save": "+1"
+          "save": ""
         }
       },
       "dex": {
@@ -19,7 +18,7 @@
         "proficient": 0,
         "bonuses": {
           "check": "",
-          "save": "+1"
+          "save": ""
         }
       },
       "con": {
@@ -27,7 +26,7 @@
         "proficient": 0,
         "bonuses": {
           "check": "",
-          "save": "+1"
+          "save": ""
         }
       },
       "int": {
@@ -57,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 18,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -89,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> armored trench coat, subdermal plating</p><p>XP: 5900. Custom tier designed for the campaign; not in the Technomancer's Textbook.</p>",
+        "value": "<p>XP: 5900. Custom tier designed for the campaign; not in the Technomancer's Textbook.</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -821,6 +820,303 @@
       },
       "sort": 1000000,
       "_key": "!actors.items!oHcw9S8wTmKzvBSP.BWBJkiqlhjSAVQph"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.Xxos20UReAPouJAo",
+        "duplicateSource": null
+      },
+      "_id": "mYi7abPZwcSKeQ6U",
+      "name": "Armored Trenchcoat",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/armored_trenchcoat.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-dc411ac6-7fff-4472-6989-024797d4de6d\">Similar to the armored jacket, but this trench coat falls well below the knees and has a long collar to protect the neck.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 145",
+        "quantity": 1,
+        "weight": 30,
+        "price": {
+          "value": 75000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 15,
+          "magicalBonus": null,
+          "dex": 2
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "medium",
+          "baseItem": ""
+        },
+        "properties": [
+          "stealthDisadvantage"
+        ],
+        "attuned": false
+      },
+      "sort": 1100000,
+      "_key": "!actors.items!oHcw9S8wTmKzvBSP.mYi7abPZwcSKeQ6U"
+    },
+    {
+      "effects": [
+        {
+          "duration": {
+            "startTime": null,
+            "seconds": null,
+            "combat": null,
+            "rounds": null,
+            "turns": null,
+            "startRound": null,
+            "startTurn": null
+          },
+          "disabled": false,
+          "_id": "EJt2FI7jQwVrkTbe",
+          "changes": [
+            {
+              "key": "system.attributes.ac.bonus",
+              "mode": 2,
+              "value": "+1",
+              "priority": 20
+            },
+            {
+              "key": "system.abilities.str.bonuses.save",
+              "mode": 2,
+              "value": "+1",
+              "priority": 20
+            },
+            {
+              "key": "system.abilities.dex.bonuses.save",
+              "mode": 2,
+              "value": "+1",
+              "priority": 20
+            },
+            {
+              "key": "system.abilities.con.bonuses.save",
+              "mode": 2,
+              "value": "+1",
+              "priority": 20
+            }
+          ],
+          "tint": "#ffffff",
+          "transfer": true,
+          "flags": {
+            "dae": {
+              "selfTarget": false,
+              "selfTargetAlways": false,
+              "stackable": "none",
+              "durationExpression": "",
+              "specialDuration": []
+            },
+            "core": {
+              "statusId": ""
+            }
+          },
+          "_stats": {
+            "coreVersion": "12.343",
+            "systemId": null,
+            "systemVersion": null,
+            "createdTime": null,
+            "modifiedTime": null,
+            "lastModifiedBy": null,
+            "compendiumSource": null,
+            "duplicateSource": null
+          },
+          "name": "Subdermal Plating",
+          "img": "modules/cyberpunk-5e/assets/cyberware_icons/subdermal_plating.png",
+          "type": "base",
+          "system": {},
+          "description": "",
+          "statuses": [],
+          "sort": 0,
+          "origin": null,
+          "_key": "!actors.items.effects!oHcw9S8wTmKzvBSP.KNRYHNXtsHC0Ioxq.EJt2FI7jQwVrkTbe"
+        }
+      ],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-cyberware.Item.f1CKEYlJ0JhOQtAW",
+        "duplicateSource": null
+      },
+      "_id": "KNRYHNXtsHC0Ioxq",
+      "name": "Subdermal Plating (Tier 1)",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/cyberware_icons/subdermal_plating.png",
+      "system": {
+        "description": {
+          "value": "<p>Armored plates sculpted to fit your body are fused with your skin. When these are installed, they can be customized for appearance and stylistic purposes, potentially making them difficult to detect or immediately obvious at a glance. At tier 2, the plating becomes reactive, and you can cause it to harden against certain attacks.</p><p><strong style=\"font-weight:normal\" id=\"docs-internal-guid-4404d26e-7fff-ef63-768a-3c3252f6c11b\"><br /></strong><strong>Tier 1. </strong>You gain a +1 bonus to AC. You also gain +1 to Strength, Dexterity, and Constitution saving throws.</p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "",
+        "quantity": 1,
+        "weight": 0,
+        "price": {
+          "value": 40000,
+          "denomination": "cp"
+        },
+        "attunement": "required",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": null,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": null,
+          "magicalBonus": null,
+          "dex": null
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": 0,
+        "proficient": 1,
+        "type": {
+          "value": "trinket",
+          "baseItem": ""
+        },
+        "properties": [],
+        "attuned": true
+      },
+      "sort": 1200000,
+      "_key": "!actors.items!oHcw9S8wTmKzvBSP.KNRYHNXtsHC0Ioxq"
     }
   ],
   "effects": [],
@@ -835,5 +1131,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!oHcw9S8wTmKzvBSP"
 }

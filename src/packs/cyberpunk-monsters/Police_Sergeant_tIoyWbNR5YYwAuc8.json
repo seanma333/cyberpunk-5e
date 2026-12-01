@@ -1,6 +1,5 @@
 {
   "_id": "tIoyWbNR5YYwAuc8",
-  "_key": "!actors!tIoyWbNR5YYwAuc8",
   "name": "Police Sergeant",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -57,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 14,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -89,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> security armor</p><p>XP: 1800</p>",
+        "value": "<p>XP: 1800</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -447,11 +446,50 @@
       },
       "_id": "pa2BeRui2OWsGkrI",
       "name": "Multiattack",
-      "type": "weapon",
+      "type": "feat",
       "img": "icons/skills/melee/blade-tips-triple-steel.webp",
       "system": {
         "description": {
-          "value": "<p>The sergeant makes three weapon attacks. Shock Baton Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) lightning damage. A creature reduced to 0 hit points by this weapon falls unconscious and is stable.</p>",
+          "value": "<p>The sergeant makes three weapon attacks.</p>",
+          "chat": ""
+        },
+        "source": {
+          "book": "Technomancer's Textbook",
+          "page": "200"
+        },
+        "activation": {
+          "type": "action",
+          "cost": 1,
+          "condition": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        }
+      },
+      "sort": 300000,
+      "_key": "!actors.items!tIoyWbNR5YYwAuc8.pa2BeRui2OWsGkrI"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_id": "LZ7TweBm8ZF6rx5Z",
+      "name": "Shock Baton",
+      "type": "weapon",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/shock_baton.png",
+      "system": {
+        "description": {
+          "value": "<p>Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) lightning damage. A creature reduced to 0 hit points by this weapon falls unconscious and is stable.</p>",
           "chat": ""
         },
         "source": {
@@ -501,8 +539,8 @@
         "formula": "",
         "chatFlavor": ""
       },
-      "sort": 300000,
-      "_key": "!actors.items!tIoyWbNR5YYwAuc8.pa2BeRui2OWsGkrI"
+      "sort": 400000,
+      "_key": "!actors.items!tIoyWbNR5YYwAuc8.LZ7TweBm8ZF6rx5Z"
     },
     {
       "effects": [],
@@ -517,13 +555,13 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "230gisK39EC39eUH",
+      "_id": "xRINVPuCz75sJWkj",
       "name": "Pump Shotgun (High Impact Shots, Powered)",
       "type": "weapon",
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/pump_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 9 (2d6 + 2) piercing damage. This weapon has the reload (10), scatter (2d8), two-handed, and strength 13 properties.</p><p><strong>High Impact Shots.</strong> When the sergeant attacks a creature within 30 feet, the attack deals an extra 3 (1d6) damage, and the sergeant may push the target up to 5 feet away if it is Large or smaller.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
+          "value": "<p>Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 9 (2d6 + 2) piercing damage, or 13 (2d10 + 2) piercing damage if the target is within 40 feet. This weapon has the reload (10), scatter (2d10), two-handed, and strength 13 properties.</p><p><strong>High Impact Shots.</strong> When the sergeant attacks a creature within 30 feet, the attack deals an extra 3 (1d6) damage, and the sergeant may push the target up to 5 feet away if it is Large or smaller.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
           "chat": ""
         },
         "source": {
@@ -547,7 +585,8 @@
           "rel",
           "scatter",
           "two",
-          "strreq"
+          "strreq",
+          "ver"
         ],
         "target": {
           "value": 1,
@@ -573,13 +612,13 @@
               "piercing"
             ]
           ],
-          "versatile": ""
+          "versatile": "2d10 + 2"
         },
         "formula": "1d6[piercing]",
         "chatFlavor": "Other: piercing, within 30 feet"
       },
-      "sort": 400000,
-      "_key": "!actors.items!tIoyWbNR5YYwAuc8.230gisK39EC39eUH"
+      "sort": 500000,
+      "_key": "!actors.items!tIoyWbNR5YYwAuc8.xRINVPuCz75sJWkj"
     },
     {
       "effects": [],
@@ -591,34 +630,108 @@
         "createdTime": null,
         "modifiedTime": null,
         "lastModifiedBy": null,
-        "compendiumSource": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.6RR2k7VPIlLZOfgt",
         "duplicateSource": null
       },
-      "_id": "OZfO4BFOiAToYdhP",
-      "name": "Pack Tactics",
-      "type": "feat",
-      "img": "icons/creatures/abilities/paw-print-orange.webp",
+      "_id": "TadZgM0gpiFZAaDB",
+      "name": "Security Armor",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/security_armor.png",
       "system": {
         "description": {
-          "value": "<p>The officer has advantage on an attack roll against a creature if at least one of the officer's allies is within 5 feet of the creature and the ally isn't incapacitated.</p>",
-          "chat": ""
+          "value": "<p><span id=\"docs-internal-guid-7b9dec3e-7fff-9982-43cb-29e8b6a645ac\">Thick pads of ballistic fabric cover the body from neck to foot while metal plate inserts protect the torso, neck, and shoulders. This armor is easily mass-produced, making it the body armor of choice for outfitting security guards and cops.</span></p>",
+          "chat": "",
+          "unidentified": ""
         },
-        "source": {
-          "book": "Technomancer's Textbook",
-          "page": "200"
+        "source": "PHB pg. 145",
+        "quantity": 1,
+        "weight": 40,
+        "price": {
+          "value": 3000,
+          "denomination": "cp"
         },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
         "activation": {
-          "type": "action",
-          "cost": 1,
+          "type": "",
+          "cost": 0,
           "condition": ""
         },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 14,
+          "magicalBonus": null,
+          "dex": 0
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": 0,
+        "proficient": 1,
         "type": {
-          "value": "monster",
-          "subtype": ""
-        }
+          "value": "heavy",
+          "baseItem": ""
+        },
+        "properties": [
+          "stealthDisadvantage"
+        ],
+        "attuned": false
       },
-      "sort": 500000,
-      "_key": "!actors.items!tIoyWbNR5YYwAuc8.OZfO4BFOiAToYdhP"
+      "sort": 600000,
+      "_key": "!actors.items!tIoyWbNR5YYwAuc8.TadZgM0gpiFZAaDB"
     }
   ],
   "effects": [],
@@ -633,5 +746,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!tIoyWbNR5YYwAuc8"
 }

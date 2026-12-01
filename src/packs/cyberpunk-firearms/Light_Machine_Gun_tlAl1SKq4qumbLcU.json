@@ -217,8 +217,10 @@
     "cyberpunk5e": {
       "ammo_type": "bullets",
       "reload": 40,
+      "str_req": 13,
       "original_name": "Light Machine Gun",
       "nickname": "Light Machine Gun",
+      "mod_slots": 3,
       "mods": []
     }
   },

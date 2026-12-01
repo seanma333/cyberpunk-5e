@@ -1,6 +1,5 @@
 {
   "_id": "bNFAYIs1HA3yxXmJ",
-  "_key": "!actors!bNFAYIs1HA3yxXmJ",
   "name": "Unstoppable Juggernaut",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -57,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 18,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -89,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> battle armor</p><p>XP: 11500</p>",
+        "value": "<p>XP: 11500</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -692,7 +691,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/sawed_off_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +11 to hit, range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage and 2 (1d4) fire damage. This weapon has the scatter property. It is attached to the juggernaut's gatling gun.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
+          "value": "<p>Ranged Weapon Attack: +11 to hit, range 20/60 ft., one target. Hit: 10 (2d6 + 3) piercing damage, or 12 (2d8 + 3) piercing damage if the target is within 10 feet, plus 2 (1d4) fire damage. This weapon has the scatter (2d8) property. It is attached to the juggernaut's gatling gun.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
           "chat": ""
         },
         "source": {
@@ -713,7 +712,8 @@
           "baseItem": ""
         },
         "properties": [
-          "scatter"
+          "scatter",
+          "ver"
         ],
         "target": {
           "value": 1,
@@ -743,7 +743,7 @@
               "fire"
             ]
           ],
-          "versatile": ""
+          "versatile": "2d8 + 3"
         },
         "formula": "",
         "chatFlavor": ""
@@ -825,6 +825,119 @@
       },
       "sort": 800000,
       "_key": "!actors.items!bNFAYIs1HA3yxXmJ.edw6tBd5TWXJQxLe"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.iqwBrLNNGz13ZLef",
+        "duplicateSource": null
+      },
+      "_id": "xcmg4wgk5cvE8EJi",
+      "name": "Battle Armor",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/battle_armor.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-f802b43a-7fff-4f37-594b-41a260007a76\">Bearers of this full suit of heavy-duty ballistic shielding look like a walking tank. The thick helmet,metal coated boots, and overlapping alloy plates ensure the wearer is protected from attacks from any angle. The suit's joints use heavy rubber gaskets, and its interior is padded to avoid chafing.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 145",
+        "quantity": 1,
+        "weight": 65,
+        "price": {
+          "value": 150000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 18,
+          "magicalBonus": null,
+          "dex": 0
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": 15,
+        "proficient": 1,
+        "type": {
+          "value": "heavy",
+          "baseItem": ""
+        },
+        "properties": [
+          "stealthDisadvantage"
+        ],
+        "attuned": false
+      },
+      "sort": 900000,
+      "_key": "!actors.items!bNFAYIs1HA3yxXmJ.xcmg4wgk5cvE8EJi"
     }
   ],
   "effects": [],
@@ -839,5 +952,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!bNFAYIs1HA3yxXmJ"
 }

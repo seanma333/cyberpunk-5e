@@ -217,8 +217,10 @@
     "cyberpunk5e": {
       "ammo_type": "shells",
       "reload": 2,
+      "str_req": 9,
       "original_name": "Sawed-off Shotgun",
       "nickname": "Sawed-off Shotgun",
+      "mod_slots": 1,
       "mods": []
     }
   },

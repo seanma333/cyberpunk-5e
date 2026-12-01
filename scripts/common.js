@@ -15,15 +15,54 @@ const CyberpunkCommon = {
     },
 
     /**
-     * Resolves actor and item from a chat card element
+     * Resolves actor and item from a chat card element.
+     *
+     * The buttons on a card are drawn by `renderChatButtons()`, which resolves
+     * its actor from `message.speaker.actor` and its item from
+     * `message.flags.dnd5e.use.itemId`. This used to resolve both from the
+     * card's own dataset instead, so a card whose dataset and flags disagreed
+     * drew a button that then threw on click. Reading the message first keeps
+     * the two in step; the dataset stays as a fallback for a card this module
+     * did not draw the buttons for.
+     *
+     * Either half can come back undefined — a card outlives the item it was
+     * made from — so every caller has to handle a miss rather than assume.
+     *
      * @param {HTMLElement} card - The chat card DOM element
-     * @returns {Promise<{actor: Actor, item: Item}>} Object containing actor and item
+     * @returns {Promise<{actor: Actor|undefined, item: Item|undefined}>}
      */
     async getActorAndItemFromCard(card) {
+        const messageId = card.closest(".message")?.dataset.messageId;
+        const message = messageId ? game.messages.get(messageId) : null;
+
+        // A token's synthetic actor is not in game.actors, so the token uuid
+        // wins where there is one.
         const actor = card.dataset.tokenId
-            ? (await fromUuid(card.dataset.tokenId)).actor
-            : game.actors.get(card.dataset.actorId);
-        const item = actor?.items.get(card.dataset.itemId);
+            ? (await fromUuid(card.dataset.tokenId))?.actor
+            : game.actors.get(message?.speaker?.actor ?? card.dataset.actorId);
+
+        const itemId = message?.flags?.dnd5e?.use?.itemId ?? card.dataset.itemId;
+        const item = itemId ? actor?.items.get(itemId) : undefined;
+        return { actor, item };
+    },
+
+    /**
+     * Resolves a chat card's actor and item, telling the user when the item is
+     * gone instead of throwing. A card can outlive the item it was made from —
+     * deleted, re-imported with a new id, or posted by a different actor — and
+     * a button that does nothing with no explanation reads as a broken module.
+     *
+     * @param {HTMLElement} card - The chat card DOM element
+     * @returns {Promise<{actor: Actor, item: Item}|null>} null if either is gone
+     */
+    async requireActorAndItemFromCard(card) {
+        const { actor, item } = await this.getActorAndItemFromCard(card);
+        if (!actor || !item) {
+            ui.notifications?.warn(
+                "This card's item is no longer on its owner — use the item from the character sheet instead."
+            );
+            return null;
+        }
         return { actor, item };
     },
 
@@ -49,9 +88,12 @@ const CyberpunkCommon = {
 
     /**
      * Formats an internal key for display: splits on hyphens, underscores and
-     * whitespace, then capitalizes each word. Used for mod prop_name values,
-     * which are lowercase keys ("high-impact") but are shown to the user both
-     * in the mods list and in the weapon's name suffix.
+     * whitespace, then capitalizes each word. Used as the last-resort display
+     * name for a mod prop_name, which is a lowercase key ("high-impact").
+     *
+     * Note that the separator is lost, so "mono-edge" becomes "Mono Edge".
+     * Where the mod item itself is reachable, `getUpgradeDisplayName()` in
+     * cyberpunk_mods.js prefers its authored name over this.
      * @param {string} str - The key to format
      * @returns {string} The key as title-cased words ("High Impact")
      */
