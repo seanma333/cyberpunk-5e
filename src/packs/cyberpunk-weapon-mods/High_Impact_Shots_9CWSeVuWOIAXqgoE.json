@@ -78,13 +78,59 @@
       "parts": [],
       "versatile": ""
     },
-    "formula": "",
     "save": {
       "ability": "",
       "dc": null,
       "scaling": "spell"
     },
-    "consumableType": "trinket"
+    "consumableType": "trinket",
+    "activities": {
+      "cpHighImpactShot": {
+        "_id": "cpHighImpactShot",
+        "type": "damage",
+        "name": "High Impact Shots",
+        "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/high_impact_shots.png",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": false
+        },
+        "description": {
+          "chatFlavor": "Target within 30 feet of you."
+        },
+        "range": {
+          "override": false
+        },
+        "target": {
+          "override": false,
+          "prompt": true
+        },
+        "damage": {
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "bonus": "",
+              "types": [],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "flags": {
     "cyberpunk5e": {
@@ -111,11 +157,6 @@
         "enchant": {
           "changes": [
             {
-              "key": "system.formula",
-              "mode": "add",
-              "value": "1d6"
-            },
-            {
               "key": "flags.cyberpunk5e.str_req",
               "mode": "add",
               "value": "2"
@@ -126,6 +167,13 @@
     },
     "core": {
       "sourceId": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.tgbDWqJeklvkd8Dg"
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": [
+          "cpHighImpactShot"
+        ]
+      }
     }
   },
   "ownership": {

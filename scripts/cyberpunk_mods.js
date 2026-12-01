@@ -910,6 +910,99 @@ function isEnchantment(effect) {
 }
 
 /**
+ * Copies an upgrade's own activities onto the weapon it is being applied to.
+ *
+ * Some upgrades grant an action rather than a stat change — High Impact Shots'
+ * extra 1d6 is a roll the player makes when the target is close enough, not
+ * damage every attack should carry. An ActiveEffect cannot express that, so the
+ * upgrade carries a real dnd5e activity on its own item and this copies it over.
+ * Authoring it on the mod item rather than as JSON in a flag means it is
+ * editable on the upgrade's own sheet, like any other activity.
+ *
+ * Each copy gets a fresh `_id`, because the same upgrade can be installed on
+ * more than one weapon and an activity id has to be unique within its item.
+ *
+ * The copies are registered in `flags.dnd5e.riders.activity`, which is how
+ * `Item5e#use()` decides what to leave out of its activity picker. Without it,
+ * attacking with the weapon would ask "Attack or High Impact Shots?" every
+ * single time. Players reach the granted activity from the weapon's chat card
+ * instead, the way Bullet Storm and Spray already work.
+ *
+ * **Only activities the upgrade marks as riders are copied**, and the mod item's
+ * own `flags.dnd5e.riders.activity` is that marker — the same flag that stops
+ * the template from firing when a player clicks the upgrade in inventory. The
+ * alternative, copying everything on `mod.system.activities`, is wrong: dnd5e
+ * invents an activity for any 3.x item carrying an `actionType`, and in this
+ * pack that is the Bayonet, whose attack belongs to the bayonet itself and must
+ * not be grafted onto the gun it is clamped to.
+ *
+ * @param {Item} weapon
+ * @param {Item} mod
+ * @param {string} propName
+ * @returns {Promise<string[]>} The ids of the activities written to the weapon
+ */
+async function grantModActivities(weapon, mod, propName) {
+    const grantable = mod.flags?.dnd5e?.riders?.activity ?? [];
+    if (grantable.length === 0) return [];
+
+    const granted = {};
+    const ids = [];
+
+    for (const id of grantable) {
+        const activity = mod.system.activities?.get(id);
+        if (!activity) continue;
+        const data = activity.toObject();
+        data._id = foundry.utils.randomID();
+        granted[data._id] = data;
+        ids.push(data._id);
+    }
+    if (ids.length === 0) return [];
+
+    const riders = weapon.flags?.dnd5e?.riders?.activity ?? [];
+    const byProp = { ...(weapon.flags?.cyberpunk5e?.granted_activities ?? {}) };
+    byProp[propName] = ids;
+
+    await weapon.update({
+        "system.activities": granted,
+        "flags.dnd5e.riders.activity": [...riders, ...ids],
+        "flags.cyberpunk5e.granted_activities": byProp
+    });
+
+    return ids;
+}
+
+/**
+ * Removes the activities a given upgrade granted to a weapon.
+ *
+ * The record in `flags.cyberpunk5e.granted_activities` is what makes this
+ * possible: the ids were randomised on the way in, so there is nothing on the
+ * activity itself tying it back to the upgrade that put it there.
+ *
+ * @param {Item} weapon
+ * @param {string} propName
+ * @returns {Promise<number>} How many activities were removed
+ */
+async function revokeModActivities(weapon, propName) {
+    const byProp = { ...(weapon.flags?.cyberpunk5e?.granted_activities ?? {}) };
+    const ids = byProp[propName] ?? [];
+    if (ids.length === 0) return 0;
+
+    delete byProp[propName];
+    const riders = (weapon.flags?.dnd5e?.riders?.activity ?? []).filter(id => !ids.includes(id));
+
+    const updates = {
+        "flags.dnd5e.riders.activity": riders,
+        "flags.cyberpunk5e.granted_activities": byProp
+    };
+    // `-=` is Foundry's delete-key syntax; assigning null would leave the
+    // activity in place with a null body and break the item's data model.
+    for (const id of ids) updates[`system.activities.-=${id}`] = null;
+
+    await weapon.update(updates);
+    return ids.length;
+}
+
+/**
  * Deletes the enchantment(s) a given upgrade wrote onto a weapon.
  *
  * This is the whole of "undoing" an upgrade: the weapon's stored data was never
@@ -963,6 +1056,9 @@ async function installModification(actor, mod, weapon, { modName, weaponName, pr
     const effectsData = buildModEnchantment(mod, weapon, modName);
 
     await writeModEnchantment(weapon, effectsData);
+    // Before the mod item is consumed below, while its activities are still
+    // readable.
+    await grantModActivities(weapon, mod, propName);
     await weapon.update({
         "flags.cyberpunk5e.mods": installed,
         "name": buildWeaponDisplayName(weaponName, installed),
@@ -995,6 +1091,7 @@ async function attachAttachment(actor, mod, weapon, { modName, weaponName, propN
     const effectsData = buildModEnchantment(mod, weapon, modName);
 
     await writeModEnchantment(weapon, effectsData);
+    await grantModActivities(weapon, mod, propName);
     await weapon.update({
         "flags.cyberpunk5e.mods": installed,
         "name": buildWeaponDisplayName(weaponName, installed)
@@ -1023,6 +1120,7 @@ async function detachAttachment(actor, mod, weapon, { modName, weaponName, propN
     const installed = (weapon.flags.cyberpunk5e.mods ?? []).filter(m => m !== propName);
 
     await removeModEnchantment(weapon, propName);
+    await revokeModActivities(weapon, propName);
     await weapon.update({
         "flags.cyberpunk5e.mods": installed,
         "name": buildWeaponDisplayName(weaponName, installed)
@@ -1078,6 +1176,7 @@ async function applyModToWeapon(actor, mod, weapon) {
  */
 async function removeInstalledUpgrade(weapon, propName) {
     await removeModEnchantment(weapon, propName);
+    await revokeModActivities(weapon, propName);
 
     const installed = (weapon.flags.cyberpunk5e?.mods ?? []).filter(m => m !== propName);
     const updates = {
