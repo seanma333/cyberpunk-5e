@@ -1047,18 +1047,68 @@ async function grantModActivities(weapon, mod, propName) {
     }
     if (ids.length === 0) return [];
 
-    const riders = weapon.flags?.dnd5e?.riders?.activity ?? [];
     const byProp = { ...(weapon.flags?.cyberpunk5e?.granted_activities ?? {}) };
     byProp[propName] = ids;
 
+    // `flags.dnd5e.riders.activity` is deliberately not written here. dnd5e owns
+    // it — see reassertGrantedRiders() — and any update touching
+    // `system.activities` recomputes it from scratch, discarding whatever the
+    // caller passed in the same breath.
     await weapon.update({
         "system.activities": granted,
-        "flags.dnd5e.riders.activity": [...riders, ...ids],
         "flags.cyberpunk5e.granted_activities": byProp
     });
 
     return ids;
 }
+
+/**
+ * Keeps granted activities registered as riders, which dnd5e would otherwise
+ * wipe on every activities update.
+ *
+ * `ActivitiesTemplate#preUpdateActivities()` recomputes
+ * `flags.dnd5e.riders.activity` from the enchant *activities* on the item
+ * whenever an update touches `system.activities`, and overwrites the flag with
+ * the result. This module grants activities by copying them from the upgrade
+ * item, so dnd5e sees no enchant activity to derive riders from and recomputes
+ * the flag to empty — losing it in the very update that created the activity,
+ * and again on any later one.
+ *
+ * `preUpdateItem` fires after that recompute, so re-asserting here wins. The
+ * authority is this module's own `granted_activities` record, read from the
+ * pending update when it carries one so that revoking an upgrade does not
+ * re-register the riders it is in the middle of removing.
+ *
+ * Without this, a weapon with a granted activity asks "Attack, or High Impact
+ * Shots?" on every single attack.
+ *
+ * @param {Item} item - The item being updated
+ * @param {object} changed - The pending differential update
+ */
+function reassertGrantedRiders(item, changed) {
+    if (!foundry.utils.hasProperty(changed, "system.activities")) return;
+
+    const byProp = foundry.utils.getProperty(changed, "flags.cyberpunk5e.granted_activities")
+        ?? item.flags?.cyberpunk5e?.granted_activities
+        ?? {};
+
+    // The pending record can carry Foundry's `-=key` deletions, whose values are
+    // null, and revoking an upgrade sends exactly that. Reading them as ids put a
+    // literal null into dnd5e's riders array.
+    const granted = Object.entries(byProp)
+        .filter(([key]) => !key.startsWith("-="))
+        .flatMap(([, ids]) => Array.isArray(ids) ? ids : [])
+        .filter(id => typeof id === "string");
+    if (!granted.length) return;
+
+    const current = foundry.utils.getProperty(changed, "flags.dnd5e.riders.activity") ?? [];
+    foundry.utils.setProperty(changed, "flags.dnd5e.riders.activity",
+        [...new Set([...current, ...granted])]);
+}
+
+Hooks.once("init", () => {
+    Hooks.on("preUpdateItem", reassertGrantedRiders);
+});
 
 /**
  * Removes the activities a given upgrade granted to a weapon.
@@ -1072,19 +1122,21 @@ async function grantModActivities(weapon, mod, propName) {
  * @returns {Promise<number>} How many activities were removed
  */
 async function revokeModActivities(weapon, propName) {
-    const byProp = { ...(weapon.flags?.cyberpunk5e?.granted_activities ?? {}) };
-    const ids = byProp[propName] ?? [];
+    const ids = weapon.flags?.cyberpunk5e?.granted_activities?.[propName] ?? [];
     if (ids.length === 0) return 0;
 
-    delete byProp[propName];
     const riders = (weapon.flags?.dnd5e?.riders?.activity ?? []).filter(id => !ids.includes(id));
 
     const updates = {
         "flags.dnd5e.riders.activity": riders,
-        "flags.cyberpunk5e.granted_activities": byProp
+        // `-=` is Foundry's delete-key syntax, and it is needed in both places
+        // here. Flags are *merged* on update, so writing the record back with
+        // this upgrade's key removed does nothing at all — the key survives, and
+        // reassertGrantedRiders() then keeps re-registering an activity that no
+        // longer exists. Assigning null to an activity would be worse than
+        // useless: it leaves the key in place with a null body.
+        [`flags.cyberpunk5e.granted_activities.-=${propName}`]: null
     };
-    // `-=` is Foundry's delete-key syntax; assigning null would leave the
-    // activity in place with a null body and break the item's data model.
     for (const id of ids) updates[`system.activities.-=${id}`] = null;
 
     await weapon.update(updates);
