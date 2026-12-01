@@ -56,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 14,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -88,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> combat vest</p><p>XP: 450</p>",
+        "value": "<p>XP: 450</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -613,6 +613,117 @@
       },
       "sort": 500000,
       "_key": "!actors.items!QQJhhZDjoRxcnsKA.XC7FMZ8C5PNX6889"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.igEwk0ntVlnBav7D",
+        "duplicateSource": null
+      },
+      "_id": "NfADFnxIR13qNVIq",
+      "name": "Combat Vest",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/combat_vest.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-ce89291d-7fff-0276-3f51-eaadc8a8d411\">Heavy ballistic fabric is meshed together into many layers that form a soft, but durable vest that protects the torso and precious organs.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 144",
+        "quantity": 1,
+        "weight": 8,
+        "price": {
+          "value": 5000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 13,
+          "magicalBonus": null,
+          "dex": 2
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "medium",
+          "baseItem": ""
+        },
+        "properties": [],
+        "attuned": false
+      },
+      "sort": 600000,
+      "_key": "!actors.items!QQJhhZDjoRxcnsKA.NfADFnxIR13qNVIq"
     }
   ],
   "effects": [],

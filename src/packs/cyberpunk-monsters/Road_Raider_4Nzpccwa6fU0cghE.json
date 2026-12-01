@@ -56,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 14,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -88,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> street armor</p><p>XP: 450</p>",
+        "value": "<p>XP: 450</p>",
         "public": ""
       },
       "alignment": "any non-lawful alignment",
@@ -619,6 +619,117 @@
       },
       "sort": 500000,
       "_key": "!actors.items!4Nzpccwa6fU0cghE.iMCfH2gB54eHKP2B"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.cRU0pYwT9vIDEuhJ",
+        "duplicateSource": null
+      },
+      "_id": "hqrJPG5EkhbIXUHt",
+      "name": "Street Armor",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/street_armor.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-9dc61998-7fff-8c42-fdbd-2b213d043c9e\">A motley mix of scavenged junk parts riveted together into a crude form of armor. Each set of street armor is unique. The usual suspects include bent hubcaps, stitched tire rubber, molded sheet plastic, and fashionable spikes and bolts.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 144",
+        "quantity": 1,
+        "weight": 20,
+        "price": {
+          "value": 1000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 12,
+          "magicalBonus": null,
+          "dex": 2
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "medium",
+          "baseItem": ""
+        },
+        "properties": [],
+        "attuned": false
+      },
+      "sort": 600000,
+      "_key": "!actors.items!4Nzpccwa6fU0cghE.hqrJPG5EkhbIXUHt"
     }
   ],
   "effects": [],

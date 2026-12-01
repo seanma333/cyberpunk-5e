@@ -56,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 16,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -88,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> combat suit</p><p>XP: 3900</p>",
+        "value": "<p>XP: 3900</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -691,6 +691,117 @@
       },
       "sort": 700000,
       "_key": "!actors.items!t3vbJg0j4jhuZQFC.J61bWbJNmStUPu90"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.2tC3sGrF2K2yx92C",
+        "duplicateSource": null
+      },
+      "_id": "sNpdgtWOprkldROP",
+      "name": "Combat Suit",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/combat_suit.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-12212d2a-7fff-5104-a0c2-2c72e1715c6a\">This form-fitting armor covers the body in thin, flexible material that holds up decently against small arms fire, but provides little protection against blunt force trauma. It fits snugly enough that other clothes can be worn over it, making it difficult to</span><span id=\"docs-internal-guid-12212d2a-7fff-5104-a0c2-2c72e1715c6a\"> detect.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 144",
+        "quantity": 1,
+        "weight": 8,
+        "price": {
+          "value": 4500,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 12,
+          "magicalBonus": null,
+          "dex": null
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "light",
+          "baseItem": ""
+        },
+        "properties": [],
+        "attuned": false
+      },
+      "sort": 800000,
+      "_key": "!actors.items!t3vbJg0j4jhuZQFC.sNpdgtWOprkldROP"
     }
   ],
   "effects": [],

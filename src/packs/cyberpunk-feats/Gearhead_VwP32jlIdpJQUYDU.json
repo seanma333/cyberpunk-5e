@@ -1,0 +1,222 @@
+{
+  "name": "Gearhead",
+  "type": "feat",
+  "_id": "VwP32jlIdpJQUYDU",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/gearhead.png",
+  "system": {
+    "description": {
+      "value": "<p><em>Prerequisite: Proficiency with Mechanic's Tools</em><br />You know engines inside and out, and you can keep a ride running on little more than spare parts and stubbornness. You gain the following benefits:</p><ul><li>Increase your Strength or Intelligence score by 1, to a maximum of 20.</li><li>When you install a mod on a vehicle, the mod's price is reduced by 25%. In addition, when you make a Mechanic's Tools check to install mods, you can install at least one mod that day, regardless of the result.</li><li><strong>Field Repair.</strong> During a short rest, you can spend at least 1 hour working on a vehicle with Mechanic's Tools. At the end of the rest, the vehicle regains a number of hit points equal to 2d8 + your character level. This can't restore hit points to a vehicle that has 0 hit points.</li></ul>",
+      "chat": ""
+    },
+    "source": {
+      "custom": ""
+    },
+    "activation": {
+      "type": "hour",
+      "cost": 1,
+      "condition": "During a short or long rest, you can spend at least 1 hour working on a vehicle with Mechanic's Tools."
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "crewed": false,
+    "target": {
+      "value": "1",
+      "width": null,
+      "units": "",
+      "type": "object",
+      "prompt": true
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "units": ""
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": "",
+      "prompt": true
+    },
+    "consume": {
+      "type": "",
+      "target": null,
+      "amount": null,
+      "scale": false
+    },
+    "ability": "",
+    "actionType": "heal",
+    "attack": {
+      "bonus": "",
+      "flat": false
+    },
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [
+        [
+          "2d8 + @details.level",
+          "healing"
+        ]
+      ],
+      "versatile": ""
+    },
+    "enchantment": null,
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "summons": null,
+    "type": {
+      "value": "feat",
+      "subtype": ""
+    },
+    "prerequisites": {
+      "level": null
+    },
+    "properties": [],
+    "requirements": "Mechanic's Tools",
+    "recharge": {
+      "value": null,
+      "charged": false
+    }
+  },
+  "effects": [
+    {
+      "name": "Gearhead (+1 STR)",
+      "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.VwP32jlIdpJQUYDU",
+      "duration": {
+        "rounds": null,
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "disabled": true,
+      "flags": {
+        "dnd5e": {},
+        "dae": {
+          "disableCondition": "",
+          "stackable": "multi",
+          "showIcon": false,
+          "durationExpression": "",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "img": "modules/cyberpunk-5e/assets/feat_icons/gearhead.png",
+      "_id": "8qpVORrBGK6RbqUs",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.abilities.str.value",
+          "mode": 2,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "createdTime": 1796090595253,
+        "modifiedTime": 1796090618622,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
+      },
+      "_key": "!items.effects!VwP32jlIdpJQUYDU.8qpVORrBGK6RbqUs"
+    },
+    {
+      "name": "Gearhead (+1 INT)",
+      "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.VwP32jlIdpJQUYDU",
+      "duration": {
+        "rounds": null,
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "disabled": true,
+      "flags": {
+        "dnd5e": {},
+        "dae": {
+          "disableCondition": "",
+          "stackable": "multi",
+          "showIcon": false,
+          "durationExpression": "",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "img": "modules/cyberpunk-5e/assets/feat_icons/gearhead.png",
+      "_id": "WRuDNZ6a6m2apBPi",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.abilities.int.value",
+          "mode": 2,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "createdTime": 1796090620483,
+        "modifiedTime": 1796090638642,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
+      },
+      "_key": "!items.effects!VwP32jlIdpJQUYDU.WRuDNZ6a6m2apBPi"
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "r6YOkilXu6N98TFX": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "3.3.1",
+    "createdTime": 1796090504270,
+    "modifiedTime": 1796090838094,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
+  },
+  "_key": "!items!VwP32jlIdpJQUYDU"
+}

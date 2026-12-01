@@ -56,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 16,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -88,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> shock armor</p><p>XP: 1100</p>",
+        "value": "<p>XP: 1100</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -642,6 +642,119 @@
       },
       "sort": 500000,
       "_key": "!actors.items!mNWiYI7Rr4q6xFX2.VjKPYRpetQfLJRzw"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.z0dORHFxQxWbA91R",
+        "duplicateSource": null
+      },
+      "_id": "AhhBly8Nhhpr0Wii",
+      "name": "Shock Armor",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/shock_armor.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-39f60f5e-7fff-c9e8-94f9-b0d5a81e654e\"></span></p>\n<p dir=\"ltr\">Designed for riot police when they need to put down violent, armed uprisings, this armor has exposed metal plates that, in addition to covering the torso, also protect the arms and legs of the wearer. Often paired with a helmet with a tempered glass or slotted metal face plate.</p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 145",
+        "quantity": 1,
+        "weight": 45,
+        "price": {
+          "value": 7500,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 16,
+          "magicalBonus": null,
+          "dex": 0
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": 13,
+        "proficient": 1,
+        "type": {
+          "value": "heavy",
+          "baseItem": ""
+        },
+        "properties": [
+          "stealthDisadvantage"
+        ],
+        "attuned": false
+      },
+      "sort": 600000,
+      "_key": "!actors.items!mNWiYI7Rr4q6xFX2.AhhBly8Nhhpr0Wii"
     }
   ],
   "effects": [],

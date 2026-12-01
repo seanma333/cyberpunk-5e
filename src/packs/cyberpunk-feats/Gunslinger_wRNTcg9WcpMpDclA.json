@@ -90,7 +90,7 @@
     "EnelIXPDocNOOhPe": 3,
     "fuLxZwZsNcCilPoh": 3
   },
-  "img": "icons/weapons/guns/gun-double-barrel.webp",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/gunslinger.png",
   "flags": {
     "plutonium": {
       "page": "feats.html",
@@ -221,14 +221,14 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
     "systemVersion": "3.3.1",
     "createdTime": 1751520465443,
-    "modifiedTime": 1751520521522,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1796084677652,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
   },
   "_id": "wRNTcg9WcpMpDclA",
-  "sort": 0,
+  "sort": 800000,
   "_key": "!items!wRNTcg9WcpMpDclA"
 }

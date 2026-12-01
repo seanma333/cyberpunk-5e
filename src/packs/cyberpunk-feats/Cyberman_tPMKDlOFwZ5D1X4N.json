@@ -2,7 +2,7 @@
   "name": "Cyberman",
   "type": "feat",
   "_id": "tPMKDlOFwZ5D1X4N",
-  "img": "icons/creatures/magical/construct-golem-stone-blue.webp",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/cyberman.png",
   "system": {
     "description": {
       "value": "<p>Your body becomes more acclimated to artificial body parts and enhancements. You gain the following benefits.</p><ul><li><p>You may attune to one cyberware without using an attunement slot.</p></li><li><p>You may select this feat multiple times.</p></li></ul>",
@@ -111,7 +111,7 @@
           "overlay": false
         }
       },
-      "img": "icons/creatures/magical/construct-golem-stone-blue.webp",
+      "img": "modules/cyberpunk-5e/assets/feat_icons/cyberman.png",
       "_id": "NOZEhNsJ5cjeX18G",
       "type": "base",
       "system": {},
@@ -131,18 +131,18 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "12.331",
+        "coreVersion": "12.343",
         "systemId": "dnd5e",
         "systemVersion": "3.3.1",
         "createdTime": 1751520024803,
-        "modifiedTime": 1751520114308,
-        "lastModifiedBy": "fuLxZwZsNcCilPoh"
+        "modifiedTime": 1796086027003,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
       },
       "_key": "!items.effects!tPMKDlOFwZ5D1X4N.NOZEhNsJ5cjeX18G"
     }
   ],
   "folder": null,
-  "sort": 0,
+  "sort": 700000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
@@ -151,12 +151,12 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
     "systemVersion": "3.3.1",
     "createdTime": 1751519884820,
-    "modifiedTime": 1751520016695,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1796084555748,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
   },
   "_key": "!items!tPMKDlOFwZ5D1X4N"
 }

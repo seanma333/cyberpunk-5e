@@ -56,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 15,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {

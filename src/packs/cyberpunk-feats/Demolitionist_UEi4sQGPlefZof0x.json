@@ -2,7 +2,7 @@
   "name": "Demolitionist",
   "type": "feat",
   "_id": "UEi4sQGPlefZof0x",
-  "img": "icons/magic/fire/explosion-fireball-medium-red-orange.webp",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/demolitionist.png",
   "system": {
     "description": {
       "value": "<p><em>Prerequisite: Proficiency with Demolitionist's Toolkit</em></p><p>You are a master at making things explode. You gain the following benefits:</p><ul><li><p>Increase your Dexterity score by 1, to a maximum of 20.</p></li><li><p>When you use or arm an explosive, you may add your proficiency bonus to all saving throw DCs of that explosive.</p></li><li><p>You gain the ability to quickly craft effective explosives. If you have a Demolitionist's Toolkit on hand during a short or long rest, you may craft one explosive up to a maximum tier of half your proficiency bonus (rounded down) by spending one hour crafting. This explosive is makeshift and will not work 24 hours after being completed, and this explosive cannot be sold.</p></li></ul>",
@@ -47,7 +47,7 @@
       "amount": null,
       "scale": false
     },
-    "ability": null,
+    "ability": "",
     "actionType": "",
     "attack": {
       "bonus": "",
@@ -69,7 +69,9 @@
       "dc": null,
       "scaling": "spell"
     },
-    "summons": null,
+    "summons": {
+      "prompt": false
+    },
     "type": {
       "value": "feat",
       "subtype": ""
@@ -86,7 +88,7 @@
   },
   "effects": [
     {
-      "name": "Demolitionist",
+      "name": "Demolitionist (DEX +1)",
       "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.UEi4sQGPlefZof0x",
       "duration": {
         "rounds": null,
@@ -111,7 +113,7 @@
           "overlay": false
         }
       },
-      "img": "icons/magic/fire/explosion-fireball-medium-red-orange.webp",
+      "img": "modules/cyberpunk-5e/assets/feat_icons/demolitionist.png",
       "_id": "o1xpGHPDTDUxGgYk",
       "type": "base",
       "system": {},
@@ -131,18 +133,18 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "12.331",
+        "coreVersion": "12.343",
         "systemId": "dnd5e",
         "systemVersion": "3.3.1",
         "createdTime": 1751520308075,
-        "modifiedTime": 1751520331655,
-        "lastModifiedBy": "fuLxZwZsNcCilPoh"
+        "modifiedTime": 1796086066916,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
       },
       "_key": "!items.effects!UEi4sQGPlefZof0x.o1xpGHPDTDUxGgYk"
     }
   ],
   "folder": null,
-  "sort": 0,
+  "sort": 600000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
@@ -151,12 +153,12 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
     "systemVersion": "3.3.1",
     "createdTime": 1751520120927,
-    "modifiedTime": 1751520247027,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1796086104997,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
   },
   "_key": "!items!UEi4sQGPlefZof0x"
 }

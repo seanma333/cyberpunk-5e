@@ -1,0 +1,222 @@
+{
+  "name": "Ripperdoc",
+  "type": "feat",
+  "_id": "Nl3Ha2DWvpyiGhMF",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/ripperdoc.png",
+  "system": {
+    "description": {
+      "value": "<p><em>Prerequisite: Proficiency with a Cybersurgery Kit</em><br />You've spent enough time elbow-deep in other people's chrome to work as a back-alley surgeon in your own right. You gain the following benefits:</p><ul><li>Increase your Intelligence or Wisdom score by 1, to a maximum of 20.</li><li>When you install or extract cyberware using a Cybersurgery Kit, you don't need to make the tool check if the cyberware's tier is no higher than half your proficiency bonus (rounded down).</li><li><strong>Field Patch.</strong> As an action, you can spend one use of a First-Aid Kit to tend to a creature within 5 feet of you. The creature regains hit points equal to 1d6 + 4 + the number of cyberware it has installed. The creature can't regain hit points from this feat again until it finishes a short or long rest.</li></ul>",
+      "chat": ""
+    },
+    "source": {
+      "custom": ""
+    },
+    "activation": {
+      "type": "action",
+      "cost": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "crewed": false,
+    "target": {
+      "value": "1",
+      "width": null,
+      "units": "",
+      "type": "willing",
+      "prompt": true
+    },
+    "range": {
+      "value": 5,
+      "long": null,
+      "units": "ft"
+    },
+    "uses": {
+      "value": null,
+      "max": "",
+      "per": null,
+      "recovery": "",
+      "prompt": true
+    },
+    "consume": {
+      "type": "",
+      "target": "",
+      "amount": null,
+      "scale": false
+    },
+    "ability": "",
+    "actionType": "heal",
+    "attack": {
+      "bonus": "",
+      "flat": false
+    },
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [
+        [
+          "1d6 + 4 + @bonus",
+          "healing"
+        ]
+      ],
+      "versatile": ""
+    },
+    "enchantment": null,
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "spell"
+    },
+    "summons": null,
+    "type": {
+      "value": "feat",
+      "subtype": ""
+    },
+    "prerequisites": {
+      "level": null
+    },
+    "properties": [],
+    "requirements": "Cybersurgery Kit",
+    "recharge": {
+      "value": null,
+      "charged": false
+    }
+  },
+  "effects": [
+    {
+      "name": "Ripperdoc (+1 INT)",
+      "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.Nl3Ha2DWvpyiGhMF",
+      "duration": {
+        "rounds": null,
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "disabled": true,
+      "flags": {
+        "dnd5e": {},
+        "dae": {
+          "disableCondition": "",
+          "stackable": "multi",
+          "showIcon": false,
+          "durationExpression": "",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "img": "modules/cyberpunk-5e/assets/feat_icons/ripperdoc.png",
+      "_id": "sREy4BEUM9099qFo",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.abilities.int.value",
+          "mode": 2,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "createdTime": 1796091034864,
+        "modifiedTime": 1796091053210,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
+      },
+      "_key": "!items.effects!Nl3Ha2DWvpyiGhMF.sREy4BEUM9099qFo"
+    },
+    {
+      "name": "Ripperdoc (+1 WIS)",
+      "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.Nl3Ha2DWvpyiGhMF",
+      "duration": {
+        "rounds": null,
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "disabled": true,
+      "flags": {
+        "dnd5e": {},
+        "dae": {
+          "disableCondition": "",
+          "stackable": "multi",
+          "showIcon": false,
+          "durationExpression": "",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "img": "modules/cyberpunk-5e/assets/feat_icons/ripperdoc.png",
+      "_id": "1KMLE4z9vebDgMPu",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.abilities.wis.value",
+          "mode": 2,
+          "value": "1",
+          "priority": 20
+        }
+      ],
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "createdTime": 1796091055373,
+        "modifiedTime": 1796091088715,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
+      },
+      "_key": "!items.effects!Nl3Ha2DWvpyiGhMF.1KMLE4z9vebDgMPu"
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "r6YOkilXu6N98TFX": 3
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "3.3.1",
+    "createdTime": 1796090847609,
+    "modifiedTime": 1796091097974,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
+  },
+  "_key": "!items!Nl3Ha2DWvpyiGhMF"
+}

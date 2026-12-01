@@ -56,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 17,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -88,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> heavy tactical suit</p><p>XP: 3900</p>",
+        "value": "<p>XP: 3900</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -693,6 +693,119 @@
       },
       "sort": 600000,
       "_key": "!actors.items!a15eJg0GFViIvvCp.tTsKRZVC0oSjvLZK"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.QzLRjN3XaiGx4Sok",
+        "duplicateSource": null
+      },
+      "_id": "uhwIuIoG6xkwhcpD",
+      "name": "Heavy Tactical Suit",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/heavy_tactical_armor.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-671e2674-7fff-1166-6aad-ff7e1cd82c4b\"></span></p>\n<p dir=\"ltr\">This sleek military-style heavy armor has thick ballistic plates over critical areas and joints,and thinner, ceramic plates woven together with ballistic fabric to cover the limbs. A thick helmet covers the head with plasteel goggles inset to allow for vision.</p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 145",
+        "quantity": 1,
+        "weight": 60,
+        "price": {
+          "value": 20000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 17,
+          "magicalBonus": null,
+          "dex": 0
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": 15,
+        "proficient": 1,
+        "type": {
+          "value": "heavy",
+          "baseItem": ""
+        },
+        "properties": [
+          "stealthDisadvantage"
+        ],
+        "attuned": false
+      },
+      "sort": 700000,
+      "_key": "!actors.items!a15eJg0GFViIvvCp.uhwIuIoG6xkwhcpD"
     }
   ],
   "effects": [],

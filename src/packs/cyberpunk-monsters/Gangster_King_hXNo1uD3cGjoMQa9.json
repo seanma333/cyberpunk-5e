@@ -56,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 16,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -88,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> armored jacket</p><p>XP: 1100</p>",
+        "value": "<p>XP: 1100</p>",
         "public": ""
       },
       "alignment": "any non-lawful alignment",
@@ -743,6 +743,119 @@
       },
       "sort": 700000,
       "_key": "!actors.items!hXNo1uD3cGjoMQa9.YMbtXjVwWmD9pwwc"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.4fa1NXHEVQhbYvt6",
+        "duplicateSource": null
+      },
+      "_id": "i4DINXzLqhzCAkus",
+      "name": "Armored Jacket",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/armored_jacket.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-8bc96d50-7fff-616f-34a4-7ba5f222732f\">This long jacket is composed entirely of dense layers of ballistic material. Strategic areas around the body are additionally protected by strong metallic plate inserts.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 144",
+        "quantity": 1,
+        "weight": 25,
+        "price": {
+          "value": 5000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 14,
+          "magicalBonus": null,
+          "dex": 2
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "medium",
+          "baseItem": ""
+        },
+        "properties": [
+          "stealthDisadvantage"
+        ],
+        "attuned": false
+      },
+      "sort": 800000,
+      "_key": "!actors.items!hXNo1uD3cGjoMQa9.i4DINXzLqhzCAkus"
     }
   ],
   "effects": [],

@@ -56,8 +56,8 @@
     },
     "attributes": {
       "ac": {
-        "flat": 17,
-        "calc": "flat",
+        "flat": null,
+        "calc": "default",
         "formula": ""
       },
       "hp": {
@@ -88,7 +88,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p><strong>Armor:</strong> armored trench coat</p><p>XP: 5900</p>",
+        "value": "<p>XP: 5900</p>",
         "public": ""
       },
       "alignment": "any alignment",
@@ -752,6 +752,119 @@
       },
       "sort": 800000,
       "_key": "!actors.items!tPPeexWZcbYo08Fp.7zBkHR83goVhffDV"
+    },
+    {
+      "effects": [],
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "3.3.1",
+        "coreVersion": "12.343",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-armor.Item.Xxos20UReAPouJAo",
+        "duplicateSource": null
+      },
+      "_id": "tleTm8HdeyM8MPCf",
+      "name": "Armored Trenchcoat",
+      "type": "equipment",
+      "img": "modules/cyberpunk-5e/assets/armor_icons/armored_trenchcoat.png",
+      "system": {
+        "description": {
+          "value": "<p><span id=\"docs-internal-guid-dc411ac6-7fff-4472-6989-024797d4de6d\">Similar to the armored jacket, but this trench coat falls well below the knees and has a long collar to protect the neck.</span></p>",
+          "chat": "",
+          "unidentified": ""
+        },
+        "source": "PHB pg. 145",
+        "quantity": 1,
+        "weight": 30,
+        "price": {
+          "value": 75000,
+          "denomination": "cp"
+        },
+        "attunement": "",
+        "equipped": true,
+        "rarity": "common",
+        "identified": true,
+        "activation": {
+          "type": "",
+          "cost": 0,
+          "condition": ""
+        },
+        "duration": {
+          "value": "",
+          "units": ""
+        },
+        "cover": null,
+        "target": {
+          "value": null,
+          "width": null,
+          "units": "",
+          "type": ""
+        },
+        "range": {
+          "value": null,
+          "long": null,
+          "units": ""
+        },
+        "uses": {
+          "value": 0,
+          "max": "",
+          "per": null,
+          "recovery": ""
+        },
+        "consume": {
+          "type": "",
+          "target": null,
+          "amount": null
+        },
+        "ability": null,
+        "actionType": "",
+        "attackBonus": "",
+        "chatFlavor": "",
+        "critical": {
+          "threshold": null,
+          "damage": ""
+        },
+        "damage": {
+          "parts": [],
+          "versatile": ""
+        },
+        "formula": "",
+        "save": {
+          "ability": "",
+          "dc": null,
+          "scaling": "spell"
+        },
+        "armor": {
+          "value": 15,
+          "magicalBonus": null,
+          "dex": 2
+        },
+        "hp": {
+          "value": 0,
+          "max": 0,
+          "dt": null,
+          "conditions": ""
+        },
+        "speed": {
+          "value": null,
+          "conditions": ""
+        },
+        "strength": null,
+        "proficient": 1,
+        "type": {
+          "value": "medium",
+          "baseItem": ""
+        },
+        "properties": [
+          "stealthDisadvantage"
+        ],
+        "attuned": false
+      },
+      "sort": 900000,
+      "_key": "!actors.items!tPPeexWZcbYo08Fp.tleTm8HdeyM8MPCf"
     }
   ],
   "effects": [],

@@ -1,11 +1,11 @@
 {
-  "name": "Getaway Driver",
+  "name": "Vehicle Ace",
   "type": "feat",
   "_id": "MXIlMk0chFrdkiXV",
-  "img": "icons/commodities/tech/transmission.webp",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/vehicle_ace.png",
   "system": {
     "description": {
-      "value": "<ul><li><p>Increase your Dexterity score by 1, to a maximum of 20.</p></li><li><p>You gain proficiency with all vehicles.</p></li><li><p>You can maintain control of a vehicle without having a free hand for the vehicle’s controls, though you must still be sitting in it.</p></li><li><p>When you are driving a vehicle and your vehicle or anyone inside the vehicle is hit with an attack, you can use your reaction to add your proficiency bonus to the AC of the target against that attack, potentially causing it to miss.</p></li><li><p>If a vehicle you are driving is subjected to an effect that allows it to make a Dexterity save to take only half damage, it takes no damage if it succeeds and only half damage if it fails.</p></li></ul>",
+      "value": "<p><em>Prerequisite: Proficiency with at least one type of vehicle</em></p><ul><li><p>Increase your Dexterity score by 1, to a maximum of 20.</p></li><li><p>You gain proficiency with all vehicles.</p></li><li><p>You can maintain control of a vehicle without having a free hand for the vehicle’s controls, though you must still be sitting in it.</p></li><li><p>When you are driving a vehicle and your vehicle or anyone inside the vehicle is hit with an attack, you can use your reaction to add your proficiency bonus to the AC of the target against that attack, potentially causing it to miss.</p></li><li><p>If a vehicle you are driving is subjected to an effect that allows it to make a Dexterity save to take only half damage, it takes no damage if it succeeds and only half damage if it fails.</p></li></ul>",
       "chat": ""
     },
     "source": {
@@ -78,7 +78,7 @@
       "level": null
     },
     "properties": [],
-    "requirements": "",
+    "requirements": "Any Vehicle",
     "recharge": {
       "value": null,
       "charged": false
@@ -86,7 +86,7 @@
   },
   "effects": [
     {
-      "name": "Getaway Driver",
+      "name": "Vehicle Ace",
       "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.MXIlMk0chFrdkiXV",
       "duration": {
         "rounds": null,
@@ -111,8 +111,8 @@
           "overlay": false
         }
       },
-      "img": "icons/commodities/tech/transmission.webp",
-      "_id": "DlG06JrEDtxO3NeK",
+      "img": "modules/cyberpunk-5e/assets/feat_icons/vehicle_ace.png",
+      "_id": "aXwFZHFEriYiAAYa",
       "type": "base",
       "system": {},
       "changes": [
@@ -131,18 +131,18 @@
       "_stats": {
         "compendiumSource": null,
         "duplicateSource": null,
-        "coreVersion": "12.331",
+        "coreVersion": "12.343",
         "systemId": "dnd5e",
         "systemVersion": "3.3.1",
-        "createdTime": 1751520446114,
-        "modifiedTime": 1751520456108,
-        "lastModifiedBy": "fuLxZwZsNcCilPoh"
+        "createdTime": 1796090418452,
+        "modifiedTime": 1796090432574,
+        "lastModifiedBy": "r6YOkilXu6N98TFX"
       },
-      "_key": "!items.effects!MXIlMk0chFrdkiXV.DlG06JrEDtxO3NeK"
+      "_key": "!items.effects!MXIlMk0chFrdkiXV.aXwFZHFEriYiAAYa"
     }
   ],
   "folder": null,
-  "sort": 0,
+  "sort": 400000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
@@ -151,12 +151,12 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
     "systemVersion": "3.3.1",
     "createdTime": 1751520377356,
-    "modifiedTime": 1751520438164,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1796090486920,
+    "lastModifiedBy": "r6YOkilXu6N98TFX"
   },
   "_key": "!items!MXIlMk0chFrdkiXV"
 }
