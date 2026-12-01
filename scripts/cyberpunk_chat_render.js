@@ -265,6 +265,38 @@ async function modifyButtonListener(event) {
     }
 }
 
+// ─── Card activities ──────────────────────────────────────────────────────────
+
+/**
+ * Uses one of the weapon's card activities — a Scatter, or an action an upgrade
+ * granted it.
+ *
+ * These are registered as dnd5e riders so they stay out of the activity picker,
+ * which means `Item5e#use()` will not reach them; the activity is used directly
+ * instead.
+ */
+async function cardActivityButtonListener(event) {
+    event.preventDefault();
+    const button = event.currentTarget;
+    const card = button.closest('.chat-card');
+    const resolved = await CyberpunkCommon.requireActorAndItemFromCard(card);
+    if (!resolved) return;
+    const { item } = resolved;
+
+    const activity = item.system.activities?.get(button.dataset.activityId);
+    if (!activity) {
+        ui.notifications?.warn(`${item.name} no longer has that action.`);
+        return;
+    }
+
+    button.disabled = true;
+    try {
+        await activity.use({ event });
+    } finally {
+        button.disabled = false;
+    }
+}
+
 // ─── Chat Card Rendering ──────────────────────────────────────────────────────
 
 async function renderChatButtons(chatItem, html) {
@@ -335,10 +367,31 @@ async function renderChatButtons(chatItem, html) {
             btn.addEventListener("click", sprayButtonListener);
         }
 
-        // Scatter used to be a renamed Versatile button here. dnd5e 4.x has no
-        // such button — the choice became an attack mode — so the rename now
-        // happens in `relabelScatterAttackMode()`, on the roll dialog's mode
-        // options, where the choice actually lives.
+        // ── Card activities ──
+        //
+        // A weapon's Scatter, and anything an upgrade granted it, live as real
+        // dnd5e activities that are kept out of the activity picker (see
+        // `getCardActivityIds()`). This is how a player reaches them: one button
+        // per activity, named after it.
+        //
+        // Scatter used to be a renamed Versatile button here. dnd5e 4.x deleted
+        // that button and gated versatile damage on the `ver` property, which a
+        // shotgun does not have, so the scatter dice had no route to a roll at
+        // all until they became an activity of their own.
+        for (const id of getCardActivityIds(item)) {
+            const activity = item.system.activities?.get(id);
+            if (!activity) continue;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.dataset.action = "cpCardActivity";
+            btn.dataset.activityId = id;
+            const icon = document.createElement("i");
+            icon.className = "fa-regular fa-burst";
+            btn.appendChild(icon);
+            btn.append(` ${activity.name ?? "Activity"}`);
+            buttons().append(btn);
+            btn.addEventListener("click", cardActivityButtonListener);
+        }
     }
 
     // ── Weapon mod button ──

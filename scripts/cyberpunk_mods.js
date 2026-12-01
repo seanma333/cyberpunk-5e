@@ -1051,63 +1051,93 @@ async function grantModActivities(weapon, mod, propName) {
     byProp[propName] = ids;
 
     // `flags.dnd5e.riders.activity` is deliberately not written here. dnd5e owns
-    // it — see reassertGrantedRiders() — and any update touching
+    // it — see reassertCardActivityRiders() — and any update touching
     // `system.activities` recomputes it from scratch, discarding whatever the
-    // caller passed in the same breath.
+    // caller passed in the same breath. `card_activities` is this module's
+    // record, and the hook turns it into dnd5e's flag afterwards.
     await weapon.update({
         "system.activities": granted,
-        "flags.cyberpunk5e.granted_activities": byProp
+        "flags.cyberpunk5e.granted_activities": byProp,
+        "flags.cyberpunk5e.card_activities": [...getCardActivityIds(weapon), ...ids]
     });
 
     return ids;
 }
 
 /**
- * Keeps granted activities registered as riders, which dnd5e would otherwise
+ * The ids of a weapon's "card activities": activities it owns that belong on its
+ * chat card rather than in the activity picker.
+ *
+ * Two kinds end up here. Some are authored on the weapon itself — a shotgun's
+ * Scatter, whose dice replace the weapon's own when the target is close. Others
+ * are copied on by an upgrade, like High Impact Shots. Both want the same
+ * handling: a button on the card, and no part in the "which activity did you
+ * mean?" prompt that two usable activities would otherwise trigger on every
+ * single attack.
+ *
+ * @param {Item} weapon
+ * @returns {string[]}
+ */
+function getCardActivityIds(weapon) {
+    const ids = weapon?.flags?.cyberpunk5e?.card_activities;
+    return Array.isArray(ids) ? ids.filter(id => typeof id === "string") : [];
+}
+
+/**
+ * Keeps card activities registered as dnd5e riders, which dnd5e would otherwise
  * wipe on every activities update.
  *
  * `ActivitiesTemplate#preUpdateActivities()` recomputes
  * `flags.dnd5e.riders.activity` from the enchant *activities* on the item
  * whenever an update touches `system.activities`, and overwrites the flag with
- * the result. This module grants activities by copying them from the upgrade
- * item, so dnd5e sees no enchant activity to derive riders from and recomputes
- * the flag to empty — losing it in the very update that created the activity,
- * and again on any later one.
+ * the result. Nothing here grants activities that way — a weapon's Scatter is
+ * authored on it, and an upgrade's is copied off the upgrade item — so dnd5e
+ * finds no enchant activity to derive riders from and recomputes the flag to
+ * empty, losing it in the very update that created the activity.
  *
  * `preUpdateItem` fires after that recompute, so re-asserting here wins. The
- * authority is this module's own `granted_activities` record, read from the
- * pending update when it carries one so that revoking an upgrade does not
- * re-register the riders it is in the middle of removing.
- *
- * Without this, a weapon with a granted activity asks "Attack, or High Impact
- * Shots?" on every single attack.
+ * authority is this module's own `card_activities` list, read from the pending
+ * update when it carries one so that revoking an upgrade does not re-register
+ * the activity it is in the middle of removing.
  *
  * @param {Item} item - The item being updated
  * @param {object} changed - The pending differential update
  */
-function reassertGrantedRiders(item, changed) {
+function reassertCardActivityRiders(item, changed) {
     if (!foundry.utils.hasProperty(changed, "system.activities")) return;
 
-    const byProp = foundry.utils.getProperty(changed, "flags.cyberpunk5e.granted_activities")
-        ?? item.flags?.cyberpunk5e?.granted_activities
-        ?? {};
-
-    // The pending record can carry Foundry's `-=key` deletions, whose values are
-    // null, and revoking an upgrade sends exactly that. Reading them as ids put a
-    // literal null into dnd5e's riders array.
-    const granted = Object.entries(byProp)
-        .filter(([key]) => !key.startsWith("-="))
-        .flatMap(([, ids]) => Array.isArray(ids) ? ids : [])
+    const pending = foundry.utils.getProperty(changed, "flags.cyberpunk5e.card_activities");
+    const ids = (Array.isArray(pending) ? pending : getCardActivityIds(item))
         .filter(id => typeof id === "string");
-    if (!granted.length) return;
+    if (!ids.length) return;
 
     const current = foundry.utils.getProperty(changed, "flags.dnd5e.riders.activity") ?? [];
     foundry.utils.setProperty(changed, "flags.dnd5e.riders.activity",
-        [...new Set([...current, ...granted])]);
+        [...new Set([...current.filter(id => typeof id === "string"), ...ids])]);
+}
+
+/**
+ * Registers a new item's card activities as riders the moment it is created.
+ *
+ * {@link reassertCardActivityRiders} only covers updates, and dnd5e computes
+ * `flags.dnd5e.riders.activity` nowhere on creation — so a shotgun dragged in
+ * from the compendium arrived with its Scatter activity fully usable, and using
+ * the weapon asked "Attack, or Scatter?" every time. This covers imports,
+ * drag-and-drop and duplicates alike, without the pack having to carry a
+ * dnd5e flag that dnd5e will recompute anyway.
+ *
+ * @param {Item} item - The item being created
+ * @param {object} data - The creation data
+ */
+function registerCardActivityRidersOnCreate(item, data) {
+    const ids = getCardActivityIds(item);
+    if (!ids.length) return;
+    item.updateSource({ "flags.dnd5e.riders.activity": ids });
 }
 
 Hooks.once("init", () => {
-    Hooks.on("preUpdateItem", reassertGrantedRiders);
+    Hooks.on("preCreateItem", registerCardActivityRidersOnCreate);
+    Hooks.on("preUpdateItem", reassertCardActivityRiders);
 });
 
 /**
@@ -1129,13 +1159,16 @@ async function revokeModActivities(weapon, propName) {
 
     const updates = {
         "flags.dnd5e.riders.activity": riders,
-        // `-=` is Foundry's delete-key syntax, and it is needed in both places
-        // here. Flags are *merged* on update, so writing the record back with
-        // this upgrade's key removed does nothing at all — the key survives, and
-        // reassertGrantedRiders() then keeps re-registering an activity that no
-        // longer exists. Assigning null to an activity would be worse than
-        // useless: it leaves the key in place with a null body.
-        [`flags.cyberpunk5e.granted_activities.-=${propName}`]: null
+        // `-=` is Foundry's delete-key syntax. Flags are *merged* on update, so
+        // writing the record back with this upgrade's key removed does nothing
+        // at all — the key survives, and reassertCardActivityRiders() then keeps
+        // re-registering an activity that no longer exists. Assigning null to an
+        // activity would be worse than useless: it leaves the key in place with
+        // a null body.
+        [`flags.cyberpunk5e.granted_activities.-=${propName}`]: null,
+        // An array flag *is* replaced wholesale, so this one is a plain write.
+        "flags.cyberpunk5e.card_activities":
+            getCardActivityIds(weapon).filter(id => !ids.includes(id))
     };
     for (const id of ids) updates[`system.activities.-=${id}`] = null;
 
