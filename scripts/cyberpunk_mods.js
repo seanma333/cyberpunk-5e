@@ -136,13 +136,15 @@ function isAttachment(modProps) {
  * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
  * @param {string} [displayName] - The mod item's own name
  * @param {string} [originUuid] - The mod document's compendium UUID
+ * @param {string} [description] - The mod item's `system.description.value`
  */
-function registerUpgradeType(modProps, displayName, originUuid) {
+function registerUpgradeType(modProps, displayName, originUuid, description) {
     if (!modProps?.prop_name) return;
     CP_UPGRADE_TYPES.set(modProps.prop_name, getUpgradeType(modProps));
     if (displayName) CP_UPGRADE_NAMES.set(modProps.prop_name, displayName);
     if (originUuid) CP_UPGRADE_ORIGINS.set(modProps.prop_name, originUuid);
     CP_UPGRADE_CONFLICTS.set(modProps.prop_name, modProps.requirements?.conflicts ?? []);
+    CP_UPGRADE_PROPS.set(modProps.prop_name, { modProps, description: description ?? "" });
 }
 
 /** Populates the upgrade registry from the weapon-mods compendium. */
@@ -153,7 +155,8 @@ async function buildUpgradeTypeRegistry() {
         registerUpgradeType(
             doc.flags?.cyberpunk5e?.modification_props,
             CyberpunkCommon.getBaseName(doc.name),
-            doc.uuid
+            doc.uuid,
+            doc.system?.description?.value
         );
     }
 }
@@ -1746,3 +1749,334 @@ function buildConeSaveItemData(weapon, spec) {
         }
     };
 }
+
+// ─── Native Enchant ───────────────────────────────────────────────────────────
+
+/**
+ * prop_name -> the mod item's own `modification_props`.
+ *
+ * Needed because the rules have to be consulted from
+ * {@link resolveModEnchantmentChanges}, which runs inside Foundry's
+ * `preCreateActiveEffect` hook. That hook is **synchronous** — a `false` return
+ * has to reach Foundry before the document is created — and by then the mod item
+ * may be a compendium document that `fromUuidSync()` would hand back as a bare
+ * index entry with no flags on it. A map filled at startup answers the question
+ * without a lookup at all.
+ */
+const CP_UPGRADE_PROPS = new Map();
+
+/**
+ * Why this upgrade cannot go on this weapon, as reasons a player can read.
+ *
+ * The single source of truth for whether an upgrade is allowed. It is phrased as
+ * reasons rather than a boolean because `dnd5e.canEnchant` shows its errors to
+ * the player, and "no valid targets" with no explanation was the worst part of
+ * the old dialog. {@link filterWeaponsForMod} asks the same question and simply
+ * ignores the text.
+ *
+ * The order matters: the cheapest and most specific checks come first, so a
+ * weapon that already carries this upgrade says so rather than reciting its
+ * category requirements.
+ *
+ * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
+ * @param {Item} weapon
+ * @returns {string[]} Empty when the upgrade is allowed
+ */
+function modEnchantmentErrors(modProps, weapon) {
+    const reqs = modProps?.requirements ?? {};
+    const propName = modProps?.prop_name;
+    const name = CP_UPGRADE_NAMES.get(propName) ?? propName ?? "This upgrade";
+    const errors = [];
+
+    if (weapon?.type !== "weapon") return [`${name} can only go on a weapon.`];
+    if (weapon.flags?.cyberpunk5e?.modification_props) {
+        return [`${name} cannot be installed onto another upgrade.`];
+    }
+
+    const installed = weapon.flags?.cyberpunk5e?.mods ?? [];
+
+    if (installed.includes(propName)) {
+        errors.push(`${weapon.name} already has ${name}.`);
+    }
+
+    // One physical object cannot be bolted to a second gun while it is still on
+    // the first. It comes off from the weapon's own Effects tab.
+    const appliedTo = modProps?.applied && modProps?.applied_to;
+    if (appliedTo && (appliedTo !== weapon.id)) {
+        errors.push(`${name} is still attached to another weapon.`);
+    }
+
+    if (!isAttachment(modProps)) {
+        const slots = weapon.flags?.cyberpunk5e?.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
+        const used = countInstalledModifications(weapon);
+        if (used >= slots) {
+            errors.push(`${weapon.name} has no modification slots left (${used} of ${slots} used).`);
+        }
+    }
+
+    const clash = upgradeConflicts(propName, installed, reqs.conflicts ?? []);
+    if (clash) {
+        errors.push(`${name} cannot share a weapon with`
+            + ` ${CP_UPGRADE_NAMES.get(clash) ?? clash}.`);
+    }
+
+    // `restrictions.allowMagical` would cover this natively, and is also set in
+    // pack data — this is here so the reason reads the same as the others when
+    // several fail at once.
+    if (modProps?.allow_magical === false && weaponHasProperty(weapon, "mgc")) {
+        errors.push(`${name} cannot go on a magical weapon.`);
+    }
+
+    if (!weaponMatchesPredicate(weapon, reqs)) {
+        errors.push(`${weapon.name} does not meet ${name}'s requirements.`);
+    }
+
+    return errors;
+}
+
+/**
+ * Enforces a cyberpunk upgrade's requirements when its Enchant activity is used.
+ *
+ * **Gated on the mod item, deliberately.** `dnd5e.canEnchant` fires for every
+ * enchantment in the world, and Artificer Infusions, *Magic Weapon* and the Forge
+ * Cleric's Blessing of the Forge all use Enchant legitimately. The first line
+ * returns for anything that is not one of this module's upgrades, so none of them
+ * ever meets a mod slot.
+ *
+ * The errors are plain `Error` objects rather than dnd5e's `EnchantmentError`,
+ * which is not exported onto `globalThis.dnd5e`; only `.message` is read.
+ *
+ * @param {Activity} activity - The enchant activity being used
+ * @param {Item} item - The weapon it would be applied to
+ * @param {Error[]} errors - Mutable; anything pushed here blocks the enchantment
+ */
+function gateModEnchantment(activity, item, errors) {
+    const modProps = activity?.item?.flags?.cyberpunk5e?.modification_props;
+    if (!modProps?.prop_name) return;
+
+    for (const reason of modEnchantmentErrors(modProps, item)) {
+        errors.push(new Error(reason));
+    }
+}
+
+/**
+ * Fills in an upgrade's change list as the enchantment lands on a weapon.
+ *
+ * The one piece of this that an authored ActiveEffect genuinely cannot do.
+ * `{{damageType}}` and `{{reloadHalf}}` are read off the **target**, and a `when`
+ * clause is a condition evaluated against the weapon as it stands *before* the
+ * upgrade applies — see {@link resolveEnchantmentChanges}. Static change data
+ * cannot see any of that, so the effects are authored with an empty list and it
+ * is written here, where the weapon is finally known.
+ *
+ * `effect.parent` is the weapon: an enchantment is always created on an item, and
+ * `ActiveEffect5e#_preCreate` refuses one whose parent is an Actor.
+ *
+ * Named groups (Mono-Edge's "Severing Strike") arrive as separate rider effects
+ * and take their own group's changes; the base effect takes everything unnamed.
+ *
+ * @param {ActiveEffect} effect - The pending effect, with `updateSource` available
+ */
+function resolveModEnchantmentChanges(effect) {
+    const mod = effect?.flags?.cyberpunk5e?.mod;
+    if (!mod?.prop_name) return;
+
+    const weapon = effect.parent;
+    if (!(weapon instanceof Item)) return;
+
+    const modProps = CP_UPGRADE_PROPS.get(mod.prop_name)?.modProps;
+    if (!modProps) {
+        console.warn(`cyberpunk-5e | no registered upgrade "${mod.prop_name}";`
+            + " its enchantment will carry no changes.");
+        return;
+    }
+
+    const group = mod.group ?? null;
+    const changes = (groupEnchantmentChanges(modProps, weapon)
+        .find(([name]) => name === group) ?? [null, []])[1];
+
+    effect.updateSource({ changes });
+}
+
+/**
+ * The mod item an applied enchantment came from, if it is still there.
+ *
+ * `origin` is the enchant activity's UUID — `Actor.x.Item.y.Activity.z` for an
+ * actor-owned mod — so the item is the part before `.Activity`.
+ *
+ * @param {ActiveEffect} effect
+ * @returns {Promise<Item|null>}
+ */
+async function getEnchantmentSourceItem(effect) {
+    const uuid = String(effect?.origin ?? "");
+    const itemUuid = uuid.split(".Activity.")[0];
+    if (!itemUuid || itemUuid === uuid) return null;
+    const doc = await fromUuid(itemUuid);
+    return doc instanceof Item ? doc : null;
+}
+
+/**
+ * Waits until an enchantment's riders have been created, when it has any.
+ *
+ * The ordering hazard this exists for: `ActiveEffect5e#_onCreate` awaits
+ * `createRiderEnchantments()`, but Foundry does not await `_onCreate` before
+ * firing the `createActiveEffect` hook, so by the time this module is called the
+ * riders are still queued. `createRiderEnchantments()` resolves the mod item it
+ * copies activities and effects *from*, so consuming that item first would lose
+ * them.
+ *
+ * Deterministic in the only case that matters. An upgrade with no riders is not
+ * waited on at all, which is 30 of the 32. The two that do have them — High
+ * Impact Shots' granted activity, Mono-Edge's Severing Strike — announce
+ * completion themselves: `addDependent()` writes `flags.dnd5e.dependents` once
+ * the rider pass is done. The bounded wait is a backstop, and failing it is
+ * harmless: the mod item simply stays in inventory.
+ *
+ * @param {ActiveEffect} effect
+ * @returns {Promise<void>} Rejects when the wait ran out
+ */
+async function waitForEnchantmentRiders(effect) {
+    // Does this upgrade nominate riders at all? Read it off the activity that
+    // applied the effect rather than guessing: no riders, no wait.
+    const source = await getEnchantmentSourceItem(effect);
+    const enchant = source?.system?.activities?.getByType?.("enchant") ?? [];
+    const nominates = enchant.some(a => a.effects.some(e =>
+        (e._id === effect.id) && (e.riders.activity.size || e.riders.effect.size)));
+    if (!nominates) return;
+
+    for (let i = 0; i < 40; i++) {
+        if (effect.getFlag("dnd5e", "dependents")?.length) return;
+        await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    console.warn("cyberpunk-5e | an upgrade's riders did not land in time;"
+        + ` leaving ${source?.name ?? "the mod item"} in inventory.`);
+    throw new Error("riders did not land");
+}
+
+/**
+ * Records an upgrade on the weapon once its enchantment exists.
+ *
+ * Everything here is bookkeeping dnd5e has no opinion about: the installed list
+ * that slot accounting is counted from, the bracketed name suffix, and a
+ * modification's description block. The effect itself, its rider activities and
+ * its rider effects are all native now, and deleting the effect takes the riders
+ * with it — `ActiveEffect5e#_onDelete` deletes everything `addDependent()`
+ * recorded.
+ *
+ * Only the **base** effect does this. A named group arrives as a second effect
+ * for the same upgrade and must not count twice.
+ *
+ * @param {ActiveEffect} effect
+ */
+async function recordModEnchantment(effect) {
+    const mod = effect?.flags?.cyberpunk5e?.mod;
+    if (!mod?.prop_name || mod.group) return;
+
+    const weapon = effect.parent;
+    if (!(weapon instanceof Item) || !effect.isAppliedEnchantment) return;
+
+    const propName = mod.prop_name;
+    const installed = (weapon.flags?.cyberpunk5e?.mods ?? []).concat([propName]);
+    if ((weapon.flags?.cyberpunk5e?.mods ?? []).includes(propName)) return;
+
+    const registered = CP_UPGRADE_PROPS.get(propName);
+    const displayName = CP_UPGRADE_NAMES.get(propName) ?? effect.name;
+    const update = {
+        "flags.cyberpunk5e.mods": installed,
+        name: buildWeaponDisplayName(getWeaponBaseName(weapon), installed)
+    };
+
+    // A modification is permanent and leaves no item behind, so its rules have to
+    // be legible from the weapon itself. An attachment keeps its own item, which
+    // is where a player reads them.
+    //
+    // The shim is so {@link buildModDescriptionBlock} can be called with the
+    // registry's record rather than a live document: by the time this runs the mod
+    // item may be gone, and the function only ever wanted the prop_name and the
+    // description HTML.
+    if (registered && !isAttachment(registered.modProps)) {
+        const shim = {
+            flags: { cyberpunk5e: { modification_props: registered.modProps } },
+            system: { description: { value: registered.description } }
+        };
+        update["system.description.value"] = (weapon.system.description?.value ?? "")
+            + buildModDescriptionBlock(shim, displayName);
+    }
+
+    await weapon.update(update);
+
+    const source = await getEnchantmentSourceItem(effect);
+    if (!source || !registered) return;
+
+    // An attachment is a physical object the player keeps, so it stays in
+    // inventory and says where it went. A modification is consumed.
+    if (isAttachment(registered.modProps)) {
+        await source.update({
+            "flags.cyberpunk5e.modification_props.applied": true,
+            "flags.cyberpunk5e.modification_props.applied_to": weapon.id,
+            name: `${displayName} [Attached to ${getWeaponBaseName(weapon)}]`
+        });
+        return;
+    }
+
+    try {
+        await waitForEnchantmentRiders(effect);
+    } catch {
+        return;
+    }
+
+    if (source.system.quantity > 1) {
+        await source.update({ "system.quantity": source.system.quantity - 1 });
+    } else {
+        await source.delete();
+    }
+}
+
+/**
+ * Takes an upgrade back off a weapon when its enchantment is deleted.
+ *
+ * The inverse of {@link recordModEnchantment}, and the reason removal needs no
+ * button of its own: dnd5e already renders every enchantment on an item as a row
+ * in its Effects tab, under "Active Enchantment", with a delete control.
+ *
+ * No stat is inverted, because none was ever written — the changes lived on the
+ * effect, so they leave with it.
+ *
+ * @param {ActiveEffect} effect
+ */
+async function forgetModEnchantment(effect) {
+    const mod = effect?.flags?.cyberpunk5e?.mod;
+    if (!mod?.prop_name || mod.group) return;
+
+    const weapon = effect.parent;
+    if (!(weapon instanceof Item)) return;
+
+    const propName = mod.prop_name;
+    const current = weapon.flags?.cyberpunk5e?.mods ?? [];
+    if (!current.includes(propName)) return;
+
+    const installed = current.filter(m => m !== propName);
+    await weapon.update({
+        "flags.cyberpunk5e.mods": installed,
+        name: buildWeaponDisplayName(getWeaponBaseName(weapon), installed),
+        "system.description.value":
+            removeModDescriptionBlock(weapon.system.description?.value ?? "", propName)
+    });
+
+    // An attachment that came off goes back to being a loose object.
+    const source = await getEnchantmentSourceItem(effect);
+    if (source?.flags?.cyberpunk5e?.modification_props?.applied) {
+        await source.update({
+            "flags.cyberpunk5e.modification_props.applied": false,
+            "flags.cyberpunk5e.modification_props.applied_to": null,
+            name: CP_UPGRADE_NAMES.get(propName) ?? CyberpunkCommon.getBaseName(source.name)
+        });
+    }
+}
+
+Hooks.once("init", () => {
+    Hooks.on("dnd5e.canEnchant", gateModEnchantment);
+    Hooks.on("preCreateActiveEffect", resolveModEnchantmentChanges);
+    Hooks.on("createActiveEffect", recordModEnchantment);
+    Hooks.on("deleteActiveEffect", forgetModEnchantment);
+});
