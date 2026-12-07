@@ -5,7 +5,28 @@
   "folder": "Hd8p4esOW6GY2jbR",
   "sort": 0,
   "_id": "SF9ZWo7qW3Qw6l7g",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cpExtended415ebf",
+      "name": "Extended Magazine",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/extended_magazine.png",
+      "type": "enchantment",
+      "changes": [],
+      "disabled": false,
+      "transfer": false,
+      "description": "",
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "cyberpunk5e": {
+          "mod": {
+            "prop_name": "extended-magazine"
+          }
+        }
+      },
+      "_key": "!items.effects!SF9ZWo7qW3Qw6l7g.cpExtended415ebf"
+    }
+  ],
   "_stats": {
     "systemId": "dnd5e",
     "systemVersion": "2.1.4",
@@ -101,7 +122,56 @@
     },
     "strength": 0,
     "stealth": false,
-    "proficient": true
+    "proficient": true,
+    "activities": {
+      "cpExtendedf1dbd8": {
+        "_id": "cpExtendedf1dbd8",
+        "type": "enchant",
+        "name": "Attach",
+        "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/extended_magazine.png",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Drop this onto a weapon in your inventory, or pick one from the list."
+        },
+        "effects": [
+          {
+            "_id": "cpExtended415ebf",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        }
+      }
+    }
   },
   "flags": {
     "cyberpunk5e": {

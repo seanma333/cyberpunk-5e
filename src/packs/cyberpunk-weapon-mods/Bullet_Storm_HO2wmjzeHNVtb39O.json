@@ -5,7 +5,28 @@
   "folder": "Hd8p4esOW6GY2jbR",
   "sort": 0,
   "_id": "HO2wmjzeHNVtb39O",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cpBulletSt206c4c",
+      "name": "Bullet Storm",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bullet_storm.png",
+      "type": "enchantment",
+      "changes": [],
+      "disabled": false,
+      "transfer": false,
+      "description": "",
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "cyberpunk5e": {
+          "mod": {
+            "prop_name": "bullet-storm"
+          }
+        }
+      },
+      "_key": "!items.effects!HO2wmjzeHNVtb39O.cpBulletSt206c4c"
+    }
+  ],
   "_stats": {
     "systemId": "dnd5e",
     "systemVersion": "2.1.4",
@@ -84,7 +105,56 @@
       "dc": null,
       "scaling": "spell"
     },
-    "consumableType": "trinket"
+    "consumableType": "trinket",
+    "activities": {
+      "cpBulletStorm000": {
+        "_id": "cpBulletStorm000",
+        "type": "enchant",
+        "name": "Modify",
+        "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bullet_storm.png",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Drop this onto a weapon in your inventory, or pick one from the list."
+        },
+        "effects": [
+          {
+            "_id": "cpBulletSt206c4c",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        }
+      }
+    }
   },
   "flags": {
     "cyberpunk5e": {

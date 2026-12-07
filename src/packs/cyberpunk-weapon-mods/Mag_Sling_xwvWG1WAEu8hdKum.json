@@ -5,7 +5,28 @@
   "folder": "Hd8p4esOW6GY2jbR",
   "sort": 0,
   "_id": "xwvWG1WAEu8hdKum",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cpMagSlingEnch00",
+      "name": "Mag-Sling",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/mag-sling.png",
+      "type": "enchantment",
+      "changes": [],
+      "disabled": false,
+      "transfer": false,
+      "description": "",
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "cyberpunk5e": {
+          "mod": {
+            "prop_name": "mag-sling"
+          }
+        }
+      },
+      "_key": "!items.effects!xwvWG1WAEu8hdKum.cpMagSlingEnch00"
+    }
+  ],
   "_stats": {
     "systemId": "dnd5e",
     "systemVersion": "2.1.4",
@@ -84,7 +105,56 @@
       "dc": null,
       "scaling": "spell"
     },
-    "consumableType": "trinket"
+    "consumableType": "trinket",
+    "activities": {
+      "cpMagSling000000": {
+        "_id": "cpMagSling000000",
+        "type": "enchant",
+        "name": "Modify",
+        "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/mag-sling.png",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Drop this onto a weapon in your inventory, or pick one from the list."
+        },
+        "effects": [
+          {
+            "_id": "cpMagSlingEnch00",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        }
+      }
+    }
   },
   "flags": {
     "cyberpunk5e": {
