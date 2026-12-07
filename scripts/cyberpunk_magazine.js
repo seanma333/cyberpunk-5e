@@ -22,16 +22,31 @@
  * while a mod owns it. Pointing uses at the flag means a mod that widens a
  * magazine needs no knowledge of uses at all.
  *
- * **Why firing needs no code.** dnd5e's 3.x→4.x activity shim builds the weapon's
- * attack activity from `system.actionType`, and `transformConsumptionData()` ends
- * with: if nothing else claimed the consumption and the item has `uses.max`, add
- * `{type: "itemUses", target: "", value: "1"}`. Authoring `uses.max` into a
- * firearm therefore makes its migrated attack spend a round for free. The four
- * firearms that carry explicit activities (the three shotguns' Scatter, the
- * Flamethrower's Spray) bypass the shim, so those activities declare the same
- * target in pack JSON.
+ * **An attack spends a round when it is rolled, not when the activity is used.**
+ * That distinction is the whole reason there is any code here. Declaring
+ * `{type: "itemUses", value: "1"}` on the attack activity looks right and is
+ * wrong: consumption runs in `Activity#use()`, while the **Attack button on the
+ * chat card** is `data-action="rollAttack"` and calls `rollAttack()` directly. So
+ * the first attack of a turn would cost a round and every subsequent one — made
+ * the normal 4.x way, by clicking Attack on the card already in chat — would be
+ * free. dnd5e has the same requirement for ammunition and answers it in the same
+ * place: `AttackActivity#rollAttack()` decrements the ammo item itself, per roll,
+ * which is why a bow spends an arrow for each click of that button.
  *
- * Reload is the one piece that has to be granted, because no shim invents it.
+ * So attack activities declare no consumption and {@link spendRoundOnAttack}
+ * charges them from `dnd5e.postRollAttack`, after the roll is committed.
+ * Non-attack activities — the Flamethrower's Spray — have no attack roll to hang
+ * that on and do declare an `itemUses` target, which is correct for them: one use,
+ * one shot of fuel.
+ *
+ * The shim is the reason the attack side needs stripping rather than just leaving
+ * blank. `transformConsumptionData()` ends with: if nothing else claimed the
+ * consumption and the item has `uses.max`, add `{type: "itemUses", target: "",
+ * value: "1"}` — and `uses.max` is exactly what this module authors. Every
+ * migrated firearm therefore arrives with the target the hook would double-charge,
+ * so {@link buildMagazineUpdate} takes it back off.
+ *
+ * Reload is the other piece that has to be granted, because no shim invents it.
  */
 
 /** Activity id for the granted Reload activity. Must be 16 characters. */
@@ -201,10 +216,23 @@ function buildMagazineUpdate(item) {
     }
 
     for (const [id, activity] of Object.entries(activities)) {
-        if (!["attack", "save"].includes(activity?.type)) continue;
-        const targets = activity.consumption?.targets ?? [];
-        if (targets.some(t => t?.type === "itemUses" && !t?.target)) continue;
-        update[`system.activities.${id}.consumption.targets`] = [
+        const targets = activity?.consumption?.targets ?? [];
+        const isOwnUses = t => (t?.type === "itemUses") && !t?.target;
+        const path = `system.activities.${id}.consumption.targets`;
+
+        // An attack is charged by {@link spendRoundOnAttack} when it is rolled, so
+        // a declared cost here would charge it a second time. The shim puts one on
+        // every migrated firearm, which is what this takes back off.
+        if (activity?.type === "attack") {
+            if (targets.some(isOwnUses)) update[path] = targets.filter(t => !isOwnUses(t));
+            continue;
+        }
+
+        // Everything else with no attack roll of its own — Spray — pays by
+        // declaration, which is where it belongs.
+        if (activity?.type !== "save") continue;
+        if (targets.some(isOwnUses)) continue;
+        update[path] = [
             ...targets,
             { type: "itemUses", target: "", value: "1", scaling: { mode: "", formula: "" } }
         ];
@@ -256,6 +284,75 @@ async function ensureMagazine(item) {
     return item.update(update);
 }
 
+/**
+ * The weapon an attack roll is being made with, when that weapon has a magazine
+ * this module should be spending.
+ *
+ * Returns null for a weapon with no magazine, and for one nothing can be written
+ * to — an unowned or compendium item, which is the same guard
+ * `AttackActivity#rollAttack()` applies before committing its own ammunition
+ * update.
+ *
+ * @param {Activity} activity
+ * @returns {Item|null}
+ */
+function getAttackMagazineWeapon(activity) {
+    const weapon = activity?.item;
+    if (!isMagazineWeapon(weapon)) return null;
+    if (!weapon.isOwner || !weapon.actor?.items.has(weapon.id)) return null;
+    if (weapon.compendium ?? weapon.inCompendium) return null;
+    return weapon;
+}
+
+/**
+ * Refuses an attack from an empty magazine.
+ *
+ * The counterpart to the {@link ConsumptionError} a declared `itemUses` target
+ * raises: Spray is refused by dnd5e because it declares its cost, and an attack
+ * has to be refused here because it does not. Returning false from a `preRoll*`
+ * hook aborts the roll before any dice or card exist.
+ *
+ * @param {object} config - Roll process configuration
+ * @returns {boolean|void} false to cancel the attack
+ */
+function refuseEmptyMagazine(config) {
+    const weapon = getAttackMagazineWeapon(config?.subject);
+    if (!weapon) return;
+
+    if (!getMagazineStatus(weapon).current) {
+        ui.notifications?.warn(`${weapon.name} is empty — reload it.`);
+        return false;
+    }
+}
+
+/**
+ * Spends one round for an attack that has been rolled.
+ *
+ * `dnd5e.postRollAttack` rather than the pre-roll hook because a roll the player
+ * cancels out of should cost nothing: `rollAttack()` returns early on an empty
+ * `rolls` array, well before this fires.
+ *
+ * Clamped at the capacity so a magazine can never be over-spent. `uses.spent` is
+ * a `NumberField({min: 0})` with no upper bound, so overshooting would not fail —
+ * it would quietly record a debt that the next reload has to pay off.
+ *
+ * @param {D20Roll[]} rolls
+ * @param {object} data
+ * @param {Activity} data.subject - The activity that performed the attack
+ */
+async function spendRoundOnAttack(rolls, { subject } = {}) {
+    const weapon = getAttackMagazineWeapon(subject);
+    if (!weapon) return;
+
+    const { current, capacity } = getMagazineStatus(weapon);
+    if (!current) return;
+
+    const spent = Number(weapon.system.uses.spent) || 0;
+    await weapon.update({ "system.uses.spent": Math.min(spent + 1, capacity) });
+}
+
 Hooks.once("init", () => {
     Hooks.on("preCreateItem", grantMagazine);
+    Hooks.on("dnd5e.preRollAttackV2", refuseEmptyMagazine);
+    Hooks.on("dnd5e.postRollAttack", spendRoundOnAttack);
 });
