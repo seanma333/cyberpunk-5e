@@ -52,11 +52,9 @@
       "units": "ft"
     },
     "uses": {
-      "value": null,
-      "max": "",
-      "per": null,
-      "recovery": "",
-      "prompt": true
+      "spent": 0,
+      "max": "@item.flags.cyberpunk5e.reload",
+      "recovery": []
     },
     "consume": {
       "type": "ammo",

@@ -3,26 +3,6 @@
  * Adds Reload, Bullet Storm and weapon upgrade buttons to item chat cards.
  */
 
-// ─── Reload ───────────────────────────────────────────────────────────────────
-
-async function reloadButtonListener(event) {
-    event.preventDefault();
-    const button = event.currentTarget;
-    const card = button.closest('.chat-card');
-    const resolved = await CyberpunkCommon.requireActorAndItemFromCard(card);
-    if (!resolved) return;
-    const { actor, item } = resolved;
-
-    button.disabled = true;
-    await Dialog.confirm({
-        title: "Reload",
-        content: `<p>Reload ${item.name}?</p>`,
-        yes: () => reloadWeapon(actor, item),
-        defaultYes: false
-    });
-    button.disabled = false;
-}
-
 // ─── Bullet Storm ─────────────────────────────────────────────────────────────
 
 /**
@@ -49,17 +29,15 @@ async function reloadButtonListener(event) {
  *   id that is not on the actor.
  *
  * The magazine is emptied only once the card exists, so a cancelled or blocked
- * use does not cost the player their ammo. Zeroing the ammo item's quantity is
- * the same channel `reloadWeapon()` fills — the module owns the magazine through
- * `flags.cyberpunk5e.magazine` — so "the weapon's magazine is then empty" reads
- * the same to the sheet as a weapon fired dry.
+ * use does not cost the player their ammo. Spending it means marking every round
+ * in `system.uses` as spent, which is the same state a weapon fired dry ends in —
+ * see {@link emptyMagazine}.
  *
  * @param {Actor} actor
  * @param {Item} weapon
  */
 async function fireBulletStorm(actor, weapon) {
     const { data } = buildBulletStormItemData(weapon);
-    const { ammo } = getBulletStormAmmoStatus(actor, weapon);
 
     const temporary = new Item.implementation(data, { parent: actor });
 
@@ -77,75 +55,7 @@ async function fireBulletStorm(actor, weapon) {
     });
     if (!card) return;
 
-    if (ammo) await ammo.update({ "system.quantity": 0 });
-}
-
-/**
- * Sprays fire from a flamethrower: posts its card and spends one shot of fuel.
- *
- * The same temporary-item route as {@link fireBulletStorm}, including the
- * explicit `prepareFinalAttributes()` without which the save DC reaches the card
- * as null. The one difference that matters is the ammunition: a spray costs one
- * shot, not the magazine, so the quantity is decremented and floored rather than
- * zeroed.
- *
- * @param {Actor} actor
- * @param {Item} weapon
- */
-async function fireSpray(actor, weapon) {
-    const { data } = buildSprayItemData(weapon);
-    const { ammo, current } = getBulletStormAmmoStatus(actor, weapon);
-
-    const temporary = new Item.implementation(data, { parent: actor });
-    temporary.prepareFinalAttributes();
-
-    const card = await temporary.use({}, {
-        configureDialog: false,
-        flags: { dnd5e: { itemData: data } }
-    });
-    if (!card) return;
-
-    if (ammo) await ammo.update({ "system.quantity": Math.max(0, current - 1) });
-}
-
-/**
- * Confirms a spray, then fires it.
- *
- * Like Bullet Storm's dialog this reports rather than refuses: it prints the
- * fuel remaining, notes when there is none, and offers the same Yes either way.
- * Nothing here tracks "once per turn" or that the spray replaces an attack —
- * the card says so and the table keeps it honest.
- *
- * @param {Event} event
- */
-async function sprayButtonListener(event) {
-    event.preventDefault();
-    const button = event.currentTarget;
-    const card = button.closest('.chat-card');
-    const resolved = await CyberpunkCommon.requireActorAndItemFromCard(card);
-    if (!resolved) return;
-    const { actor, item } = resolved;
-
-    const { cone, warnings } = buildSprayItemData(item);
-    const { current, capacity } = getBulletStormAmmoStatus(actor, item);
-
-    const fuel = current > 0
-        ? `<p>Fuel: <strong>${current}</strong> of ${capacity}.</p>`
-        : `<p><span style="color:red;font-weight:bold">No fuel left.</span></p>`;
-
-    const notes = warnings
-        .map(w => `<p style="color:red"><strong>${w}</strong></p>`)
-        .join("");
-
-    button.disabled = true;
-    await Dialog.confirm({
-        title: "Spray",
-        content: `<p>Spray fire from ${item.name} in a ${cone}-foot cone?</p>`
-            + `${fuel}${notes}`,
-        yes: () => fireSpray(actor, item),
-        defaultYes: false
-    });
-    button.disabled = false;
+    await emptyMagazine(weapon);
 }
 
 /**
@@ -317,20 +227,6 @@ async function renderChatButtons(chatItem, html) {
 
     // ── Weapon buttons ──
     if (item.type === 'weapon') {
-        // Reload button (players only)
-        if (item.flags.cyberpunk5e.reload && actor.type !== 'npc') {
-            const reloadLabel = item.system.properties.has("actionreload") ? "Reload (Action)" : "Reload";
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.dataset.action = "reload";
-            const icon = document.createElement("i");
-            icon.className = "fas fa-gun";
-            btn.appendChild(icon);
-            btn.append(` ${reloadLabel}`);
-            buttons().append(btn);
-            btn.addEventListener("click", reloadButtonListener);
-        }
-
         // Bullet Storm button, on the same terms as Reload: it is the host
         // weapon's own alternate attack, and like Reload it works through the
         // ammo item the module tracks for players rather than for NPC sheets.
@@ -350,21 +246,6 @@ async function renderChatButtons(chatItem, html) {
             btn.append(" Bullet Storm (Action)");
             buttons().append(btn);
             btn.addEventListener("click", bulletStormButtonListener);
-        }
-
-        // Spray, on the same player-only terms: it spends the module's ammo item
-        // too. Gated on the `spray` weapon property rather than on an installed
-        // mod, because spraying is something the flamethrower simply does.
-        if (weaponCanSpray(item) && actor.type !== 'npc') {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.dataset.action = "spray";
-            const icon = document.createElement("i");
-            icon.className = "fas fa-fire";
-            btn.appendChild(icon);
-            btn.append(" Spray (Attack)");
-            buttons().append(btn);
-            btn.addEventListener("click", sprayButtonListener);
         }
 
         // ── Card activities ──

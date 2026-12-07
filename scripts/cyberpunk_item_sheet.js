@@ -245,7 +245,9 @@ function buildModTab(flags) {
  * `original_name` and `nickname` are filled in from the item's current name at
  * click time; everything else is a starting value the player then edits in the
  * normal tab. Firearms deliberately start at reload 1 rather than 0, because a
- * reload of 0 is indistinguishable from "no reload" to {@link reloadWeapon}.
+ * reload of 0 is indistinguishable from "no reload" to
+ * {@link getMagazineCapacity} — and a weapon with no magazine gets no uses and
+ * no Reload activity.
  */
 const CP_SETUP_KINDS = {
     firearm: {
@@ -416,6 +418,9 @@ function bindTabListeners(html, item) {
             }
 
             await item.update({ "flags.cyberpunk5e": flags });
+            // A firearm declared this way never passed through `preCreateItem`,
+            // so its magazine and Reload activity have to be granted now.
+            await ensureMagazine(item);
         });
     });
 }

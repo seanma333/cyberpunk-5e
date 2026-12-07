@@ -280,11 +280,10 @@ function getPrimaryDamageType(weapon) {
  * **Why the rounding happens here and not in the effect.** Extended Magazine
  * raises a firearm's reload capacity "by half (rounded down)", and there is no
  * floor or round mode in {@link CP_AE_MODES} — a `multiply` of 1.5 would leave the
- * Hunting Rifle's reload (5) at 7.5. That is not a display wart: `reloadWeapon()`
- * writes `flags.cyberpunk5e.reload` straight into the ammo item's
- * `system.quantity`, so the player would be handed 7.5 rounds. Resolving the
- * arithmetic per weapon at install time is the one place it can be made exact,
- * and it is the same trick `{{damageType}}` already uses.
+ * Hunting Rifle's reload (5) at 7.5. That is not a display wart: the flag is the
+ * weapon's `uses.max` formula, so the player would be handed a magazine of 7.5
+ * rounds. Resolving the arithmetic per weapon at install time is the one place it
+ * can be made exact, and it is the same trick `{{damageType}}` already uses.
  *
  * Returned as a string because that is what a change `value` is, and always as a
  * whole number: a weapon with no `reload` flag, or a non-numeric one, yields "0"
@@ -1611,21 +1610,19 @@ function getBulletStormConeLength(weapon) {
  * the `+ 1` on top of `getReloadHalf()`. The player is shown both numbers and
  * then decides; see `bulletStormButtonListener()`.
  *
- * Current ammo is the quantity of the magazine bound to the weapon, which is
- * where `reloadWeapon()` writes capacity, so the two agree by construction.
+ * Both numbers come from the weapon's own `system.uses` — see
+ * {@link getMagazineStatus} — so they agree with what the sheet shows and with
+ * what an attack spends, by construction rather than by bookkeeping.
  *
  * @param {Actor} actor
  * @param {Item} weapon
- * @returns {{ammo: Item|null, current: number, capacity: number, required: number, sufficient: boolean}}
+ * @returns {{current: number, capacity: number, required: number, sufficient: boolean}}
  */
 function getBulletStormAmmoStatus(actor, weapon) {
-    const ammo = getWeaponMagazine(actor, weapon);
-
-    const current = Number(ammo?.system?.quantity) || 0;
-    const capacity = Number(weapon?.flags?.cyberpunk5e?.reload) || 0;
+    const { current, capacity } = getMagazineStatus(weapon);
     const required = Number(getReloadHalf(weapon)) + 1;
 
-    return { ammo, current, capacity, required, sufficient: current >= required };
+    return { current, capacity, required, sufficient: current >= required };
 }
 
 /**
@@ -1748,78 +1745,4 @@ function buildConeSaveItemData(weapon, spec) {
             cyberpunk5e: { [spec.flagKey]: { weaponId: weapon.id ?? null } }
         }
     };
-}
-
-// ─── Flamethrower spray ───────────────────────────────────────────────────────
-
-/**
- * The flamethrower's cone is a flat 15 feet in the rules, not a fraction of the
- * weapon's range. Half of the flamethrower's own 30-foot range happens to be the
- * same number, but that is a coincidence and deriving it would quietly change
- * the rule for any weapon whose range was edited.
- */
-const CP_SPRAY_CONE_FT = 15;
-
-const CP_SPRAY_ICON = "modules/cyberpunk-5e/assets/macro_icons/fuel.svg";
-
-const CP_SPRAY_RULE = "<p>Each creature in the cone must make a Dexterity saving"
-    + " throw. On a failed save, a creature takes the weapon's damage in fire and"
-    + " gains one level of <strong>burning</strong>. On a successful save, it takes"
-    + " half as much damage and doesn't gain a level of burning.</p>"
-    + "<p><em>The DC may be set by your Strength modifier instead of your"
-    + " Dexterity, whichever you prefer. Spraying replaces one of your attacks,"
-    + " once per turn, and uses one shot of fuel.</em></p>";
-
-/**
- * True when this weapon can spray — the `spray` weapon property, registered
- * alongside the module's other custom properties.
- *
- * Keyed on a property rather than the weapon's name because a name is the one
- * thing players rename; `scatter` already drives the Scatter button the same
- * way, so this is the module's existing idiom for "this weapon does something
- * extra".
- *
- * @param {Item} weapon
- * @returns {boolean}
- */
-function weaponCanSpray(weapon) {
-    return weapon?.type === "weapon" && weaponHasProperty(weapon, "spray");
-}
-
-/**
- * Builds the in-memory item for one spray.
- *
- * Unlike Bullet Storm the dice are the weapon's own, undoubled — the rule says
- * the spray deals the weapon's damage, not twice it — and the activation is a
- * bonus action only in the sense that it replaces an attack, which no activation
- * type models, so it is left as an action for the card's sake and the rule text
- * says what it really costs.
- *
- * @param {Item} weapon - The host weapon, with derived data prepared
- * @returns {{data: object, cone: number, ability: string, warnings: string[]}}
- */
-function buildSprayItemData(weapon) {
-    const warnings = [];
-    const cone = CP_SPRAY_CONE_FT;
-    const ability = getBulletStormSaveAbility(weapon);
-    const parts = (weapon?.system?.damage?.parts ?? []).map(([formula, type]) => [formula, type]);
-
-    if (!parts.length) {
-        warnings.push("This weapon has no damage parts, so the spray deals no damage on its own.");
-    }
-
-    const data = buildConeSaveItemData(weapon, {
-        name: `Spray [${CyberpunkCommon.getBaseName(weapon.name)}]`,
-        img: CP_SPRAY_ICON,
-        cone,
-        ability,
-        parts,
-        activation: "action",
-        intro: `<p>You spray fire from ${weapon.name} in a ${cone}-foot cone in`
-            + ` front of you.</p>`,
-        rule: CP_SPRAY_RULE,
-        flagKey: "spray"
-    });
-
-    return { data, cone, ability, warnings };
 }

@@ -45,10 +45,9 @@
       "units": "ft"
     },
     "uses": {
-      "value": null,
-      "max": "",
-      "per": "",
-      "recovery": ""
+      "spent": 0,
+      "max": "@item.flags.cyberpunk5e.reload",
+      "recovery": []
     },
     "consume": {
       "type": "ammo",
@@ -127,7 +126,17 @@
           "override": false
         },
         "consumption": {
-          "targets": [],
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -208,7 +217,17 @@
           "override": false
         },
         "consumption": {
-          "targets": [],
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ],
           "scaling": {
             "allowed": false,
             "max": ""
