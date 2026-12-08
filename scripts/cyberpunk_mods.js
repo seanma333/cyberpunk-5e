@@ -2074,9 +2074,229 @@ async function forgetModEnchantment(effect) {
     }
 }
 
+// ─── The enchantment tray ─────────────────────────────────────────────────────
+
+/**
+ * The upgrade a chat card is offering, if that card is one of ours.
+ *
+ * The gate for everything in this section. It keys on the mod item's own
+ * `modification_props` flag, read off the message's associated item, so an
+ * Artificer Infusion, *Magic Weapon* or the Forge Cleric's Blessing of the Forge
+ * posts an untouched dnd5e card and none of the behaviour below ever sees them.
+ *
+ * @param {ChatMessage} message
+ * @returns {object|null} The mod item's `modification_props`, or null
+ */
+function getCardModProps(message) {
+    const modProps = message?.getAssociatedItem?.()
+        ?.flags?.cyberpunk5e?.modification_props;
+    return modProps?.prop_name ? modProps : null;
+}
+
+/**
+ * Applies an upgrade from its chat card, with a confirmation and one use per card.
+ *
+ * Replaces `EnchantmentApplicationElement#_onDrop` for cyberpunk upgrade cards
+ * only — see {@link patchEnchantmentTray}. The drag-and-drop, the tray and the
+ * validation are all still dnd5e's; what this adds is the three things the native
+ * flow has no room for:
+ *
+ *   **A confirmation.** A modification is consumed and cannot be given back, and
+ *   a drop is one careless gesture. The dialog also names the weapon it landed
+ *   on, which is worth having even for a reversible attachment: a mis-drop is
+ *   otherwise silent.
+ *
+ *   **One application per card.** The native tray counts nothing — `maxTargets`
+ *   is display only and `_onDrop` has no limit — so one card could enchant any
+ *   number of weapons from a single use of the activity. A flag on the message
+ *   makes a card spent once it has been used, which is the right scope: a card
+ *   *is* one use. (The registry would be the wrong one — it is keyed by activity
+ *   UUID for all time, so it would also refuse the second of a stack of two.)
+ *
+ * Everything after the confirmation is what the native handler does, minus the
+ * concentration checks: no cyberpunk upgrade is a concentration effect, so the
+ * flag they read is never set on these cards.
+ *
+ * @param {HTMLElement} element - The `<enchantment-application>` element
+ * @param {DragEvent} event
+ * @param {object} modProps - The mod item's `flags.cyberpunk5e.modification_props`
+ */
+async function applyModFromTray(element, event, modProps) {
+    event.preventDefault();
+
+    const message = element.chatMessage;
+    const activity = element.enchantmentActivity;
+    const mod = element.enchantmentItem;
+    const effect = mod?.effects.get(message.getFlag("dnd5e", "use.enchantmentProfile"));
+    const data = TextEditor.getDragEventData(event);
+    if ((data?.type !== "Item") || !activity || !effect) return;
+
+    const name = CP_UPGRADE_NAMES.get(modProps.prop_name) ?? mod.name;
+    const attachment = isAttachment(modProps);
+
+    if (message.getFlag("cyberpunk5e", "modApplied")) {
+        ui.notifications?.warn(`${name} has already been applied from this card.`
+            + " Use it again to apply another.");
+        return;
+    }
+
+    const weapon = await Item.implementation.fromDropData(data);
+    if (!weapon) return;
+
+    // The same gate the native handler uses, which is {@link gateModEnchantment}
+    // for our upgrades: asking before the dialog means a refusal costs the player
+    // one notification rather than a dialog they have to dismiss.
+    const errors = activity.canEnchant(weapon);
+    if (errors?.length) {
+        errors.forEach(err => ui.notifications.error(err.message, { console: false }));
+        return;
+    }
+
+    if (!await confirmModApplication(name, weapon, modProps, attachment)) return;
+
+    const effectData = effect.toObject();
+    effectData.origin = activity.uuid;
+    const applied = await ActiveEffect.implementation.create(effectData, {
+        parent: weapon, keepOrigin: true, chatMessageOrigin: message.id
+    });
+    if (!applied) return;
+
+    // Best effort: a player who is not the card's author cannot write to it, and a
+    // card that cannot be marked is simply not limited. Nothing else depends on it.
+    if (message.isAuthor || game.user.isGM) {
+        await message.setFlag("cyberpunk5e", "modApplied", weapon.uuid);
+    }
+}
+
+/**
+ * Asks before an upgrade goes on, saying what it will cost.
+ *
+ * A modification's text is the whole point of this work: it is permanent, the item
+ * is consumed, and taking it off later restores the weapon but not the mod. An
+ * attachment's says the opposite in as many words, so the two never read alike.
+ *
+ * @param {string} name - The upgrade's display name
+ * @param {Item} weapon
+ * @param {object} modProps - The mod item's `flags.cyberpunk5e.modification_props`
+ * @param {boolean} attachment
+ * @returns {Promise<boolean>}
+ */
+async function confirmModApplication(name, weapon, modProps, attachment) {
+    const target = getWeaponBaseName(weapon);
+    let content;
+    if (attachment) {
+        content = `<p>Attach <strong>${name}</strong> to <strong>${target}</strong>?</p>`
+            + "<p>It can be detached later from the weapon's Effects tab, and the"
+            + " attachment goes back in your inventory.</p>";
+    } else {
+        const slots = weapon.flags?.cyberpunk5e?.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
+        const used = countInstalledModifications(weapon) + 1;
+        content = `<p>Install <strong>${name}</strong> in <strong>${target}</strong>?</p>`
+            + `<p>This is <strong>permanent</strong>. ${name} is consumed, and it uses`
+            + ` ${used} of ${slots} modification slots. Removing it later restores the`
+            + " weapon but does not give the modification back.</p>";
+    }
+    return Dialog.confirm({
+        title: `${attachment ? "Attach" : "Install"} ${name}`,
+        content,
+        defaultYes: false
+    });
+}
+
+/**
+ * Makes a cyberpunk upgrade's tray read like what it does.
+ *
+ * Runs after the native `buildItemList()`, which is also where it has to run:
+ * that method rebuilds the tray's contents from scratch — on first render, when
+ * an enchantment is created from this card, and when one is deleted
+ * (`ActiveEffect5e#_onCreate` and `#_onDelete` both call it on any tray on
+ * screen) — so anything written into the tray from a render hook would be
+ * thrown away by the next rebuild.
+ *
+ * Two changes, both because the native wording is dnd5e's and ours is not an
+ * enchantment to the player:
+ *
+ *   The empty tray says to place a weapon here to *modify* or *attach* it rather
+ *   than to enchant it. Done per card rather than by overriding
+ *   `DND5E.ENCHANT.DropArea`, which would also rename the drop area on every
+ *   infusion in the world.
+ *
+ *   A modification's applied row loses its undo arrow. The control deletes the
+ *   enchantment, which does take the modification off the weapon — but it cannot
+ *   return the item that was consumed, so offering it on the card is a promise
+ *   the module cannot keep. An attachment keeps the control, where it is the
+ *   truth. Either way the enchantment is still listed on the weapon's own
+ *   Effects tab, which is where an undo that needs saying out loud belongs.
+ *
+ * @param {HTMLElement} element - The `<enchantment-application>` element
+ */
+function decorateModTray(element) {
+    const modProps = getCardModProps(element.chatMessage);
+    if (!modProps) return;
+
+    const attachment = isAttachment(modProps);
+
+    const prompt = element.querySelector(".drop-area > p");
+    if (prompt) {
+        prompt.innerText = attachment
+            ? "Place a weapon here to attach it…"
+            : "Place a weapon here to modify it…";
+    }
+
+    if (!attachment) {
+        element.querySelectorAll('.drop-area [data-action="removeEnchantment"]')
+            .forEach(control => control.remove());
+    }
+}
+
+/**
+ * Wraps two methods of dnd5e's enchantment tray, for cyberpunk upgrades only.
+ *
+ * The element is reached through `customElements`, not a dnd5e export: it is
+ * registered as `<enchantment-application>` when the system loads, so the tag
+ * name is the one handle that is certain to be there.
+ *
+ * Both wrappers hand anything that is not one of this module's upgrades straight
+ * to the original, so the class behaves exactly as it shipped for every other
+ * enchantment. `_onDrop` has to be wrapped here rather than intercepted with a
+ * listener because the element binds it to itself in `connectedCallback`, and
+ * that binding resolves the prototype method at bind time — which is after this
+ * runs, and is why a card rendered later picks the wrapper up.
+ */
+function patchEnchantmentTray() {
+    const tray = window.customElements.get("enchantment-application");
+    if (!tray) {
+        console.warn("cyberpunk-5e | no <enchantment-application> element to patch;"
+            + " weapon upgrade cards will use dnd5e's wording and ask nothing.");
+        return;
+    }
+
+    const nativeDrop = tray.prototype._onDrop;
+    tray.prototype._onDrop = async function(event) {
+        const modProps = getCardModProps(this.chatMessage);
+        if (!modProps) return nativeDrop.call(this, event);
+        return applyModFromTray(this, event, modProps);
+    };
+
+    const nativeBuild = tray.prototype.buildItemList;
+    tray.prototype.buildItemList = function() {
+        const result = nativeBuild.call(this);
+        try {
+            decorateModTray(this);
+        } catch (err) {
+            console.error("cyberpunk-5e | could not decorate an upgrade tray", err);
+        }
+        return result;
+    };
+}
+
 Hooks.once("init", () => {
     Hooks.on("dnd5e.canEnchant", gateModEnchantment);
     Hooks.on("preCreateActiveEffect", resolveModEnchantmentChanges);
     Hooks.on("createActiveEffect", recordModEnchantment);
     Hooks.on("deleteActiveEffect", forgetModEnchantment);
 });
+
+// The custom element is defined when the system's scripts load, which is before
+// `init`; `setup` is simply the first hook that is certainly after it.
+Hooks.once("setup", patchEnchantmentTray);
