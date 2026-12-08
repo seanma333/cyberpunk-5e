@@ -2134,7 +2134,10 @@ async function applyModFromTray(element, event, modProps) {
     const name = CP_UPGRADE_NAMES.get(modProps.prop_name) ?? mod.name;
     const attachment = isAttachment(modProps);
 
-    if (message.getFlag("cyberpunk5e", "modApplied")) {
+    // Read directly, never with `getFlag`: this module's id is `cyberpunk-5e`
+    // while its flag namespace is `cyberpunk5e`, and Foundry validates the scope
+    // against package ids — see the note above {@link removeModEnchantment}.
+    if (message.flags?.cyberpunk5e?.modApplied) {
         ui.notifications?.warn(`${name} has already been applied from this card.`
             + " Use it again to apply another.");
         return;
@@ -2164,7 +2167,7 @@ async function applyModFromTray(element, event, modProps) {
     // Best effort: a player who is not the card's author cannot write to it, and a
     // card that cannot be marked is simply not limited. Nothing else depends on it.
     if (message.isAuthor || game.user.isGM) {
-        await message.setFlag("cyberpunk5e", "modApplied", weapon.uuid);
+        await message.update({ "flags.cyberpunk5e.modApplied": weapon.uuid });
     }
 }
 
