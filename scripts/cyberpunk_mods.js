@@ -344,8 +344,11 @@ const CP_WEAPON_TOKENS = {
  * Authors get `floor`, `ceil`, `round`, `min`, `max` and arithmetic; this module
  * gets no parser to maintain. What replaced `{{reloadHalf}}` is Extended
  * Magazine's own `{{floor(@item.flags.cyberpunk5e.reload / 2)}}`, which is also
- * where the rounding belongs: there is no floor mode in {@link CP_AE_MODES}, and a
- * `multiply` of 1.5 would hand the Hunting Rifle a magazine of 7.5 rounds.
+ * where the rounding belongs: there is no floor mode in {@link CP_AE_MODES}, so a
+ * `multiply` of 1.5 would hand an odd-capacity firearm a magazine of 7.5 rounds.
+ * Every firearm in the pack that can take Extended Magazine now has an even
+ * capacity, so the `floor()` changes nothing for them — it is kept for a GM's
+ * homebrew weapon, which is exactly the case a formula has to survive.
  *
  * `missing: "0"` keeps a path that resolves to nothing harmless: an `add` of zero
  * is a no-op rather than NaN written onto a weapon. That matters because this runs

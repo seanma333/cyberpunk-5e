@@ -215,7 +215,7 @@
     },
     "cyberpunk5e": {
       "ammo_type": "bullets",
-      "reload": 5,
+      "reload": 6,
       "original_name": "Hunting Rifle",
       "nickname": "Hunting Rifle",
       "mod_slots": 2,
