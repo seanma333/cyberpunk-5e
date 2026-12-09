@@ -258,22 +258,52 @@ function weaponHasProperty(weapon, key) {
 }
 
 /**
+ * Every damage type a weapon deals, in declaration order.
+ *
+ * **Where a weapon's damage lives, which 4.x moved.** `system.damage.parts` is
+ * gone: a weapon now has a single `system.damage.base` and an optional
+ * `system.damage.versatile`, each a `DamageField` whose `types` is a **Set** of
+ * damage types rather than the second half of a `[formula, type]` tuple. Reading
+ * the 3.x path against a 4.x weapon does not throw, it just yields nothing — which
+ * is the worst way for this to fail, because every answer derived from it stays
+ * plausible. It made `requirements.dmg` refuse every weapon in the game and left
+ * `{{damageType}}` resolving to the empty string.
+ *
+ * The 3.x tuple shape is still read as a fallback, for a weapon whose `_source`
+ * has not been through the system's migration — a compendium index entry, say.
+ *
  * @param {Item} weapon
- * @param {string} type - A dnd5e damage type ("slashing", "thunder", ...)
- * @returns {boolean} True if any of the weapon's damage parts deals that type
+ * @returns {string[]}
  */
-function weaponDealsDamageType(weapon, type) {
-    return (weapon.system?.damage?.parts ?? []).some(part => part?.[1] === type);
+function getWeaponDamageTypes(weapon) {
+    const damage = weapon?.system?.damage;
+    if (!damage) return [];
+
+    const fromField = [damage.base, damage.versatile]
+        .flatMap(part => [...(part?.types ?? [])])
+        .filter(Boolean);
+    if (fromField.length) return fromField;
+
+    return (damage.parts ?? []).map(part => part?.[1]).filter(Boolean);
 }
 
 /**
- * The damage type of the weapon's first damage part, used to resolve the
- * `{{damageType}}` placeholder in an enchantment change value.
+ * @param {Item} weapon
+ * @param {string} type - A dnd5e damage type ("slashing", "thunder", ...)
+ * @returns {boolean} True if any of the weapon's damage deals that type
+ */
+function weaponDealsDamageType(weapon, type) {
+    return getWeaponDamageTypes(weapon).includes(type);
+}
+
+/**
+ * The weapon's primary damage type, used to resolve the `{{damageType}}`
+ * placeholder in an enchantment change value.
  * @param {Item} weapon
  * @returns {string}
  */
 function getPrimaryDamageType(weapon) {
-    return (weapon.system?.damage?.parts ?? [])[0]?.[1] ?? "";
+    return getWeaponDamageTypes(weapon)[0] ?? "";
 }
 
 /**
