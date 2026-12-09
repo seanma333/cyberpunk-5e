@@ -307,33 +307,94 @@ function getPrimaryDamageType(weapon) {
 }
 
 /**
- * Half the weapon's reload capacity, rounded down, used to resolve the
- * `{{reloadHalf}}` placeholder in an enchantment change value.
+ * The `{{ }}` tokens that name something a number cannot say.
  *
- * **Why the rounding happens here and not in the effect.** Extended Magazine
- * raises a firearm's reload capacity "by half (rounded down)", and there is no
- * floor or round mode in {@link CP_AE_MODES} — a `multiply` of 1.5 would leave the
- * Hunting Rifle's reload (5) at 7.5. That is not a display wart: the flag is the
- * weapon's `uses.max` formula, so the player would be handed a magazine of 7.5
- * rounds. Resolving the arithmetic per weapon at install time is the one place it
- * can be made exact, and it is the same trick `{{damageType}}` already uses.
+ * `Roll.safeEval()` returns numbers only, so a token whose answer is a word has
+ * to be looked up rather than evaluated. These are checked first; anything else
+ * inside braces is arithmetic — see {@link resolveWeaponTemplates}.
  *
- * Returned as a string because that is what a change `value` is, and always as a
- * whole number: a weapon with no `reload` flag, or a non-numeric one, yields "0"
- * so the `add` is a no-op rather than writing NaN, undefined or a fraction onto
- * the flag. No legal target can reach that branch — the mod's own
- * `reload >= 5` requirement rejects a missing or unparseable reload — but
- * `resolveEnchantmentChanges()` is also called speculatively, with whatever weapon
- * a picker happens to be pointing at, so the degenerate answer has to be harmless
- * rather than merely unreachable.
- *
- * @param {Item} weapon
- * @returns {string} A non-negative integer, as a string
+ * @type {Object<string, function(Item): string>}
  */
-function getReloadHalf(weapon) {
-    const reload = Number(weapon?.flags?.cyberpunk5e?.reload);
-    if (!Number.isFinite(reload) || reload <= 0) return "0";
-    return String(Math.floor(reload / 2));
+const CP_WEAPON_TOKENS = {
+    damageType: weapon => getPrimaryDamageType(weapon)
+};
+
+/**
+ * Resolves every `{{ }}` template in an authored value against the weapon.
+ *
+ * **The one moment this can happen.** A modification is permanent and consumes
+ * its item, so anything derived from the host weapon can be worked out once, as
+ * the enchantment is created, and stored as a literal — see §11 of the v1.2.0
+ * plan. Nothing re-derives it at runtime and nothing has to be inverted when the
+ * enchantment is deleted.
+ *
+ * **What the braces mean, and what they deliberately do not.** Inside them, a
+ * value is frozen at install time and evaluated against the **weapon**; outside
+ * them, a bare `@path` is left alone for dnd5e to evaluate against the **actor**
+ * at roll time. Power Shot's `max(1, ceil(@mod / 2))` is authored bare for
+ * exactly that reason: braced, it would bake in the modifier of whoever happened
+ * to be holding the gun when the mod went on. The weapon's roll data includes its
+ * owner's, so the distinction is a decision the author makes, not a safety net.
+ *
+ * The evaluator is Foundry's own, in two calls: `Roll.replaceFormulaData()` fills
+ * `@`-paths from the weapon's roll data, and `Roll.safeEval()` does the
+ * arithmetic. That is a genuine sandbox for identifiers rather than a polite one —
+ * `Roll.MATH_PROXY`'s `has` trap returns true for everything, so a bare name
+ * resolves through `Math` and `game`, `window` and the rest come back undefined.
+ * Authors get `floor`, `ceil`, `round`, `min`, `max` and arithmetic; this module
+ * gets no parser to maintain. What replaced `{{reloadHalf}}` is Extended
+ * Magazine's own `{{floor(@item.flags.cyberpunk5e.reload / 2)}}`, which is also
+ * where the rounding belongs: there is no floor mode in {@link CP_AE_MODES}, and a
+ * `multiply` of 1.5 would hand the Hunting Rifle a magazine of 7.5 rounds.
+ *
+ * `missing: "0"` keeps a path that resolves to nothing harmless: an `add` of zero
+ * is a no-op rather than NaN written onto a weapon. That matters because this runs
+ * speculatively too, against whatever weapon a picker is pointing at.
+ *
+ * @param {string} value - The authored value, which may hold any number of templates
+ * @param {Item} weapon - The weapon as it stands before the upgrade is applied
+ * @param {{propName?: string, warn?: boolean}} [options] - `warn` is for the real
+ *        install only; the speculative callers would fill the console
+ * @returns {string|null} The resolved value, or null if a template could not be
+ *          evaluated at all — in which case the change is dropped rather than
+ *          written half-resolved
+ */
+function resolveWeaponTemplates(value, weapon, { propName = "", warn = false } = {}) {
+    let failed = false;
+
+    const resolved = String(value ?? "").replace(/\{\{([^{}]*)\}\}/g, (match, body) => {
+        const expression = body.trim();
+
+        const named = CP_WEAPON_TOKENS[expression];
+        if (named) {
+            const text = named(weapon);
+            // Resolving to nothing is not an error — an untyped damage part is a
+            // legal, if dull, result — but it is always a mistake worth seeing,
+            // and install time is the only moment it can still be reported.
+            if (!text && warn) {
+                console.warn(`cyberpunk-5e | "${propName}": {{${expression}}} resolved`
+                    + ` to nothing on ${weapon?.name ?? "this weapon"}.`);
+            }
+            return text;
+        }
+
+        try {
+            const filled = Roll.replaceFormulaData(expression, weapon.getRollData(), {
+                missing: "0"
+            });
+            return String(Roll.safeEval(filled));
+        } catch (err) {
+            failed = true;
+            if (warn) {
+                console.warn(`cyberpunk-5e | "${propName}": could not evaluate`
+                    + ` {{${expression}}} against ${weapon?.name ?? "this weapon"}:`
+                    + ` ${err.message}`);
+            }
+            return match;
+        }
+    });
+
+    return failed ? null : resolved;
 }
 
 /**
@@ -828,19 +889,13 @@ function convertDamageChangeValue(key, value) {
  *             "activities[attack].damage.parts"
  *   mode      a {@link CP_AE_MODES} name ("add", "multiply", "override", ...)
  *   value     the change value; always stored as a string, as Foundry requires.
- *             Two weapon-derived placeholders are substituted, both so that a
- *             single declared change can say something the Active Effect modes
- *             cannot express on their own:
- *               `{{damageType}}`  the weapon's primary damage type, which is how
- *                                 Power Shot's bonus lands on the weapon's own
- *                                 type rather than as untyped damage.
- *               `{{reloadHalf}}`  half the weapon's reload capacity, rounded down
- *                                 — see {@link getReloadHalf}. Extended Magazine
- *                                 adds it to `flags.cyberpunk5e.reload`, which is
- *                                 the only way to floor the result, as there is no
- *                                 rounding mode to multiply by 1.5 with.
- *             These are named substitutions and deliberately nothing more: the
- *             value is never parsed, compiled or evaluated as an expression.
+ *             Anything inside `{{ }}` is resolved **here**, against the weapon,
+ *             and baked into the change as a literal — arithmetic over the
+ *             weapon's own fields (`{{floor(@item.flags.cyberpunk5e.reload / 2)}}`)
+ *             or one of the named {@link CP_WEAPON_TOKENS} for an answer that is a
+ *             word rather than a number (`{{damageType}}`). A bare `@path` outside
+ *             braces is left for dnd5e to evaluate against the actor at roll time.
+ *             See {@link resolveWeaponTemplates} for why that line is where it is.
  *   when      an optional {@link weaponMatchesPredicate} clause. The change is
  *             emitted only if the weapon matches.
  *   effect    an optional name that splits this change out into its own
@@ -861,10 +916,9 @@ function convertDamageChangeValue(key, value) {
  *          declared `effect` name for {@link groupEnchantmentChanges} to split on
  *          and strip. Nothing writes these to Foundry without grouping them first.
  */
-function resolveEnchantmentChanges(modProps, weapon) {
+function resolveEnchantmentChanges(modProps, weapon, { warn = false } = {}) {
     const declared = modProps?.enchant?.changes ?? [];
-    const damageType = getPrimaryDamageType(weapon);
-    const reloadHalf = getReloadHalf(weapon);
+    const propName = modProps?.prop_name ?? "";
 
     return declared.reduce((changes, declaredChange) => {
         if (!declaredChange?.key) return changes;
@@ -880,12 +934,13 @@ function resolveEnchantmentChanges(modProps, weapon) {
             return changes;
         }
 
-        const substituted = String(declaredChange.value ?? "")
-            .replaceAll("{{damageType}}", damageType)
-            .replaceAll("{{reloadHalf}}", reloadHalf);
+        const substituted = resolveWeaponTemplates(declaredChange.value, weapon, {
+            propName, warn
+        });
+        if (substituted === null) return changes;
 
-        // Placeholders first: `{{damageType}}` is part of the tuple being
-        // converted, so it has to be filled in before the tuple is parsed.
+        // Templates first: `{{damageType}}` is part of the tuple being converted,
+        // so it has to be filled in before the tuple is parsed.
         const value = convertDamageChangeValue(declaredChange.key, substituted);
         if (value === null) {
             console.warn(`cyberpunk-5e | dropped an unconvertible damage change on`
@@ -932,11 +987,11 @@ function resolveEnchantmentChanges(modProps, weapon) {
  * @returns {Array<[string|null, object[]]>} `[effectName, changes]` pairs, base
  *          group first, each change stripped of its `effect` field
  */
-function groupEnchantmentChanges(modProps, weapon) {
+function groupEnchantmentChanges(modProps, weapon, options = {}) {
     // Seeded with the base group so it exists even when every change is named.
     const groups = new Map([[null, []]]);
 
-    for (const resolved of resolveEnchantmentChanges(modProps, weapon)) {
+    for (const resolved of resolveEnchantmentChanges(modProps, weapon, options)) {
         const { effect = null, ...change } = resolved;
         if (!groups.has(effect)) groups.set(effect, []);
         groups.get(effect).push(change);
@@ -1640,8 +1695,8 @@ function getBulletStormConeLength(weapon) {
  *
  * Reported, never enforced. The rule wants "more than half of its reload
  * capacity remaining", which for a capacity of 20 is 11 rounds, not 10 — hence
- * the `+ 1` on top of `getReloadHalf()`. The player is shown both numbers and
- * then decides; see `bulletStormButtonListener()`.
+ * the `+ 1`. The player is shown both numbers and then decides; see
+ * `bulletStormButtonListener()`.
  *
  * Both numbers come from the weapon's own `system.uses` — see
  * {@link getMagazineStatus} — so they agree with what the sheet shows and with
@@ -1653,7 +1708,7 @@ function getBulletStormConeLength(weapon) {
  */
 function getBulletStormAmmoStatus(actor, weapon) {
     const { current, capacity } = getMagazineStatus(weapon);
-    const required = Number(getReloadHalf(weapon)) + 1;
+    const required = Math.floor(capacity / 2) + 1;
 
     return { current, capacity, required, sufficient: current >= required };
 }
@@ -1893,7 +1948,7 @@ function gateModEnchantment(activity, item, errors) {
  * Fills in an upgrade's change list as the enchantment lands on a weapon.
  *
  * The one piece of this that an authored ActiveEffect genuinely cannot do.
- * `{{damageType}}` and `{{reloadHalf}}` are read off the **target**, and a `when`
+ * `{{ }}` templates are resolved against the **target**, and a `when`
  * clause is a condition evaluated against the weapon as it stands *before* the
  * upgrade applies — see {@link resolveEnchantmentChanges}. Static change data
  * cannot see any of that, so the effects are authored with an empty list and it
@@ -1922,7 +1977,9 @@ function resolveModEnchantmentChanges(effect) {
     }
 
     const group = mod.group ?? null;
-    const changes = (groupEnchantmentChanges(modProps, weapon)
+    // The only caller that warns: this is the real install, with the weapon the
+    // player actually chose. Every other caller is speculative.
+    const changes = (groupEnchantmentChanges(modProps, weapon, { warn: true })
         .find(([name]) => name === group) ?? [null, []])[1];
 
     effect.updateSource({ changes });
