@@ -1,106 +1,11 @@
 /**
  * Chat card rendering and button listeners for Cyberpunk 5e.
- * Adds Reload, Bullet Storm and weapon upgrade buttons to item chat cards.
+ *
+ * What is left here is the old weapon-upgrade path, kept until the native Enchant
+ * route is signed off, and the card buttons for activities that are deliberately
+ * out of the activity picker. Reload, Spray and Bullet Storm all used to be
+ * buttons built here; each is now an activity dnd5e rolls itself.
  */
-
-// ─── Bullet Storm ─────────────────────────────────────────────────────────────
-
-/**
- * Fires Bullet Storm: posts its own chat card and empties the magazine.
- *
- * The card is produced by `use()`ing a temporary, never-embedded item built from
- * the host weapon — see the long note above `buildBulletStormItemData()` in
- * cyberpunk_mods.js for why no document is created and what makes the card keep
- * working after the temporary item is garbage. The two arguments below are the
- * whole trick:
- *
- *   `{}` as the usage config, because there is nothing to consume. The built
- *   item has empty `uses` and `consume`, so `Item5e#consume()` finds no updates
- *   and never calls `item.update()` — which would be the one call in the `use()`
- *   path that tries to persist to an item with no database row. The config is
- *   left otherwise untouched on purpose: `_getUsageConfig()` turns on
- *   `createMeasuredTemplate` for an area target, and with the configuration
- *   dialog suppressed that means the cone preview comes straight up.
- *
- *   `flags: { dnd5e: { itemData } }`, nested rather than dotted, because
- *   `use()` merges these into the message's flags and `_onChatCardAction()`
- *   rebuilds the item from `flags.dnd5e.itemData` on every later click. Without
- *   it the card's Place Template, Save and Damage buttons would look for an item
- *   id that is not on the actor.
- *
- * The magazine is emptied only once the card exists, so a cancelled or blocked
- * use does not cost the player their ammo. Spending it means marking every round
- * in `system.uses` as spent, which is the same state a weapon fired dry ends in —
- * see {@link emptyMagazine}.
- *
- * @param {Actor} actor
- * @param {Item} weapon
- */
-async function fireBulletStorm(actor, weapon) {
-    const { data } = buildBulletStormItemData(weapon);
-
-    const temporary = new Item.implementation(data, { parent: actor });
-
-    // The save DC is derived data, and nothing has derived it. An item's own
-    // `prepareDerivedData()` runs `prepareFinalAttributes()` only when the item
-    // is NOT owned; an owned one is done later by the actor, which walks
-    // `actor.items` — and this item is deliberately not in there. Left alone it
-    // reaches the card with `save.dc` still null, printing "DC NULL". Calling it
-    // here is what the system does for a cloned item mid-`use()`.
-    temporary.prepareFinalAttributes();
-
-    const card = await temporary.use({}, {
-        configureDialog: false,
-        flags: { dnd5e: { itemData: data } }
-    });
-    if (!card) return;
-
-    await emptyMagazine(weapon);
-}
-
-/**
- * Confirms Bullet Storm, then fires it.
- *
- * The dialog exists to *show* the player where they stand, not to stop them. The
- * rule asks for more than half the magazine; the dialog prints what is in the
- * magazine and what the rule wants, flags the shortfall in red, and then offers
- * the same Yes it always does. Likewise nothing here tracks the recharge: the
- * card restates the d6 rule and the table rolls it. Both are deliberate — this
- * module surfaces rules rather than enforcing them, because it is a tabletop
- * game first and the GM is better placed to say no than a dialog is.
- *
- * @param {Event} event
- */
-async function bulletStormButtonListener(event) {
-    event.preventDefault();
-    const button = event.currentTarget;
-    const card = button.closest('.chat-card');
-    const resolved = await CyberpunkCommon.requireActorAndItemFromCard(card);
-    if (!resolved) return;
-    const { actor, item } = resolved;
-
-    const { cone, warnings } = buildBulletStormItemData(item);
-    const { current, capacity, required, sufficient } = getBulletStormAmmoStatus(actor, item);
-
-    const magazine = sufficient
-        ? `<p>Magazine: <strong>${current}</strong> of ${capacity}.</p>`
-        : `<p>Magazine: <strong>${current}</strong> of ${capacity} &mdash;`
-            + ` <span style="color:red;font-weight:bold">Bullet Storm wants more than`
-            + ` half the magazine (${required}).</span></p>`;
-
-    const notes = warnings
-        .map(w => `<p style="color:red"><strong>${w}</strong></p>`)
-        .join("");
-
-    button.disabled = true;
-    await Dialog.confirm({
-        title: "Bullet Storm",
-        content: `<p>Empty ${item.name} in a ${cone}-foot cone?</p>${magazine}${notes}`,
-        yes: () => fireBulletStorm(actor, item),
-        defaultYes: false
-    });
-    button.disabled = false;
-}
 
 // ─── Weapon Mod ───────────────────────────────────────────────────────────────
 
@@ -227,27 +132,6 @@ async function renderChatButtons(chatItem, html) {
 
     // ── Weapon buttons ──
     if (item.type === 'weapon') {
-        // Bullet Storm button, on the same terms as Reload: it is the host
-        // weapon's own alternate attack, and like Reload it works through the
-        // ammo item the module tracks for players rather than for NPC sheets.
-        // The one extra condition is that the weapon is actually carrying the
-        // mod — `flags.cyberpunk5e.mods` records the prop_name, and the mod item
-        // itself is long gone, having been consumed on install.
-        if (weaponHasBulletStorm(item) && actor.type !== 'npc') {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.dataset.action = "bulletStorm";
-            const icon = document.createElement("i");
-            // Explosion rather than burst: the Scatter button below reuses
-            // fa-burst in its regular weight, and the two read as the same glyph
-            // on a card that can show both at once.
-            icon.className = "fas fa-explosion";
-            btn.appendChild(icon);
-            btn.append(" Bullet Storm (Action)");
-            buttons().append(btn);
-            btn.addEventListener("click", bulletStormButtonListener);
-        }
-
         // ── Card activities ──
         //
         // A weapon's Scatter, and anything an upgrade granted it, live as real

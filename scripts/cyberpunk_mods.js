@@ -307,6 +307,31 @@ function getPrimaryDamageType(weapon) {
 }
 
 /**
+ * The ability a weapon's attacks use, which is what `{{attackAbility}}` resolves
+ * to — "the ability modifier you use for attack rolls with this weapon", as
+ * Bullet Storm's save DC puts it.
+ *
+ * `item.abilityMod` is dnd5e's *resolved* answer (`WeaponData#abilityMod`): the
+ * weapon's own `system.ability` if set, else the type default — "dex" for
+ * simpleR/martialR, and the better of str/dex for a finesse weapon. Every
+ * firearm in this pack leaves `system.ability` empty, so authoring "dex" into the
+ * pack data would read correctly today and silently wrong the moment an upgrade
+ * sets the ability (High Impact Shots is a Strength-requirement mod) or a
+ * character wields one of these through some finesse-granting effect. Asking the
+ * weapon is the only answer that tracks the weapon.
+ *
+ * The fallbacks exist for a weapon document that has not had derived data
+ * prepared (a raw pack object in a test, say), where the getter is absent.
+ *
+ * @param {Item} weapon
+ * @returns {string} A dnd5e ability key
+ */
+function getWeaponAttackAbility(weapon) {
+    const resolved = weapon?.abilityMod ?? weapon?.system?.abilityMod ?? weapon?.system?.ability;
+    return (typeof resolved === "string" && resolved) ? resolved : "dex";
+}
+
+/**
  * The `{{ }}` tokens that name something a number cannot say.
  *
  * `Roll.safeEval()` returns numbers only, so a token whose answer is a word has
@@ -316,7 +341,8 @@ function getPrimaryDamageType(weapon) {
  * @type {Object<string, function(Item): string>}
  */
 const CP_WEAPON_TOKENS = {
-    damageType: weapon => getPrimaryDamageType(weapon)
+    damageType: weapon => getPrimaryDamageType(weapon),
+    attackAbility: weapon => getWeaponAttackAbility(weapon)
 };
 
 /**
@@ -1564,280 +1590,6 @@ function updateApplyModDisplay(html, actor, mod) {
     }
 }
 
-// ─── Bullet Storm ─────────────────────────────────────────────────────────────
-
-/**
- * Bullet Storm is the one upgrade whose rule is an *action*, not a stat change:
- * it gives the host weapon a second thing it can do. Its `enchant.changes` are
- * therefore empty — there is nothing on the weapon to modify — and everything
- * below exists to build, on demand, a throwaway item that represents that one
- * action so dnd5e's own chat card can roll it.
- *
- * Why a throwaway item and not a real one. dnd5e 3.3.1 has exactly one activity
- * per item; a second activation on the weapon is a 4.x feature. Giving the actor
- * a real Bullet Storm item instead would mean a document to create, keep in sync
- * with the host weapon's damage and range, hide from inventory, and clean up when
- * the weapon is sold or the mod list changes — four failure modes for one button.
- *
- * What makes the throwaway work is `flags.dnd5e.itemData` on the chat message.
- * `Item5e._onChatCardAction` resolves the item behind a card like this:
- *
- *     const storedData = message.getFlag("dnd5e", "itemData");
- *     let item = storedData ? new this(storedData, {parent: actor})
- *                           : actor.items.get(card.dataset.itemId);
- *
- * so a card that carries its whole item inline reconstructs it on every click.
- * The system uses this for consumables destroyed on use, which is why the data
- * built here is a `consumable` — `displayCard()` embeds `itemData` by itself for
- * a consumable that is not in `actor.items`, and the flag passed explicitly on
- * use is belt and braces over that.
- *
- * The item is constructed with `{ parent: actor }` and never embedded. That
- * parent is load-bearing twice over: `Item#testUserPermission` delegates to the
- * parent when `isEmbedded` is true, and `isEmbedded` is `!!(parent &&
- * parentCollection)` — both true for an unembedded document with a parent — so
- * `use()`'s `this.isOwner` check passes; and `getSaveDC()` only computes a DC
- * when `isOwned`, reading the scaling ability's DC off the actor.
- */
-
-/** The prop_name the pack item records, and the key weapons carry in `mods`. */
-const CP_BULLET_STORM_PROP = "bullet-storm";
-
-/** Bullet Storm's own icon, so the card is recognisable as this mod's. */
-const CP_BULLET_STORM_ICON =
-    "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bullet_storm.png";
-
-/**
- * The rule, restated on the generated card.
- *
- * It is duplicated from the pack item's description rather than read off it
- * because the mod document is gone by the time the button is clicked — a
- * modification consumes its own item on install, so there is nothing on the
- * actor to read. The recharge paragraph matters most: the module tracks no
- * cooldown, so the card is the only place the table is told to roll the d6.
- */
-const CP_BULLET_STORM_RULE = "<p>Each creature in the cone must make a Dexterity"
-    + " saving throw. A creature takes damage equal to twice the weapon's damage"
-    + " dice on a failed save, or half as much on a successful one. The weapon's"
-    + " magazine is then empty and must be reloaded.</p>"
-    + "<p><em>Bullet Storm isn't an attack, so effects that modify attack or"
-    + " damage rolls don't apply.</em></p>"
-    + "<p>Once you use Bullet Storm, you can't use it again until it recharges. At"
-    + " the start of each of your turns, roll a d6; on a 5 or 6, Bullet Storm"
-    + " recharges. It also recharges when you finish a short or long rest.</p>";
-
-/**
- * @param {Item} weapon
- * @returns {boolean} True if this weapon carries the Bullet Storm modification
- */
-function weaponHasBulletStorm(weapon) {
-    return (weapon?.flags?.cyberpunk5e?.mods ?? []).includes(CP_BULLET_STORM_PROP);
-}
-
-/**
- * Doubles the dice *count* of a bare dice term: "2d6" -> "4d6", "d10" -> "2d10".
- *
- * Deliberately narrow. "Twice the weapon's damage dice" is a dice-count rule, so
- * the only formula it can be applied to without inventing a reading is a single
- * bare dice term. `2 * (1d8 + 3)` doubles a flat bonus that is not a die, and
- * `2d6 + @mod` would double an ability modifier that Bullet Storm explicitly
- * does not get. Anything but a bare term returns null, and the caller surfaces
- * it to the player rather than guessing.
- *
- * Every firearm damage part in this pack is a bare term ("2d6", "2d10"), so the
- * null branch is for a part some other upgrade or a homebrew weapon introduced.
- *
- * @param {string} formula
- * @returns {string|null} The doubled formula, or null if it cannot be doubled
- */
-function doubleDamageDice(formula) {
-    const match = /^\s*(\d*)\s*d\s*(\d+)\s*$/i.exec(String(formula ?? ""));
-    if (!match) return null;
-    const count = match[1] === "" ? 1 : Number(match[1]);
-    if (!Number.isInteger(count) || count <= 0) return null;
-    return `${count * 2}d${match[2]}`;
-}
-
-/**
- * The ability whose modifier scales the Bullet Storm DC: "the ability modifier
- * you use for attack rolls with this weapon".
- *
- * `item.abilityMod` is dnd5e's *resolved* answer (`WeaponData#abilityMod`): the
- * weapon's own `system.ability` if set, else the type default — "dex" for
- * simpleR/martialR, and the better of str/dex for a finesse weapon. Every
- * firearm in this pack leaves `system.ability` empty, so hardcoding "dex" would
- * read correctly today and silently wrong the moment an upgrade sets the ability
- * (High Impact Shots is a Strength-requirement mod) or a character wields one of
- * these through some finesse-granting effect. Asking the weapon is the only
- * answer that tracks the weapon.
- *
- * The fallbacks exist for a weapon document that has not had derived data
- * prepared (a raw pack object in a test, say), where the getter is absent.
- *
- * @param {Item} weapon
- * @returns {string} A dnd5e ability key
- */
-function getBulletStormSaveAbility(weapon) {
-    const resolved = weapon?.abilityMod ?? weapon?.system?.abilityMod ?? weapon?.system?.ability;
-    return (typeof resolved === "string" && resolved) ? resolved : "dex";
-}
-
-/**
- * Half the weapon's normal range, rounded down, in feet.
- * @param {Item} weapon
- * @returns {number} A non-negative integer
- */
-function getBulletStormConeLength(weapon) {
-    const range = Number(weapon?.system?.range?.value);
-    if (!Number.isFinite(range) || range <= 0) return 0;
-    return Math.floor(range / 2);
-}
-
-/**
- * Where the weapon's magazine stands against Bullet Storm's requirement.
- *
- * Reported, never enforced. The rule wants "more than half of its reload
- * capacity remaining", which for a capacity of 20 is 11 rounds, not 10 — hence
- * the `+ 1`. The player is shown both numbers and then decides; see
- * `bulletStormButtonListener()`.
- *
- * Both numbers come from the weapon's own `system.uses` — see
- * {@link getMagazineStatus} — so they agree with what the sheet shows and with
- * what an attack spends, by construction rather than by bookkeeping.
- *
- * @param {Actor} actor
- * @param {Item} weapon
- * @returns {{current: number, capacity: number, required: number, sufficient: boolean}}
- */
-function getBulletStormAmmoStatus(actor, weapon) {
-    const { current, capacity } = getMagazineStatus(weapon);
-    const required = Math.floor(capacity / 2) + 1;
-
-    return { current, capacity, required, sufficient: current >= required };
-}
-
-/**
- * Builds the in-memory item that represents one use of Bullet Storm with this
- * weapon. Nothing is written anywhere; the caller instantiates it as a temporary
- * document and hands the same object to the chat message as
- * `flags.dnd5e.itemData`.
- *
- * The field choices that carry the rule:
- *
- *   • `actionType: "save"` — there is no attack roll, so the card gets no attack
- *     button and no attack bonus is ever applied.
- *   • `save.scaling` set to an *ability key* rather than "spell" or "flat" makes
- *     `getSaveDC()` read `actor.system.abilities[key].dc`, which dnd5e prepares
- *     as `8 + mod + proficiency`. That is the rule's DC exactly, with no formula
- *     to keep in sync, and it is why the ability is resolved off the weapon.
- *   • `save.ability: "dex"` is the save the *target* rolls, and is fixed by the
- *     rule; it is not the same thing as the scaling ability above.
- *   • damage parts are doubled dice with no `@mod`, because dnd5e only adds an
- *     ability modifier to damage when the formula asks for it.
- *   • `activation.type: "action"` is also what makes `hasAreaTarget` true
- *     (`isActive && target.type in areaTargetTypes`), which is what puts the
- *     Place Template button on the card.
- *   • `uses` and `consume` are left empty so `use()` finds nothing to consume.
- *     That matters more than it looks: `Item5e#consume` commits its updates with
- *     `item.update()`, and this item has no database row to update.
- *
- * @param {Item} weapon - The host weapon, with derived data prepared
- * @returns {{data: object, cone: number, ability: string, warnings: string[]}}
- */
-function buildBulletStormItemData(weapon) {
-    const warnings = [];
-    const cone = getBulletStormConeLength(weapon);
-    const ability = getBulletStormSaveAbility(weapon);
-
-    if (cone <= 0) {
-        warnings.push("This weapon has no normal range, so the cone has no length."
-            + " Pick one with the GM.");
-    }
-
-    const sourceParts = weapon?.system?.damage?.parts ?? [];
-    const parts = sourceParts.map(([formula, type]) => {
-        const doubled = doubleDamageDice(formula);
-        if (doubled !== null) return [doubled, type];
-        // Surfaced, not silently dropped and not guessed at: the player sees the
-        // part they have to double by hand, and still gets the rest of the card.
-        warnings.push(`Could not double "${formula}" — it is not a plain dice`
-            + ` term. It is listed on the card unchanged; double its dice by hand.`);
-        return [formula, type];
-    });
-
-    if (!parts.length) {
-        warnings.push("This weapon has no damage parts, so Bullet Storm deals no"
-            + " damage on its own.");
-    }
-
-    const data = buildConeSaveItemData(weapon, {
-        name: `Bullet Storm [${CyberpunkCommon.getBaseName(weapon.name)}]`,
-        img: CP_BULLET_STORM_ICON,
-        cone,
-        ability,
-        parts,
-        activation: "action",
-        intro: `<p>You empty ${weapon.name}'s magazine in a ${cone}-foot`
-            + ` cone in front of you.</p>`,
-        rule: CP_BULLET_STORM_RULE,
-        flagKey: "bullet_storm"
-    });
-
-    return { data, cone, ability, warnings };
-}
-
-/**
- * The item data shared by every cone-and-save card this module builds in memory
- * — Bullet Storm and the flamethrower's Spray. They differ only in their name,
- * icon, prose, cone length, damage parts and activation; everything that makes
- * the card behave is the same, and had to stay that way, so it lives here once.
- *
- * The field choices that carry the rules are documented on
- * {@link buildBulletStormItemData}; the short version is that `actionType:
- * "save"` removes the attack roll, `save.scaling` names an ability so dnd5e
- * computes 8 + mod + proficiency itself, `activation.type` has to be non-empty
- * or `hasAreaTarget` is false and the cone disappears, and `uses`/`consume` stay
- * empty because `Item5e#consume` would try to `update()` a document that has no
- * row to update.
- *
- * @param {Item} weapon - The host weapon, with derived data prepared
- * @param {object} spec
- * @returns {object} ActiveEffect-free item data, ready for a temporary Item
- */
-function buildConeSaveItemData(weapon, spec) {
-    return {
-        name: spec.name,
-        type: "consumable",
-        img: spec.img,
-        effects: [],
-        system: {
-            description: { value: `${spec.intro}${spec.rule}` },
-            // dnd5e's ConsumableData declares `type` as an ItemTypeField whose
-            // initial value is "potion", so leaving it out does not give a blank
-            // subtitle — it gives a card headed "Potion". "trinket" is the same
-            // catch-all the weapon upgrade items themselves use.
-            type: { value: "trinket", subtype: "", baseItem: "" },
-            quantity: 1,
-            activation: { type: spec.activation, cost: 1, condition: "" },
-            target: { value: spec.cone, width: null, units: "ft", type: "cone", prompt: true },
-            range: { value: null, long: null, units: "self" },
-            uses: { value: null, max: "", per: null, recovery: "", autoDestroy: false },
-            consume: { type: "", target: null, amount: null },
-            ability: null,
-            actionType: "save",
-            attackBonus: "",
-            damage: { parts: spec.parts, versatile: "" },
-            formula: "",
-            save: { ability: "dex", dc: null, scaling: spec.ability }
-        },
-        flags: {
-            // Stamped so another module — or a later version of this one — can
-            // tell this card apart from a real consumable being used.
-            cyberpunk5e: { [spec.flagKey]: { weaponId: weapon.id ?? null } }
-        }
-    };
-}
-
 // ─── Native Enchant ───────────────────────────────────────────────────────────
 
 /**
@@ -2095,6 +1847,13 @@ async function recordModEnchantment(effect) {
 
     await weapon.update(update);
 
+    // Wait once, for both kinds. An upgrade that nominates no riders is not waited
+    // on at all, so this costs nothing for 30 of the 32; the two that do nominate
+    // them need the wait before anything reads or consumes the mod item, and a
+    // templated rider activity cannot be resolved until it exists.
+    const ridersLanded = await waitForEnchantmentRiders(effect).then(() => true, () => false);
+    if (ridersLanded) await resolveRiderActivityTemplates(effect, weapon, propName);
+
     const source = await getEnchantmentSourceItem(effect);
     if (!source || !registered) return;
 
@@ -2109,17 +1868,113 @@ async function recordModEnchantment(effect) {
         return;
     }
 
-    try {
-        await waitForEnchantmentRiders(effect);
-    } catch {
-        return;
-    }
+    // Riders that never landed mean the mod item is still the only copy of them:
+    // leaving it in inventory is visible and harmless, consuming it is not.
+    if (!ridersLanded) return;
 
     if (source.system.quantity > 1) {
         await source.update({ "system.quantity": source.system.quantity - 1 });
     } else {
         await source.delete();
     }
+}
+
+/**
+ * Resolves every `{{ }}` template anywhere in a value, however deeply nested.
+ *
+ * {@link resolveWeaponTemplates} answers for one string; an activity is a tree of
+ * them, and the ones that matter are inside arrays — a damage part's custom
+ * formula, for instance — where `flattenObject()` would not reach. So this walks
+ * the structure instead, rebuilding it, and reports whether anything was actually
+ * substituted so a caller can skip a pointless update.
+ *
+ * A template that cannot be evaluated leaves the **authored text in place** rather
+ * than dropping it, which is the opposite of what a change does. A change is one
+ * fact and a half-written one is worse than none; an activity is a whole document,
+ * and a visible `{{...}}` in one field is a far better failure than an activity
+ * silently missing its cone or its damage.
+ *
+ * @param {*} value - Any value from an activity's data
+ * @param {Item} weapon
+ * @param {{propName?: string, warn?: boolean}} [options]
+ * @returns {{value: *, resolved: boolean}}
+ */
+function resolveTemplatesDeep(value, weapon, options = {}) {
+    if (typeof value === "string") {
+        if (!value.includes("{{")) return { value, resolved: false };
+        const text = resolveWeaponTemplates(value, weapon, options);
+        return { value: text ?? value, resolved: text !== null };
+    }
+
+    if (Array.isArray(value)) {
+        let resolved = false;
+        const out = value.map(entry => {
+            const result = resolveTemplatesDeep(entry, weapon, options);
+            resolved ||= result.resolved;
+            return result.value;
+        });
+        return { value: out, resolved };
+    }
+
+    if (value && (typeof value === "object")) {
+        let resolved = false;
+        const out = {};
+        for (const [key, entry] of Object.entries(value)) {
+            const result = resolveTemplatesDeep(entry, weapon, options);
+            resolved ||= result.resolved;
+            out[key] = result.value;
+        }
+        return { value: out, resolved };
+    }
+
+    return { value, resolved: false };
+}
+
+/**
+ * Bakes the weapon's own numbers into the activities an upgrade just granted.
+ *
+ * **Why a rider activity needs a second pass at all.** `createRiderEnchantments()`
+ * copies the nominated activity from the mod item to the weapon verbatim — which
+ * is the right behaviour, and is why High Impact Shots needs no code. But Bullet
+ * Storm's cone is half *this* weapon's range and its damage is twice *this*
+ * weapon's dice, and a verbatim copy cannot know either. The templates are
+ * authored into the pack data as strings, in fields that are strings
+ * (`target.template.size` and a damage part's `custom.formula` are FormulaFields;
+ * `number` and `denomination` are NumberFields and could not have held them), and
+ * resolved here, once, against the weapon the upgrade landed on.
+ *
+ * This is the same licence §11 rests on: the modification is permanent, so the
+ * answer can be computed once and stored. What is on the weapon afterwards is an
+ * ordinary save activity with literal numbers in it, which the GM can open and
+ * edit — and which keeps working with this module disabled.
+ *
+ * Only the activities this enchantment created are touched, found through
+ * `flags.dnd5e.dependents`, so an activity the weapon already had is never
+ * rewritten.
+ *
+ * @param {ActiveEffect} effect - The applied enchantment, riders already landed
+ * @param {Item} weapon
+ * @param {string} propName
+ * @returns {Promise<void>}
+ */
+async function resolveRiderActivityTemplates(effect, weapon, propName) {
+    const dependents = effect.getFlag("dnd5e", "dependents") ?? [];
+    const update = {};
+
+    for (const { uuid } of dependents) {
+        const [itemUuid, activityId] = String(uuid ?? "").split(".Activity.");
+        if (!activityId || (itemUuid !== weapon.uuid)) continue;
+
+        const activity = weapon.system.activities?.get(activityId);
+        if (!activity) continue;
+
+        const { value, resolved } = resolveTemplatesDeep(activity.toObject(), weapon, {
+            propName, warn: true
+        });
+        if (resolved) update[`system.activities.${activityId}`] = value;
+    }
+
+    if (!foundry.utils.isEmpty(update)) await weapon.update(update);
 }
 
 /**

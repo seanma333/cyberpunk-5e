@@ -114,17 +114,6 @@ function getMagazineStatus(weapon) {
 }
 
 /**
- * Empties a weapon's magazine. Used by Bullet Storm, which costs the lot.
- * @param {Item} weapon
- * @returns {Promise<Item|undefined>}
- */
-async function emptyMagazine(weapon) {
-    const { capacity } = getMagazineStatus(weapon);
-    if (!capacity) return;
-    return weapon.update({ "system.uses.spent": capacity });
-}
-
-/**
  * The Reload activity for a weapon.
  *
  * The activation cost is the point of making this an activity at all. In 3.x it

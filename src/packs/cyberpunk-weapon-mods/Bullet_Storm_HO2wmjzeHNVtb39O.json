@@ -138,7 +138,9 @@
               "max": null
             },
             "riders": {
-              "activity": [],
+              "activity": [
+                "cpBulletStFire01"
+              ],
               "effect": [],
               "item": []
             }
@@ -152,6 +154,120 @@
           "categories": [],
           "properties": [],
           "type": "weapon"
+        }
+      },
+      "cpBulletStFire01": {
+        "_id": "cpBulletStFire01",
+        "type": "save",
+        "name": "Bullet Storm",
+        "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bullet_storm.png",
+        "sort": 400000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "More than half the magazine remaining",
+          "override": true
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            },
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "@item.uses.value",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "The weapon empties its magazine in one burst."
+        },
+        "range": {
+          "override": true,
+          "value": null,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "override": true,
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "cone",
+            "size": "{{floor(@item.range.value / 2)}}",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "{{damageType}}"
+              ],
+              "custom": {
+                "enabled": true,
+                "formula": "{{@item.damage.base.number * 2}}d{{@item.damage.base.denomination}}"
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "{{attackAbility}}",
+            "formula": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "recharge",
+              "type": "recoverAll",
+              "formula": "5"
+            },
+            {
+              "period": "sr",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
         }
       }
     }
