@@ -581,7 +581,7 @@
       "img": "icons/skills/melee/blade-tips-triple-steel.webp",
       "system": {
         "description": {
-          "value": "<p>The samurai makes two melee attacks.</p>",
+          "value": "<p>The samurai makes three melee attacks.</p>",
           "chat": ""
         },
         "source": {
@@ -684,13 +684,13 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_id": "qlg5U6iXcGoAfH4O",
-      "name": "Dual Katanas",
+      "_id": "w8rhGB1z6rTbDo5t",
+      "name": "Katana (Mono-Edge)",
       "type": "weapon",
       "img": "icons/weapons/swords/sword-katana-purple.webp",
       "system": {
         "description": {
-          "value": "<p>Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 23 (2d10 + 12) slashing damage. This attack deals half damage if only a single katana is used.</p>",
+          "value": "<p>Melee Weapon Attack: +10 to hit, reach 5 ft., one target. Hit: 10 (1d8 + 6) slashing damage, or 11 (1d10 + 6) slashing damage if used with two hands, plus 5 (1d10) slashing damage. This weapon has the versatile (1d10) property.</p><p><strong>Mono-Edge.</strong> This weapon scores a critical hit on a roll of 19 or 20, and the samurai rolls the Mono-Edge die one additional time on a critical hit. Once per turn, if the samurai reduces a creature to 0 hit points with this weapon, it can immediately make another attack with it against a different creature within reach.</p>",
           "chat": ""
         },
         "source": {
@@ -703,8 +703,8 @@
           "recovery": []
         },
         "activities": {
-          "gUfF7ZJOA6Bmo1Fu": {
-            "_id": "gUfF7ZJOA6Bmo1Fu",
+          "S7940wBdlCbO7H7h": {
+            "_id": "S7940wBdlCbO7H7h",
             "type": "attack",
             "name": "",
             "sort": 0,
@@ -763,7 +763,7 @@
               "recovery": []
             },
             "attack": {
-              "ability": "none",
+              "ability": "str",
               "bonus": "10",
               "critical": {
                 "threshold": null
@@ -779,7 +779,25 @@
                 "bonus": ""
               },
               "includeBase": true,
-              "parts": []
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 10,
+                  "bonus": "",
+                  "types": [
+                    "slashing"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
             }
           }
         },
@@ -802,12 +820,14 @@
           "value": "martialM",
           "baseItem": ""
         },
-        "properties": [],
+        "properties": [
+          "ver"
+        ],
         "damage": {
           "base": {
-            "number": 2,
-            "denomination": 10,
-            "bonus": "12",
+            "number": 1,
+            "denomination": 8,
+            "bonus": "",
             "types": [
               "slashing"
             ],
@@ -822,8 +842,8 @@
             }
           },
           "versatile": {
-            "number": null,
-            "denomination": null,
+            "number": 1,
+            "denomination": 10,
             "bonus": "",
             "types": [],
             "custom": {
@@ -845,7 +865,7 @@
         }
       },
       "sort": 500000,
-      "_key": "!actors.items!tPPeexWZcbYo08Fp.qlg5U6iXcGoAfH4O"
+      "_key": "!actors.items!tPPeexWZcbYo08Fp.w8rhGB1z6rTbDo5t"
     },
     {
       "effects": [],

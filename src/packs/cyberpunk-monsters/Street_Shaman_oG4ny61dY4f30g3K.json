@@ -2326,11 +2326,13 @@
           "affects": {
             "type": "self",
             "count": "0",
-            "choice": false
+            "choice": false,
+            "special": ""
           },
           "template": {
             "units": "self",
-            "contiguous": false
+            "contiguous": false,
+            "type": ""
           }
         },
         "range": {
@@ -2429,7 +2431,7 @@
         },
         "identifier": "absorb-elements"
       },
-      "img": "icons/magic/symbols/elements-air-earth-fire-water.webp",
+      "img": "icons/magic/defensive/shield-barrier-flaming-pentagon-magenta.webp",
       "sort": 1700000,
       "_key": "!actors.items!oG4ny61dY4f30g3K.x1Jk6LybWEIWGpA2"
     },
@@ -2605,7 +2607,7 @@
           "rules": "2014"
         },
         "description": {
-          "value": "<div class=\"rd__b  rd__b--3\"><p>For the duration, you sense the presence of magic within 30 feet of you. If you sense magic in this way, you can use your action to see a faint aura around any visible creature or object in the area that bears magic, and you learn its <a href=\"https://5e.tools/book.html#PHB,10,the%20schools%20of%20magic,0\">school of magic</a>, if any.</p><p>The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.</p></div>",
+          "value": "<div class=\"rd__b  rd__b--3\"><p>For the duration, you sense the presence of magic within 30 feet of you. If you sense magic in this way, you can use your action to see a faint aura around any visible creature or object in the area that bears magic, and you learn its school of magic, if any.</p><p>The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.</p></div>",
           "chat": ""
         },
         "level": 1,

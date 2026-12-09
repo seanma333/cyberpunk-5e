@@ -1871,7 +1871,7 @@
               "key": "system.attributes.ac.bonus",
               "mode": 2,
               "value": "5",
-              "priority": null
+              "priority": 20
             }
           ],
           "disabled": false,
@@ -1893,18 +1893,24 @@
           "_stats": {
             "compendiumSource": null,
             "duplicateSource": null,
-            "coreVersion": "12.331",
+            "coreVersion": "12.343",
             "systemId": "dnd5e",
-            "systemVersion": "3.3.1",
+            "systemVersion": "4.4.4",
             "createdTime": null,
-            "modifiedTime": null,
-            "lastModifiedBy": null
+            "modifiedTime": 1796265016929,
+            "lastModifiedBy": "0U9WMyXGfQtj7h0L"
           },
           "img": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
           "type": "base",
           "system": {},
           "sort": 0,
-          "flags": {},
+          "flags": {
+            "dnd5e": {
+              "riders": {
+                "statuses": []
+              }
+            }
+          },
           "_key": "!actors.items.effects!2rbu1PEF84YRYxad.DM9rS7pfCrwh8exB.6pbotGIvqQkraPva"
         }
       ],
@@ -1932,7 +1938,7 @@
           "rules": "2014"
         },
         "description": {
-          "value": "<div class=\"rd__b  rd__b--3\"><p>An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from @spell[magic missile].</p></div>",
+          "value": "<div class=\"rd__b  rd__b--3\"><p>An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from magic missile.</p></div>",
           "chat": ""
         },
         "level": 1,
@@ -2203,7 +2209,7 @@
           "rules": "2014"
         },
         "description": {
-          "value": "<div class=\"rd__b  rd__b--3\"><p>You touch a closed door, window, gate, chest, or other entryway, and it becomes locked for the duration. You and the creatures you designate when you cast this spell can open the object normally. You can also set a password that, when spoken within 5 feet of the object, suppresses this spell for 1 minute. Otherwise, it is impassable until it is broken or the spell is dispelled or suppressed. Casting @spell[knock] on the object suppresses @spell[arcane lock] for 10 minutes.</p><p>While affected by this spell, the object is more difficult to break or force open; the DC to break it or pick any locks on it increases by 10.</p></div>",
+          "value": "<div class=\"rd__b  rd__b--3\"><p>You touch a closed door, window, gate, chest, or other entryway, and it becomes locked for the duration. You and the creatures you designate when you cast this spell can open the object normally. You can also set a password that, when spoken within 5 feet of the object, suppresses this spell for 1 minute. Otherwise, it is impassable until it is broken or the spell is dispelled or suppressed. Casting knock on the object suppresses arcane lock for 10 minutes.</p><p>While affected by this spell, the object is more difficult to break or force open; the DC to break it or pick any locks on it increases by 10.</p></div>",
           "chat": ""
         },
         "level": 2,
@@ -3602,7 +3608,7 @@
           "rules": "2014"
         },
         "description": {
-          "value": "<div class=\"rd__b  rd__b--3\"><p>Describe or name a creature that is familiar to you. You sense the direction to the creature's location, as long as that creature is within 1,000 feet of you. If the creature is moving, you know the direction of its movement.</p><p>The spell can locate a specific creature known to you, or the nearest creature of a specific kind (such as a human or a @creature[unicorn]), so long as you have seen such a creature up close—within 30 feet—at least once. If the creature you described or named is in a different form, such as being under the effects of a @spell[polymorph] spell, this spell doesn't locate the creature.</p><p>This spell can't locate a creature if running water at least 10 feet wide blocks a direct path between you and the creature.</p></div>",
+          "value": "<div class=\"rd__b  rd__b--3\"><p>Describe or name a creature that is familiar to you. You sense the direction to the creature's location, as long as that creature is within 1,000 feet of you. If the creature is moving, you know the direction of its movement.</p><p>The spell can locate a specific creature known to you, or the nearest creature of a specific kind (such as a human or a unicorn), so long as you have seen such a creature up close—within 30 feet—at least once. If the creature you described or named is in a different form, such as being under the effects of a polymorph spell, this spell doesn't locate the creature.</p><p>This spell can't locate a creature if running water at least 10 feet wide blocks a direct path between you and the creature.</p></div>",
           "chat": ""
         },
         "level": 4,
@@ -3822,11 +3828,13 @@
           "affects": {
             "type": "creature",
             "count": "1",
-            "choice": false
+            "choice": false,
+            "special": ""
           },
           "template": {
             "units": "touch",
-            "contiguous": false
+            "contiguous": false,
+            "type": ""
           }
         },
         "range": {
@@ -3912,7 +3920,7 @@
         },
         "identifier": "stoneskin"
       },
-      "img": "icons/magic/earth/strike-fist-stone-gray.webp",
+      "img": "icons/magic/defensive/armor-stone-skin.webp",
       "sort": 2400000,
       "_key": "!actors.items!2rbu1PEF84YRYxad.Z0Hk9Nl6hnP4afJD"
     },

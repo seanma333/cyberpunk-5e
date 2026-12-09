@@ -457,7 +457,7 @@
       "img": "icons/skills/melee/blade-tips-triple-steel.webp",
       "system": {
         "description": {
-          "value": "<p>The sergeant makes three weapon attacks.</p>",
+          "value": "<p>The sergeant makes two weapon attacks.</p>",
           "chat": ""
         },
         "source": {
@@ -742,7 +742,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/pump_shotgun.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 9 (2d6 + 2) piercing damage, or 13 (2d10 + 2) piercing damage if the target is within 40 feet. This weapon has the reload (10), scatter (2d10), two-handed, and strength 13 properties.</p><p><strong>High Impact Shots.</strong> When the sergeant attacks a creature within 30 feet, the attack deals an extra 3 (1d6) damage, and the sergeant may push the target up to 5 feet away if it is Large or smaller.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
+          "value": "<p>Ranged Weapon Attack: +7 to hit, range 80/320 ft., one target. Hit: 13 (2d10 + 2) piercing damage, or half as much damage if the target is more than 40 feet away. This weapon has the reload (10), scatter, two-handed, and strength 13 properties.</p><p><strong>High Impact Shots.</strong> When the sergeant attacks a creature within 30 feet, the attack deals an extra 3 (1d6) damage, and the sergeant may push the target up to 5 feet away if it is Large or smaller.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's STR modifier (rounded up) to damage.</p>",
           "chat": ""
         },
         "source": {
@@ -943,13 +943,12 @@
           "rel",
           "scatter",
           "two",
-          "strreq",
-          "ver"
+          "strreq"
         ],
         "damage": {
           "base": {
             "number": 2,
-            "denomination": 6,
+            "denomination": 10,
             "bonus": "2",
             "types": [
               "piercing"
@@ -965,9 +964,9 @@
             }
           },
           "versatile": {
-            "number": 2,
-            "denomination": 10,
-            "bonus": "2",
+            "number": null,
+            "denomination": null,
+            "bonus": "",
             "types": [],
             "custom": {
               "enabled": false,
