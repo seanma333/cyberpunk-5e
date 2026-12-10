@@ -171,7 +171,7 @@
         "consumption": {
           "scaling": {
             "allowed": true,
-            "max": "@prof + 1"
+            "max": "@prof"
           },
           "spellSlot": false,
           "targets": [
