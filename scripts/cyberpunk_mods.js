@@ -1880,99 +1880,58 @@ async function recordModEnchantment(effect) {
 }
 
 /**
- * Resolves every `{{ }}` template anywhere in a value, however deeply nested.
+ * Applies an upgrade's declared activity templates to one copied activity.
  *
- * {@link resolveWeaponTemplates} answers for one string; an activity is a tree of
- * them, and the ones that matter are inside arrays — a damage part's custom
- * formula, for instance — where `flattenObject()` would not reach. So this walks
- * the structure instead, rebuilding it, and reports whether anything was actually
- * substituted so a caller can skip a pointless update.
+ * **Why the templates cannot live in the activity.** They used to, and it did not
+ * work: `FormulaField._validateType()` builds a `Roll` from the field's value and
+ * evaluates it, so `{{floor(@item.range.value / 2)}}` throws and the field falls
+ * back to empty **as the pack item loads** — long before anything here could
+ * resolve it. `target.template.size` and a damage part's `custom.formula` are both
+ * FormulaFields, and `number` and `denomination` are NumberFields, which cannot
+ * hold a template either. The one field that did keep its template,
+ * `save.dc.calculation`, is a plain StringField — and an unrecognised calculation
+ * shows up in the activity sheet as "Custom Formula" with nothing in it, which is
+ * how this was found.
  *
- * A template that cannot be evaluated leaves the **authored text in place** rather
- * than dropping it, which is the opposite of what a change does. A change is one
- * fact and a half-written one is worse than none; an activity is a whole document,
- * and a visible `{{...}}` in one field is a far better failure than an activity
- * silently missing its cone or its damage.
+ * So an upgrade declares them in `modification_props.enchant.activities`, as
+ * `{ <authored activity id>: { <path>: <template> } }`, and the activity itself is
+ * authored with values that **validate**. Three things fall out of that:
  *
- * @param {*} value - Any value from an activity's data
+ *   The authored defaults are what a weapon gets if this never runs — an activity
+ *   with no cone and no dice rather than one with `{{...}}` in it, except
+ *   `save.dc.calculation`, authored as `"dex"` because a working DC is a better
+ *   fallback than none and every firearm in the pack uses Dexterity anyway.
+ *
+ *   Any field can be templated, whatever its type, because the resolved value is
+ *   written through `setProperty` and then cleaned by the field itself. A numeric
+ *   result is converted here so what lands in a NumberField is a number rather
+ *   than a string the field has to cast.
+ *
+ *   The dice are stored as **dice** — `number` and `denomination` — which is what
+ *   makes `scaling: { mode: "whole", number: 1 }` add a die per increment.
+ *   `DamageData#scaledFormula()` only adds dice when the part is really dice.
+ *
+ * @param {object} activityData - The copied activity's data, modified in place
+ * @param {Object<string, string>} declared - path -> template
  * @param {Item} weapon
  * @param {{propName?: string, warn?: boolean}} [options]
- * @returns {{value: *, resolved: boolean}}
+ * @returns {boolean} True if anything was written
  */
-function resolveTemplatesDeep(value, weapon, options = {}) {
-    if (typeof value === "string") {
-        if (!value.includes("{{")) return { value, resolved: false };
-        const text = resolveWeaponTemplates(value, weapon, options);
-        return { value: text ?? value, resolved: text !== null };
+function applyActivityTemplates(activityData, declared, weapon, options = {}) {
+    let applied = false;
+
+    for (const [path, template] of Object.entries(declared ?? {})) {
+        const text = resolveWeaponTemplates(template, weapon, options);
+        // null means the template could not be evaluated and has already been
+        // warned about. Leaving the authored default is the better failure.
+        if (text === null) continue;
+
+        const numeric = /^-?\d+(?:\.\d+)?$/.test(text.trim());
+        foundry.utils.setProperty(activityData, path, numeric ? Number(text) : text);
+        applied = true;
     }
 
-    if (Array.isArray(value)) {
-        let resolved = false;
-        const out = value.map(entry => {
-            const result = resolveTemplatesDeep(entry, weapon, options);
-            resolved ||= result.resolved;
-            return result.value;
-        });
-        return { value: out, resolved };
-    }
-
-    if (value && (typeof value === "object")) {
-        let resolved = false;
-        const out = {};
-        for (const [key, entry] of Object.entries(value)) {
-            const result = resolveTemplatesDeep(entry, weapon, options);
-            resolved ||= result.resolved;
-            out[key] = result.value;
-        }
-        return { value: out, resolved };
-    }
-
-    return { value, resolved: false };
-}
-
-/**
- * Stores a resolved plain-dice damage formula as dice, so dnd5e can scale it.
- *
- * **Why the dice cannot simply be authored.** A damage part's `number` and
- * `denomination` are `NumberField`s, so `{{@item.damage.base.number + 1}}` cannot
- * live in them — Foundry would reject the template and leave the field null the
- * moment the pack item loads. `custom.formula` is a `FormulaField` and holds a
- * template happily, which is where the dice are authored instead.
- *
- * **Why they cannot stay there.** `DamageData#scaledFormula()` adds dice properly
- * only when the part *is* dice: it calls `_automaticFormula(dieIncrease)`, which
- * adds to `number`. For a custom formula it falls back to a regular expression
- * over the string — `formula.replace(/^(\d)+d/, ...)` — whose capture group takes
- * only the **last** digit of the count, so a part of `10d6` scaled by 2 becomes
- * `2d6` rather than `12d6`. Bullet Storm's counts are single-digit on every
- * firearm in the pack, so nothing here trips that today; storing real dice means
- * nothing ever will, and it is what makes "one additional damage die for every 10
- * rounds spent" work as `scaling: { mode: "whole", number: 1 }`.
- *
- * Only a formula that is exactly `NdM` is converted. Anything else — a bonus, a
- * sum, an `@path` left live on purpose — is a genuine custom formula and is left
- * alone. dnd5e normalises in the same direction when it migrates scaling data
- * (`base-activity.mjs`, "set scaling using number rather than formula").
- *
- * @param {object} activityData - Resolved activity data, modified in place
- * @returns {boolean} True if any part was converted
- */
-function storeResolvedDamageAsDice(activityData) {
-    let changed = false;
-
-    for (const part of activityData?.damage?.parts ?? []) {
-        if (!part?.custom?.enabled) continue;
-
-        const dice = /^\s*(\d+)d(\d+)\s*$/i.exec(part.custom.formula ?? "");
-        if (!dice) continue;
-
-        part.number = Number(dice[1]);
-        part.denomination = Number(dice[2]);
-        part.custom = { enabled: false, formula: "" };
-        changed = true;
-    }
-
-    return changed;
+    return applied;
 }
 
 /**
@@ -1981,19 +1940,22 @@ function storeResolvedDamageAsDice(activityData) {
  * **Why a rider activity needs a second pass at all.** `createRiderEnchantments()`
  * copies the nominated activity from the mod item to the weapon verbatim — which
  * is the right behaviour, and is why High Impact Shots needs no code. But Bullet
- * Storm's cone is half *this* weapon's range and its damage is twice *this*
- * weapon's dice, and a verbatim copy cannot know either. The templates are
- * authored into the pack data as strings, in fields that are strings
- * (`target.template.size` and a damage part's `custom.formula` are FormulaFields;
- * `number` and `denomination` are NumberFields and could not have held them), and
- * resolved here, once, against the weapon the upgrade landed on.
+ * Storm's cone is half *this* weapon's range and its damage dice are *this*
+ * weapon's dice plus one, and a verbatim copy cannot know either.
  *
- * This is the same licence §11 rests on: the modification is permanent, so the
- * answer can be computed once and stored. What is on the weapon afterwards is an
- * ordinary save activity with literal numbers in it, which the GM can open and
- * edit — and which keeps working with this module disabled.
+ * This is the licence §11 rests on: the modification is permanent, so the answer
+ * can be computed once and stored. What is on the weapon afterwards is an ordinary
+ * save activity with literal numbers in it, which the GM can open and edit — and
+ * which keeps working with this module disabled.
  *
- * Only the activities this enchantment created are touched, found through
+ * **Matching the copy to its declaration.** `createRiderEnchantments()` gives the
+ * copy a fresh random `_id`, so the declaration's key — the id authored on the mod
+ * item — is not the id on the weapon. Everything else is copied untouched, so the
+ * pair is found by `name` and `type`, read off the authored activity on the mod
+ * item. That assumes an upgrade has no two activities sharing both, which is true
+ * of this pack and is the sort of thing a GM would not do deliberately.
+ *
+ * Only the activities this enchantment created are considered, through
  * `flags.dnd5e.dependents`, so an activity the weapon already had is never
  * rewritten.
  *
@@ -2003,21 +1965,46 @@ function storeResolvedDamageAsDice(activityData) {
  * @returns {Promise<void>}
  */
 async function resolveRiderActivityTemplates(effect, weapon, propName) {
-    const dependents = effect.getFlag("dnd5e", "dependents") ?? [];
+    const declared = CP_UPGRADE_PROPS.get(propName)?.modProps?.enchant?.activities;
+    if (foundry.utils.isEmpty(declared ?? {})) return;
+
+    const source = await getEnchantmentSourceItem(effect);
+    if (!source) {
+        console.warn(`cyberpunk-5e | "${propName}": its mod item is already gone, so`
+            + " its granted activity could not be resolved against"
+            + ` ${weapon.name}.`);
+        return;
+    }
+
+    // The activities this enchantment put on the weapon, which is where the copies
+    // of the declared ones are.
+    const granted = (effect.getFlag("dnd5e", "dependents") ?? [])
+        .map(({ uuid }) => String(uuid ?? "").split(".Activity."))
+        .filter(([itemUuid, activityId]) => activityId && (itemUuid === weapon.uuid))
+        .map(([, activityId]) => weapon.system.activities?.get(activityId))
+        .filter(Boolean);
+
     const update = {};
 
-    for (const { uuid } of dependents) {
-        const [itemUuid, activityId] = String(uuid ?? "").split(".Activity.");
-        if (!activityId || (itemUuid !== weapon.uuid)) continue;
+    for (const [authoredId, paths] of Object.entries(declared)) {
+        const authored = source.system.activities?.get(authoredId);
+        if (!authored) {
+            console.warn(`cyberpunk-5e | "${propName}" declares templates for activity`
+                + ` "${authoredId}", which is not on ${source.name}.`);
+            continue;
+        }
 
-        const activity = weapon.system.activities?.get(activityId);
-        if (!activity) continue;
+        const copy = granted.find(a => (a.name === authored.name) && (a.type === authored.type));
+        if (!copy) {
+            console.warn(`cyberpunk-5e | "${propName}": ${weapon.name} did not receive`
+                + ` "${authored.name}", so its templates were not resolved.`);
+            continue;
+        }
 
-        const { value, resolved } = resolveTemplatesDeep(activity.toObject(), weapon, {
-            propName, warn: true
-        });
-        const stored = storeResolvedDamageAsDice(value);
-        if (resolved || stored) update[`system.activities.${activityId}`] = value;
+        const data = copy.toObject();
+        if (applyActivityTemplates(data, paths, weapon, { propName, warn: true })) {
+            update[`system.activities.${copy.id}`] = data;
+        }
     }
 
     if (!foundry.utils.isEmpty(update)) await weapon.update(update);

@@ -171,7 +171,7 @@
         "consumption": {
           "scaling": {
             "allowed": true,
-            "max": "@prof"
+            "max": "@prof + 1"
           },
           "spellSlot": false,
           "targets": [
@@ -210,7 +210,7 @@
             "count": "",
             "contiguous": false,
             "type": "cone",
-            "size": "{{floor(@item.range.value / 2)}}",
+            "size": "",
             "width": "",
             "height": "",
             "units": "ft"
@@ -230,11 +230,11 @@
               "denomination": null,
               "bonus": "",
               "types": [
-                "{{damageType}}"
+                ""
               ],
               "custom": {
-                "enabled": true,
-                "formula": "{{@item.damage.base.number + 1}}d{{@item.damage.base.denomination}}"
+                "enabled": false,
+                "formula": ""
               },
               "scaling": {
                 "mode": "whole",
@@ -249,7 +249,7 @@
             "dex"
           ],
           "dc": {
-            "calculation": "{{attackAbility}}",
+            "calculation": "dex",
             "formula": ""
           }
         },
@@ -295,7 +295,16 @@
         },
         "prop_name": "bullet-storm",
         "enchant": {
-          "changes": []
+          "changes": [],
+          "activities": {
+            "cpBulletStFire01": {
+              "target.template.size": "{{floor(@item.range.value / 2)}}",
+              "damage.parts.0.number": "{{@item.damage.base.number + 1}}",
+              "damage.parts.0.denomination": "{{@item.damage.base.denomination}}",
+              "damage.parts.0.types.0": "{{damageType}}",
+              "save.dc.calculation": "{{attackAbility}}"
+            }
+          }
         }
       }
     },
