@@ -1,0 +1,99 @@
+{
+  "name": "Plastic Explosive (Tier 2)",
+  "type": "consumable",
+  "img": "modules/cyberpunk-5e/assets/grenade_icons/plastic-explosive.png",
+  "folder": "EgyxvxvNdLEkZM30",
+  "sort": 0,
+  "_id": "r2wgqj4CbzEBADml",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>These highly stable, moldable, and adhesive explosive compounds are military grade, and are used for breaching walls, sabotaging machinery, and anything else that needs to be very thoroughly destroyed.</p><p>Over the course of 1 minute, a creature can plant and arm a plastic explosive. Plastic explosives include a timed trigger that can be set up to a week in advance. Alternatively, a Wireless Transceiver can be attached to the explosive and connected to a smartphone or similar device, allowing the explosive to be triggered wirelessly as an action. A wireless trigger doesn't work while wireless and radio connections are suppressed, such as by an EMP Grenade. An armed plastic explosive can be disarmed by the creature who armed it, or by another creature with a successful Demolitionist's Toolkit check against the explosive's DC.</p><p>When the trigger is activated, the explosive detonates in a 40-foot-radius sphere. Each target in the area must make a DC 16 Dexterity saving throw. On a failed save, a target takes 14d6 thunder damage, and a creature is knocked prone. On a successful save, a target takes half as much damage, and a creature isn't knocked prone. The plastic explosive deals double damage to objects, vehicles, and structures. This doubling is applied before comparing the damage to a vehicle's damage threshold.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "quantity": 1,
+    "weight": 2,
+    "price": {
+      "value": 40000,
+      "denomination": "cp"
+    },
+    "attunement": 0,
+    "equipped": false,
+    "rarity": "",
+    "identified": true,
+    "activation": {
+      "type": "action",
+      "cost": 1,
+      "condition": "Planting and arming it takes 1 minute"
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "target": {
+      "value": 40,
+      "width": null,
+      "units": "ft",
+      "type": "radius"
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "units": ""
+    },
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "charges",
+      "recovery": "",
+      "autoDestroy": true
+    },
+    "consume": {
+      "type": "",
+      "target": "",
+      "amount": null
+    },
+    "ability": "",
+    "actionType": "save",
+    "attackBonus": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [
+        [
+          "14d6",
+          "thunder"
+        ]
+      ],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "dex",
+      "dc": 16,
+      "scaling": "flat"
+    },
+    "consumableType": "ammo"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "2.1.4",
+    "coreVersion": "12.343",
+    "createdTime": 1796938857188,
+    "modifiedTime": 1796938857188,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "flags": {},
+  "_key": "!items!r2wgqj4CbzEBADml"
+}

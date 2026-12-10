@@ -1,0 +1,103 @@
+{
+  "name": "Pipe Bomb (Tier 3)",
+  "type": "consumable",
+  "img": "modules/cyberpunk-5e/assets/grenade_icons/pipe-bomb.png",
+  "folder": "EgyxvxvNdLEkZM30",
+  "sort": 0,
+  "_id": "ep9DgvyE5ayKyuBr",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>High explosives are compressed and packed into a steel pipe, designed to unleash devastation on the surrounding area. Crude but effective, pipe bombs are a favorite of street gangs and saboteurs.</p><p>As an action, you can light a pipe bomb and throw it to a point within 60 feet of you, where it explodes in a 10-foot-radius sphere. Each target in the area must make a DC 18 Dexterity saving throw, taking 3d6 piercing and 6d6 thunder damage on a failed save, or half as much on a successful one. The pipe bomb deals double damage to objects, vehicles, and structures. This doubling is applied before comparing the damage to a vehicle's damage threshold.</p><p>Alternatively, over the course of 1 minute, you can rig a fuse to make the pipe bomb explode after a set amount of time, up to 10 minutes.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "quantity": 1,
+    "weight": 2,
+    "price": {
+      "value": 25000,
+      "denomination": "cp"
+    },
+    "attunement": 0,
+    "equipped": false,
+    "rarity": "",
+    "identified": true,
+    "activation": {
+      "type": "action",
+      "cost": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "target": {
+      "value": 10,
+      "width": null,
+      "units": "ft",
+      "type": "radius"
+    },
+    "range": {
+      "value": 60,
+      "long": null,
+      "units": "ft"
+    },
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "charges",
+      "recovery": "",
+      "autoDestroy": true
+    },
+    "consume": {
+      "type": "",
+      "target": "",
+      "amount": null
+    },
+    "ability": "",
+    "actionType": "save",
+    "attackBonus": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [
+        [
+          "3d6",
+          "piercing"
+        ],
+        [
+          "6d6",
+          "thunder"
+        ]
+      ],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "dex",
+      "dc": 18,
+      "scaling": "flat"
+    },
+    "consumableType": "ammo"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "2.1.4",
+    "coreVersion": "12.343",
+    "createdTime": 1796938857188,
+    "modifiedTime": 1796938857188,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "flags": {},
+  "_key": "!items!ep9DgvyE5ayKyuBr"
+}
