@@ -1931,6 +1931,51 @@ function resolveTemplatesDeep(value, weapon, options = {}) {
 }
 
 /**
+ * Stores a resolved plain-dice damage formula as dice, so dnd5e can scale it.
+ *
+ * **Why the dice cannot simply be authored.** A damage part's `number` and
+ * `denomination` are `NumberField`s, so `{{@item.damage.base.number + 1}}` cannot
+ * live in them — Foundry would reject the template and leave the field null the
+ * moment the pack item loads. `custom.formula` is a `FormulaField` and holds a
+ * template happily, which is where the dice are authored instead.
+ *
+ * **Why they cannot stay there.** `DamageData#scaledFormula()` adds dice properly
+ * only when the part *is* dice: it calls `_automaticFormula(dieIncrease)`, which
+ * adds to `number`. For a custom formula it falls back to a regular expression
+ * over the string — `formula.replace(/^(\d)+d/, ...)` — whose capture group takes
+ * only the **last** digit of the count, so a part of `10d6` scaled by 2 becomes
+ * `2d6` rather than `12d6`. Bullet Storm's counts are single-digit on every
+ * firearm in the pack, so nothing here trips that today; storing real dice means
+ * nothing ever will, and it is what makes "one additional damage die for every 10
+ * rounds spent" work as `scaling: { mode: "whole", number: 1 }`.
+ *
+ * Only a formula that is exactly `NdM` is converted. Anything else — a bonus, a
+ * sum, an `@path` left live on purpose — is a genuine custom formula and is left
+ * alone. dnd5e normalises in the same direction when it migrates scaling data
+ * (`base-activity.mjs`, "set scaling using number rather than formula").
+ *
+ * @param {object} activityData - Resolved activity data, modified in place
+ * @returns {boolean} True if any part was converted
+ */
+function storeResolvedDamageAsDice(activityData) {
+    let changed = false;
+
+    for (const part of activityData?.damage?.parts ?? []) {
+        if (!part?.custom?.enabled) continue;
+
+        const dice = /^\s*(\d+)d(\d+)\s*$/i.exec(part.custom.formula ?? "");
+        if (!dice) continue;
+
+        part.number = Number(dice[1]);
+        part.denomination = Number(dice[2]);
+        part.custom = { enabled: false, formula: "" };
+        changed = true;
+    }
+
+    return changed;
+}
+
+/**
  * Bakes the weapon's own numbers into the activities an upgrade just granted.
  *
  * **Why a rider activity needs a second pass at all.** `createRiderEnchantments()`
@@ -1971,7 +2016,8 @@ async function resolveRiderActivityTemplates(effect, weapon, propName) {
         const { value, resolved } = resolveTemplatesDeep(activity.toObject(), weapon, {
             propName, warn: true
         });
-        if (resolved) update[`system.activities.${activityId}`] = value;
+        const stored = storeResolvedDamageAsDice(value);
+        if (resolved || stored) update[`system.activities.${activityId}`] = value;
     }
 
     if (!foundry.utils.isEmpty(update)) await weapon.update(update);

@@ -39,7 +39,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Attachment (requires firearm with a reload capacity of 5 or more)</strong></p><p>As an action, you can attach or detach an extended magazine to a firearm. While it is attached, the firearm's reload capacity increases by half (rounded down). For example, an assault rifle's reload (20) becomes reload (30).</p>",
+      "value": "<p><strong>Weapon Attachment (requires firearm with a reload capacity of 6 or more)</strong></p><p>As an action, you can attach or detach an extended magazine to a firearm. While it is attached, the firearm's reload capacity increases by half (rounded down). For example, an assault rifle's reload (20) becomes reload (30).</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -194,7 +194,7 @@
             {
               "path": "flags.cyberpunk5e.reload",
               "op": ">=",
-              "value": 5
+              "value": 6
             }
           ],
           "conflicts": []
