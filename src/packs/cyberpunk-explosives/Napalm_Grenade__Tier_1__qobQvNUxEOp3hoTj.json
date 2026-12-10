@@ -8,7 +8,7 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p dir=\"ltr\">This black canister has orange marks tracing fluid ducts that will eject a highly flammable, sticky solution before igniting itin a burst of flame.</p>\n<p dir=\"ltr\"> </p>\n<p dir=\"ltr\">As an action, you can throw the grenade to a point within 60 feet of you, where it explodes in a 10-foot-radius sphere.Each target in the area must make a Dexterity saving throw.The target takes fire damage on a failed save and begins burning (see the condition), taking fire damage at the start of each of its turns. On a successful save, the target takes half as much damage and is not burning.</p>",
+      "value": "<p>This black canister has orange marks tracing fluid ducts that will eject a highly flammable, sticky solution before igniting it in a burst of flame.</p><p>As an action, you can throw the grenade to a point within 60 feet of you, where it explodes in a 10-foot-radius sphere. Each target in the area must make a DC 13 Dexterity saving throw. On a failed save, the target takes 3d6 fire damage and gains one level of burning. On a successful save, the target takes half as much damage and doesn't gain any levels of burning.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -68,10 +68,6 @@
       "parts": [
         [
           "3d6",
-          "fire"
-        ],
-        [
-          "1d6",
           "fire"
         ]
       ],
