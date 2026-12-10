@@ -8,7 +8,7 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p>A standard rifle used for hunting wildlife.</p><p>Ammo Type: Bullets</p><p>Reload: 5 shots</p><p>Damage: 2d6 piercing</p><p>Range: 80/240 ft</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p>",
+      "value": "<p>A standard rifle used for hunting wildlife.</p><p>Ammo Type: Bullets</p><p>Reload: 6 shots</p><p>Damage: 2d6 piercing</p><p>Range: 80/240 ft</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p>",
       "chat": "",
       "unidentified": ""
     },

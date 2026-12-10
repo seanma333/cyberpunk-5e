@@ -8,7 +8,7 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p>A powerful revolver that deals high damage with its specialized cartridges.</p><p>Ammo: Bullets</p><p>Reload: 6 shots</p><p>Damage: 2d8 piercing</p><p>Range: 80/320 ft</p><p><strong>Heavy:</strong> A heavy weapon's size make it too large for a small creature to use effectively. Small creatures have disadvantage on attack rolls with heavy weapons.</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p>",
+      "value": "<p>A powerful revolver that deals high damage with its specialized cartridges.</p><p>Ammo: Bullets</p><p>Reload: 8 shots</p><p>Damage: 2d8 piercing</p><p>Range: 60/240 ft</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -40,8 +40,8 @@
       "type": ""
     },
     "range": {
-      "value": 80,
-      "long": 320,
+      "value": 60,
+      "long": 240,
       "units": "ft"
     },
     "uses": {
@@ -91,7 +91,7 @@
     "properties": {
       "amm": true,
       "lgt": false,
-      "hvy": true,
+      "hvy": false,
       "fin": false,
       "fir": true,
       "foc": false,
