@@ -1758,6 +1758,23 @@ async function getEnchantmentSourceItem(effect) {
 }
 
 /**
+ * The enchant activity an applied enchantment came from.
+ *
+ * `origin` is that activity's UUID, so this is the whole of the lookup — and it is
+ * the only reliable handle on the profile that was used, since the applied effect's
+ * own id is not the profile's (see {@link waitForEnchantmentRiders}).
+ *
+ * @param {ActiveEffect} effect
+ * @returns {Promise<Activity|null>}
+ */
+async function getEnchantmentSourceActivity(effect) {
+    const uuid = String(effect?.origin ?? "");
+    if (!uuid.includes(".Activity.")) return null;
+    const activity = await fromUuid(uuid);
+    return activity?.type === "enchant" ? activity : null;
+}
+
+/**
  * Waits until an enchantment's riders have been created, when it has any.
  *
  * The ordering hazard this exists for: `ActiveEffect5e#_onCreate` awaits
@@ -1778,12 +1795,20 @@ async function getEnchantmentSourceItem(effect) {
  * @returns {Promise<void>} Rejects when the wait ran out
  */
 async function waitForEnchantmentRiders(effect) {
-    // Does this upgrade nominate riders at all? Read it off the activity that
-    // applied the effect rather than guessing: no riders, no wait.
-    const source = await getEnchantmentSourceItem(effect);
-    const enchant = source?.system?.activities?.getByType?.("enchant") ?? [];
-    const nominates = enchant.some(a => a.effects.some(e =>
-        (e._id === effect.id) && (e.riders.activity.size || e.riders.effect.size)));
+    // Does this upgrade nominate riders at all? Read it off the enchant activity
+    // the effect came from: no riders, no wait.
+    //
+    // **Not matched by effect id, which was the bug.** An applied enchantment is
+    // created without `keepId`, so Foundry gives it a fresh `_id` — the profile's
+    // own id is gone by the time this runs. Comparing them was therefore never
+    // true, nothing ever waited, and the bake below raced
+    // `createRiderEnchantments()` for an activity that did not exist yet. Asking
+    // whether *any* profile on the activity nominates riders is the safe
+    // over-approximation: at worst it waits for an upgrade that needed no wait,
+    // and that wait ends the moment the dependents flag appears.
+    const activity = await getEnchantmentSourceActivity(effect);
+    const nominates = (activity?.effects ?? []).some(e =>
+        e.riders?.activity?.size || e.riders?.effect?.size);
     if (!nominates) return;
 
     for (let i = 0; i < 40; i++) {
@@ -1791,7 +1816,7 @@ async function waitForEnchantmentRiders(effect) {
         await new Promise(resolve => setTimeout(resolve, 50));
     }
     console.warn("cyberpunk-5e | an upgrade's riders did not land in time;"
-        + ` leaving ${source?.name ?? "the mod item"} in inventory.`);
+        + ` leaving ${activity?.item?.name ?? "the mod item"} in inventory.`);
     throw new Error("riders did not land");
 }
 
@@ -1996,8 +2021,12 @@ async function resolveRiderActivityTemplates(effect, weapon, propName) {
 
         const copy = granted.find(a => (a.name === authored.name) && (a.type === authored.type));
         if (!copy) {
-            console.warn(`cyberpunk-5e | "${propName}": ${weapon.name} did not receive`
-                + ` "${authored.name}", so its templates were not resolved.`);
+            // Loud on purpose: the weapon is left carrying a half-finished
+            // activity, and the player is the only one who can see that.
+            const message = `${weapon.name} did not receive "${authored.name}",`
+                + " so its numbers were not filled in.";
+            console.warn(`cyberpunk-5e | "${propName}": ${message}`);
+            ui.notifications?.warn(message);
             continue;
         }
 
