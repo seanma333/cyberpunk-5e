@@ -1,0 +1,99 @@
+{
+  "name": "Med Serum (Tier 4)",
+  "type": "consumable",
+  "img": "icons/consumables/potions/potion-tube-corked-labeled-cyan.webp",
+  "folder": "2FGTulPLkCuamtWs",
+  "sort": 0,
+  "_id": "Ul8TjnONksF6E5Vx",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>A single-use injector pen filled with a cocktail of coagulants, stimulants, and tissue-regenerating nanites that seals wounds and keeps a body moving. Med serums aren't magical; they're the product of cutting-edge medical science, and the more expensive tiers contain more potent compounds.</p><p>As an action, you can inject yourself or a willing creature within 5 feet of you with a med serum. The target regains 10d4 + 20 hit points. A med serum isn't a drug, so it doesn't affect dependency and can't cause an overdose. Med serums can be loaded into an Auto-Injector.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "quantity": 1,
+    "weight": 0.1,
+    "price": {
+      "value": 250000,
+      "denomination": "cp"
+    },
+    "attunement": 0,
+    "equipped": false,
+    "rarity": "",
+    "identified": true,
+    "activation": {
+      "type": "action",
+      "cost": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "",
+      "units": ""
+    },
+    "cover": null,
+    "target": {
+      "value": 1,
+      "width": null,
+      "units": "",
+      "type": "creature"
+    },
+    "range": {
+      "value": 5,
+      "long": null,
+      "units": "ft"
+    },
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "charges",
+      "recovery": "",
+      "autoDestroy": true
+    },
+    "consume": {
+      "type": "",
+      "target": "",
+      "amount": null
+    },
+    "ability": "",
+    "actionType": "heal",
+    "attackBonus": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [
+        [
+          "10d4 + 20",
+          "healing"
+        ]
+      ],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "",
+      "dc": null,
+      "scaling": "flat"
+    },
+    "consumableType": "potion"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "2.1.4",
+    "coreVersion": "12.343",
+    "createdTime": 1796939190417,
+    "modifiedTime": 1796939190417,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "flags": {},
+  "_key": "!items!Ul8TjnONksF6E5Vx"
+}
