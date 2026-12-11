@@ -1,7 +1,7 @@
 {
   "name": "Med Serum (Tier 4)",
   "type": "consumable",
-  "img": "icons/consumables/potions/potion-tube-corked-labeled-cyan.webp",
+  "img": "icons/consumables/potions/vial-cork-red.webp",
   "folder": "2FGTulPLkCuamtWs",
   "sort": 0,
   "_id": "Ul8TjnONksF6E5Vx",
@@ -65,6 +65,21 @@
       "damage": ""
     },
     "damage": {
+      "base": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": null,
+          "formula": ""
+        }
+      },
       "parts": [
         [
           "10d4 + 20",
