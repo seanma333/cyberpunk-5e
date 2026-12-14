@@ -499,53 +499,6 @@ function weaponMatchesPredicate(weapon, predicate) {
 }
 
 /**
- * The weapon's name without the bracketed attachment suffix this module adds.
- *
- * `CyberpunkCommon.getBaseName()` simply cuts at the last "[", which is right for
- * the suffix but would also eat a bracket the user typed themselves — a nickname
- * like "Betsy [The Hammer]" would be reduced to "Betsy". So the weapon's own
- * `nickname` / `original_name` flags are preferred whenever the current name is
- * that name, optionally followed by our suffix; only if neither matches (the user
- * renamed the weapon freehand) is a single trailing "[...]" group stripped.
- *
- * @param {Item} weapon
- * @returns {string}
- */
-function getWeaponBaseName(weapon) {
-    const name = weapon.name ?? "";
-    const flags = weapon.flags?.cyberpunk5e ?? {};
-
-    for (const candidate of [flags.nickname, flags.original_name]) {
-        const base = (candidate ?? "").trim();
-        if (base && (name === base || name.startsWith(`${base} [`))) return base;
-    }
-
-    return name.replace(/\s*\[[^[\]]*\]\s*$/, "").trim() || name;
-}
-
-/**
- * The weapon's display name for a given set of installed upgrades.
- *
- * Only attachments appear: they come and go in play, so the player needs to see
- * them at a glance. Permanent modifications are part of the weapon from then on
- * and live in its description instead.
- *
- * @param {string} baseName - The weapon's name without any bracketed suffix
- * @param {string[]} installed - prop_names installed on the weapon
- * @returns {string}
- */
-function buildWeaponDisplayName(baseName, installed) {
-    const attachmentNames = (installed ?? [])
-        .filter(m => isAttachmentPropName(m))
-        .sort((a, b) => a.localeCompare(b))
-        .map(m => getUpgradeDisplayName(m));
-
-    return attachmentNames.length > 0
-        ? `${baseName} [${attachmentNames.join(", ")}]`
-        : baseName;
-}
-
-/**
  * Strips the leading header paragraph(s) from a mod's description.
  *
  * A mod description opens with one or more wholly bold paragraphs naming the
@@ -1106,8 +1059,10 @@ async function waitForEnchantmentRiders(effect) {
  * Records an upgrade on the weapon once its enchantment exists.
  *
  * Everything here is bookkeeping dnd5e has no opinion about: the installed list
- * that slot accounting is counted from, the bracketed name suffix, and a
- * modification's description block. The effect itself, its rider activities and
+ * that slot accounting is counted from, and a modification's description block.
+ * The weapon's **name is never touched** — an upgrade is read from the weapon's
+ * description, or from the attachment item's own name, and a player who renames
+ * their gun keeps that name. The effect itself, its rider activities and
  * its rider effects are all native now, and deleting the effect takes the riders
  * with it — `ActiveEffect5e#_onDelete` deletes everything `addDependent()`
  * recorded.
@@ -1130,10 +1085,7 @@ async function recordModEnchantment(effect) {
 
     const registered = CP_UPGRADE_PROPS.get(propName);
     const displayName = CP_UPGRADE_NAMES.get(propName) ?? effect.name;
-    const update = {
-        "flags.cyberpunk5e.mods": installed,
-        name: buildWeaponDisplayName(getWeaponBaseName(weapon), installed)
-    };
+    const update = { "flags.cyberpunk5e.mods": installed };
 
     // A modification is permanent and leaves no item behind, so its rules have to
     // be legible from the weapon itself. An attachment keeps its own item, which
@@ -1170,7 +1122,7 @@ async function recordModEnchantment(effect) {
         await source.update({
             "flags.cyberpunk5e.modification_props.applied": true,
             "flags.cyberpunk5e.modification_props.applied_to": weapon.id,
-            name: `${displayName} [Attached to ${getWeaponBaseName(weapon)}]`
+            name: `${displayName} [Attached to ${weapon.name}]`
         });
         return;
     }
@@ -1344,10 +1296,8 @@ async function forgetModEnchantment(effect) {
     const current = weapon.flags?.cyberpunk5e?.mods ?? [];
     if (!current.includes(propName)) return;
 
-    const installed = current.filter(m => m !== propName);
     await weapon.update({
-        "flags.cyberpunk5e.mods": installed,
-        name: buildWeaponDisplayName(getWeaponBaseName(weapon), installed),
+        "flags.cyberpunk5e.mods": current.filter(m => m !== propName),
         "system.description.value":
             removeModDescriptionBlock(weapon.system.description?.value ?? "", propName)
     });
@@ -1474,7 +1424,7 @@ async function applyModFromTray(element, event, modProps) {
  * @returns {Promise<boolean>}
  */
 async function confirmModApplication(name, weapon, modProps, attachment) {
-    const target = getWeaponBaseName(weapon);
+    const target = weapon.name;
     let content;
     if (attachment) {
         content = `<p>Attach <strong>${name}</strong> to <strong>${target}</strong>?</p>`
