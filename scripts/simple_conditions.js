@@ -159,6 +159,14 @@ const CyberpunkConditions = (() => {
      * not on it at all. An effect with no level flag counts as level 1, which
      * is what you get from toggling the condition on by any other route — the
      * sheet's own condition list, say, or `toggleStatusEffect`.
+     *
+     * Read directly rather than with `getFlag`, for the reason set out at length
+     * over `removeModEnchantment()` in `cyberpunk_mods.js`: Foundry validates a
+     * flag scope against the active package ids, this module's id is
+     * `cyberpunk-5e` and its flag namespace is `cyberpunk5e`, so
+     * `getFlag("cyberpunk5e", …)` throws. Writing is not validated the same way,
+     * which is why `setConditionLevel()` below can use the path form and only
+     * the read ever failed.
      * @param {Actor5e} actor  The actor.
      * @param {string} id      The status id.
      * @returns {number}       The level.
@@ -166,7 +174,7 @@ const CyberpunkConditions = (() => {
     function conditionLevel(actor, id) {
         const effect = actor?.effects.get(effectId(id));
         if (!effect) return 0;
-        return effect.getFlag("cyberpunk5e", "level") ?? 1;
+        return foundry.utils.getProperty(effect, "flags.cyberpunk5e.level") ?? 1;
     }
 
     /**
