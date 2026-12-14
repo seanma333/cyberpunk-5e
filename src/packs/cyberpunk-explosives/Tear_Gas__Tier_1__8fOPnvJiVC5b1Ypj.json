@@ -1,0 +1,94 @@
+{
+  "name": "Tear Gas (Tier 1)",
+  "type": "consumable",
+  "img": "modules/cyberpunk-5e/assets/grenade_icons/tear-gas.png",
+  "folder": "EgyxvxvNdLEkZM30",
+  "sort": 0,
+  "_id": "8fOPnvJiVC5b1Ypj",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>This black canister has green marks tracing vents that will produce large quantities of tear gas in a cloud.</p><p>As an action, you can throw the canister at a point within 60 feet of you, where it explodes to create a 20-foot radius sphere of yellow nauseating gas centered on that point. The cloud spreads around corners, and its area is heavily obscured. The cloud lingers in the air for one minute.</p><p>Each creature that is completely within the cloud at the start of its turn must make a DC 14 Constitution saving throw against poison. On a failed save, the creature spends its action that turn retching and reeling. Creatures that are immune to being poisoned automatically succeed on this saving throw.</p><p>A moderate wind (at least 10 miles per hour) disperses the cloud after 4 rounds. A strong wind (at least 20 miles per hour) disperses it after 1 round.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "quantity": 1,
+    "weight": 1,
+    "price": {
+      "value": 1000,
+      "denomination": "cp"
+    },
+    "attunement": 0,
+    "equipped": false,
+    "rarity": "",
+    "identified": true,
+    "activation": {
+      "type": "action",
+      "cost": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": 1,
+      "units": "minute"
+    },
+    "cover": null,
+    "target": {
+      "value": 20,
+      "width": null,
+      "units": "ft",
+      "type": "radius"
+    },
+    "range": {
+      "value": 60,
+      "long": null,
+      "units": "ft"
+    },
+    "uses": {
+      "value": 1,
+      "max": "1",
+      "per": "charges",
+      "recovery": "",
+      "autoDestroy": true
+    },
+    "consume": {
+      "type": "",
+      "target": "",
+      "amount": null
+    },
+    "ability": "",
+    "actionType": "save",
+    "attackBonus": "",
+    "chatFlavor": "",
+    "critical": {
+      "threshold": null,
+      "damage": ""
+    },
+    "damage": {
+      "parts": [],
+      "versatile": ""
+    },
+    "formula": "",
+    "save": {
+      "ability": "con",
+      "dc": 14,
+      "scaling": "flat"
+    },
+    "consumableType": "ammo"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "2.1.4",
+    "coreVersion": "12.343",
+    "createdTime": 1796938857188,
+    "modifiedTime": 1796938857188,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "flags": {},
+  "_key": "!items!8fOPnvJiVC5b1Ypj"
+}

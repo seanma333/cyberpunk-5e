@@ -8,7 +8,7 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p>A standard rifle used for hunting wildlife.</p><p>Ammo Type: Bullets</p><p>Reload: 5 shots</p><p>Damage: 2d6 piercing</p><p>Range: 80/240 ft</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p>",
+      "value": "<p>A standard rifle used for hunting wildlife.</p><p>Ammo Type: Bullets</p><p>Reload: 6 shots</p><p>Damage: 2d6 piercing</p><p>Range: 80/240 ft</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -45,10 +45,9 @@
       "units": "ft"
     },
     "uses": {
-      "value": null,
-      "max": "",
-      "per": "",
-      "recovery": ""
+      "spent": 0,
+      "max": "@item.flags.cyberpunk5e.reload",
+      "recovery": []
     },
     "consume": {
       "type": "ammo",
@@ -216,7 +215,7 @@
     },
     "cyberpunk5e": {
       "ammo_type": "bullets",
-      "reload": 5,
+      "reload": 6,
       "original_name": "Hunting Rifle",
       "nickname": "Hunting Rifle",
       "mod_slots": 2,

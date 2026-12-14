@@ -48,6 +48,19 @@
  * the mod item is consumed.
  */
 
+/**
+ * ── On reading this module's flags ───────────────────────────────────────────
+ *
+ * Every flag read here goes through the document's own `flags` object rather
+ * than `getFlag()`. Foundry validates a flag scope against the active package
+ * ids, and this module's id is `cyberpunk-5e` while its flag namespace is
+ * `cyberpunk5e` — no hyphen — so `getFlag("cyberpunk5e", …)` throws "Flag scope
+ * is not valid or not currently active". It once took out every removal path at
+ * once: the chat card's Detach, the weapon sheet's ✕ and the GM's permanent
+ * uninstall. Writing a flag is not validated the same way, so a mistake here
+ * only ever surfaces on the way back out.
+ */
+
 /** Slots assumed for a weapon that has no `mod_slots` flag of its own. */
 const CP_DEFAULT_MOD_SLOTS = 2;
 
@@ -71,16 +84,6 @@ const CP_UPGRADE_TYPES = new Map();
  * mod item's authored name can be used wherever an upgrade is shown to a player.
  */
 const CP_UPGRADE_NAMES = new Map();
-
-/**
- * prop_name -> the mod document's compendium UUID.
- *
- * Used as the `origin` of the enchantment an upgrade writes onto a weapon. The
- * compendium is preferred over the mod item's own `_stats.compendiumSource`,
- * which is historical and in several of these documents points at an id the pack
- * no longer contains.
- */
-const CP_UPGRADE_ORIGINS = new Map();
 
 /**
  * prop_name -> the prop_names it refuses to share a weapon with.
@@ -135,14 +138,14 @@ function isAttachment(modProps) {
  * declared conflicts when the mod document they came from is known.
  * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
  * @param {string} [displayName] - The mod item's own name
- * @param {string} [originUuid] - The mod document's compendium UUID
+ * @param {string} [description] - The mod item's `system.description.value`
  */
-function registerUpgradeType(modProps, displayName, originUuid) {
+function registerUpgradeType(modProps, displayName, description) {
     if (!modProps?.prop_name) return;
     CP_UPGRADE_TYPES.set(modProps.prop_name, getUpgradeType(modProps));
     if (displayName) CP_UPGRADE_NAMES.set(modProps.prop_name, displayName);
-    if (originUuid) CP_UPGRADE_ORIGINS.set(modProps.prop_name, originUuid);
     CP_UPGRADE_CONFLICTS.set(modProps.prop_name, modProps.requirements?.conflicts ?? []);
+    CP_UPGRADE_PROPS.set(modProps.prop_name, { modProps, description: description ?? "" });
 }
 
 /** Populates the upgrade registry from the weapon-mods compendium. */
@@ -153,7 +156,7 @@ async function buildUpgradeTypeRegistry() {
         registerUpgradeType(
             doc.flags?.cyberpunk5e?.modification_props,
             CyberpunkCommon.getBaseName(doc.name),
-            doc.uuid
+            doc.system?.description?.value
         );
     }
 }
@@ -255,53 +258,172 @@ function weaponHasProperty(weapon, key) {
 }
 
 /**
+ * Every damage type a weapon deals, in declaration order.
+ *
+ * **Where a weapon's damage lives, which 4.x moved.** `system.damage.parts` is
+ * gone: a weapon now has a single `system.damage.base` and an optional
+ * `system.damage.versatile`, each a `DamageField` whose `types` is a **Set** of
+ * damage types rather than the second half of a `[formula, type]` tuple. Reading
+ * the 3.x path against a 4.x weapon does not throw, it just yields nothing — which
+ * is the worst way for this to fail, because every answer derived from it stays
+ * plausible. It made `requirements.dmg` refuse every weapon in the game and left
+ * `{{damageType}}` resolving to the empty string.
+ *
+ * The 3.x tuple shape is still read as a fallback, for a weapon whose `_source`
+ * has not been through the system's migration — a compendium index entry, say.
+ *
  * @param {Item} weapon
- * @param {string} type - A dnd5e damage type ("slashing", "thunder", ...)
- * @returns {boolean} True if any of the weapon's damage parts deals that type
+ * @returns {string[]}
  */
-function weaponDealsDamageType(weapon, type) {
-    return (weapon.system?.damage?.parts ?? []).some(part => part?.[1] === type);
+function getWeaponDamageTypes(weapon) {
+    const damage = weapon?.system?.damage;
+    if (!damage) return [];
+
+    const fromField = [damage.base, damage.versatile]
+        .flatMap(part => [...(part?.types ?? [])])
+        .filter(Boolean);
+    if (fromField.length) return fromField;
+
+    return (damage.parts ?? []).map(part => part?.[1]).filter(Boolean);
 }
 
 /**
- * The damage type of the weapon's first damage part, used to resolve the
- * `{{damageType}}` placeholder in an enchantment change value.
+ * @param {Item} weapon
+ * @param {string} type - A dnd5e damage type ("slashing", "thunder", ...)
+ * @returns {boolean} True if any of the weapon's damage deals that type
+ */
+function weaponDealsDamageType(weapon, type) {
+    return getWeaponDamageTypes(weapon).includes(type);
+}
+
+/**
+ * The weapon's primary damage type, used to resolve the `{{damageType}}`
+ * placeholder in an enchantment change value.
  * @param {Item} weapon
  * @returns {string}
  */
 function getPrimaryDamageType(weapon) {
-    return (weapon.system?.damage?.parts ?? [])[0]?.[1] ?? "";
+    return getWeaponDamageTypes(weapon)[0] ?? "";
 }
 
 /**
- * Half the weapon's reload capacity, rounded down, used to resolve the
- * `{{reloadHalf}}` placeholder in an enchantment change value.
+ * The ability a weapon's attacks use, which is what `{{attackAbility}}` resolves
+ * to — "the ability modifier you use for attack rolls with this weapon", as
+ * Bullet Storm's save DC puts it.
  *
- * **Why the rounding happens here and not in the effect.** Extended Magazine
- * raises a firearm's reload capacity "by half (rounded down)", and there is no
- * floor or round mode in {@link CP_AE_MODES} — a `multiply` of 1.5 would leave the
- * Hunting Rifle's reload (5) at 7.5. That is not a display wart: `reloadWeapon()`
- * writes `flags.cyberpunk5e.reload` straight into the ammo item's
- * `system.quantity`, so the player would be handed 7.5 rounds. Resolving the
- * arithmetic per weapon at install time is the one place it can be made exact,
- * and it is the same trick `{{damageType}}` already uses.
+ * `item.abilityMod` is dnd5e's *resolved* answer (`WeaponData#abilityMod`): the
+ * weapon's own `system.ability` if set, else the type default — "dex" for
+ * simpleR/martialR, and the better of str/dex for a finesse weapon. Every
+ * firearm in this pack leaves `system.ability` empty, so authoring "dex" into the
+ * pack data would read correctly today and silently wrong the moment an upgrade
+ * sets the ability (High Impact Shots is a Strength-requirement mod) or a
+ * character wields one of these through some finesse-granting effect. Asking the
+ * weapon is the only answer that tracks the weapon.
  *
- * Returned as a string because that is what a change `value` is, and always as a
- * whole number: a weapon with no `reload` flag, or a non-numeric one, yields "0"
- * so the `add` is a no-op rather than writing NaN, undefined or a fraction onto
- * the flag. No legal target can reach that branch — the mod's own
- * `reload >= 5` requirement rejects a missing or unparseable reload — but
- * `resolveEnchantmentChanges()` is also called speculatively, with whatever weapon
- * a picker happens to be pointing at, so the degenerate answer has to be harmless
- * rather than merely unreachable.
+ * The fallbacks exist for a weapon document that has not had derived data
+ * prepared (a raw pack object in a test, say), where the getter is absent.
  *
  * @param {Item} weapon
- * @returns {string} A non-negative integer, as a string
+ * @returns {string} A dnd5e ability key
  */
-function getReloadHalf(weapon) {
-    const reload = Number(weapon?.flags?.cyberpunk5e?.reload);
-    if (!Number.isFinite(reload) || reload <= 0) return "0";
-    return String(Math.floor(reload / 2));
+function getWeaponAttackAbility(weapon) {
+    const resolved = weapon?.abilityMod ?? weapon?.system?.abilityMod ?? weapon?.system?.ability;
+    return (typeof resolved === "string" && resolved) ? resolved : "dex";
+}
+
+/**
+ * The `{{ }}` tokens that name something a number cannot say.
+ *
+ * `Roll.safeEval()` returns numbers only, so a token whose answer is a word has
+ * to be looked up rather than evaluated. These are checked first; anything else
+ * inside braces is arithmetic — see {@link resolveWeaponTemplates}.
+ *
+ * @type {Object<string, function(Item): string>}
+ */
+const CP_WEAPON_TOKENS = {
+    damageType: weapon => getPrimaryDamageType(weapon),
+    attackAbility: weapon => getWeaponAttackAbility(weapon)
+};
+
+/**
+ * Resolves every `{{ }}` template in an authored value against the weapon.
+ *
+ * **The one moment this can happen.** A modification is permanent and consumes
+ * its item, so anything derived from the host weapon can be worked out once, as
+ * the enchantment is created, and stored as a literal — see §11 of the v1.2.0
+ * plan. Nothing re-derives it at runtime and nothing has to be inverted when the
+ * enchantment is deleted.
+ *
+ * **What the braces mean, and what they deliberately do not.** Inside them, a
+ * value is frozen at install time and evaluated against the **weapon**; outside
+ * them, a bare `@path` is left alone for dnd5e to evaluate against the **actor**
+ * at roll time. Power Shot's `max(1, ceil(@mod / 2))` is authored bare for
+ * exactly that reason: braced, it would bake in the modifier of whoever happened
+ * to be holding the gun when the mod went on. The weapon's roll data includes its
+ * owner's, so the distinction is a decision the author makes, not a safety net.
+ *
+ * The evaluator is Foundry's own, in two calls: `Roll.replaceFormulaData()` fills
+ * `@`-paths from the weapon's roll data, and `Roll.safeEval()` does the
+ * arithmetic. That is a genuine sandbox for identifiers rather than a polite one —
+ * `Roll.MATH_PROXY`'s `has` trap returns true for everything, so a bare name
+ * resolves through `Math` and `game`, `window` and the rest come back undefined.
+ * Authors get `floor`, `ceil`, `round`, `min`, `max` and arithmetic; this module
+ * gets no parser to maintain. What replaced `{{reloadHalf}}` is Extended
+ * Magazine's own `{{floor(@item.flags.cyberpunk5e.reload / 2)}}`, which is also
+ * where the rounding belongs: there is no floor mode in {@link CP_AE_MODES}, so a
+ * `multiply` of 1.5 would hand an odd-capacity firearm a magazine of 7.5 rounds.
+ * Every firearm in the pack that can take Extended Magazine now has an even
+ * capacity, so the `floor()` changes nothing for them — it is kept for a GM's
+ * homebrew weapon, which is exactly the case a formula has to survive.
+ *
+ * `missing: "0"` keeps a path that resolves to nothing harmless: an `add` of zero
+ * is a no-op rather than NaN written onto a weapon. That matters because this runs
+ * speculatively too, against whatever weapon a picker is pointing at.
+ *
+ * @param {string} value - The authored value, which may hold any number of templates
+ * @param {Item} weapon - The weapon as it stands before the upgrade is applied
+ * @param {{propName?: string, warn?: boolean}} [options] - `warn` is for the real
+ *        install only; the speculative callers would fill the console
+ * @returns {string|null} The resolved value, or null if a template could not be
+ *          evaluated at all — in which case the change is dropped rather than
+ *          written half-resolved
+ */
+function resolveWeaponTemplates(value, weapon, { propName = "", warn = false } = {}) {
+    let failed = false;
+
+    const resolved = String(value ?? "").replace(/\{\{([^{}]*)\}\}/g, (match, body) => {
+        const expression = body.trim();
+
+        const named = CP_WEAPON_TOKENS[expression];
+        if (named) {
+            const text = named(weapon);
+            // Resolving to nothing is not an error — an untyped damage part is a
+            // legal, if dull, result — but it is always a mistake worth seeing,
+            // and install time is the only moment it can still be reported.
+            if (!text && warn) {
+                console.warn(`cyberpunk-5e | "${propName}": {{${expression}}} resolved`
+                    + ` to nothing on ${weapon?.name ?? "this weapon"}.`);
+            }
+            return text;
+        }
+
+        try {
+            const filled = Roll.replaceFormulaData(expression, weapon.getRollData(), {
+                missing: "0"
+            });
+            return String(Roll.safeEval(filled));
+        } catch (err) {
+            failed = true;
+            if (warn) {
+                console.warn(`cyberpunk-5e | "${propName}": could not evaluate`
+                    + ` {{${expression}}} against ${weapon?.name ?? "this weapon"}:`
+                    + ` ${err.message}`);
+            }
+            return match;
+        }
+    });
+
+    return failed ? null : resolved;
 }
 
 /**
@@ -377,237 +499,6 @@ function weaponMatchesPredicate(weapon, predicate) {
 }
 
 /**
- * The weapon an attachment is currently bolted to, or null when it is loose (or
- * is a permanent modification, which is never attached to anything).
- *
- * Read from the mod item's own `applied_to` rather than by scanning weapons for
- * the prop_name, because only the item can tell two copies of the same
- * attachment apart — one on a gun, one still in the bag. The weapon's `mods`
- * list records a prop_name, not which item it came from.
- *
- * @param {Actor} actor
- * @param {Item} mod
- * @returns {Item|null}
- */
-function getAttachedWeapon(actor, mod) {
-    const props = mod.flags?.cyberpunk5e?.modification_props;
-    if (!props?.applied || !isAttachment(props)) return null;
-    return actor.items.get(props.applied_to) ?? null;
-}
-
-/**
- * True when applying `mod` to `weapon` would take the attachment *off* rather
- * than put one on. This is the single place that question is answered: the
- * dialog needs it for its labels, and {@link applyModToWeapon} needs it to pick
- * a branch, and those two must never disagree.
- *
- * It therefore requires both halves of the attached state to agree — the item
- * pointing at this weapon, and the weapon carrying the prop_name, which is what
- * applyModToWeapon actually routes on. If a hand-edited or half-written flag
- * leaves them out of step, this reads false, the dialog offers an attach, and
- * attaching re-syncs both sides.
- *
- * @param {Item} mod
- * @param {Item} weapon
- * @returns {boolean}
- */
-function isDetachTarget(mod, weapon) {
-    const props = mod.flags?.cyberpunk5e?.modification_props;
-    if (!props?.applied || !isAttachment(props)) return false;
-    if (props.applied_to !== weapon.id) return false;
-    return (weapon.flags?.cyberpunk5e?.mods ?? []).includes(props.prop_name);
-}
-
-/**
- * Which of the three things applying `mod` to `weapon` will do, as a key the
- * label vocabularies below are indexed by. The single place that question is
- * turned into a word, so the chat card, the Modify Weapon macro and the dialog
- * cannot disagree about which action is on offer.
- *
- * With no weapon — a mod picker that has not chosen a target yet — it falls back
- * to the mod item's own attached state.
- *
- * @param {Item} mod
- * @param {Item} [weapon]
- * @returns {"install"|"attach"|"detach"}
- */
-function applyAction(mod, weapon = null) {
-    const props = mod.flags.cyberpunk5e.modification_props;
-    if (!isAttachment(props)) return "install";
-    const detaching = weapon ? isDetachTarget(mod, weapon) : !!props.applied;
-    return detaching ? "detach" : "attach";
-}
-
-/**
- * The verb for what applying `mod` to `weapon` will do, for a dialog title or a
- * confirm button: "Install", "Attach" or "Detach".
- *
- * Kept deliberately short and objectless, because that is what reads well in the
- * two places it is used: a title that already names the mod ("Attach Silencer")
- * and a confirm button sitting under a weapon selector, where the object is
- * whatever the player just picked. {@link applyChatButtonLabel} is the other
- * vocabulary, for the chat card, where the button stands alone.
- *
- * @param {Item} mod
- * @param {Item} [weapon]
- * @returns {"Install"|"Attach"|"Detach"}
- */
-function applyActionLabel(mod, weapon = null) {
-    return { install: "Install", attach: "Attach", detach: "Detach" }[applyAction(mod, weapon)];
-}
-
-/**
- * The label for the chat card's button: "Modify Weapon", "Attach to Weapon" or
- * "Detach from Weapon".
- *
- * A second vocabulary rather than an extension of {@link applyActionLabel},
- * because the two read well in opposite places. The chat card's button is on its
- * own among dnd5e's own card buttons, with no dialog around it to supply the
- * object, so it has to say what it acts on — the old "Apply Mod" said neither
- * which kind of upgrade this is nor which way it goes. A confirm button inside
- * the dialog, by contrast, reads oddly as "Detach from Weapon" when the weapon
- * is named in the selector right above it. Keeping them separate means a future
- * change to either phrasing cannot quietly reword the other.
- *
- * The card is rendered before any weapon is chosen, so this is normally called
- * without one and falls back to the mod item's own attached state.
- *
- * @param {Item} mod
- * @param {Item} [weapon]
- * @returns {"Modify Weapon"|"Attach to Weapon"|"Detach from Weapon"}
- */
-function applyChatButtonLabel(mod, weapon = null) {
-    return {
-        install: "Modify Weapon",
-        attach: "Attach to Weapon",
-        detach: "Detach from Weapon"
-    }[applyAction(mod, weapon)];
-}
-
-/**
- * Returns weapons on the actor that are valid targets for the given mod.
- *
- * Every check reads the weapon's current state, not its pristine base state, so a
- * property granted by an already-installed modification counts toward a later
- * modification's requirements (wiki: a longsword with Lightweight Design gains
- * finesse and so becomes eligible for Recoil Hilt). Enchantments make that free:
- * the granted property is present on the prepared document.
- *
- * An attachment that is already on a weapon is a special case handled up front:
- * its one valid target is the weapon it is on, to come off again. The callers
- * used to each derive that themselves from `applied_to`, which left this
- * function believing an attached attachment had nowhere to go at all.
- *
- * The returned items are plain weapons, as they always were — ask
- * {@link isDetachTarget} which way a given pair goes rather than reading an
- * action off the list's shape.
- *
- * @param {Actor} actor
- * @param {Item} mod
- * @returns {Item[]} Array of valid weapon items
- */
-function filterWeaponsForMod(actor, mod) {
-    // Where it is attached is the only place it can be acted on: an attachment is
-    // one physical object, so it cannot be bolted to a second gun while it is
-    // still on the first. Detaching takes an action in combat, so this is
-    // ordinary play, not a repair — it must be reachable from the dialog.
-    const attachedTo = getAttachedWeapon(actor, mod);
-    if (attachedTo) return [attachedTo];
-
-    const modProps = mod.flags.cyberpunk5e.modification_props;
-    const reqs = modProps.requirements ?? {};
-    const propName = modProps.prop_name;
-    const upgradeType = getUpgradeType(modProps);
-    const allowMagical = modProps.allow_magical !== false;
-    const reqConflicts = reqs.conflicts ?? [];
-
-    return actor.items.filter(i => {
-        if (i.type !== "weapon") return false;
-
-        // Only work on weapons with cyberpunk flag
-        if (!i.flags.hasOwnProperty("cyberpunk5e")) return false;
-
-        // Skip mod items themselves (they are weapons carrying modification_props)
-        if (i.flags.cyberpunk5e.hasOwnProperty("modification_props")) return false;
-
-        const installed = i.flags.cyberpunk5e.mods ?? [];
-
-        // A weapon cannot take a second copy of the same upgrade. Only reached
-        // for a loose mod item — an attached one returned above as its own detach
-        // target — so this rejects a spare Scope for a gun that already wears
-        // one, and rejects for good any weapon carrying this modification, since
-        // a modification is permanent and comes off only by the GM-only button
-        // on the weapon sheet.
-        if (installed.some(m => m === propName)) return false;
-
-        // Modifications consume one of the weapon's slots; attachments are unlimited
-        if (upgradeType === "modification") {
-            const slots = i.flags.cyberpunk5e.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
-            if (countInstalledModifications(i) >= slots) return false;
-        }
-
-        // Mutually exclusive upgrades, in both directions
-        if (upgradeConflicts(propName, installed, reqConflicts)) return false;
-
-        // Upgrades that refuse an already-magical weapon (dnd5e enchantment
-        // restriction `allowMagical`), e.g. Mana Capacitor and Spellbreaker
-        if (!allowMagical && weaponHasProperty(i, "mgc")) return false;
-
-        // Weapon category, base item, damage type, property and numeric filters
-        if (!weaponMatchesPredicate(i, reqs)) return false;
-
-        return true;
-    });
-}
-
-/**
- * The weapon's name without the bracketed attachment suffix this module adds.
- *
- * `CyberpunkCommon.getBaseName()` simply cuts at the last "[", which is right for
- * the suffix but would also eat a bracket the user typed themselves — a nickname
- * like "Betsy [The Hammer]" would be reduced to "Betsy". So the weapon's own
- * `nickname` / `original_name` flags are preferred whenever the current name is
- * that name, optionally followed by our suffix; only if neither matches (the user
- * renamed the weapon freehand) is a single trailing "[...]" group stripped.
- *
- * @param {Item} weapon
- * @returns {string}
- */
-function getWeaponBaseName(weapon) {
-    const name = weapon.name ?? "";
-    const flags = weapon.flags?.cyberpunk5e ?? {};
-
-    for (const candidate of [flags.nickname, flags.original_name]) {
-        const base = (candidate ?? "").trim();
-        if (base && (name === base || name.startsWith(`${base} [`))) return base;
-    }
-
-    return name.replace(/\s*\[[^[\]]*\]\s*$/, "").trim() || name;
-}
-
-/**
- * The weapon's display name for a given set of installed upgrades.
- *
- * Only attachments appear: they come and go in play, so the player needs to see
- * them at a glance. Permanent modifications are part of the weapon from then on
- * and live in its description instead.
- *
- * @param {string} baseName - The weapon's name without any bracketed suffix
- * @param {string[]} installed - prop_names installed on the weapon
- * @returns {string}
- */
-function buildWeaponDisplayName(baseName, installed) {
-    const attachmentNames = (installed ?? [])
-        .filter(m => isAttachmentPropName(m))
-        .sort((a, b) => a.localeCompare(b))
-        .map(m => getUpgradeDisplayName(m));
-
-    return attachmentNames.length > 0
-        ? `${baseName} [${attachmentNames.join(", ")}]`
-        : baseName;
-}
-
-/**
  * Strips the leading header paragraph(s) from a mod's description.
  *
  * A mod description opens with one or more wholly bold paragraphs naming the
@@ -676,34 +567,84 @@ function removeModDescriptionBlock(html, propName) {
 // ─── Enchantments ─────────────────────────────────────────────────────────────
 
 /**
- * The UUID to use as the `origin` of an upgrade's enchantment.
+ * Converts an authored `[formula, type]` damage tuple into the object dnd5e 4.x
+ * wants, e.g. `["1d6", "lightning"]` into
+ * `{number: 1, denomination: 6, types: ["lightning"], ...}`.
  *
- * Preference order: the compendium document the registry saw at startup, then the
- * mod item's recorded compendium source, then the mod item itself. The first two
- * survive the mod item's deletion by construction; the third is a dangling but
- * still non-empty origin, which is all `isAppliedEnchantment` requires.
+ * Upgrades still *declare* damage as tuples, because that is how the wiki writes
+ * it and it survives being read by a human. The conversion happens here, at
+ * apply time, using dnd5e's own `transformDamagePartData()` — the same function
+ * the system uses to migrate 3.x items — rather than a copy of its parser, which
+ * would drift. It handles the cases this pack actually needs: plain dice for Arc
+ * Point and Siegetek, and a fallback to `custom.formula` for Power Shot's
+ * `max(1, ceil(@mod / 2))` and Titanstring's `max(0, @abilities.str.mod)`,
+ * neither of which is a die expression.
  *
- * @param {Item} mod
- * @param {Item} weapon - Only used to guarantee `origin !== weapon.uuid`
- * @returns {string|null} A UUID, or null if none could be produced
+ * `scaling.mode: "none"` is passed because these are flat riders, not spell
+ * damage that grows; without it the transform assumes whole-level scaling.
+ *
+ * @param {[string, string]} tuple - `[formula, damageType]`
+ * @param {{stripAbilityBonus?: boolean}} [options]
+ * @returns {object|null} 4.x damage part data, or null if dnd5e is unavailable
  */
-function getModOriginUuid(mod, weapon) {
-    const propName = mod.flags?.cyberpunk5e?.modification_props?.prop_name;
-    const candidates = [
-        propName ? CP_UPGRADE_ORIGINS.get(propName) : null,
-        mod._stats?.compendiumSource,
-        mod.flags?.core?.sourceId,
-        mod.uuid
-    ];
-
-    for (const candidate of candidates) {
-        if (!candidate) continue;
-        // An origin equal to the enchanted item's own uuid is rejected by
-        // `isAppliedEnchantment`, which would make the effect silently inert.
-        if (candidate === weapon?.uuid) continue;
-        return candidate;
+function toDamagePartData(tuple, { stripAbilityBonus = false } = {}) {
+    const BaseActivityData = globalThis.dnd5e?.dataModels?.activity?.BaseActivityData;
+    if (!BaseActivityData?.transformDamagePartData) {
+        console.error("cyberpunk-5e | dnd5e's damage transform is unavailable;"
+            + " refusing to write a malformed damage change.");
+        return null;
     }
-    return null;
+
+    const part = BaseActivityData.transformDamagePartData(
+        { system: { scaling: { mode: "none" } } }, tuple
+    );
+
+    // A weapon's base damage gets the ability modifier from the attack activity
+    // itself in 4.x, so a literal `@mod` bonus would double it. dnd5e's own
+    // `WeaponData.#migrateDamage()` strips it for exactly this reason. Added
+    // parts keep whatever bonus they declare, because nothing adds it for them.
+    if (stripAbilityBonus && part.bonus === "@mod") part.bonus = "";
+
+    return part;
+}
+
+/**
+ * Rewrites a declared damage change's value into 4.x shape, leaving every other
+ * change untouched.
+ *
+ * Two shapes, because 4.x split what 3.x kept in one field. `system.damage.parts`
+ * on a weapon is gone: a weapon now has a single `system.damage.base` object, and
+ * *extra* damage lives on the attack activity's `damage.parts` array. So an
+ * upgrade that replaces a weapon's damage die (Mag-Sling) targets the base and
+ * gets one object, while an upgrade that adds a rider (Arc Point, Mono-Edge,
+ * Power Shot, Siegetek, Titanstring) targets the activity and gets an array.
+ *
+ * @param {string} key - The resolved change key
+ * @param {string} value - The resolved change value, placeholders already filled
+ * @returns {string|null} The value to write, or null to drop the change
+ */
+function convertDamageChangeValue(key, value) {
+    const isBase = key === "system.damage.base";
+    const isParts = key.endsWith("damage.parts");
+    if (!isBase && !isParts) return value;
+
+    let tuples;
+    try {
+        tuples = JSON.parse(value);
+    } catch {
+        console.error(`cyberpunk-5e | damage change value is not JSON: ${value}`);
+        return null;
+    }
+    if (!Array.isArray(tuples)) return null;
+    // A bare ["1d6", "lightning"] is one tuple, not a list of two.
+    if (typeof tuples[0] === "string") tuples = [tuples];
+
+    const parts = tuples
+        .map(t => toDamagePartData(t, { stripAbilityBonus: isBase }))
+        .filter(Boolean);
+    if (parts.length !== tuples.length) return null;
+
+    return JSON.stringify(isBase ? parts[0] : parts);
 }
 
 /**
@@ -711,22 +652,17 @@ function getModOriginUuid(mod, weapon) {
  *
  * Each declared change is `{ key, mode, value, priority?, when?, effect? }`:
  *
- *   key       the path on the weapon document, e.g. "system.damage.parts"
+ *   key       the path on the weapon document, e.g.
+ *             "activities[attack].damage.parts"
  *   mode      a {@link CP_AE_MODES} name ("add", "multiply", "override", ...)
  *   value     the change value; always stored as a string, as Foundry requires.
- *             Two weapon-derived placeholders are substituted, both so that a
- *             single declared change can say something the Active Effect modes
- *             cannot express on their own:
- *               `{{damageType}}`  the weapon's primary damage type, which is how
- *                                 Power Shot's bonus lands on the weapon's own
- *                                 type rather than as untyped damage.
- *               `{{reloadHalf}}`  half the weapon's reload capacity, rounded down
- *                                 — see {@link getReloadHalf}. Extended Magazine
- *                                 adds it to `flags.cyberpunk5e.reload`, which is
- *                                 the only way to floor the result, as there is no
- *                                 rounding mode to multiply by 1.5 with.
- *             These are named substitutions and deliberately nothing more: the
- *             value is never parsed, compiled or evaluated as an expression.
+ *             Anything inside `{{ }}` is resolved **here**, against the weapon,
+ *             and baked into the change as a literal — arithmetic over the
+ *             weapon's own fields (`{{floor(@item.flags.cyberpunk5e.reload / 2)}}`)
+ *             or one of the named {@link CP_WEAPON_TOKENS} for an answer that is a
+ *             word rather than a number (`{{damageType}}`). A bare `@path` outside
+ *             braces is left for dnd5e to evaluate against the actor at roll time.
+ *             See {@link resolveWeaponTemplates} for why that line is where it is.
  *   when      an optional {@link weaponMatchesPredicate} clause. The change is
  *             emitted only if the weapon matches.
  *   effect    an optional name that splits this change out into its own
@@ -747,10 +683,9 @@ function getModOriginUuid(mod, weapon) {
  *          declared `effect` name for {@link groupEnchantmentChanges} to split on
  *          and strip. Nothing writes these to Foundry without grouping them first.
  */
-function resolveEnchantmentChanges(modProps, weapon) {
+function resolveEnchantmentChanges(modProps, weapon, { warn = false } = {}) {
     const declared = modProps?.enchant?.changes ?? [];
-    const damageType = getPrimaryDamageType(weapon);
-    const reloadHalf = getReloadHalf(weapon);
+    const propName = modProps?.prop_name ?? "";
 
     return declared.reduce((changes, declaredChange) => {
         if (!declaredChange?.key) return changes;
@@ -766,13 +701,21 @@ function resolveEnchantmentChanges(modProps, weapon) {
             return changes;
         }
 
-        const change = {
-            key: declaredChange.key,
-            mode,
-            value: String(declaredChange.value ?? "")
-                .replaceAll("{{damageType}}", damageType)
-                .replaceAll("{{reloadHalf}}", reloadHalf)
-        };
+        const substituted = resolveWeaponTemplates(declaredChange.value, weapon, {
+            propName, warn
+        });
+        if (substituted === null) return changes;
+
+        // Templates first: `{{damageType}}` is part of the tuple being converted,
+        // so it has to be filled in before the tuple is parsed.
+        const value = convertDamageChangeValue(declaredChange.key, substituted);
+        if (value === null) {
+            console.warn(`cyberpunk-5e | dropped an unconvertible damage change on`
+                + ` "${modProps.prop_name}": ${substituted}`);
+            return changes;
+        }
+
+        const change = { key: declaredChange.key, mode, value };
         if (declaredChange.priority !== undefined) change.priority = declaredChange.priority;
         if (declaredChange.effect) change.effect = String(declaredChange.effect);
 
@@ -811,11 +754,11 @@ function resolveEnchantmentChanges(modProps, weapon) {
  * @returns {Array<[string|null, object[]]>} `[effectName, changes]` pairs, base
  *          group first, each change stripped of its `effect` field
  */
-function groupEnchantmentChanges(modProps, weapon) {
+function groupEnchantmentChanges(modProps, weapon, options = {}) {
     // Seeded with the base group so it exists even when every change is named.
     const groups = new Map([[null, []]]);
 
-    for (const resolved of resolveEnchantmentChanges(modProps, weapon)) {
+    for (const resolved of resolveEnchantmentChanges(modProps, weapon, options)) {
         const { effect = null, ...change } = resolved;
         if (!groups.has(effect)) groups.set(effect, []);
         groups.get(effect).push(change);
@@ -825,710 +768,777 @@ function groupEnchantmentChanges(modProps, weapon) {
 }
 
 /**
- * Builds the enchantment ActiveEffect data for installing or attaching an upgrade.
+ * Is this ActiveEffect an enchantment?
  *
- * One upgrade can produce several effects — see {@link groupEnchantmentChanges}
- * for why — so this returns an array. Every effect in it shares the same `origin`
- * and the same `flags.cyberpunk5e.prop_name`, which is what keeps them one
- * upgrade as far as removal and slot accounting are concerned: slots are counted
- * from `flags.cyberpunk5e.mods`, never from the effect list, so an upgrade writing
- * two effects still costs exactly one slot.
+ * dnd5e 3.x marked enchantments with `flags.dnd5e.type === "enchantment"`. dnd5e
+ * 4.x promoted them to a real document subtype, and `ActiveEffect5e
+ * ._initializeSource()` rewrites the flag form into `type` on construction —
+ * *deleting the flag as it goes*. So an effect this module wrote with the flag
+ * comes back carrying `type` and no flag, and a predicate that only knows the
+ * flag matches nothing. Both forms are accepted because the flag is still what
+ * gets written at creation time; the system translates it, we do not.
  *
- * An upgrade with no stat changes at all (Scope, Carry Strap, Bayonet, Smartgun System)
- * still gets an effect, with an empty change list. It costs nothing, and it means
- * the weapon's effects list shows every upgrade it carries — including the ones
- * whose rules are played out at the table.
- *
- * @param {Item} mod
- * @param {Item} weapon - The weapon as it stands before the upgrade is applied
- * @param {string} displayName - The mod's name, without any bracketed suffix
- * @returns {object[]} ActiveEffect creation data, or empty if no valid origin
+ * @param {ActiveEffect} effect
+ * @returns {boolean}
  */
-function buildModEnchantment(mod, weapon, displayName) {
-    const modProps = mod.flags.cyberpunk5e.modification_props;
-    const origin = getModOriginUuid(mod, weapon);
-
-    if (!origin) {
-        console.error(`cyberpunk-5e | no usable origin for "${modProps.prop_name}";`
-            + ` an enchantment without an origin is inert, so none was written.`);
-        return [];
-    }
-
-    return groupEnchantmentChanges(modProps, weapon).map(([effectName, changes]) => ({
-        name: effectName ? `${displayName}: ${effectName}` : displayName,
-        img: mod.img,
-        origin,
-        disabled: false,
-        // An item effect with `transfer: true` is copied onto the actor. An
-        // enchantment modifies the item it sits on and must not transfer.
-        transfer: false,
-        changes,
-        flags: {
-            // The entire marker dnd5e uses to recognise an enchantment.
-            dnd5e: { type: "enchantment" },
-            // How this module finds the effect again when the upgrade is removed.
-            // Shared by every effect of one upgrade, so removal takes them all.
-            cyberpunk5e: { prop_name: modProps.prop_name }
-        }
-    }));
-}
-
-/**
- * Writes an upgrade's enchantment(s) onto a weapon, in one create call so the
- * weapon's data is only rebuilt once.
- * @param {Item} weapon
- * @param {object[]|null} effectsData - From {@link buildModEnchantment}
- * @returns {Promise<number>} How many effects were created
- */
-async function writeModEnchantment(weapon, effectsData) {
-    const effects = (effectsData ?? []).filter(effect => effect);
-    if (effects.length === 0) return 0;
-    // Created with default options: passing `keepOrigin: false` would make
-    // `_preCreate` rewrite `origin` to the weapon's own uuid, which
-    // `isAppliedEnchantment` rejects.
-    await weapon.createEmbeddedDocuments("ActiveEffect", effects);
-    return effects.length;
-}
-
-/**
- * Deletes the enchantment(s) a given upgrade wrote onto a weapon.
- *
- * This is the whole of "undoing" an upgrade: the weapon's stored data was never
- * modified, so there is no inverse arithmetic and nothing to round-trip.
- *
- * **Why the flags are read directly rather than with `getFlag`.** Foundry
- * validates a flag scope against the active package ids, and this module's id is
- * `cyberpunk-5e` while its flag namespace is `cyberpunk5e` — no hyphen. So
- * `getFlag("cyberpunk5e", ...)` throws "Flag scope is not valid or not currently
- * active", which took out every removal path at once: the chat card's Detach, the
- * weapon sheet's ✕, and the GM's permanent uninstall. Writing the flag is not
- * validated the same way, so it only ever failed on the way back out. Every other
- * read in this module already goes through the document's own `flags` object;
- * these were the only two `getFlag` calls in the codebase.
- *
- * @param {Item} weapon
- * @param {string} propName
- * @returns {Promise<number>} How many effects were deleted
- */
-async function removeModEnchantment(weapon, propName) {
-    const ids = weapon.effects
-        .filter(effect =>
-            effect.flags?.dnd5e?.type === "enchantment"
-            && effect.flags?.cyberpunk5e?.prop_name === propName)
-        .map(effect => effect.id);
-
-    if (ids.length > 0) await weapon.deleteEmbeddedDocuments("ActiveEffect", ids);
-    return ids.length;
+function isEnchantment(effect) {
+    return effect?.type === "enchantment"
+        || effect?.flags?.dnd5e?.type === "enchantment";
 }
 
 // ─── Install / attach / detach ────────────────────────────────────────────────
 
 /**
- * Installs a permanent modification: writes its enchantment, appends its
- * description block, records its prop_name, and consumes the mod item.
+ * Takes an installed upgrade off a weapon — the sheet's ✕, and the GM's
+ * permanent uninstall behind its confirmation.
  *
- * Nothing is left in inventory — no granted feature, no source item. The weapon
- * is modified, and that's it.
+ * Deleting the enchantment is now the whole operation.
+ * {@link forgetModEnchantment}, on `deleteActiveEffect`, strips the prop_name,
+ * rebuilds the weapon's display name, removes the `<details class="cp-mod">`
+ * block and hands an attachment back to its owner as a loose item — so there is
+ * nothing left here but finding the right effect.
  *
- * @param {Actor} actor
- * @param {Item} mod
- * @param {Item} weapon
- * @param {{modName: string, weaponName: string, propName: string}} names
- * @returns {Promise<string>} Chat message describing what happened
- */
-async function installModification(actor, mod, weapon, { modName, weaponName, propName }) {
-    const installed = (weapon.flags.cyberpunk5e.mods ?? []).concat([propName]);
-
-    // Built from the weapon's pre-install state, which is what makes a `when`
-    // clause see the weapon as it was.
-    const effectsData = buildModEnchantment(mod, weapon, modName);
-
-    await writeModEnchantment(weapon, effectsData);
-    await weapon.update({
-        "flags.cyberpunk5e.mods": installed,
-        "name": buildWeaponDisplayName(weaponName, installed),
-        "system.description.value":
-            (weapon.system.description.value ?? "") + buildModDescriptionBlock(mod, modName)
-    });
-
-    if (mod.system.quantity > 1) {
-        await mod.update({ "system.quantity": mod.system.quantity - 1 });
-    } else {
-        await mod.delete();
-    }
-
-    return `${actor.name} installed ${modName} onto ${weaponName}.`;
-}
-
-/**
- * Attaches an attachment: writes its enchantment, records its prop_name, and
- * renames both the weapon and the attachment item, which stays in inventory
- * because it is a physical object you detach and keep.
- *
- * @param {Actor} actor
- * @param {Item} mod
- * @param {Item} weapon
- * @param {{modName: string, weaponName: string, propName: string}} names
- * @returns {Promise<string>} Chat message describing what happened
- */
-async function attachAttachment(actor, mod, weapon, { modName, weaponName, propName }) {
-    const installed = (weapon.flags.cyberpunk5e.mods ?? []).concat([propName]);
-    const effectsData = buildModEnchantment(mod, weapon, modName);
-
-    await writeModEnchantment(weapon, effectsData);
-    await weapon.update({
-        "flags.cyberpunk5e.mods": installed,
-        "name": buildWeaponDisplayName(weaponName, installed)
-    });
-    await mod.update({
-        "flags.cyberpunk5e.modification_props.applied": true,
-        "flags.cyberpunk5e.modification_props.applied_to": weapon.id,
-        "name": `${modName} [Attached to ${weaponName}]`
-    });
-
-    return `${actor.name} attached ${modName} to ${weaponName}.`;
-}
-
-/**
- * Detaches an attachment: deletes its enchantment, drops its prop_name, and
- * restores both names. No inverse operation is performed on any stat, so the
- * weapon returns to exactly its prior state.
- *
- * @param {Actor} actor
- * @param {Item} mod
- * @param {Item} weapon
- * @param {{modName: string, weaponName: string, propName: string}} names
- * @returns {Promise<string>} Chat message describing what happened
- */
-async function detachAttachment(actor, mod, weapon, { modName, weaponName, propName }) {
-    const installed = (weapon.flags.cyberpunk5e.mods ?? []).filter(m => m !== propName);
-
-    await removeModEnchantment(weapon, propName);
-    await weapon.update({
-        "flags.cyberpunk5e.mods": installed,
-        "name": buildWeaponDisplayName(weaponName, installed)
-    });
-    await mod.update({
-        "flags.cyberpunk5e.modification_props.applied": false,
-        "flags.cyberpunk5e.modification_props.applied_to": null,
-        "name": modName
-    });
-
-    return `${actor.name} detached ${modName} from ${weaponName}.`;
-}
-
-/**
- * Applies or detaches an upgrade, updating the weapon's enchantments, flags and
- * name. Routes to one of {@link installModification}, {@link attachAttachment} or
- * {@link detachAttachment}.
- *
- * @param {Actor} actor
- * @param {Item} mod
- * @param {Item} weapon
- * @returns {Promise<string>} Chat message describing what happened
- */
-async function applyModToWeapon(actor, mod, weapon) {
-    const modProps = mod.flags.cyberpunk5e.modification_props;
-    const propName = modProps.prop_name;
-    const weaponName = getWeaponBaseName(weapon);
-    const modName = CyberpunkCommon.getBaseName(mod.name);
-
-    registerUpgradeType(modProps, modName, getModOriginUuid(mod, weapon));
-
-    const names = { modName, weaponName, propName };
-    const installed = weapon.flags.cyberpunk5e.mods ?? [];
-
-    if (!isAttachment(modProps)) return installModification(actor, mod, weapon, names);
-    if (installed.includes(propName)) return detachAttachment(actor, mod, weapon, names);
-    return attachAttachment(actor, mod, weapon, names);
-}
-
-/**
- * Removes an installed upgrade from a weapon without going through the mod item.
- *
- * This is the GM repair path behind the item sheet's remove button, not a
- * legitimate player action — a modification is permanent, and the item sheet only
- * offers the button for one to a GM. No item is handed back; what it does is make
- * the weapon consistent again: the enchantment goes, the description block goes,
- * the prop_name goes, and if the upgrade was an attachment whose item is still
- * sitting in inventory flagged as attached, that item is released too.
+ * The call this replaced keyed on `flags.cyberpunk5e.prop_name`. The enchant path authors its profiles with
+ * `flags.cyberpunk5e.mod.prop_name`, one level deeper, so that lookup matched
+ * nothing: the ✕ would strip the prop_name from the array by hand and leave the
+ * enchantment, and every stat change with it, bolted to the weapon.
  *
  * @param {Item} weapon
  * @param {string} propName
- * @returns {Promise<void>}
+ * @returns {Promise<number>} How many effects were deleted
  */
 async function removeInstalledUpgrade(weapon, propName) {
-    await removeModEnchantment(weapon, propName);
+    const ids = weapon.effects
+        .filter(effect =>
+            isEnchantment(effect)
+            && effect.flags?.cyberpunk5e?.mod?.prop_name === propName)
+        .map(effect => effect.id);
 
-    const installed = (weapon.flags.cyberpunk5e?.mods ?? []).filter(m => m !== propName);
-    const updates = {
-        "flags.cyberpunk5e.mods": installed,
-        "name": buildWeaponDisplayName(getWeaponBaseName(weapon), installed)
-    };
+    if (ids.length === 0) {
+        console.warn(`cyberpunk-5e | no enchantment on ${weapon.name} for`
+            + ` upgrade "${propName}"; nothing to remove.`);
+        return 0;
+    }
 
-    const description = weapon.system?.description?.value ?? "";
-    const stripped = removeModDescriptionBlock(description, propName);
-    if (stripped !== description) updates["system.description.value"] = stripped;
+    await weapon.deleteEmbeddedDocuments("ActiveEffect", ids);
+    return ids.length;
+}
 
-    await weapon.update(updates);
-    await releaseAttachmentItem(weapon, propName);
+
+// ─── Native Enchant ───────────────────────────────────────────────────────────
+
+/**
+ * prop_name -> the mod item's own `modification_props`.
+ *
+ * Needed because the rules have to be consulted from
+ * {@link resolveModEnchantmentChanges}, which runs inside Foundry's
+ * `preCreateActiveEffect` hook. That hook is **synchronous** — a `false` return
+ * has to reach Foundry before the document is created — and by then the mod item
+ * may be a compendium document that `fromUuidSync()` would hand back as a bare
+ * index entry with no flags on it. A map filled at startup answers the question
+ * without a lookup at all.
+ */
+const CP_UPGRADE_PROPS = new Map();
+
+/**
+ * Why this upgrade cannot go on this weapon, as reasons a player can read.
+ *
+ * The single source of truth for whether an upgrade is allowed. It is phrased as
+ * reasons rather than a boolean because `dnd5e.canEnchant` shows its errors to
+ * the player, and "no valid targets" with no explanation was the worst part of
+ * the old dialog, which asked the same question and simply
+ * ignores the text.
+ *
+ * The order matters: the cheapest and most specific checks come first, so a
+ * weapon that already carries this upgrade says so rather than reciting its
+ * category requirements.
+ *
+ * @param {object} modProps - A mod item's `flags.cyberpunk5e.modification_props`
+ * @param {Item} weapon
+ * @returns {string[]} Empty when the upgrade is allowed
+ */
+function modEnchantmentErrors(modProps, weapon) {
+    const reqs = modProps?.requirements ?? {};
+    const propName = modProps?.prop_name;
+    const name = CP_UPGRADE_NAMES.get(propName) ?? propName ?? "This upgrade";
+    const errors = [];
+
+    if (weapon?.type !== "weapon") return [`${name} can only go on a weapon.`];
+    if (weapon.flags?.cyberpunk5e?.modification_props) {
+        return [`${name} cannot be installed onto another upgrade.`];
+    }
+
+    const installed = weapon.flags?.cyberpunk5e?.mods ?? [];
+
+    if (installed.includes(propName)) {
+        errors.push(`${weapon.name} already has ${name}.`);
+    }
+
+    // One physical object cannot be bolted to a second gun while it is still on
+    // the first. It comes off from the weapon's own Effects tab.
+    const appliedTo = modProps?.applied && modProps?.applied_to;
+    if (appliedTo && (appliedTo !== weapon.id)) {
+        errors.push(`${name} is still attached to another weapon.`);
+    }
+
+    if (!isAttachment(modProps)) {
+        const slots = weapon.flags?.cyberpunk5e?.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
+        const used = countInstalledModifications(weapon);
+        if (used >= slots) {
+            errors.push(`${weapon.name} has no modification slots left (${used} of ${slots} used).`);
+        }
+    }
+
+    const clash = upgradeConflicts(propName, installed, reqs.conflicts ?? []);
+    if (clash) {
+        errors.push(`${name} cannot share a weapon with`
+            + ` ${CP_UPGRADE_NAMES.get(clash) ?? clash}.`);
+    }
+
+    // `restrictions.allowMagical` would cover this natively, and is also set in
+    // pack data — this is here so the reason reads the same as the others when
+    // several fail at once.
+    if (modProps?.allow_magical === false && weaponHasProperty(weapon, "mgc")) {
+        errors.push(`${name} cannot go on a magical weapon.`);
+    }
+
+    if (!weaponMatchesPredicate(weapon, reqs)) {
+        errors.push(`${weapon.name} does not meet ${name}'s requirements.`);
+    }
+
+    return errors;
 }
 
 /**
- * Clears the attached state from any mod item on the weapon's actor that still
- * believes it is bolted to this weapon. Only reachable from
- * {@link removeInstalledUpgrade}; the normal detach path updates the item itself.
+ * Enforces a cyberpunk upgrade's requirements when its Enchant activity is used.
  *
+ * **Gated on the mod item, deliberately.** `dnd5e.canEnchant` fires for every
+ * enchantment in the world, and Artificer Infusions, *Magic Weapon* and the Forge
+ * Cleric's Blessing of the Forge all use Enchant legitimately. The first line
+ * returns for anything that is not one of this module's upgrades, so none of them
+ * ever meets a mod slot.
+ *
+ * The errors are plain `Error` objects rather than dnd5e's `EnchantmentError`,
+ * which is not exported onto `globalThis.dnd5e`; only `.message` is read.
+ *
+ * @param {Activity} activity - The enchant activity being used
+ * @param {Item} item - The weapon it would be applied to
+ * @param {Error[]} errors - Mutable; anything pushed here blocks the enchantment
+ */
+function gateModEnchantment(activity, item, errors) {
+    const modProps = activity?.item?.flags?.cyberpunk5e?.modification_props;
+    if (!modProps?.prop_name) return;
+
+    for (const reason of modEnchantmentErrors(modProps, item)) {
+        errors.push(new Error(reason));
+    }
+}
+
+/**
+ * Fills in an upgrade's change list as the enchantment lands on a weapon.
+ *
+ * The one piece of this that an authored ActiveEffect genuinely cannot do.
+ * `{{ }}` templates are resolved against the **target**, and a `when`
+ * clause is a condition evaluated against the weapon as it stands *before* the
+ * upgrade applies — see {@link resolveEnchantmentChanges}. Static change data
+ * cannot see any of that, so the effects are authored with an empty list and it
+ * is written here, where the weapon is finally known.
+ *
+ * `effect.parent` is the weapon: an enchantment is always created on an item, and
+ * `ActiveEffect5e#_preCreate` refuses one whose parent is an Actor.
+ *
+ * Named groups (Mono-Edge's "Severing Strike") arrive as separate rider effects
+ * and take their own group's changes; the base effect takes everything unnamed.
+ *
+ * @param {ActiveEffect} effect - The pending effect, with `updateSource` available
+ */
+function resolveModEnchantmentChanges(effect) {
+    const mod = effect?.flags?.cyberpunk5e?.mod;
+    if (!mod?.prop_name) return;
+
+    const weapon = effect.parent;
+    if (!(weapon instanceof Item)) return;
+
+    const modProps = CP_UPGRADE_PROPS.get(mod.prop_name)?.modProps;
+    if (!modProps) {
+        console.warn(`cyberpunk-5e | no registered upgrade "${mod.prop_name}";`
+            + " its enchantment will carry no changes.");
+        return;
+    }
+
+    const group = mod.group ?? null;
+    // The only caller that warns: this is the real install, with the weapon the
+    // player actually chose. Every other caller is speculative.
+    const changes = (groupEnchantmentChanges(modProps, weapon, { warn: true })
+        .find(([name]) => name === group) ?? [null, []])[1];
+
+    effect.updateSource({ changes });
+}
+
+/**
+ * The mod item an applied enchantment came from, if it is still there.
+ *
+ * `origin` is the enchant activity's UUID — `Actor.x.Item.y.Activity.z` for an
+ * actor-owned mod — so the item is the part before `.Activity`.
+ *
+ * @param {ActiveEffect} effect
+ * @returns {Promise<Item|null>}
+ */
+async function getEnchantmentSourceItem(effect) {
+    const uuid = String(effect?.origin ?? "");
+    const itemUuid = uuid.split(".Activity.")[0];
+    if (!itemUuid || itemUuid === uuid) return null;
+    const doc = await fromUuid(itemUuid);
+    return doc instanceof Item ? doc : null;
+}
+
+/**
+ * The enchant activity an applied enchantment came from.
+ *
+ * `origin` is that activity's UUID, so this is the whole of the lookup — and it is
+ * the only reliable handle on the profile that was used, since the applied effect's
+ * own id is not the profile's (see {@link waitForEnchantmentRiders}).
+ *
+ * @param {ActiveEffect} effect
+ * @returns {Promise<Activity|null>}
+ */
+async function getEnchantmentSourceActivity(effect) {
+    const uuid = String(effect?.origin ?? "");
+    if (!uuid.includes(".Activity.")) return null;
+    const activity = await fromUuid(uuid);
+    return activity?.type === "enchant" ? activity : null;
+}
+
+/**
+ * Waits until an enchantment's riders have been created, when it has any.
+ *
+ * The ordering hazard this exists for: `ActiveEffect5e#_onCreate` awaits
+ * `createRiderEnchantments()`, but Foundry does not await `_onCreate` before
+ * firing the `createActiveEffect` hook, so by the time this module is called the
+ * riders are still queued. `createRiderEnchantments()` resolves the mod item it
+ * copies activities and effects *from*, so consuming that item first would lose
+ * them.
+ *
+ * Deterministic in the only case that matters. An upgrade with no riders is not
+ * waited on at all, which is 30 of the 32. The two that do have them — High
+ * Impact Shots' granted activity, Mono-Edge's Severing Strike — announce
+ * completion themselves: `addDependent()` writes `flags.dnd5e.dependents` once
+ * the rider pass is done. The bounded wait is a backstop, and failing it is
+ * harmless: the mod item simply stays in inventory.
+ *
+ * @param {ActiveEffect} effect
+ * @returns {Promise<void>} Rejects when the wait ran out
+ */
+async function waitForEnchantmentRiders(effect) {
+    // Does this upgrade nominate riders at all? Read it off the enchant activity
+    // the effect came from: no riders, no wait.
+    //
+    // **Not matched by effect id, which was the bug.** An applied enchantment is
+    // created without `keepId`, so Foundry gives it a fresh `_id` — the profile's
+    // own id is gone by the time this runs. Comparing them was therefore never
+    // true, nothing ever waited, and the bake below raced
+    // `createRiderEnchantments()` for an activity that did not exist yet. Asking
+    // whether *any* profile on the activity nominates riders is the safe
+    // over-approximation: at worst it waits for an upgrade that needed no wait,
+    // and that wait ends the moment the dependents flag appears.
+    const activity = await getEnchantmentSourceActivity(effect);
+    const nominates = (activity?.effects ?? []).some(e =>
+        e.riders?.activity?.size || e.riders?.effect?.size);
+    if (!nominates) return;
+
+    for (let i = 0; i < 40; i++) {
+        if (effect.getFlag("dnd5e", "dependents")?.length) return;
+        await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    console.warn("cyberpunk-5e | an upgrade's riders did not land in time;"
+        + ` leaving ${activity?.item?.name ?? "the mod item"} in inventory.`);
+    throw new Error("riders did not land");
+}
+
+/**
+ * Records an upgrade on the weapon once its enchantment exists.
+ *
+ * Everything here is bookkeeping dnd5e has no opinion about: the installed list
+ * that slot accounting is counted from, and a modification's description block.
+ * The weapon's **name is never touched** — an upgrade is read from the weapon's
+ * description, or from the attachment item's own name, and a player who renames
+ * their gun keeps that name. The effect itself, its rider activities and
+ * its rider effects are all native now, and deleting the effect takes the riders
+ * with it — `ActiveEffect5e#_onDelete` deletes everything `addDependent()`
+ * recorded.
+ *
+ * Only the **base** effect does this. A named group arrives as a second effect
+ * for the same upgrade and must not count twice.
+ *
+ * @param {ActiveEffect} effect
+ */
+async function recordModEnchantment(effect) {
+    const mod = effect?.flags?.cyberpunk5e?.mod;
+    if (!mod?.prop_name || mod.group) return;
+
+    const weapon = effect.parent;
+    if (!(weapon instanceof Item) || !effect.isAppliedEnchantment) return;
+
+    const propName = mod.prop_name;
+    const installed = (weapon.flags?.cyberpunk5e?.mods ?? []).concat([propName]);
+    if ((weapon.flags?.cyberpunk5e?.mods ?? []).includes(propName)) return;
+
+    const registered = CP_UPGRADE_PROPS.get(propName);
+    const displayName = CP_UPGRADE_NAMES.get(propName) ?? effect.name;
+    const update = { "flags.cyberpunk5e.mods": installed };
+
+    // A modification is permanent and leaves no item behind, so its rules have to
+    // be legible from the weapon itself. An attachment keeps its own item, which
+    // is where a player reads them.
+    //
+    // The shim is so {@link buildModDescriptionBlock} can be called with the
+    // registry's record rather than a live document: by the time this runs the mod
+    // item may be gone, and the function only ever wanted the prop_name and the
+    // description HTML.
+    if (registered && !isAttachment(registered.modProps)) {
+        const shim = {
+            flags: { cyberpunk5e: { modification_props: registered.modProps } },
+            system: { description: { value: registered.description } }
+        };
+        update["system.description.value"] = (weapon.system.description?.value ?? "")
+            + buildModDescriptionBlock(shim, displayName);
+    }
+
+    await weapon.update(update);
+
+    // Wait once, for both kinds. An upgrade that nominates no riders is not waited
+    // on at all, so this costs nothing for 30 of the 32; the two that do nominate
+    // them need the wait before anything reads or consumes the mod item, and a
+    // templated rider activity cannot be resolved until it exists.
+    const ridersLanded = await waitForEnchantmentRiders(effect).then(() => true, () => false);
+    if (ridersLanded) await resolveRiderActivityTemplates(effect, weapon, propName);
+
+    const source = await getEnchantmentSourceItem(effect);
+    if (!source || !registered) return;
+
+    // An attachment is a physical object the player keeps, so it stays in
+    // inventory and says where it went. A modification is consumed.
+    if (isAttachment(registered.modProps)) {
+        await source.update({
+            "flags.cyberpunk5e.modification_props.applied": true,
+            "flags.cyberpunk5e.modification_props.applied_to": weapon.id,
+            name: `${displayName} [Attached to ${weapon.name}]`
+        });
+        return;
+    }
+
+    // Riders that never landed mean the mod item is still the only copy of them:
+    // leaving it in inventory is visible and harmless, consuming it is not.
+    if (!ridersLanded) return;
+
+    if (source.system.quantity > 1) {
+        await source.update({ "system.quantity": source.system.quantity - 1 });
+    } else {
+        await source.delete();
+    }
+}
+
+/**
+ * Applies an upgrade's declared activity templates to one copied activity.
+ *
+ * **Why the templates cannot live in the activity.** They used to, and it did not
+ * work: `FormulaField._validateType()` builds a `Roll` from the field's value and
+ * evaluates it, so `{{floor(@item.range.value / 2)}}` throws and the field falls
+ * back to empty **as the pack item loads** — long before anything here could
+ * resolve it. `target.template.size` and a damage part's `custom.formula` are both
+ * FormulaFields, and `number` and `denomination` are NumberFields, which cannot
+ * hold a template either. The one field that did keep its template,
+ * `save.dc.calculation`, is a plain StringField — and an unrecognised calculation
+ * shows up in the activity sheet as "Custom Formula" with nothing in it, which is
+ * how this was found.
+ *
+ * So an upgrade declares them in `modification_props.enchant.activities`, as
+ * `{ <authored activity id>: { <path>: <template> } }`, and the activity itself is
+ * authored with values that **validate**. Three things fall out of that:
+ *
+ *   The authored defaults are what a weapon gets if this never runs — an activity
+ *   with no cone and no dice rather than one with `{{...}}` in it, except
+ *   `save.dc.calculation`, authored as `"dex"` because a working DC is a better
+ *   fallback than none and every firearm in the pack uses Dexterity anyway.
+ *
+ *   Any field can be templated, whatever its type, because the resolved value is
+ *   written through `setProperty` and then cleaned by the field itself. A numeric
+ *   result is converted here so what lands in a NumberField is a number rather
+ *   than a string the field has to cast.
+ *
+ *   The dice are stored as **dice** — `number` and `denomination` — which is what
+ *   makes `scaling: { mode: "whole", number: 1 }` add a die per increment.
+ *   `DamageData#scaledFormula()` only adds dice when the part is really dice.
+ *
+ * @param {object} activityData - The copied activity's data, modified in place
+ * @param {Object<string, string>} declared - path -> template
+ * @param {Item} weapon
+ * @param {{propName?: string, warn?: boolean}} [options]
+ * @returns {boolean} True if anything was written
+ */
+function applyActivityTemplates(activityData, declared, weapon, options = {}) {
+    let applied = false;
+
+    for (const [path, template] of Object.entries(declared ?? {})) {
+        const text = resolveWeaponTemplates(template, weapon, options);
+        // null means the template could not be evaluated and has already been
+        // warned about. Leaving the authored default is the better failure.
+        if (text === null) continue;
+
+        const numeric = /^-?\d+(?:\.\d+)?$/.test(text.trim());
+        foundry.utils.setProperty(activityData, path, numeric ? Number(text) : text);
+        applied = true;
+    }
+
+    return applied;
+}
+
+/**
+ * Bakes the weapon's own numbers into the activities an upgrade just granted.
+ *
+ * **Why a rider activity needs a second pass at all.** `createRiderEnchantments()`
+ * copies the nominated activity from the mod item to the weapon verbatim — which
+ * is the right behaviour, and is why High Impact Shots needs no code. But Bullet
+ * Storm's cone is half *this* weapon's range and its damage dice are *this*
+ * weapon's dice plus one, and a verbatim copy cannot know either.
+ *
+ * This is the licence §11 rests on: the modification is permanent, so the answer
+ * can be computed once and stored. What is on the weapon afterwards is an ordinary
+ * save activity with literal numbers in it, which the GM can open and edit — and
+ * which keeps working with this module disabled.
+ *
+ * **Matching the copy to its declaration.** `createRiderEnchantments()` gives the
+ * copy a fresh random `_id`, so the declaration's key — the id authored on the mod
+ * item — is not the id on the weapon. Everything else is copied untouched, so the
+ * pair is found by `name` and `type`, read off the authored activity on the mod
+ * item. That assumes an upgrade has no two activities sharing both, which is true
+ * of this pack and is the sort of thing a GM would not do deliberately.
+ *
+ * Only the activities this enchantment created are considered, through
+ * `flags.dnd5e.dependents`, so an activity the weapon already had is never
+ * rewritten.
+ *
+ * @param {ActiveEffect} effect - The applied enchantment, riders already landed
  * @param {Item} weapon
  * @param {string} propName
  * @returns {Promise<void>}
  */
-async function releaseAttachmentItem(weapon, propName) {
-    const actor = weapon.actor;
-    if (!actor) return;
+async function resolveRiderActivityTemplates(effect, weapon, propName) {
+    const declared = CP_UPGRADE_PROPS.get(propName)?.modProps?.enchant?.activities;
+    if (foundry.utils.isEmpty(declared ?? {})) return;
 
-    for (const item of actor.items) {
-        const props = item.flags?.cyberpunk5e?.modification_props;
-        if (props?.prop_name !== propName) continue;
-        if (!props.applied || props.applied_to !== weapon.id) continue;
+    const source = await getEnchantmentSourceItem(effect);
+    if (!source) {
+        console.warn(`cyberpunk-5e | "${propName}": its mod item is already gone, so`
+            + " its granted activity could not be resolved against"
+            + ` ${weapon.name}.`);
+        return;
+    }
 
-        await item.update({
+    // The activities this enchantment put on the weapon, which is where the copies
+    // of the declared ones are.
+    const granted = (effect.getFlag("dnd5e", "dependents") ?? [])
+        .map(({ uuid }) => String(uuid ?? "").split(".Activity."))
+        .filter(([itemUuid, activityId]) => activityId && (itemUuid === weapon.uuid))
+        .map(([, activityId]) => weapon.system.activities?.get(activityId))
+        .filter(Boolean);
+
+    const update = {};
+
+    for (const [authoredId, paths] of Object.entries(declared)) {
+        const authored = source.system.activities?.get(authoredId);
+        if (!authored) {
+            console.warn(`cyberpunk-5e | "${propName}" declares templates for activity`
+                + ` "${authoredId}", which is not on ${source.name}.`);
+            continue;
+        }
+
+        const copy = granted.find(a => (a.name === authored.name) && (a.type === authored.type));
+        if (!copy) {
+            // Loud on purpose: the weapon is left carrying a half-finished
+            // activity, and the player is the only one who can see that.
+            const message = `${weapon.name} did not receive "${authored.name}",`
+                + " so its numbers were not filled in.";
+            console.warn(`cyberpunk-5e | "${propName}": ${message}`);
+            ui.notifications?.warn(message);
+            continue;
+        }
+
+        const data = copy.toObject();
+        if (applyActivityTemplates(data, paths, weapon, { propName, warn: true })) {
+            update[`system.activities.${copy.id}`] = data;
+        }
+    }
+
+    if (!foundry.utils.isEmpty(update)) await weapon.update(update);
+}
+
+/**
+ * Takes an upgrade back off a weapon when its enchantment is deleted.
+ *
+ * The inverse of {@link recordModEnchantment}, and the reason removal needs no
+ * button of its own: dnd5e already renders every enchantment on an item as a row
+ * in its Effects tab, under "Active Enchantment", with a delete control.
+ *
+ * No stat is inverted, because none was ever written — the changes lived on the
+ * effect, so they leave with it.
+ *
+ * @param {ActiveEffect} effect
+ */
+async function forgetModEnchantment(effect) {
+    const mod = effect?.flags?.cyberpunk5e?.mod;
+    if (!mod?.prop_name || mod.group) return;
+
+    const weapon = effect.parent;
+    if (!(weapon instanceof Item)) return;
+
+    const propName = mod.prop_name;
+    const current = weapon.flags?.cyberpunk5e?.mods ?? [];
+    if (!current.includes(propName)) return;
+
+    await weapon.update({
+        "flags.cyberpunk5e.mods": current.filter(m => m !== propName),
+        "system.description.value":
+            removeModDescriptionBlock(weapon.system.description?.value ?? "", propName)
+    });
+
+    // An attachment that came off goes back to being a loose object.
+    const source = await getEnchantmentSourceItem(effect);
+    if (source?.flags?.cyberpunk5e?.modification_props?.applied) {
+        await source.update({
             "flags.cyberpunk5e.modification_props.applied": false,
             "flags.cyberpunk5e.modification_props.applied_to": null,
-            "name": CyberpunkCommon.getBaseName(item.name)
+            name: CP_UPGRADE_NAMES.get(propName) ?? CyberpunkCommon.getBaseName(source.name)
         });
     }
 }
 
-// ─── Dialog ───────────────────────────────────────────────────────────────────
+// ─── The enchantment tray ─────────────────────────────────────────────────────
 
 /**
- * Handles the apply dialog's confirmation — applies the mod to the weapon the
- * player picked and says so in chat.
+ * The upgrade a chat card is offering, if that card is one of ours.
  *
- * Nothing is charged here and nothing is checked against the character's purse.
- * Every upgrade carries a flat price, so the mod item is bought at the table like
- * any other piece of gear; bolting it on afterwards is just an action, and the
- * module has no business gating an action on a wallet.
+ * The gate for everything in this section. It keys on the mod item's own
+ * `modification_props` flag, read off the message's associated item, so an
+ * Artificer Infusion, *Magic Weapon* or the Forge Cleric's Blessing of the Forge
+ * posts an untouched dnd5e card and none of the behaviour below ever sees them.
  *
- * @param {jQuery} html - Dialog HTML
- * @param {Actor} actor
- * @param {Item} mod
+ * @param {ChatMessage} message
+ * @returns {object|null} The mod item's `modification_props`, or null
  */
-async function applyModDialog(html, actor, mod) {
-    const selectedWeaponId = html.find('[name="weaponSelect"]')[0].value;
-    if (!mod || !selectedWeaponId) return;
-
-    const selectedWeapon = actor.items.get(selectedWeaponId);
-    if (!selectedWeapon) return;
-
-    const message = await applyModToWeapon(actor, mod, selectedWeapon);
-    await ChatMessage.create({ content: message });
+function getCardModProps(message) {
+    const modProps = message?.getAssociatedItem?.()
+        ?.flags?.cyberpunk5e?.modification_props;
+    return modProps?.prop_name ? modProps : null;
 }
 
 /**
- * Relabels the dialog's confirm button to the verb for what it is about to do,
- * so a button that will take an attachment off does not read "Attach" — or, in
- * the Modify Weapon macro, the bare "Apply" it starts with before a mod has been
- * chosen.
+ * Applies an upgrade from its chat card, with a confirmation and one use per card.
  *
- * The buttons live in the dialog's frame, outside the content jQuery handed to
- * `render`, hence the walk up to the application element. Both lookups are
- * tolerated as missing: a relabelled button is a nicety, and the module must not
- * throw out of a change handler if Foundry's dialog markup moves.
+ * Replaces `EnchantmentApplicationElement#_onDrop` for cyberpunk upgrade cards
+ * only — see {@link patchEnchantmentTray}. The drag-and-drop, the tray and the
+ * validation are all still dnd5e's; what this adds is the three things the native
+ * flow has no room for:
  *
- * @param {jQuery} html - Dialog HTML
- * @param {string} label
+ *   **A confirmation.** A modification is consumed and cannot be given back, and
+ *   a drop is one careless gesture. The dialog also names the weapon it landed
+ *   on, which is worth having even for a reversible attachment: a mis-drop is
+ *   otherwise silent.
+ *
+ *   **One application per card.** The native tray counts nothing — `maxTargets`
+ *   is display only and `_onDrop` has no limit — so one card could enchant any
+ *   number of weapons from a single use of the activity. A flag on the message
+ *   makes a card spent once it has been used, which is the right scope: a card
+ *   *is* one use. (The registry would be the wrong one — it is keyed by activity
+ *   UUID for all time, so it would also refuse the second of a stack of two.)
+ *
+ * Everything after the confirmation is what the native handler does, minus the
+ * concentration checks: no cyberpunk upgrade is a concentration effect, so the
+ * flag they read is never set on these cards.
+ *
+ * @param {HTMLElement} element - The `<enchantment-application>` element
+ * @param {DragEvent} event
+ * @param {object} modProps - The mod item's `flags.cyberpunk5e.modification_props`
  */
-function setApplyButtonLabel(html, label) {
-    const selector = 'button[data-button="apply"]';
-    const button = html.closest?.(".app")?.find?.(selector)?.[0] ?? html.find(selector)?.[0];
-    if (button) button.textContent = label;
-}
+async function applyModFromTray(element, event, modProps) {
+    event.preventDefault();
 
-/**
- * Updates the confirm button and the warning label when the weapon selection
- * changes — so the dialog says what it is about to do before the player commits
- * to it.
- *
- * The one thing worth warning about is permanence: a modification cannot be
- * taken off again, and it eats one of a finite number of slots, so the player is
- * told which slot before they confirm. Everything else the dialog used to say
- * was about money, which the module no longer touches.
- *
- * @param {jQuery} html - Dialog HTML
- * @param {Actor} actor
- * @param {Item} mod
- */
-function updateApplyModDisplay(html, actor, mod) {
-    const weaponId = html.find('[name="weaponSelect"]')[0].value;
-    const weapon = actor.items.get(weaponId);
+    const message = element.chatMessage;
+    const activity = element.enchantmentActivity;
+    const mod = element.enchantmentItem;
+    const effect = mod?.effects.get(message.getFlag("dnd5e", "use.enchantmentProfile"));
+    const data = TextEditor.getDragEventData(event);
+    if ((data?.type !== "Item") || !activity || !effect) return;
+
+    const name = CP_UPGRADE_NAMES.get(modProps.prop_name) ?? mod.name;
+    const attachment = isAttachment(modProps);
+
+    // Read directly, never with `getFlag`: this module's id is `cyberpunk-5e`
+    // while its flag namespace is `cyberpunk5e`, and Foundry validates the scope
+    // against package ids — see the note at the top of this file.
+    if (message.flags?.cyberpunk5e?.modApplied) {
+        ui.notifications?.warn(`${name} has already been applied from this card.`
+            + " Use it again to apply another.");
+        return;
+    }
+
+    const weapon = await Item.implementation.fromDropData(data);
     if (!weapon) return;
 
-    setApplyButtonLabel(html, applyActionLabel(mod, weapon));
+    // The same gate the native handler uses, which is {@link gateModEnchantment}
+    // for our upgrades: asking before the dialog means a refusal costs the player
+    // one notification rather than a dialog they have to dismiss.
+    const errors = activity.canEnchant(weapon);
+    if (errors?.length) {
+        errors.forEach(err => ui.notifications.error(err.message, { console: false }));
+        return;
+    }
 
-    const warningLabel = html.find('[id="warningLabel"]')[0];
-    if (isDetachTarget(mod, weapon)) {
-        // Nothing to warn about: a detach is the reversible half of a reversible
-        // upgrade. Clearing the label matters because the player may have just
-        // been looking at a permanence warning for another weapon.
-        warningLabel.innerHTML = '<p></p>';
-    } else if (!isAttachment(mod.flags.cyberpunk5e.modification_props)) {
-        const slots = weapon.flags.cyberpunk5e.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
-        const used = countInstalledModifications(weapon);
-        warningLabel.innerHTML = `<p>Warning: This modification is permanent! (slot ${used + 1} of ${slots})</p>`;
+    if (!await confirmModApplication(name, weapon, modProps, attachment)) return;
+
+    const effectData = effect.toObject();
+    effectData.origin = activity.uuid;
+    const applied = await ActiveEffect.implementation.create(effectData, {
+        parent: weapon, keepOrigin: true, chatMessageOrigin: message.id
+    });
+    if (!applied) return;
+
+    // Best effort: a player who is not the card's author cannot write to it, and a
+    // card that cannot be marked is simply not limited. Nothing else depends on it.
+    if (message.isAuthor || game.user.isGM) {
+        await message.update({ "flags.cyberpunk5e.modApplied": weapon.uuid });
+    }
+}
+
+/**
+ * Asks before an upgrade goes on, saying what it will cost.
+ *
+ * A modification's text is the whole point of this work: it is permanent, the item
+ * is consumed, and taking it off later restores the weapon but not the mod. An
+ * attachment's says the opposite in as many words, so the two never read alike.
+ *
+ * @param {string} name - The upgrade's display name
+ * @param {Item} weapon
+ * @param {object} modProps - The mod item's `flags.cyberpunk5e.modification_props`
+ * @param {boolean} attachment
+ * @returns {Promise<boolean>}
+ */
+async function confirmModApplication(name, weapon, modProps, attachment) {
+    const target = weapon.name;
+    let content;
+    if (attachment) {
+        content = `<p>Attach <strong>${name}</strong> to <strong>${target}</strong>?</p>`
+            + "<p>It can be detached later from the weapon's Effects tab, and the"
+            + " attachment goes back in your inventory.</p>";
     } else {
-        warningLabel.innerHTML = '<p></p>';
+        const slots = weapon.flags?.cyberpunk5e?.mod_slots ?? CP_DEFAULT_MOD_SLOTS;
+        const used = countInstalledModifications(weapon) + 1;
+        content = `<p>Install <strong>${name}</strong> in <strong>${target}</strong>?</p>`
+            + `<p>This is <strong>permanent</strong>. ${name} is consumed, and it uses`
+            + ` ${used} of ${slots} modification slots. Removing it later restores the`
+            + " weapon but does not give the modification back.</p>";
     }
-}
-
-// ─── Bullet Storm ─────────────────────────────────────────────────────────────
-
-/**
- * Bullet Storm is the one upgrade whose rule is an *action*, not a stat change:
- * it gives the host weapon a second thing it can do. Its `enchant.changes` are
- * therefore empty — there is nothing on the weapon to modify — and everything
- * below exists to build, on demand, a throwaway item that represents that one
- * action so dnd5e's own chat card can roll it.
- *
- * Why a throwaway item and not a real one. dnd5e 3.3.1 has exactly one activity
- * per item; a second activation on the weapon is a 4.x feature. Giving the actor
- * a real Bullet Storm item instead would mean a document to create, keep in sync
- * with the host weapon's damage and range, hide from inventory, and clean up when
- * the weapon is sold or the mod list changes — four failure modes for one button.
- *
- * What makes the throwaway work is `flags.dnd5e.itemData` on the chat message.
- * `Item5e._onChatCardAction` resolves the item behind a card like this:
- *
- *     const storedData = message.getFlag("dnd5e", "itemData");
- *     let item = storedData ? new this(storedData, {parent: actor})
- *                           : actor.items.get(card.dataset.itemId);
- *
- * so a card that carries its whole item inline reconstructs it on every click.
- * The system uses this for consumables destroyed on use, which is why the data
- * built here is a `consumable` — `displayCard()` embeds `itemData` by itself for
- * a consumable that is not in `actor.items`, and the flag passed explicitly on
- * use is belt and braces over that.
- *
- * The item is constructed with `{ parent: actor }` and never embedded. That
- * parent is load-bearing twice over: `Item#testUserPermission` delegates to the
- * parent when `isEmbedded` is true, and `isEmbedded` is `!!(parent &&
- * parentCollection)` — both true for an unembedded document with a parent — so
- * `use()`'s `this.isOwner` check passes; and `getSaveDC()` only computes a DC
- * when `isOwned`, reading the scaling ability's DC off the actor.
- */
-
-/** The prop_name the pack item records, and the key weapons carry in `mods`. */
-const CP_BULLET_STORM_PROP = "bullet-storm";
-
-/** Bullet Storm's own icon, so the card is recognisable as this mod's. */
-const CP_BULLET_STORM_ICON =
-    "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bullet_storm.png";
-
-/**
- * The rule, restated on the generated card.
- *
- * It is duplicated from the pack item's description rather than read off it
- * because the mod document is gone by the time the button is clicked — a
- * modification consumes its own item on install, so there is nothing on the
- * actor to read. The recharge paragraph matters most: the module tracks no
- * cooldown, so the card is the only place the table is told to roll the d6.
- */
-const CP_BULLET_STORM_RULE = "<p>Each creature in the cone must make a Dexterity"
-    + " saving throw. A creature takes damage equal to twice the weapon's damage"
-    + " dice on a failed save, or half as much on a successful one. The weapon's"
-    + " magazine is then empty and must be reloaded.</p>"
-    + "<p><em>Bullet Storm isn't an attack, so effects that modify attack or"
-    + " damage rolls don't apply.</em></p>"
-    + "<p>Once you use Bullet Storm, you can't use it again until it recharges. At"
-    + " the start of each of your turns, roll a d6; on a 5 or 6, Bullet Storm"
-    + " recharges. It also recharges when you finish a short or long rest.</p>";
-
-/**
- * @param {Item} weapon
- * @returns {boolean} True if this weapon carries the Bullet Storm modification
- */
-function weaponHasBulletStorm(weapon) {
-    return (weapon?.flags?.cyberpunk5e?.mods ?? []).includes(CP_BULLET_STORM_PROP);
-}
-
-/**
- * Doubles the dice *count* of a bare dice term: "2d6" -> "4d6", "d10" -> "2d10".
- *
- * Deliberately narrow. "Twice the weapon's damage dice" is a dice-count rule, so
- * the only formula it can be applied to without inventing a reading is a single
- * bare dice term. `2 * (1d8 + 3)` doubles a flat bonus that is not a die, and
- * `2d6 + @mod` would double an ability modifier that Bullet Storm explicitly
- * does not get. Anything but a bare term returns null, and the caller surfaces
- * it to the player rather than guessing.
- *
- * Every firearm damage part in this pack is a bare term ("2d6", "2d10"), so the
- * null branch is for a part some other upgrade or a homebrew weapon introduced.
- *
- * @param {string} formula
- * @returns {string|null} The doubled formula, or null if it cannot be doubled
- */
-function doubleDamageDice(formula) {
-    const match = /^\s*(\d*)\s*d\s*(\d+)\s*$/i.exec(String(formula ?? ""));
-    if (!match) return null;
-    const count = match[1] === "" ? 1 : Number(match[1]);
-    if (!Number.isInteger(count) || count <= 0) return null;
-    return `${count * 2}d${match[2]}`;
-}
-
-/**
- * The ability whose modifier scales the Bullet Storm DC: "the ability modifier
- * you use for attack rolls with this weapon".
- *
- * `item.abilityMod` is dnd5e's *resolved* answer (`WeaponData#abilityMod`): the
- * weapon's own `system.ability` if set, else the type default — "dex" for
- * simpleR/martialR, and the better of str/dex for a finesse weapon. Every
- * firearm in this pack leaves `system.ability` empty, so hardcoding "dex" would
- * read correctly today and silently wrong the moment an upgrade sets the ability
- * (High Impact Shots is a Strength-requirement mod) or a character wields one of
- * these through some finesse-granting effect. Asking the weapon is the only
- * answer that tracks the weapon.
- *
- * The fallbacks exist for a weapon document that has not had derived data
- * prepared (a raw pack object in a test, say), where the getter is absent.
- *
- * @param {Item} weapon
- * @returns {string} A dnd5e ability key
- */
-function getBulletStormSaveAbility(weapon) {
-    const resolved = weapon?.abilityMod ?? weapon?.system?.abilityMod ?? weapon?.system?.ability;
-    return (typeof resolved === "string" && resolved) ? resolved : "dex";
-}
-
-/**
- * Half the weapon's normal range, rounded down, in feet.
- * @param {Item} weapon
- * @returns {number} A non-negative integer
- */
-function getBulletStormConeLength(weapon) {
-    const range = Number(weapon?.system?.range?.value);
-    if (!Number.isFinite(range) || range <= 0) return 0;
-    return Math.floor(range / 2);
-}
-
-/**
- * Where the weapon's magazine stands against Bullet Storm's requirement.
- *
- * Reported, never enforced. The rule wants "more than half of its reload
- * capacity remaining", which for a capacity of 20 is 11 rounds, not 10 — hence
- * the `+ 1` on top of `getReloadHalf()`. The player is shown both numbers and
- * then decides; see `bulletStormButtonListener()`.
- *
- * Current ammo is the quantity of the ammo item the weapon consumes, which is
- * where `reloadWeapon()` writes capacity, so the two agree by construction.
- *
- * @param {Actor} actor
- * @param {Item} weapon
- * @returns {{ammo: Item|null, current: number, capacity: number, required: number, sufficient: boolean}}
- */
-function getBulletStormAmmoStatus(actor, weapon) {
-    const targetId = weapon?.system?.consume?.target;
-    const ammo = targetId ? (actor?.items?.get(targetId) ?? null) : null;
-
-    const current = Number(ammo?.system?.quantity) || 0;
-    const capacity = Number(weapon?.flags?.cyberpunk5e?.reload) || 0;
-    const required = Number(getReloadHalf(weapon)) + 1;
-
-    return { ammo, current, capacity, required, sufficient: current >= required };
-}
-
-/**
- * Builds the in-memory item that represents one use of Bullet Storm with this
- * weapon. Nothing is written anywhere; the caller instantiates it as a temporary
- * document and hands the same object to the chat message as
- * `flags.dnd5e.itemData`.
- *
- * The field choices that carry the rule:
- *
- *   • `actionType: "save"` — there is no attack roll, so the card gets no attack
- *     button and no attack bonus is ever applied.
- *   • `save.scaling` set to an *ability key* rather than "spell" or "flat" makes
- *     `getSaveDC()` read `actor.system.abilities[key].dc`, which dnd5e prepares
- *     as `8 + mod + proficiency`. That is the rule's DC exactly, with no formula
- *     to keep in sync, and it is why the ability is resolved off the weapon.
- *   • `save.ability: "dex"` is the save the *target* rolls, and is fixed by the
- *     rule; it is not the same thing as the scaling ability above.
- *   • damage parts are doubled dice with no `@mod`, because dnd5e only adds an
- *     ability modifier to damage when the formula asks for it.
- *   • `activation.type: "action"` is also what makes `hasAreaTarget` true
- *     (`isActive && target.type in areaTargetTypes`), which is what puts the
- *     Place Template button on the card.
- *   • `uses` and `consume` are left empty so `use()` finds nothing to consume.
- *     That matters more than it looks: `Item5e#consume` commits its updates with
- *     `item.update()`, and this item has no database row to update.
- *
- * @param {Item} weapon - The host weapon, with derived data prepared
- * @returns {{data: object, cone: number, ability: string, warnings: string[]}}
- */
-function buildBulletStormItemData(weapon) {
-    const warnings = [];
-    const cone = getBulletStormConeLength(weapon);
-    const ability = getBulletStormSaveAbility(weapon);
-
-    if (cone <= 0) {
-        warnings.push("This weapon has no normal range, so the cone has no length."
-            + " Pick one with the GM.");
-    }
-
-    const sourceParts = weapon?.system?.damage?.parts ?? [];
-    const parts = sourceParts.map(([formula, type]) => {
-        const doubled = doubleDamageDice(formula);
-        if (doubled !== null) return [doubled, type];
-        // Surfaced, not silently dropped and not guessed at: the player sees the
-        // part they have to double by hand, and still gets the rest of the card.
-        warnings.push(`Could not double "${formula}" — it is not a plain dice`
-            + ` term. It is listed on the card unchanged; double its dice by hand.`);
-        return [formula, type];
+    return Dialog.confirm({
+        title: `${attachment ? "Attach" : "Install"} ${name}`,
+        content,
+        defaultYes: false
     });
-
-    if (!parts.length) {
-        warnings.push("This weapon has no damage parts, so Bullet Storm deals no"
-            + " damage on its own.");
-    }
-
-    const data = buildConeSaveItemData(weapon, {
-        name: `Bullet Storm [${CyberpunkCommon.getBaseName(weapon.name)}]`,
-        img: CP_BULLET_STORM_ICON,
-        cone,
-        ability,
-        parts,
-        activation: "action",
-        intro: `<p>You empty ${weapon.name}'s magazine in a ${cone}-foot`
-            + ` cone in front of you.</p>`,
-        rule: CP_BULLET_STORM_RULE,
-        flagKey: "bullet_storm"
-    });
-
-    return { data, cone, ability, warnings };
 }
 
 /**
- * The item data shared by every cone-and-save card this module builds in memory
- * — Bullet Storm and the flamethrower's Spray. They differ only in their name,
- * icon, prose, cone length, damage parts and activation; everything that makes
- * the card behave is the same, and had to stay that way, so it lives here once.
+ * Makes a cyberpunk upgrade's tray read like what it does.
  *
- * The field choices that carry the rules are documented on
- * {@link buildBulletStormItemData}; the short version is that `actionType:
- * "save"` removes the attack roll, `save.scaling` names an ability so dnd5e
- * computes 8 + mod + proficiency itself, `activation.type` has to be non-empty
- * or `hasAreaTarget` is false and the cone disappears, and `uses`/`consume` stay
- * empty because `Item5e#consume` would try to `update()` a document that has no
- * row to update.
+ * Runs after the native `buildItemList()`, which is also where it has to run:
+ * that method rebuilds the tray's contents from scratch — on first render, when
+ * an enchantment is created from this card, and when one is deleted
+ * (`ActiveEffect5e#_onCreate` and `#_onDelete` both call it on any tray on
+ * screen) — so anything written into the tray from a render hook would be
+ * thrown away by the next rebuild.
  *
- * @param {Item} weapon - The host weapon, with derived data prepared
- * @param {object} spec
- * @returns {object} ActiveEffect-free item data, ready for a temporary Item
+ * Two changes, both because the native wording is dnd5e's and ours is not an
+ * enchantment to the player:
+ *
+ *   The empty tray says to place a weapon here to *modify* or *attach* it rather
+ *   than to enchant it. Done per card rather than by overriding
+ *   `DND5E.ENCHANT.DropArea`, which would also rename the drop area on every
+ *   infusion in the world.
+ *
+ *   A modification's applied row loses its undo arrow. The control deletes the
+ *   enchantment, which does take the modification off the weapon — but it cannot
+ *   return the item that was consumed, so offering it on the card is a promise
+ *   the module cannot keep. An attachment keeps the control, where it is the
+ *   truth. Either way the enchantment is still listed on the weapon's own
+ *   Effects tab, which is where an undo that needs saying out loud belongs.
+ *
+ * @param {HTMLElement} element - The `<enchantment-application>` element
  */
-function buildConeSaveItemData(weapon, spec) {
-    return {
-        name: spec.name,
-        type: "consumable",
-        img: spec.img,
-        effects: [],
-        system: {
-            description: { value: `${spec.intro}${spec.rule}` },
-            // dnd5e's ConsumableData declares `type` as an ItemTypeField whose
-            // initial value is "potion", so leaving it out does not give a blank
-            // subtitle — it gives a card headed "Potion". "trinket" is the same
-            // catch-all the weapon upgrade items themselves use.
-            type: { value: "trinket", subtype: "", baseItem: "" },
-            quantity: 1,
-            activation: { type: spec.activation, cost: 1, condition: "" },
-            target: { value: spec.cone, width: null, units: "ft", type: "cone", prompt: true },
-            range: { value: null, long: null, units: "self" },
-            uses: { value: null, max: "", per: null, recovery: "", autoDestroy: false },
-            consume: { type: "", target: null, amount: null },
-            ability: null,
-            actionType: "save",
-            attackBonus: "",
-            damage: { parts: spec.parts, versatile: "" },
-            formula: "",
-            save: { ability: "dex", dc: null, scaling: spec.ability }
-        },
-        flags: {
-            // Stamped so another module — or a later version of this one — can
-            // tell this card apart from a real consumable being used.
-            cyberpunk5e: { [spec.flagKey]: { weaponId: weapon.id ?? null } }
+function decorateModTray(element) {
+    const modProps = getCardModProps(element.chatMessage);
+    if (!modProps) return;
+
+    const attachment = isAttachment(modProps);
+
+    const prompt = element.querySelector(".drop-area > p");
+    if (prompt) {
+        prompt.innerText = attachment
+            ? "Place a weapon here to attach it…"
+            : "Place a weapon here to modify it…";
+    }
+
+    if (!attachment) {
+        element.querySelectorAll('.drop-area [data-action="removeEnchantment"]')
+            .forEach(control => control.remove());
+    }
+}
+
+/**
+ * Wraps two methods of dnd5e's enchantment tray, for cyberpunk upgrades only.
+ *
+ * The element is reached through `customElements`, not a dnd5e export: it is
+ * registered as `<enchantment-application>` when the system loads, so the tag
+ * name is the one handle that is certain to be there.
+ *
+ * Both wrappers hand anything that is not one of this module's upgrades straight
+ * to the original, so the class behaves exactly as it shipped for every other
+ * enchantment. `_onDrop` has to be wrapped here rather than intercepted with a
+ * listener because the element binds it to itself in `connectedCallback`, and
+ * that binding resolves the prototype method at bind time — which is after this
+ * runs, and is why a card rendered later picks the wrapper up.
+ */
+function patchEnchantmentTray() {
+    const tray = window.customElements.get("enchantment-application");
+    if (!tray) {
+        console.warn("cyberpunk-5e | no <enchantment-application> element to patch;"
+            + " weapon upgrade cards will use dnd5e's wording and ask nothing.");
+        return;
+    }
+
+    const nativeDrop = tray.prototype._onDrop;
+    tray.prototype._onDrop = async function(event) {
+        const modProps = getCardModProps(this.chatMessage);
+        if (!modProps) return nativeDrop.call(this, event);
+        return applyModFromTray(this, event, modProps);
+    };
+
+    const nativeBuild = tray.prototype.buildItemList;
+    tray.prototype.buildItemList = function() {
+        const result = nativeBuild.call(this);
+        try {
+            decorateModTray(this);
+        } catch (err) {
+            console.error("cyberpunk-5e | could not decorate an upgrade tray", err);
         }
+        return result;
     };
 }
 
-// ─── Flamethrower spray ───────────────────────────────────────────────────────
+Hooks.once("init", () => {
+    Hooks.on("dnd5e.canEnchant", gateModEnchantment);
+    Hooks.on("preCreateActiveEffect", resolveModEnchantmentChanges);
+    Hooks.on("createActiveEffect", recordModEnchantment);
+    Hooks.on("deleteActiveEffect", forgetModEnchantment);
+});
 
-/**
- * The flamethrower's cone is a flat 15 feet in the rules, not a fraction of the
- * weapon's range. Half of the flamethrower's own 30-foot range happens to be the
- * same number, but that is a coincidence and deriving it would quietly change
- * the rule for any weapon whose range was edited.
- */
-const CP_SPRAY_CONE_FT = 15;
-
-const CP_SPRAY_ICON = "modules/cyberpunk-5e/assets/macro_icons/fuel.svg";
-
-const CP_SPRAY_RULE = "<p>Each creature in the cone must make a Dexterity saving"
-    + " throw. On a failed save, a creature takes the weapon's damage in fire and"
-    + " gains one level of <strong>burning</strong>. On a successful save, it takes"
-    + " half as much damage and doesn't gain a level of burning.</p>"
-    + "<p><em>The DC may be set by your Strength modifier instead of your"
-    + " Dexterity, whichever you prefer. Spraying replaces one of your attacks,"
-    + " once per turn, and uses one shot of fuel.</em></p>";
-
-/**
- * True when this weapon can spray — the `spray` weapon property, registered
- * alongside the module's other custom properties.
- *
- * Keyed on a property rather than the weapon's name because a name is the one
- * thing players rename; `scatter` already drives the Scatter button the same
- * way, so this is the module's existing idiom for "this weapon does something
- * extra".
- *
- * @param {Item} weapon
- * @returns {boolean}
- */
-function weaponCanSpray(weapon) {
-    return weapon?.type === "weapon" && weaponHasProperty(weapon, "spray");
-}
-
-/**
- * Builds the in-memory item for one spray.
- *
- * Unlike Bullet Storm the dice are the weapon's own, undoubled — the rule says
- * the spray deals the weapon's damage, not twice it — and the activation is a
- * bonus action only in the sense that it replaces an attack, which no activation
- * type models, so it is left as an action for the card's sake and the rule text
- * says what it really costs.
- *
- * @param {Item} weapon - The host weapon, with derived data prepared
- * @returns {{data: object, cone: number, ability: string, warnings: string[]}}
- */
-function buildSprayItemData(weapon) {
-    const warnings = [];
-    const cone = CP_SPRAY_CONE_FT;
-    const ability = getBulletStormSaveAbility(weapon);
-    const parts = (weapon?.system?.damage?.parts ?? []).map(([formula, type]) => [formula, type]);
-
-    if (!parts.length) {
-        warnings.push("This weapon has no damage parts, so the spray deals no damage on its own.");
-    }
-
-    const data = buildConeSaveItemData(weapon, {
-        name: `Spray [${CyberpunkCommon.getBaseName(weapon.name)}]`,
-        img: CP_SPRAY_ICON,
-        cone,
-        ability,
-        parts,
-        activation: "action",
-        intro: `<p>You spray fire from ${weapon.name} in a ${cone}-foot cone in`
-            + ` front of you.</p>`,
-        rule: CP_SPRAY_RULE,
-        flagKey: "spray"
-    });
-
-    return { data, cone, ability, warnings };
-}
+// The custom element is defined when the system's scripts load, which is before
+// `init`; `setup` is simply the first hook that is certainly after it.
+Hooks.once("setup", patchEnchantmentTray);

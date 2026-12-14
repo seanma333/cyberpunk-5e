@@ -5,7 +5,28 @@
   "folder": "Hd8p4esOW6GY2jbR",
   "sort": 0,
   "_id": "HO2wmjzeHNVtb39O",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cpBulletSt206c4c",
+      "name": "Bullet Storm",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bullet_storm.png",
+      "type": "enchantment",
+      "changes": [],
+      "disabled": false,
+      "transfer": false,
+      "description": "",
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "cyberpunk5e": {
+          "mod": {
+            "prop_name": "bullet-storm"
+          }
+        }
+      },
+      "_key": "!items.effects!HO2wmjzeHNVtb39O.cpBulletSt206c4c"
+    }
+  ],
   "_stats": {
     "systemId": "dnd5e",
     "systemVersion": "2.1.4",
@@ -18,7 +39,7 @@
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (requires firearm with the automatic property)</strong></p><p>A firmware override disables the weapon's fire-rate limiter, letting it empty its entire magazine in a single, uncontrolled burst.</p><p>As an action, if this weapon has more than half of its reload capacity remaining, you can empty its magazine in a cone in front of you. The cone's length is equal to half the weapon's normal range. Each creature in the cone must make a Dexterity saving throw (DC 8 + your proficiency bonus + the ability modifier you use for attack rolls with this weapon). A creature takes damage equal to twice the weapon's damage dice on a failed save, or half as much on a successful one. The weapon's magazine is then empty and must be reloaded. Bullet Storm isn't an attack, so effects that modify attack or damage rolls don't apply.</p><p>Once you use Bullet Storm, you can't use it again until it recharges. At the start of each of your turns, roll a d6; on a 5 or 6, Bullet Storm recharges. It also recharges when you finish a short or long rest.</p>",
+      "value": "<p><strong>Weapon Modification (requires firearm with the automatic property)</strong></p><p>A firmware override disables the weapon's fire-rate limiter, letting it unload in a single, uncontrolled burst.</p><p>As an action, you can fire a number of 10-round bursts from this weapon's magazine, from one burst up to a number of bursts equal to your proficiency bonus, to spray a 30-foot cone. Each creature in the cone must make a Dexterity saving throw (DC 8 + your proficiency bonus + the ability modifier you use for attacks with this weapon). On a failed save, a creature takes the weapon's damage dice plus one extra die per burst, or half as much on a successful one. For example, a submachine gun (2d6) deals 3d6 damage with one burst (10 rounds), or 4d6 with two bursts (20 rounds).</p><p>Once you use Bullet Storm, roll a d6 at the start of each of your turns; on a 5 or 6, you can use it again. You can also use it again after you finish a short or long rest.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -84,7 +105,172 @@
       "dc": null,
       "scaling": "spell"
     },
-    "consumableType": "trinket"
+    "consumableType": "trinket",
+    "activities": {
+      "cpBulletStorm000": {
+        "_id": "cpBulletStorm000",
+        "type": "enchant",
+        "name": "Modify",
+        "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bullet_storm.png",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Drop this onto a weapon in your inventory, or pick one from the list."
+        },
+        "effects": [
+          {
+            "_id": "cpBulletSt206c4c",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [
+                "cpBulletStFire01"
+              ],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        }
+      },
+      "cpBulletStFire01": {
+        "_id": "cpBulletStFire01",
+        "type": "save",
+        "name": "Bullet Storm",
+        "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/bullet_storm.png",
+        "sort": 400000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "Spends 10 rounds from the magazine per burst",
+          "override": true
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "@prof + 1"
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            },
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "10",
+              "scaling": {
+                "mode": "amount",
+                "formula": "10"
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "A 10-round burst, plus one damage die for each."
+        },
+        "range": {
+          "override": true,
+          "value": null,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "override": true,
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "cone",
+            "size": "30",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          }
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                ""
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "dex",
+            "formula": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "recharge",
+              "type": "recoverAll",
+              "formula": "5"
+            },
+            {
+              "period": "sr",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
+        }
+      }
+    }
   },
   "flags": {
     "cyberpunk5e": {
@@ -109,7 +295,15 @@
         },
         "prop_name": "bullet-storm",
         "enchant": {
-          "changes": []
+          "changes": [],
+          "activities": {
+            "cpBulletStFire01": {
+              "damage.parts.0.number": "{{@item.damage.base.number + 1}}",
+              "damage.parts.0.denomination": "{{@item.damage.base.denomination}}",
+              "damage.parts.0.types.0": "{{damageType}}",
+              "save.dc.calculation": "{{attackAbility}}"
+            }
+          }
         }
       }
     },

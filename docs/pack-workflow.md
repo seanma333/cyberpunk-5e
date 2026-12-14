@@ -48,6 +48,75 @@ compact it — the files change even though the documents do not. It works with
 Foundry open and has not caused problems, but reload the world afterwards, and
 quit Foundry first if you want the pack files left strictly alone.
 
+### What a round trip costs
+
+`unpack` writes back **everything Foundry touched**, not just the documents you
+edited, and Foundry touches a lot on load. One round trip in December 2026
+produced 141 modified files for four intended edits:
+
+- **79 monsters**, with `_key` moved from the first key to the last. Pure noise.
+- **33 weapon mods**, where each effect gained `sort`, `tint`, a full `duration`
+  object and an empty `_stats`. Schema defaults, written out explicitly.
+- **6 firearms**, whose `properties` turned from a 3.x object of booleans into a
+  4.x array of the true ones. Semantically identical.
+- **18 items** with real changes, of which **one** was content the source did not
+  already have.
+
+So read the diff semantically, not as a file count — compare parsed values and
+ignore key order — and `git checkout --` the files whose values did not change.
+
+### `damage.parts` on a consumable, and the part that disappears
+
+`ConsumableData.#migrateDamage()` — and `WeaponData.#migrateDamage()` with it —
+moves the first damage part into `system.damage.base` **and removes it from the
+array**:
+
+```js
+if ( "base" in (source.damage ?? {}) ) return;
+if ( source.damage?.parts?.[0] ) {
+  source.damage.base = BaseActivityData.transformDamagePartData(systemData, source.damage.parts.shift());
+}
+```
+
+For a weapon that is exactly right: an attack activity sets `includeBase` and
+rolls it. For a **consumable** it is a trap, because `offersBaseDamage` is only
+true for ammunition and only *attack* activities read base damage at all. A
+grenade's save activity, or a serum's heal activity, never sees it. So:
+
+- two parts (frag grenade, pipe bomb) → the activity rolls the **second** only;
+- one part (napalm, plastic explosive) → the activity rolls **nothing**;
+- a heal activity → `transformTypeData` reads `parts[0]`, which is gone, and
+  every healing field comes out **blank**.
+
+This cost a full test cycle in December 2026, and it was not only the new items:
+29 damaging consumables were affected, the core Potion of Healing, Alchemist's
+Fire and Flask of Holy Water among them.
+
+**The fix is the early return.** Author `system.damage.base` explicitly — empty
+is fine and says what is true, that the activity owns the damage — and the shift
+never happens, so every part survives into the activity. Any new damaging
+consumable needs that key.
+
+### The partial-activity trap
+
+A compendium item that is still 3.x-shaped gets its activity built at load by
+dnd5e's migration, **not** from the stored source. Edit that activity's dice in
+Foundry and the write-back stores only the fields you changed:
+
+```json
+"activities": { "dnd5eactivity000": { "damage": { "parts": [ … ] } } }
+```
+
+No `_id`, no `type` — because the rest was never in the source to begin with.
+That is poison on the next load: `#shouldCreateInitialActivity()` bails as soon
+as `system.activities` is non-empty, so the migration that would have built the
+whole activity no longer runs, and `_stats.systemVersion` has been bumped to
+4.4.4, which disables it a second time over.
+
+**So do not edit a 3.x item's activity in Foundry and unpack it.** Change the
+item's `system.damage.parts` in `src/` and `npm run pack` instead, or convert the
+item to an explicit 4.x activity in one deliberate edit.
+
 Either command takes optional pack names:
 
 ```bash
@@ -59,7 +128,15 @@ npm run unpack -- cyberpunk-monsters
 
 1. Edit a compendium item in Foundry and test it in a world.
 2. `npm run unpack` — the change appears as a reviewable JSON diff.
-3. Commit.
+3. Read that diff semantically and revert the files whose values did not change
+   (see *What a round trip costs* above).
+4. Commit.
+
+For anything the 4.x migration generates — activities, above all — the loop runs
+the other way instead: edit `src/`, `npm run pack`, quit and relaunch Foundry,
+and drag a **fresh** copy from the compendium. An item already on an actor never
+updates from the compendium, so testing an owned copy will show you the old
+numbers no matter how many times you repack.
 
 ## Filenames and ids
 

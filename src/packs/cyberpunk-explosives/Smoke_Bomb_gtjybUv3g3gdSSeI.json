@@ -16,7 +16,7 @@
     "quantity": 1,
     "weight": 1,
     "price": {
-      "value": 4000,
+      "value": 500,
       "denomination": "cp"
     },
     "attunement": 0,

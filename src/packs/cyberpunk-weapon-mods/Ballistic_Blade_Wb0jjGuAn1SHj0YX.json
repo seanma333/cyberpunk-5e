@@ -5,7 +5,28 @@
   "folder": "Hd8p4esOW6GY2jbR",
   "sort": 0,
   "_id": "Wb0jjGuAn1SHj0YX",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cpBallisti816446",
+      "name": "Ballistic Blade",
+      "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/ballistic_blade.png",
+      "type": "enchantment",
+      "changes": [],
+      "disabled": false,
+      "transfer": false,
+      "description": "",
+      "duration": {},
+      "statuses": [],
+      "flags": {
+        "cyberpunk5e": {
+          "mod": {
+            "prop_name": "ballistic-blade"
+          }
+        }
+      },
+      "_key": "!items.effects!Wb0jjGuAn1SHj0YX.cpBallisti816446"
+    }
+  ],
   "_stats": {
     "systemId": "dnd5e",
     "systemVersion": "2.1.4",
@@ -84,7 +105,56 @@
       "dc": null,
       "scaling": "spell"
     },
-    "consumableType": "trinket"
+    "consumableType": "trinket",
+    "activities": {
+      "cpBallisticBlade": {
+        "_id": "cpBallisticBlade",
+        "type": "enchant",
+        "name": "Modify",
+        "img": "modules/cyberpunk-5e/assets/weapon_icons/modification_icons/ballistic_blade.png",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "Drop this onto a weapon in your inventory, or pick one from the list."
+        },
+        "effects": [
+          {
+            "_id": "cpBallisti816446",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": true,
+          "categories": [],
+          "properties": [],
+          "type": "weapon"
+        }
+      }
+    }
   },
   "flags": {
     "cyberpunk5e": {

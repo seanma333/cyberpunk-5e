@@ -1,6 +1,6 @@
 /**
  * Injects a "Cyberpunk" tab into item sheets for items with cyberpunk5e flags.
- * Supports: firearms, core weapons, weapon mods, ammo containers.
+ * Supports: firearms, core weapons and weapon mods.
  */
 
 // Must stay in step with AMMO_DATA in cyberpunk_ammo.js: this list is only what
@@ -236,25 +236,6 @@ function buildModTab(flags) {
     `;
 }
 
-function buildAmmoContainerTab(flags) {
-    const ammoOptions = AMMO_TYPES.map(t =>
-        `<option value="${t}" ${flags.ammo_type === t ? "selected" : ""}>${CyberpunkCommon.capitalize(t)}</option>`
-    ).join("");
-
-    return `
-        <div class="form-group">
-            <label>Ammo Type</label>
-            <select class="cp-flag-field" data-flag="ammo_type">
-                ${ammoOptions}
-            </select>
-        </div>
-        <div class="form-group">
-            <label>Capacity</label>
-            <input type="number" class="cp-flag-field" data-flag="capacity" value="${flags.capacity ?? 0}" min="0" />
-        </div>
-    `;
-}
-
 // ─── Setup ────────────────────────────────────────────────────────────────────
 
 /**
@@ -264,7 +245,9 @@ function buildAmmoContainerTab(flags) {
  * `original_name` and `nickname` are filled in from the item's current name at
  * click time; everything else is a starting value the player then edits in the
  * normal tab. Firearms deliberately start at reload 1 rather than 0, because a
- * reload of 0 is indistinguishable from "no reload" to {@link reloadWeapon}.
+ * reload of 0 is indistinguishable from "no reload" to
+ * {@link getMagazineCapacity} — and a weapon with no magazine gets no uses and
+ * no Reload activity.
  */
 const CP_SETUP_KINDS = {
     firearm: {
@@ -278,12 +261,6 @@ const CP_SETUP_KINDS = {
         hint: "Mod slots only — no magazine.",
         types: ["weapon"],
         flags: { mod_slots: 1, mods: [] }
-    },
-    container: {
-        label: "Ammo container",
-        hint: "Holds ammunition of one type.",
-        types: ["equipment", "consumable", "backpack"],
-        flags: { item_type: "container", ammo_type: "bullets", capacity: 20 }
     },
     upgrade: {
         label: "Weapon upgrade",
@@ -341,9 +318,6 @@ function buildSetupTab(item) {
 // ─── Tab detection ────────────────────────────────────────────────────────────
 
 function getCyberpunkTabContent(item, flags) {
-    // Ammo container
-    if (flags.item_type === "container") return buildAmmoContainerTab(flags);
-
     // Weapon mod
     if (flags.modification_props) return buildModTab(flags);
 
@@ -436,14 +410,17 @@ function bindTabListeners(html, item) {
 
             const baseName = CyberpunkCommon.getBaseName(item.name);
             const flags = foundry.utils.deepClone(kind.flags);
-            // Only the weapon kinds carry a name pair; a container has no
-            // nickname and an upgrade is renamed by the install itself.
+            // Only the weapon kinds carry a name pair; an upgrade is renamed
+            // by the install itself.
             if (flags.hasOwnProperty("mods")) {
                 flags.original_name = baseName;
                 flags.nickname = baseName;
             }
 
             await item.update({ "flags.cyberpunk5e": flags });
+            // A firearm declared this way never passed through `preCreateItem`,
+            // so its magazine and Reload activity have to be granted now.
+            await ensureMagazine(item);
         });
     });
 }

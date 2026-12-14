@@ -24,7 +24,7 @@
     },
     "source": "",
     "quantity": 1,
-    "weight": 0,
+    "weight": 0.1,
     "price": {
       "value": 5000,
       "denomination": "cp"

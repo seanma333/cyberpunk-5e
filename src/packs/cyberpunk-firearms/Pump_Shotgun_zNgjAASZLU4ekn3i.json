@@ -8,7 +8,7 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p>An upgraded shotgun with a higher range and larger magazine.</p><p>Ammo Type: Shells</p><p>Reload: 10 shots</p><p>Damage: 2d6 piercing (2d8 scatter)</p><p>Range: 80/320 ft</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p><p><strong>Strength 11:</strong> Any creature using this weapon has disadvantage on attack rolls with it if its Strength score is less than the value of the strength requirement. Furthermore, when making a ranged attack with this weapon, you may use your Strength modifier instead of your Dexterity modifier for attack rolls.</p><p><strong>Scatter:</strong> If you make an attack with a scatter weapon that is within half the weapon's normal range, you deal the damage value listed in parenthesis instead of the weapon's normal damage dice.</p>",
+      "value": "<p>An upgraded shotgun with a higher range and larger magazine.</p><p>Ammo Type: Shells</p><p>Reload: 10 shots</p><p>Damage: 2d10 piercing</p><p>Range: 80/320 ft</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p><p><strong>Strength 11:</strong> Any creature using this weapon has disadvantage on attack rolls with it if its Strength score is less than the value of the strength requirement. Furthermore, when making a ranged attack with this weapon, you may use your Strength modifier instead of your Dexterity modifier for attack rolls.</p><p><strong>Scatter:</strong> Being within 5 feet of a hostile creature doesn't impose disadvantage on your ranged attack rolls with this weapon. If you attack a target that is farther away than half this weapon's normal range, the attack deals half damage.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -45,10 +45,9 @@
       "units": "ft"
     },
     "uses": {
-      "value": null,
-      "max": "",
-      "per": "",
-      "recovery": ""
+      "spent": 0,
+      "max": "@item.flags.cyberpunk5e.reload",
+      "recovery": []
     },
     "consume": {
       "type": "ammo",
@@ -66,11 +65,10 @@
     "damage": {
       "parts": [
         [
-          "2d6",
+          "2d10",
           "piercing"
         ]
-      ],
-      "versatile": "2d8"
+      ]
     },
     "formula": "",
     "save": {
@@ -115,7 +113,88 @@
       "sighted": false,
       "actionreload": false
     },
-    "proficient": false
+    "proficient": false,
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "value": "80",
+          "units": "ft",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": ""
+          },
+          "affects": {
+            "count": "0",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "attack": {
+          "ability": "",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "ranged",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    }
   },
   "ownership": {
     "default": 0,
