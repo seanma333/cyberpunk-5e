@@ -19,8 +19,7 @@
     "scripts/simple_conditions.js",
     "scripts/cyberpunk_magazine.js",
     "scripts/cyberpunk_mods.js",
-    "scripts/cyberpunk_item_sheet.js",
-    "scripts/cyberpunk_chat_render.js"
+    "scripts/cyberpunk_item_sheet.js"
   ],
   "styles": [
     "styles/cyberpunk-5e.css"

@@ -161,8 +161,8 @@ const CyberpunkConditions = (() => {
      * sheet's own condition list, say, or `toggleStatusEffect`.
      *
      * Read directly rather than with `getFlag`, for the reason set out at length
-     * over `removeModEnchantment()` in `cyberpunk_mods.js`: Foundry validates a
-     * flag scope against the active package ids, this module's id is
+     * at the top of `cyberpunk_mods.js`: Foundry validates a flag scope against
+     * the active package ids, this module's id is
      * `cyberpunk-5e` and its flag namespace is `cyberpunk5e`, so
      * `getFlag("cyberpunk5e", …)` throws. Writing is not validated the same way,
      * which is why `setConditionLevel()` below can use the path form and only
