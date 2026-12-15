@@ -117,6 +117,39 @@ whole activity no longer runs, and `_stats.systemVersion` has been bumped to
 item's `system.damage.parts` in `src/` and `npm run pack` instead, or convert the
 item to an explicit 4.x activity in one deliberate edit.
 
+### A compendium index never runs a migration
+
+dnd5e migrates the 3.x item shape to 4.x in `_migrateData`, which runs when a
+**document is instantiated**. A compendium *index* is built straight from stored
+source, so it never runs. Anything dnd5e reads out of an index therefore sees
+exactly what `src/packs/` holds, un-migrated.
+
+`Trait.categories()` reads the index, and guards only against a missing entry:
+
+```js
+for ( const [key, index] of baseItems ) {
+  if ( !index ) continue;
+  let type = index.system.type.value;   // throws when system.type is absent
+```
+
+So a registered base item whose source still carries the 3.x `toolType` — rather
+than `type.value` — throws there, and because `TraitAdvancement#actorSelected`
+walks *every* trait type when the mode is `default`, one bad tool id takes down
+**every Trait advancement in the world**, Skills included. Variant Human stops
+rendering. In December 2026 all 12 tools in `cyberpunk-tools` were in this state.
+
+**Any item registered in a `CONFIG.DND5E` id map needs `system.type.value` in its
+stored source.** The 3.x keys that must be converted are `toolType`,
+`weaponType`, `armor.type` and `consumableType`; `baseItem` moves to
+`type.baseItem`. `ItemTypeTemplate.#migrateType` shows the exact mapping.
+
+Only items reachable through such a map can break this way, which is why the rest
+of the packs were unaffected: `scripts/cyberpunk_tools.js` is the only place this
+module registers base items, and it registers tools alone. The other packs are
+still 3.x-shaped in this respect, which is harmless as long as nothing registers
+them — but it is the first thing to check if a Trait advancement ever breaks
+again.
+
 Either command takes optional pack names:
 
 ```bash

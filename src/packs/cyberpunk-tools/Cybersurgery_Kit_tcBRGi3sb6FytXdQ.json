@@ -23,8 +23,10 @@
     "equipped": false,
     "rarity": "common",
     "identified": true,
-    "toolType": "",
-    "baseItem": "",
+    "type": {
+      "value": "",
+      "baseItem": ""
+    },
     "ability": "int",
     "chatFlavor": "",
     "proficient": 0,

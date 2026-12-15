@@ -23,8 +23,10 @@
     "equipped": false,
     "rarity": "common",
     "identified": true,
-    "toolType": "music",
-    "baseItem": "",
+    "type": {
+      "value": "music",
+      "baseItem": ""
+    },
     "ability": "cha",
     "chatFlavor": "",
     "proficient": 0,
