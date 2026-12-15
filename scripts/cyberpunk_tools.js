@@ -16,6 +16,15 @@
  * Ids stay in `scope.collection.id` form: `Trait.getBaseItemUUID()` splits a
  * three-part identifier into a pack and a document id, so a compendium outside
  * dnd5e's own resolves the same way it did before.
+ *
+ * Every item listed here MUST carry `system.type.value` in its stored pack
+ * source. `Trait.categories()` resolves these ids against the compendium
+ * *index*, which is built from raw source and never runs `_migrateData`, so the
+ * 3.x `toolType` key is not migrated for it and `index.system.type.value`
+ * throws. That failure is not confined to tools: `TraitAdvancement` walks every
+ * trait type at once, so one bad id here breaks every Trait advancement in the
+ * world, Skills included. See docs/pack-workflow.md, "A compendium index never
+ * runs a migration".
  */
 
 const CP_TOOLS = {
