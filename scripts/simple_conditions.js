@@ -17,12 +17,17 @@
  * module and the system happen to load in, and writes to `CONFIG.statusEffects`
  * directly.
  *
- * So, three jobs:
+ * So, two jobs:
  *
- *   1. re-skin the native entries with this module's art;
- *   2. register the statuses this ruleset adds that dnd5e has no equivalent
+ *   1. register the statuses this ruleset adds that dnd5e has no equivalent
  *      for;
- *   3. give burning and irradiated their levels.
+ *   2. give burning and irradiated their levels.
+ *
+ * The native entries are left exactly as dnd5e ships them. This file used to
+ * re-skin all 28 of them with PNGs from this module; the system's own SVGs read
+ * better at token size, and every one of those ids has one, so the re-skin was
+ * subtraction waiting to happen. What this ruleset adds is drawn to match them
+ * rather than the other way round.
  *
  * Nothing here automates what a condition does. Per the wiki, burning's 1d6 of
  * fire per level and irradiated's d4 penalties are read off the condition and
@@ -30,47 +35,9 @@
  * visible on the token and settable from the HUD, the way exhaustion's is.
  */
 const CyberpunkConditions = (() => {
-    const ART = "modules/cyberpunk-5e/assets/condition_icons";
-
-    /**
-     * Native ids, mapped to the module's art for them. Keeping the artwork is
-     * the whole reason this is a re-skin rather than a deletion: the native
-     * behaviour comes along for free, and the icons still look like the rest of
-     * the set. Left alone deliberately: `dead`, which has no art here and keeps
-     * Foundry's skull, and the pseudo-conditions this ruleset never uses
-     * (cursed, dehydration, diseased, falling, malnutrition, silenced,
-     * suffocation, transformed).
-     */
-    const RESKIN = {
-        bleeding: "bleeding",
-        blinded: "blinded",
-        burrowing: "burrowing",
-        charmed: "charmed",
-        concentrating: "concentrating",
-        coverHalf: "cover_half",
-        coverThreeQuarters: "cover_three_quarters",
-        coverTotal: "cover_full",
-        deafened: "deafened",
-        dodging: "dodging",
-        ethereal: "ethereal",
-        flying: "flying",
-        frightened: "frightened",
-        grappled: "grappled",
-        hiding: "hidden",
-        incapacitated: "incapacitated",
-        invisible: "invisible",
-        marked: "marked",
-        paralyzed: "paralyzed",
-        petrified: "petrified",
-        poisoned: "poisoned",
-        prone: "prone",
-        restrained: "restrained",
-        sleeping: "sleeping",
-        stable: "stabilized",
-        stunned: "stunned",
-        surprised: "surprised",
-        unconscious: "unconscious"
-    };
+    // The SVGs, drawn to sit beside the system's own. The PNGs one folder up
+    // are what this module used before it deferred to the native art.
+    const ART = "modules/cyberpunk-5e/assets/condition_icons/svg";
 
     /**
      * Conditions this ruleset adds. These go in `conditionTypes`, so they list
@@ -111,13 +78,21 @@ const CyberpunkConditions = (() => {
      * which keeps it off the sheet's condition list, so that flag comes off.
      * `irradiated` is ours entirely.
      *
-     * `levels` is the same key dnd5e reads for exhaustion, and `icon` the same
-     * one `_getExhaustionImage()` splits on, so a level's art is
-     * `<path>-<level>.<ext>` — which is why the icons are `burning-1.png` and
-     * not `burning_1.png`.
+     * `levels` is the same key dnd5e reads for exhaustion, and a level's art
+     * follows the same `<path>-<level>.<ext>` shape its `_getExhaustionImage()`
+     * builds — which is why the files are `burning-1.svg` and not
+     * `burning_1.svg`. The levels are drawn here to match the look of the
+     * system's own `exhaustion-1` … `exhaustion-6`.
+     *
+     * `base` is the unlevelled icon, the one a condition list shows. Burning
+     * borrows dnd5e's, since burning is native there and only its levels are
+     * new; irradiated has no native counterpart, so its base is drawn here too.
      */
     const LEVELED = {
-        burning: { name: "Burning", levels: 3, art: "burning" },
+        burning: {
+            name: "Burning", levels: 3, art: "burning",
+            base: "systems/dnd5e/icons/svg/statuses/burning.svg"
+        },
         irradiated: { name: "Irradiated", levels: 6, art: "irradiated" }
     };
 
@@ -136,7 +111,14 @@ const CyberpunkConditions = (() => {
      * @param {number} level  The level.
      * @returns {string}      A path into the module's icons.
      */
-    const levelImage = (art, level) => `${ART}/${art}-${level}.png`;
+    const levelImage = (art, level) => `${ART}/${art}-${level}.svg`;
+
+    /**
+     * The unlevelled art for a levelled condition.
+     * @param {object} config  An entry of LEVELED.
+     * @returns {string}       The icon path.
+     */
+    const baseImage = config => config.base ?? `${ART}/${config.art}.svg`;
 
     /**
      * Add a status to `CONFIG.statusEffects`, or merge into the native entry if
@@ -267,36 +249,23 @@ const CyberpunkConditions = (() => {
      * Everything above, applied to CONFIG.
      */
     function configureConditions() {
-        // 1. The native entries keep their behaviour and take the module's art.
-        for (const [id, art] of Object.entries(RESKIN)) {
-            registerStatus(id, { img: `${ART}/${art}.png` });
-        }
-
-        // Exhaustion is native, levelled natively, and has art here under its
-        // own name. `icon` is the key `_getExhaustionImage()` splits, and the
-        // entry in `CONFIG.statusEffects` is a clone made before this point, so
-        // both want setting.
-        if (CONFIG.DND5E.conditionTypes.exhaustion) {
-            CONFIG.DND5E.conditionTypes.exhaustion.icon = `${ART}/exhausted.png`;
-            registerStatus("exhaustion", { img: `${ART}/exhausted.png` });
-        }
-
-        // 2. What this ruleset adds.
+        // 1. What this ruleset adds. Everything native -- exhaustion and its
+        // six levels included -- is left with the art dnd5e ships.
         for (const [id, name] of Object.entries(CONDITIONS)) {
-            CONFIG.DND5E.conditionTypes[id] = { label: name, icon: `${ART}/${id}.png` };
-            registerStatus(id, { name, img: `${ART}/${id}.png` });
+            CONFIG.DND5E.conditionTypes[id] = { label: name, icon: `${ART}/${id}.svg` };
+            registerStatus(id, { name, img: `${ART}/${id}.svg` });
         }
         for (const [id, [name, art]] of Object.entries(MARKERS)) {
             // The system's own registry is written for consistency's sake —
             // `actor.mjs` reads two of its entries at runtime — but it is
             // `registerStatus` that puts these in front of anybody.
-            CONFIG.DND5E.statusEffects[id] = { name, img: `${ART}/${art}.png` };
-            registerStatus(id, { name, img: `${ART}/${art}.png` });
+            CONFIG.DND5E.statusEffects[id] = { name, img: `${ART}/${art}.svg` };
+            registerStatus(id, { name, img: `${ART}/${art}.svg` });
         }
 
-        // 3. Burning and irradiated, with levels.
+        // 2. Burning and irradiated, with levels.
         for (const [id, config] of Object.entries(LEVELED)) {
-            const icon = `${ART}/${config.art}.png`;
+            const icon = baseImage(config);
             const existing = CONFIG.DND5E.conditionTypes[id] ?? {};
 
             // Native burning is `pseudo: true`, which filters it out of the
