@@ -686,7 +686,7 @@ CHARGES = {
     ("Hologram Projector", 2): (10, "1d8 + 2", "lr"),
     ("Internal Battery", 2): (10, "1d8 + 2", "lr"),
     ("Internal Battery", 3): (20, "2d8 + 4", "lr"),
-    ("Warp Cortex", 3): (20, "2d4 + 2", "dawn"),
+    ("Warp Cortex", 3): (12, "2d4 + 2", "dawn"),
 }
 
 
@@ -820,7 +820,6 @@ ACTIVITIES = {
         warp("Misty Step", 2, "bonus"),
         warp("Blink", 3),
         warp("Dimension Door", 4),
-        warp("Arcane Gate", 6),
         saving_throw("Quantum Swap", "bonus", "cha", 16, cost=5, range_ft=30,
                      condition="On a failed save you and the creature swap "
                                "places, so long as there is room for both. A "
@@ -1154,8 +1153,10 @@ def item_system(family, page, tier, cfg, acts, item_uses):
     magical bonus to attack and damage is `system.magicalBonus` rather than a
     hand-written formula.
     """
+    desc = description(family, page, tier)
+    check_charges(family, tier, desc)
     shared = {
-        "description": {"value": description(family, page, tier), "chat": ""},
+        "description": {"value": desc, "chat": ""},
         "source": {"custom": "Cyberware", "book": "", "page": "",
                    "license": "", "revision": 1, "rules": "2014"},
         "quantity": 1,
@@ -1207,6 +1208,42 @@ def item_system(family, page, tier, cfg, acts, item_uses):
         "armor": {"value": None},
         "range": {"value": None, "long": None, "reach": None, "units": ""},
     }
+
+
+def check_charges(family, tier, text):
+    """Fail if the charge pool disagrees with the rules the item will print.
+
+    CHARGES is hand-written, unlike the description, so nothing otherwise stops
+    the wiki saying 12 charges while `system.uses.max` quietly stays at 20 --
+    exactly the drift carry() exists to prevent in prose. Checked against the
+    rendered description rather than the raw page, so a COMPOSED entry that
+    restates a pool (Internal Battery tier 3) is checked too.
+    """
+    spec = CHARGES.get((family, tier))
+    if not spec:
+        return
+    maximum, formula, _ = spec
+    # "this cyberware has 10 charges", "your cyberarms have 5 charges"
+    said = re.search(r"(?:has|have) (\d+) charges", text)
+    if said and int(said.group(1)) != maximum:
+        raise SystemExit(
+            f"{family} tier {tier} says {said.group(1)} charges but CHARGES "
+            f"has {maximum}. The wiki changed -- update CHARGES.")
+    # "regain 1d8+2 charges", "regains 2d4 + 2 charges daily at dawn",
+    # "regain 1d4 + 1 expended charges"
+    rolled = re.search(r"regains? (\d+d\d+\s*\+\s*\d+)(?: expended)? charges",
+                       text)
+    if rolled and rolled.group(1).replace(" ", "") != formula.replace(" ", ""):
+        raise SystemExit(
+            f"{family} tier {tier} recovers {rolled.group(1)!r} but CHARGES "
+            f"has {formula!r}. The wiki changed -- update CHARGES.")
+    for spec_name in (a["name"] for a in ACTIVITIES.get((family, tier), [])):
+        spell = spec_name.removeprefix("Cast ").removeprefix("Mimic ")
+        if spell != spec_name and spell.lower() not in text.lower():
+            raise SystemExit(
+                f"{family} tier {tier} has an activity for {spell!r}, which the "
+                f"rules no longer mention. The wiki changed -- update "
+                f"ACTIVITIES.")
 
 
 def build(family, page, tier, cfg):
