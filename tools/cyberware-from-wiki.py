@@ -449,6 +449,36 @@ def climb_walk():
              "value": "@attributes.movement.walk", "priority": 40}]
 
 
+class suspended:
+    """Changes that become their own effect, switched OFF until the player says.
+
+    Most cyberware is passive, so its effect is always live while the implant is
+    equipped and attuned. A few abilities are instead something you spend: Jet
+    Boosters' flight runs off a 4-hour capability that recharges 2 hours per 12
+    idle, and nothing in dnd5e tracks that. Shipping the flying speed always-on
+    would read as unlimited flight, so it ships `disabled: true` and the player
+    toggles it on the actor's effects tab for as long as the jets are firing.
+
+    That is the surface-don't-enforce line: the number is there to switch on, and
+    the duration stays the table's business.
+    """
+
+    def __init__(self, name, changes):
+        self.name = name
+        self.changes = changes
+
+
+def fly_walk():
+    """A flying speed equal to the walking speed. Needs DAE, as climb_walk does."""
+    return [{"key": "system.attributes.movement.fly", "mode": 4,
+             "value": "@attributes.movement.walk", "priority": 40}]
+
+
+def hover():
+    return [{"key": "system.attributes.movement.hover", "mode": 5,
+             "value": "true", "priority": 20}]
+
+
 def sense(kind, distance):
     return [{"key": f"system.attributes.senses.{kind}", "mode": 4,
              "value": str(distance), "priority": 20}]
@@ -775,11 +805,13 @@ CONFIG = {
     }},
     "Immune System Booster": {"batch": 1, "icon": "immune_system_booster",
                               "effects": {1: immunity("poisoned", "diseased")}},
-    # Flying speed equals the walking speed, which no Active Effect can express
-    # against a NumberField -- the GM sets it. Hover is a real boolean.
+    # Flight is spent, not owned: 4 hours of capability recharging 2 hours per 12
+    # idle, which no recovery period expresses. So the speed ships switched off.
     "Jet Boosters": {"batch": 1, "icon": "jet_boosters", "effects": {
-        3: [{"key": "system.attributes.movement.hover", "mode": 5,
-             "value": "true", "priority": 20}],
+        # Hover rides inside the same switch, because it does nothing without a
+        # flying speed and the wiki grants it for while you are flying.
+        2: [suspended("Jets Firing", fly_walk())],
+        3: [suspended("Jets Firing", fly_walk() + hover())],
     }},
     "Laser Designator": {"batch": 1, "icon": "laser_designator"},
     "Limbic Regulator": {"batch": 1, "icon": "limbic_regulator", "effects": {
@@ -859,15 +891,15 @@ CONFIG = {
 
 # ---------------------------------------------------------------- documents
 
-def effect_doc(item_id, name, img, changes):
-    eid = doc_id(name + "|effect", 0)
+def effect_doc(item_id, seed, name, img, changes, disabled=False):
+    eid = doc_id(seed + "|effect", 0)
     return {
         "_id": eid,
         "name": name,
         "img": img,
         "type": "base",
         "changes": changes,
-        "disabled": False,
+        "disabled": disabled,
         "duration": {"startTime": None, "seconds": None, "combat": None,
                      "rounds": None, "turns": None, "startRound": None,
                      "startTurn": None},
@@ -884,6 +916,25 @@ def effect_doc(item_id, name, img, changes):
                    "compendiumSource": None, "duplicateSource": None},
         "_key": f"!items.effects!{item_id}.{eid}",
     }
+
+
+def effect_docs(item_id, name, img, changes):
+    """One effect for the always-on changes, plus one per suspended group.
+
+    Keeping them apart matters on the sheet: a single effect carrying both would
+    force the player to switch off the passive half to switch off the spent half.
+    """
+    if not changes:
+        return []
+    always = [c for c in changes if not isinstance(c, suspended)]
+    groups = [c for c in changes if isinstance(c, suspended)]
+    docs = []
+    if always:
+        docs.append(effect_doc(item_id, name, name, img, always))
+    for g in groups:
+        docs.append(effect_doc(item_id, f"{name}|{g.name}", g.name, img,
+                               g.changes, disabled=True))
+    return docs
 
 
 def item_system(family, page, tier, cfg, acts, item_uses):
@@ -966,8 +1017,7 @@ def build(family, page, tier, cfg):
         "folder": FOLDER,
         "sort": 0,
         "_id": item_id,
-        "effects": ([effect_doc(item_id, f"{page['name']} (Tier {tier})", img,
-                                changes)] if changes else []),
+        "effects": effect_docs(item_id, name, img, changes),
         "system": item_system(family, page, tier, cfg, acts, item_uses),
         "ownership": {"default": 0},
         "flags": {},

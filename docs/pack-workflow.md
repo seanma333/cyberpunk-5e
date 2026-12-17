@@ -225,9 +225,15 @@ What the generator decides, and what it leaves alone:
   the value casts to NaN; and because `movement.climb` starts as `null` and
   dnd5e turns an UPGRADE on a null into an OVERRIDE, that NaN gets *written*
   rather than ignored. The change rides at priority 40, above the walk bonuses
-  at 20, so DAE copies the speed after those have landed. Jet Boosters' flight
-  follows the same wording but is still manual, because flight is limited to
-  4 hours of capability and an always-on flying speed would read as unlimited.
+  at 20, so DAE copies the speed after those have landed.
+- A mechanic the player **spends** rather than simply has gets the same effect,
+  shipped `disabled: true` for them to toggle — `suspended("Jets Firing", ...)`
+  in the generator, which splits into its own effect document so switching it
+  does not disturb the item's passive changes. Jet Boosters' flying speed is the
+  case: it runs off 4 hours of capability recharging 2 hours per 12 idle, which
+  no recovery period expresses, so an always-on speed would read as unlimited
+  flight. Surfacing the number and leaving the duration to the table is the
+  point; a change the player cannot see is worse than one they must remember.
 
 Higher tiers are the one place the generator rewrites rather than copies. The
 wiki writes them as deltas ("Previous tier applies, except ..."), which a

@@ -33,15 +33,6 @@
     "attunement": "required",
     "attuned": false,
     "equipped": true,
-    "type": {
-      "value": "trinket",
-      "baseItem": ""
-    },
-    "armor": {
-      "value": null,
-      "dex": null,
-      "magicalBonus": null
-    },
     "hp": {
       "value": 0,
       "max": 0,
@@ -53,8 +44,6 @@
       "conditions": ""
     },
     "strength": null,
-    "proficient": null,
-    "properties": [],
     "activities": {
       "xWes0lDONwgN7gzr": {
         "_id": "xWes0lDONwgN7gzr",
@@ -117,7 +106,18 @@
     "cover": null,
     "unidentified": {
       "description": ""
-    }
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
   },
   "ownership": {
     "default": 0

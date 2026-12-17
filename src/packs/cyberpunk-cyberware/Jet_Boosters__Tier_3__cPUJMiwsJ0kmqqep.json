@@ -7,11 +7,17 @@
   "_id": "cPUJMiwsJ0kmqqep",
   "effects": [
     {
-      "_id": "6AscLb8XmkMKSfxT",
-      "name": "Jet Boosters (Tier 3)",
+      "_id": "k3Y0jibsihLqVNFV",
+      "name": "Jets Firing",
       "img": "modules/cyberpunk-5e/assets/cyberware_icons/jet_boosters.png",
       "type": "base",
       "changes": [
+        {
+          "key": "system.attributes.movement.fly",
+          "mode": 4,
+          "value": "@attributes.movement.walk",
+          "priority": 40
+        },
         {
           "key": "system.attributes.movement.hover",
           "mode": 5,
@@ -19,7 +25,7 @@
           "priority": 20
         }
       ],
-      "disabled": false,
+      "disabled": true,
       "duration": {
         "startTime": null,
         "seconds": null,
@@ -46,7 +52,7 @@
         "compendiumSource": null,
         "duplicateSource": null
       },
-      "_key": "!items.effects!cPUJMiwsJ0kmqqep.6AscLb8XmkMKSfxT"
+      "_key": "!items.effects!cPUJMiwsJ0kmqqep.k3Y0jibsihLqVNFV"
     }
   ],
   "system": {
@@ -76,15 +82,6 @@
     "attunement": "required",
     "attuned": false,
     "equipped": true,
-    "type": {
-      "value": "trinket",
-      "baseItem": ""
-    },
-    "armor": {
-      "value": null,
-      "dex": null,
-      "magicalBonus": null
-    },
     "hp": {
       "value": 0,
       "max": 0,
@@ -96,8 +93,6 @@
       "conditions": ""
     },
     "strength": null,
-    "proficient": null,
-    "properties": [],
     "activities": {
       "3Nj5tEwNiG6jsbPp": {
         "_id": "3Nj5tEwNiG6jsbPp",
@@ -160,7 +155,18 @@
     "cover": null,
     "unidentified": {
       "description": ""
-    }
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
   },
   "ownership": {
     "default": 0
