@@ -1,0 +1,312 @@
+{
+  "name": "Warp Cortex (Tier 3)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/warp_cortex.png",
+  "folder": "UHgtTN330PMdSsgF",
+  "sort": 0,
+  "_id": "FamfURY610rmC5eA",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>When this experimental cyberware is installed, a serum of highly charged quantum substances is injected directly into your cerebral cortex, where nanobots spread and prepare them to react to your mental commands. When activated, the quantum substance allows you to supersede the standard rules of physics and move long distances without entering the intervening space.</p><p><strong>Tier 3. </strong>This cyberware has 12 charges. You can expend some of its charges to cast one of the following spells from it, using the spell's normal casting time: misty step (2 charges), blink (3 charges), or dimension door (4 charges). When you cast one of these spells, attacks against you have disadvantage until the end of your next turn.</p><p>Additionally, as a bonus action, you may spend 5 charges to force a creature that you can see within 30 feet of you to make a DC 16 Charisma saving throw. On a failed save, you teleport to the creature's space and the creature teleports to your previous space, so long as there is enough space for both you and the creature. A creature can willingly fail this saving throw.</p><p>The warp cortex regains 2d4 + 2 charges daily at dawn.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 875000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "Kqcmm85HZFjI33js": {
+        "_id": "Kqcmm85HZFjI33js",
+        "type": "cast",
+        "name": "Cast Misty Step",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "Attacks against you have disadvantage until the end of your next turn.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": null,
+            "override": false
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.wqfAVANuQonNBgnL"
+        }
+      },
+      "ok3Je1qu4dbzmIPh": {
+        "_id": "ok3Je1qu4dbzmIPh",
+        "type": "cast",
+        "name": "Cast Blink",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "Attacks against you have disadvantage until the end of your next turn.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "3",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": null,
+            "override": false
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.GSvLWcdCZLQkilXT"
+        }
+      },
+      "gSraZRqqRg1tJnL8": {
+        "_id": "gSraZRqqRg1tJnL8",
+        "type": "cast",
+        "name": "Cast Dimension Door",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "Attacks against you have disadvantage until the end of your next turn.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "4",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": null,
+            "override": false
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.A4RsPuSvB9wFtz1j"
+        }
+      },
+      "ljDLCvaHHG1snm1R": {
+        "_id": "ljDLCvaHHG1snm1R",
+        "type": "save",
+        "name": "Quantum Swap",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "On a failed save you and the creature swap places, so long as there is room for both. A creature can willingly fail the save.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "5",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "cha"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "16"
+          }
+        },
+        "range": {
+          "value": 30,
+          "units": "ft",
+          "special": "",
+          "override": true
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "12",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "2d4 + 2"
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!FamfURY610rmC5eA"
+}

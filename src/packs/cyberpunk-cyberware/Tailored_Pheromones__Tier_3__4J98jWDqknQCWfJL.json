@@ -1,0 +1,262 @@
+{
+  "name": "Tailored Pheromones (Tier 3)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/tailored_pheromones.png",
+  "folder": "UHgtTN330PMdSsgF",
+  "sort": 0,
+  "_id": "4J98jWDqknQCWfJL",
+  "effects": [
+    {
+      "_id": "InGgwxindU1WFdQ1",
+      "name": "Tailored Pheromones (Tier 3)",
+      "img": "modules/cyberpunk-5e/assets/cyberware_icons/tailored_pheromones.png",
+      "type": "base",
+      "changes": [
+        {
+          "key": "system.abilities.cha.bonuses.check",
+          "mode": 2,
+          "value": "+4",
+          "priority": 20
+        },
+        {
+          "key": "system.abilities.cha.bonuses.save",
+          "mode": 2,
+          "value": "+4",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!4J98jWDqknQCWfJL.InGgwxindU1WFdQ1"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "<p>Your internal chemistry is designed to enchant others with pheromones you can release from your skin. At tier 3, you can exude a cloud of pheromones in emergencies that will leave those around you in a daze.</p><p><strong>Tier 3. </strong>You gain a +4 bonus to Charisma ability checks and Charisma saving throws.</p><p>As an action, you can target one humanoid of your choice within 5 feet of you with your pheromones, forcing it to make a DC 15 Wisdom saving throw. It must breathe air to be affected. The target can be hostile, though it has advantage on the saving throw if you or your companions are fighting it. If it fails the saving throw, it is charmed by you for one hour or until you or your companions do anything harmful to it. The charmed creature regards you as a friendly acquaintance.</p><p>If a creature's saving throw is successful or the effect ends for it, the creature is immune to your pheromones for the next 24 hours. If the save succeeds by 5 or more, the creature is aware that you attempted to charm it.</p><p>You can use this ability a number of times equal to your proficiency bonus. You regain all expended uses when you finish a long rest.</p><p>Additionally, as an action, you can exude a cloud of pheromones. Each creature of your choice within 15 feet of you that breathes air must succeed on a DC 15 Constitution saving throw or be incapacitated until the end of your next turn. You can't use this ability again until you finish a long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 875000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "oKkywJshdX5ZiNTO": {
+        "_id": "oKkywJshdX5ZiNTO",
+        "type": "utility",
+        "name": "Pheromone Charm",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "@prof",
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "AArs48Qh25vF8rwT": {
+        "_id": "AArs48Qh25vF8rwT",
+        "type": "utility",
+        "name": "Pheromone Cloud",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "range": {
+          "value": null,
+          "units": "self",
+          "special": "",
+          "override": true
+        },
+        "target": {
+          "template": {
+            "count": "1",
+            "contiguous": false,
+            "type": "radius",
+            "size": "15",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "override": true,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!4J98jWDqknQCWfJL"
+}

@@ -1,0 +1,249 @@
+{
+  "name": "Cyberarms (Tier 4)",
+  "type": "weapon",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/cyberarm.png",
+  "folder": "IWJaclOF4g7sFtgX",
+  "sort": 0,
+  "_id": "S8kkx7LAN1lRbDw5",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>Your arms are replaced with armored prosthetics, from cheap models off the street to top-of-the-line corporate designs. Reinforced knuckles and servo-driven joints put the force of a hydraulic press behind every punch. If you are missing one or both arms, this cyberware replaces them. At tier 3, a piston built into each forearm can fire on impact.</p><p><strong>Tier 4. </strong>When you hit a creature with an unarmed strike made with your cyberarms, it takes an extra 1d4 bludgeoning damage.</p><p>Your unarmed strikes made with your cyberarms count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage, and you gain a +3 bonus to attack and damage rolls with them.</p><p>In addition, your cyberarms have 5 charges. When you hit a creature with an unarmed strike made with your cyberarms, you can expend 1 charge to deal an extra 4d6 thunder damage to it, push it up to 20 feet away from you, and knock it prone. The cyberarms regain 1d4 + 1 expended charges daily at dawn.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4375000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "VjA5cSVh9LR8JKR6": {
+        "_id": "VjA5cSVh9LR8JKR6",
+        "type": "attack",
+        "name": "Cyberarm Unarmed Strike",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "attack": {
+          "ability": "",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "melee",
+            "classification": "unarmed"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": []
+        }
+      },
+      "DCZvfIXCOZDHlUFV": {
+        "_id": "DCZvfIXCOZDHlUFV",
+        "type": "damage",
+        "name": "Piston Strike",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "When you hit with an unarmed strike made with your cyberarms. Also pushes the target up to 20 feet away, and knocks it prone.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "damage": {
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": 4,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "thunder"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "5",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "formula",
+          "formula": "1d4 + 1"
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "natural",
+      "baseItem": ""
+    },
+    "properties": [
+      "mgc"
+    ],
+    "proficient": 1,
+    "damage": {
+      "base": {
+        "number": 1,
+        "denomination": 4,
+        "bonus": "1",
+        "types": [
+          "bludgeoning"
+        ],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": 1,
+          "formula": ""
+        }
+      },
+      "versatile": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": 1,
+          "formula": ""
+        }
+      }
+    },
+    "magicalBonus": 3,
+    "mastery": "",
+    "ammunition": {
+      "type": ""
+    },
+    "armor": {
+      "value": null
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "reach": null,
+      "units": ""
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!S8kkx7LAN1lRbDw5"
+}

@@ -1,0 +1,280 @@
+{
+  "name": "Internal Battery (Tier 3)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/internal_battery.png",
+  "folder": "UHgtTN330PMdSsgF",
+  "sort": 0,
+  "_id": "62HeQkFIm9hiAlfU",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>You install a battery into your body that can be used to power your legs or shock your foes. At tier 3, it automatically detects erratic heartbeats and delivers a defibrillating shock.</p><p><strong>Tier 3. </strong>This cyberware has 20 charges. You can spend 2 charges to Dash as a bonus action. When you hit a target with a melee attack, you can spend up to 3 charges and deal 1d6 lightning damage per charge. If you take a minimum of 4 lightning damage in a turn, you can regain a charge. If you spend 10 minutes connected to a power source, such as a wall outlet or a vehicle battery, you regain charges equal to half this cyberware's maximum number of charges. Once you do so, you can't do it again until you finish a short or long rest. You regain 2d8+4 charges over the course of a long rest.</p><p>Additionally, when you are reduced to 0 hit points but not killed outright, you can expend all charges and drop to 1 hit point instead so long as this cyberware has at least 1 charge. If this feature was triggered by a melee attack, you can use your reaction to deal 1d6 lightning damage per charge expended, to a maximum of 10d6, to the attacker. You can't use this feature again until you finish a long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 875000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "LvUoVC9GO70JPs6K": {
+        "_id": "LvUoVC9GO70JPs6K",
+        "type": "utility",
+        "name": "Dash",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "Jvtr6d8v7eWEMWEp": {
+        "_id": "Jvtr6d8v7eWEMWEp",
+        "type": "damage",
+        "name": "Shock the Target",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "When you hit a target with a melee attack. Up to 3 charges, dealing 1d6 lightning damage per charge.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "3"
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "damage": {
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "lightning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      },
+      "cQBZskOGWBMvMV06": {
+        "_id": "cQBZskOGWBMvMV06",
+        "type": "damage",
+        "name": "Defibrillating Discharge",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": null,
+          "condition": "When you are reduced to 0 hit points but not killed outright: expend all charges and drop to 1 hit point instead. If a melee attack triggered it, this deals 1d6 lightning damage per charge expended to the attacker, to a maximum of 10d6. Set the charges spent to match the bank.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "10"
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            },
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
+        },
+        "damage": {
+          "critical": {
+            "allow": false,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "lightning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "20",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "formula",
+          "formula": "2d8 + 4"
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!62HeQkFIm9hiAlfU"
+}

@@ -19,7 +19,16 @@ Inspired by games like Shadowrun and Cyberpunk 2020, but designed to feel like a
 ## Compatibility
 
 - Foundry VTT: v12
-- D&D 5e system: 3.3.1
+- D&D 5e system: 4.2–4.9 (verified on 4.4.4), legacy 2014 rules
+
+## Requirements
+
+- **[Dynamic Active Effects](https://gitlab.com/tposney/dae)** (DAE) — required.
+  Some cyberware sets one stat from another (Hydraulic Jacks tier 3 gives a
+  climbing speed equal to your walking speed), which needs DAE to resolve the
+  reference. Without it those effects write an invalid value rather than simply
+  doing nothing. DAE's major version tracks Foundry's, so a v12 world wants DAE
+  12.x.
 
 ## Installation
 

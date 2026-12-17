@@ -1,0 +1,192 @@
+{
+  "name": "Bone Lacing (Tier 3)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/bone_lacing.png",
+  "folder": "UHgtTN330PMdSsgF",
+  "sort": 0,
+  "_id": "ghkIEwAHu2HBGw2T",
+  "effects": [
+    {
+      "_id": "cWtipSsyNt4Qp3OL",
+      "name": "Bone Lacing (Tier 3)",
+      "img": "modules/cyberpunk-5e/assets/cyberware_icons/bone_lacing.png",
+      "type": "base",
+      "changes": [
+        {
+          "key": "system.abilities.con.bonuses.check",
+          "mode": 2,
+          "value": "+4",
+          "priority": 20
+        },
+        {
+          "key": "system.abilities.con.bonuses.save",
+          "mode": 2,
+          "value": "+4",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.hp.bonuses.level",
+          "mode": 2,
+          "value": "+2",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!ghkIEwAHu2HBGw2T.cWtipSsyNt4Qp3OL"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "<p>Your bones are carefully coated with a thin layer of protective steel. In addition to reinforcing your pathetic, shatterable organic bones, this cyberware also sets off metal detectors and will increase your bodyweight by 20%. At tier 3, the steel is replaced with non-metal ceramic composites and your musculoskeletal vulnerabilities, such as the gaps between your ribs, are lined with a protective mesh.</p><p><strong>Tier 3. </strong>You gain a +4 bonus to Constitution ability checks and Constitution saving throws. Your hit point maximum increases by an amount equal to twice your level, and it increases by 2 every time you gain a level. If an effect moves you against your will along the ground, you can reduce the distance you are moved by up to 20 feet.</p><p>Any critical hit against you becomes a normal hit. Additionally, when you are reduced to 0 hit points and are not killed outright, you can choose to drop to 1 hit point instead. You can't use this ability again until you finish a long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 875000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "wHC4owSInDt1YxEK": {
+        "_id": "wHC4owSInDt1YxEK",
+        "type": "utility",
+        "name": "Cling to Life",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "When you are reduced to 0 hit points and are not killed outright.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!ghkIEwAHu2HBGw2T"
+}

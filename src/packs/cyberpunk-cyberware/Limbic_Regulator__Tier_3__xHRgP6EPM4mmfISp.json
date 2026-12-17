@@ -1,0 +1,198 @@
+{
+  "name": "Limbic Regulator (Tier 3)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/limbic_regulator.png",
+  "folder": "UHgtTN330PMdSsgF",
+  "sort": 0,
+  "_id": "xHRgP6EPM4mmfISp",
+  "effects": [
+    {
+      "_id": "ZoQhnaDjnksYfWtS",
+      "name": "Limbic Regulator (Tier 3)",
+      "img": "modules/cyberpunk-5e/assets/cyberware_icons/limbic_regulator.png",
+      "type": "base",
+      "changes": [
+        {
+          "key": "system.abilities.wis.bonuses.check",
+          "mode": 2,
+          "value": "+4",
+          "priority": 20
+        },
+        {
+          "key": "system.abilities.wis.bonuses.save",
+          "mode": 2,
+          "value": "+4",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "charmed",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "value": "frightened",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!xHRgP6EPM4mmfISp.ZoQhnaDjnksYfWtS"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "<p>A cluster of specialized nervous tissue is grafted into your brainstem and wired into your limbic system, where it amplifies the body's own pain gate and dampens the panic signals that flood the brain under stress. You stay calm when you should be screaming, and that clarity lets you read a room, spot a threat, or see through a lie while everyone around you is rattled, though with your body's warning signals muted, you can't always tell how badly you're hurt. At tier 3, the tissue also shields your mind from fear and outside influence.</p><p><strong>Tier 3. </strong>You gain a +4 bonus to Wisdom ability checks and Wisdom saving throws, and you are immune to the charmed and frightened conditions. While you have half your hit points or fewer, you gain temporary hit points equal to twice your proficiency bonus at the start of each of your turns. Because you can't feel much through this cyberware, you have disadvantage on Wisdom (Perception) checks that rely on touch.</p><p>Additionally, when you fail an Intelligence, Wisdom, or Charisma saving throw, you can use your reaction to succeed instead. You can't use this ability again until you finish a short or long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 875000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "jKfPt2w8Igb0c3Ip": {
+        "_id": "jKfPt2w8Igb0c3Ip",
+        "type": "utility",
+        "name": "Succeed on a Mental Save",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": null,
+          "condition": "When you fail an Intelligence, Wisdom, or Charisma saving throw.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!xHRgP6EPM4mmfISp"
+}

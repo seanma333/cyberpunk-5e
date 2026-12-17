@@ -1,0 +1,131 @@
+{
+  "name": "Auto-Injector (Tier 1)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/auto_injector.png",
+  "folder": "QUq90UqJRntIkhlX",
+  "sort": 0,
+  "_id": "rSMtRlej1iS810Ks",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>A compact reservoir and injection system is implanted in your forearm, connected directly to your bloodstream. It stores drugs and med serums out of sight and delivers them in precisely measured doses the moment you need them.</p><p><strong>Tier 1. </strong>This cyberware can hold up to 3 doses of drugs or med serums, in any combination. Loading a dose into it takes an action. The doses are hidden inside your body and can't be found by a pat-down or a scan unless the searcher knows to look for the injector.</p><p>When you roll initiative, you can inject yourself with any number of loaded doses of a single drug, or with one loaded med serum (no action required). You can also do so as a bonus action on your turn.</p><p>If you drop to 0 hit points and aren't killed outright, the injector automatically injects you with one loaded med serum, if it holds one.</p><p>Because the injector measures each dose precisely, you have advantage on overdosing saving throws triggered by drugs you inject with it.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 15000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "7r1ocXiRF8DHrEZZ": {
+        "_id": "7r1ocXiRF8DHrEZZ",
+        "type": "utility",
+        "name": "Inject a Dose",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "No action required when you roll initiative. Loading a dose takes an action; reset the uses by hand when you reload.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "3"
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "3",
+      "recovery": []
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!rSMtRlej1iS810Ks"
+}

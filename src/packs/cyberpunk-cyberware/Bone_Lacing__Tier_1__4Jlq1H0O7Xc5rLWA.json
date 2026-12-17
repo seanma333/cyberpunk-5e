@@ -1,0 +1,192 @@
+{
+  "name": "Bone Lacing (Tier 1)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/bone_lacing.png",
+  "folder": "QUq90UqJRntIkhlX",
+  "sort": 0,
+  "_id": "4Jlq1H0O7Xc5rLWA",
+  "effects": [
+    {
+      "_id": "SD8lsubgqHD50LA1",
+      "name": "Bone Lacing (Tier 1)",
+      "img": "modules/cyberpunk-5e/assets/cyberware_icons/bone_lacing.png",
+      "type": "base",
+      "changes": [
+        {
+          "key": "system.abilities.con.bonuses.check",
+          "mode": 2,
+          "value": "+2",
+          "priority": 20
+        },
+        {
+          "key": "system.abilities.con.bonuses.save",
+          "mode": 2,
+          "value": "+2",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.hp.bonuses.level",
+          "mode": 2,
+          "value": "+1",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!4Jlq1H0O7Xc5rLWA.SD8lsubgqHD50LA1"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "<p>Your bones are carefully coated with a thin layer of protective steel. In addition to reinforcing your pathetic, shatterable organic bones, this cyberware also sets off metal detectors and will increase your bodyweight by 20%. At tier 3, the steel is replaced with non-metal ceramic composites and your musculoskeletal vulnerabilities, such as the gaps between your ribs, are lined with a protective mesh.</p><p><strong>Tier 1. </strong>You gain a +2 bonus to Constitution ability checks and Constitution saving throws. Your hit point maximum increases by an amount equal to your level, and it increases by 1 when you gain a level. If an effect moves you against your will along the ground, you can reduce the distance you are moved by up to 10 feet.</p><p>As a reaction when you suffer a critical hit from an attack, you can turn that attack into a normal hit. You can't use this ability again until you finish a short or long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 35000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "7RgfjQywUdblRII6": {
+        "_id": "7RgfjQywUdblRII6",
+        "type": "utility",
+        "name": "Deflect a Critical Hit",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": null,
+          "condition": "When you suffer a critical hit from an attack.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!4Jlq1H0O7Xc5rLWA"
+}

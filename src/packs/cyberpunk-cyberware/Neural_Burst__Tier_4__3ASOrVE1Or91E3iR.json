@@ -1,0 +1,137 @@
+{
+  "name": "Neural Burst (Tier 4)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/neural_burst.png",
+  "folder": "IWJaclOF4g7sFtgX",
+  "sort": 0,
+  "_id": "3ASOrVE1Or91E3iR",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>Your nervous system is replaced with a synthetic cable array based on fiber optics. You have the ability to increase your perception and movement to an astonishingly fast speed for a short period of time. While you feel like you are moving and acting normally, everything else seems to be moving through molasses. The burden this puts on the body is crippling.</p><p><strong>Tier 4. </strong>You can gain the effects of this cyberware as a reaction at any time. Using this as a reaction to an attack against you or a saving throw you make allows you to negate the trigger's damage and effects. Additionally, when you use this reaction, you instantly gain a turn, potentially in the middle of another creature's turn, during which you have advantage on attacks, other creatures have disadvantage on saving throws against effects caused by you, and other creatures cannot use their reactions. You suffer two points of exhaustion at the end of this extra turn.</p><p>Once you use this cyberware, you must finish a short or long rest before you can do it again.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5000000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "DmrgYhyMqhXSJ1mJ": {
+        "_id": "DmrgYhyMqhXSJ1mJ",
+        "type": "utility",
+        "name": "Neural Burst",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!3ASOrVE1Or91E3iR"
+}

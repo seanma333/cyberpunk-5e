@@ -1,0 +1,406 @@
+{
+  "name": "Hologram Projector (Tier 2)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/hologram_projector.png",
+  "folder": "CdrZy0q0Xy8g0gLm",
+  "sort": 0,
+  "_id": "ce7yeSJbAQ6UxSpg",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>This cyberware involves getting numerous hologram projectors and directional speakers installed into your body. When you activate them, you can project images around yourself or the nearby environment.</p><p>The projector creates holograms that mimic spells of the illusion school. While the effects are similar to magic, and may require your concentration, they are not magic, and are unaffected by spells such as counterspell or dispel magic. If you lose sight of a hologram you have created, the hologram ends.</p><p>For the purpose of these holograms, your spell save DC is 15.</p><p><strong>Tier 2. </strong>This cyberware has 10 charges. You can use an action to expend some of its charges to mimic one of the following spells: blur (2 charges), disguise self (1 charge), major image (3 charges, sounds and images only), mirror image (2 charges), silent image (1 charge).</p><p>If you have an arm, leg, eye, or ear removed, you can use it to mimic the programmed illusion spell by setting it down within 120 feet of the target. So long as the limb isn't moved out of range or sight of the target, the hologram will act according to the spell, except that it has a duration of 48 hours.</p><p>The hologram projector regains 1d8 + 2 charges when you finish a long rest. If you expend the last charge, roll a d20. On a 1, your holograms malfunction, and your appearance changes to a form of the DM's choosing until you finish a long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 125000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "EfeuuTsXren9DzJ8": {
+        "_id": "EfeuuTsXren9DzJ8",
+        "type": "cast",
+        "name": "Mimic Silent Image",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.BrBZdCCrJRIVg7YX"
+        }
+      },
+      "GnvWaaVOR0PeNSUp": {
+        "_id": "GnvWaaVOR0PeNSUp",
+        "type": "cast",
+        "name": "Mimic Disguise Self",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.A3q2gTNqG6fvNGrv"
+        }
+      },
+      "sSb2lXY0oeo7N53e": {
+        "_id": "sSb2lXY0oeo7N53e",
+        "type": "cast",
+        "name": "Mimic Blur",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.UDUnlfPsOAbq2RSE"
+        }
+      },
+      "VIXIhw5LQUABxRm4": {
+        "_id": "VIXIhw5LQUABxRm4",
+        "type": "cast",
+        "name": "Mimic Mirror Image",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "2",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.X4c8xCkmF8U9HUMz"
+        }
+      },
+      "h0kJDl0f9l0IfzWA": {
+        "_id": "h0kJDl0f9l0IfzWA",
+        "type": "cast",
+        "name": "Mimic Major Image",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "3",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.nslx2nT3p4lNkmdp"
+        }
+      },
+      "0o530LTeWaryfPBM": {
+        "_id": "0o530LTeWaryfPBM",
+        "type": "cast",
+        "name": "Mimic Programmed Illusion",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "Requires an arm, leg, eye, or ear of yours that has been removed, set down within 120 feet of the target. Lasts 48 hours, and ends if the limb is moved out of range or sight of the target. Costs no charges.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.bA2sk9eMKBeY7EPD"
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "10",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "formula",
+          "formula": "1d8 + 2"
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!ce7yeSJbAQ6UxSpg"
+}

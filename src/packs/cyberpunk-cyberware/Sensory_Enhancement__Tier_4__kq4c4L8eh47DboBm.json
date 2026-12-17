@@ -1,0 +1,198 @@
+{
+  "name": "Sensory Enhancement (Tier 4)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/sensory_enhancement.png",
+  "folder": "IWJaclOF4g7sFtgX",
+  "sort": 0,
+  "_id": "kq4c4L8eh47DboBm",
+  "effects": [
+    {
+      "_id": "0KYqYvKBOBW3U8lo",
+      "name": "Sensory Enhancement (Tier 4)",
+      "img": "modules/cyberpunk-5e/assets/cyberware_icons/sensory_enhancement.png",
+      "type": "base",
+      "changes": [
+        {
+          "key": "system.attributes.senses.darkvision",
+          "mode": 2,
+          "value": "90",
+          "priority": 10
+        },
+        {
+          "key": "system.attributes.senses.darkvision",
+          "mode": 4,
+          "value": "120",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.senses.blindsight",
+          "mode": 4,
+          "value": "120",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.senses.truesight",
+          "mode": 4,
+          "value": "120",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!kq4c4L8eh47DboBm.0KYqYvKBOBW3U8lo"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "<p>You install sensors in your eyes that allow you to see in the dark. If you are missing one or more eyes, this cyberware replaces them and allows you to see through them. At tier 2, you install sensors that can pick up subtle shifts and shimmers in the air. At tier 3, emitters in your ears send out continuous ultrasound pulses and a receiver picks up the echoes of these pulses to create a topographic map in your brain. At tier 4, your enhancements are enchanted with powerful divination magic, granting you state-of-the-art vision and hearing.</p><p><strong>Tier 4. </strong>You have darkvision out to a range of 120 feet. If you already have darkvision, the range increases by 90 feet. You have blindsight and truesight out to a range of 120 feet. You have advantage on saving throws against effects which would blind you. You have advantage on Wisdom (Perception) checks that rely on sight or hearing. You see invisible creatures and objects as if they were visible. You can't be surprised while you are conscious.</p><p>In addition, as an action, you gain the ability to see through solid objects (except lead) to a range of 30 feet for 1 minute. During that time, you perceive objects and creatures as transparent outlines. Once you use the cyberware in this manner, you can't use it again until you finish a short or long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 3125000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "FKEKknNfbKvgI82C": {
+        "_id": "FKEKknNfbKvgI82C",
+        "type": "utility",
+        "name": "See Through Objects",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!kq4c4L8eh47DboBm"
+}

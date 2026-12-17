@@ -1,0 +1,22 @@
+{
+  "name": "Tier 1",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "_id": "QUq90UqJRntIkhlX",
+  "description": "",
+  "sort": 100000,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
+  },
+  "_key": "!folders!QUq90UqJRntIkhlX"
+}
