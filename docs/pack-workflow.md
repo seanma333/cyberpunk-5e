@@ -210,6 +210,19 @@ What the generator decides, and what it leaves alone:
 - Extra damage on a hit you have already rolled (Cyberarms' piston, Cyberclaws'
   poison) is a **damage** activity, not an attack, and a pool that recharges by
   dice uses recovery type `formula`.
+- A **bank of charges** that several abilities spend at different rates (batch 3)
+  goes in `system.uses`, listed in `CHARGES`, and each activity names its own
+  cost as an `itemUses` consumption target. Where the wiki lets one activation
+  spend a variable amount, `consumption.scaling.max` is the **total** allowed,
+  not the extra — dnd5e shows the player a 1-to-max slider and stores
+  `value - 1` — and a damage part set to `scaling.mode = "whole"` with
+  `number: 1` then grows one die per charge, so the cost and the dice stay in
+  step. An ability that spends charges *and* is capped per rest (Internal
+  Battery's defibrillator) carries two consumption targets, the second against
+  its own `uses`.
+- A **flat save DC** leaves `save.dc.calculation` empty and puts the number in
+  `save.dc.formula`: dnd5e reads the formula only when no calculation is named,
+  so the DC stays put instead of tracking the wearer's spellcasting.
 - A **cooldown measured in turns** (Laser Designator) has no matching recovery
   period, and anything else conditional stays in the description.
 - Effect values on a **formula field** are written signed (`"+2"`, not `"2"`),

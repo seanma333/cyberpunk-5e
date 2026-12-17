@@ -342,6 +342,22 @@ COMPOSED = {
         "ceilings, while leaving your hands free. You have a climbing speed "
         "equal to your walking speed.",
     ],
+
+    # The only batch 3 tier that defers. Its first paragraph cannot carry()
+    # from tier 2, because tier 3 is precisely a rewrite of tier 2's two
+    # numbers -- 20 charges instead of 10, and 2d8+4 instead of 1d8+2.
+    ("Internal Battery", 3): [
+        "This cyberware has 20 charges. You can spend 2 charges to Dash as a "
+        "bonus action. When you hit a target with a melee attack, you can "
+        "spend up to 3 charges and deal 1d6 lightning damage per charge. If "
+        "you take a minimum of 4 lightning damage in a turn, you can regain a "
+        "charge. If you spend 10 minutes connected to a power source, such as "
+        "a wall outlet or a vehicle battery, you regain charges equal to half "
+        "this cyberware's maximum number of charges. Once you do so, you "
+        "can't do it again until you finish a short or long rest. You regain "
+        "2d8+4 charges over the course of a long rest.",
+        carry(3, "Additionally, when you are reduced to 0 hit points"),
+    ],
 }
 
 DEFERS = re.compile(r"[Pp]revious tiers? appl")
@@ -503,7 +519,8 @@ def immunity(*conditions):
 # because one counter cannot serve both.
 
 def act(kind, name, activation, max_uses=None, period=None, *, condition="",
-        scaling_max=None, cone=None, radius=None, recover=None, payload=None):
+        scaling_max=None, cone=None, radius=None, recover=None, payload=None,
+        cost=None, range_ft=None):
     """One activated ability.
 
     `kind` is the activity type: "utility" for a card and a pool, "attack" for
@@ -515,11 +532,17 @@ def act(kind, name, activation, max_uses=None, period=None, *, condition="",
     that formula instead of refilling the pool. `scaling_max` allows a single
     activation to spend several uses at once. `cone` and `radius` give the
     activity a measured template in feet, originating on the user.
+
+    `cost` is how many charges the ability draws from the item's shared pool
+    (see CHARGES), which is a different thing from `max_uses`: batch 3's
+    implants carry one bank of charges that every ability spends at its own
+    rate, and an ability can have both -- Internal Battery's defibrillator
+    expends charges *and* fires once per long rest.
     """
     return {"kind": kind, "name": name, "activation": activation,
             "max": max_uses, "period": period, "condition": condition,
-            "scaling_max": scaling_max, "recover": recover,
-            "payload": payload or {},
+            "scaling_max": scaling_max, "recover": recover, "cost": cost,
+            "range_ft": range_ft, "payload": payload or {},
             "template": (("cone", cone) if cone else
                          ("radius", radius) if radius else None)}
 
@@ -565,6 +588,33 @@ def rider(name, activation, max_uses=None, period=None, *, parts=(), **kw):
     return act("damage", name, activation, max_uses, period, payload={
         "damage": {"critical": {"allow": False, "bonus": ""},
                    "parts": list(parts)},
+    }, **kw)
+
+
+def per_charge(number, denomination, damage_type):
+    """A damage part that grows by one die for each extra charge spent.
+
+    dnd5e feeds the number of *additional* uses consumed in as the scaling
+    step, so a base of one die plus `scaling.number = 1` reads as the wiki's
+    "1d6 per charge": one charge rolls 1d6, three roll 3d6.
+    """
+    part = dmg(number, denomination, damage_type)
+    part["scaling"] = {"mode": "whole", "number": 1, "formula": ""}
+    return part
+
+
+def saving_throw(name, activation, ability, dc, *, max_uses=None, period=None,
+                 **kw):
+    """An ability that makes its target save. The DC is flat, not derived.
+
+    `save.dc.calculation` is left empty on purpose: dnd5e reads the DC from
+    `formula` only when no calculation is named, which is what a fixed DC 15
+    needs -- the implant's DC does not scale with the wearer.
+    """
+    return act("save", name, activation, max_uses, period, payload={
+        "damage": {"onSave": "none", "parts": []},
+        "save": {"ability": [ability],
+                 "dc": {"calculation": "", "formula": str(dc)}},
     }, **kw)
 
 
@@ -622,6 +672,37 @@ def invisibility(minutes):
         condition=f"Each use spends 1 minute of the {minutes} minutes of "
                   "duration; the cyberware regains all of it daily at dawn.",
         scaling_max=str(minutes))
+
+
+# A bank of charges shared by every ability on the item: (max, recovery, period).
+# Each of these recovers by rolling dice rather than refilling, so the pool is
+# rarely full -- which is the point of the mechanic.
+CHARGES = {
+    ("EMP Projector", 2): (10, "1d8 + 2", "lr"),
+    ("Hologram Projector", 2): (10, "1d8 + 2", "lr"),
+    ("Internal Battery", 2): (10, "1d8 + 2", "lr"),
+    ("Internal Battery", 3): (20, "2d8 + 4", "lr"),
+    ("Warp Cortex", 3): (20, "2d4 + 2", "dawn"),
+}
+
+
+def mimic(spell, cost):
+    """A hologram of a spell. Not magic, so it is a utility, not a cast."""
+    return use(f"Mimic {spell}", "action", cost=cost)
+
+
+def warp(spell, cost, activation="action"):
+    return use(f"Cast {spell}", activation, cost=cost,
+               condition="Attacks against you have disadvantage until the end "
+                         "of your next turn.")
+
+
+# Internal Battery's two staples, identical at both tiers.
+DASH = use("Dash", "bonus", cost=2)
+SHOCK = rider("Shock the Target", "special", cost=1, scaling_max="3",
+              parts=[per_charge(1, 6, "lightning")],
+              condition="When you hit a target with a melee attack. Up to 3 "
+                        "charges, dealing 1d6 lightning damage per charge.")
 
 
 ACTIVITIES = {
@@ -697,6 +778,50 @@ ACTIVITIES = {
                          "target's Strength (Athletics) or Dexterity "
                          "(Acrobatics)."),
     ],
+
+    # ---- batch 3 --------------------------------------------------------
+    ("EMP Projector", 2): [
+        use("Disable Nearby Machines", "action", cost=1, scaling_max="10",
+            radius=30,
+            condition="Machines within 30 feet stop working, and wireless and "
+                      "radio connections are suppressed within 100 feet, for a "
+                      "number of minutes equal to the charges spent."),
+        saving_throw("Disrupt a Construct or Vehicle", "bonus", "con", 15,
+                     cost=2, range_ft=100,
+                     condition="A construct with the Electronics feature is "
+                               "stunned until the end of your next turn, and "
+                               "repeats the save at the end of each of its "
+                               "turns. A vehicle has its speed reduced to 0 "
+                               "and can take no actions or reactions until the "
+                               "end of your next turn."),
+    ],
+    ("Hologram Projector", 2): [
+        mimic("Silent Image", 1),
+        mimic("Disguise Self", 1),
+        mimic("Blur", 2),
+        mimic("Mirror Image", 2),
+        mimic("Major Image", 3),
+    ],
+    ("Internal Battery", 2): [DASH, SHOCK],
+    ("Internal Battery", 3): [DASH, SHOCK, rider(
+        "Defibrillating Discharge", "reaction", "1", "lr", cost=1,
+        scaling_max="10", parts=[per_charge(1, 6, "lightning")],
+        condition="When you are reduced to 0 hit points but not killed "
+                  "outright: expend all charges and drop to 1 hit point "
+                  "instead. If a melee attack triggered it, this deals 1d6 "
+                  "lightning damage per charge expended to the attacker, to a "
+                  "maximum of 10d6. Set the charges spent to match the bank."),
+    ],
+    ("Warp Cortex", 3): [
+        warp("Misty Step", 2, "bonus"),
+        warp("Blink", 3),
+        warp("Dimension Door", 4),
+        warp("Arcane Gate", 6),
+        saving_throw("Quantum Swap", "bonus", "cha", 16, cost=5, range_ft=30,
+                     condition="On a failed save you and the creature swap "
+                               "places, so long as there is room for both. A "
+                               "creature can willingly fail the save."),
+    ],
 }
 
 
@@ -731,16 +856,44 @@ def template_fields(spec):
     }
 
 
-def activity_doc(family, tier, spec, pool):
-    """A Utility activity: a button that posts the rule and spends a use.
+def consumption_targets(spec, pool):
+    """What one activation spends.
 
-    `pool` is the consumption type -- "itemUses" when the item carries the only
-    pool, "activityUses" when the activity carries its own, and None when the
-    ability has no pool at all.
+    An ability can spend from two places at once. Internal Battery's tier 3
+    defibrillator draws charges from the item's bank *and* is limited to one use
+    per long rest, so it carries an `itemUses` target for the charges and an
+    `activityUses` target for the once-a-rest limit. Only the charge cost
+    scales; the once-a-rest limit is spent exactly once however many charges go
+    with it, which is why `scaling.mode` is set per target rather than globally.
+    """
+    targets = []
+    if spec["cost"] is not None:
+        targets.append({
+            "type": "itemUses", "target": "", "value": str(spec["cost"]),
+            "scaling": {"mode": "amount" if spec["scaling_max"] else "",
+                        "formula": ""},
+        })
+    if spec["max"]:
+        targets.append({
+            "type": pool, "target": "", "value": "1",
+            "scaling": {"mode": ("amount" if spec["scaling_max"]
+                                 and spec["cost"] is None else ""),
+                        "formula": ""},
+        })
+    return targets
+
+
+def activity_doc(family, tier, spec, pool):
+    """One activity: a button that posts the rule and spends what it costs.
+
+    `pool` is where the activity's *own* limit lives -- "itemUses" when the item
+    carries nothing else, "activityUses" when it has to carry its own counter.
+    Charges always come from the item, so they are always "itemUses".
     """
     aid = doc_id(f"activity|{family}|{spec['name']}", tier)
     scaling = spec["scaling_max"]
-    return aid, {
+    own_pool = spec["max"] and pool == "activityUses"
+    doc = {
         "_id": aid,
         "type": spec["kind"],
         "name": spec["name"],
@@ -750,36 +903,60 @@ def activity_doc(family, tier, spec, pool):
         "consumption": {
             "scaling": {"allowed": bool(scaling), "max": scaling or ""},
             "spellSlot": False,
-            "targets": ([] if pool is None else [{
-                "type": pool, "target": "", "value": "1",
-                "scaling": {"mode": "amount" if scaling else "", "formula": ""},
-            }]),
+            "targets": consumption_targets(spec, pool),
         },
         "description": {"chatFlavor": ""},
         "effects": [],
         **template_fields(spec),
-        "uses": (uses_data(spec) if pool == "activityUses"
+        "uses": (uses_data(spec) if own_pool
                  else {"spent": 0, "max": "", "recovery": []}),
         **({"roll": {"formula": "", "name": "", "prompt": False,
                      "visible": False}} if spec["kind"] == "utility" else {}),
         **spec["payload"],
     }
+    if spec["range_ft"]:
+        doc["range"] = {"value": spec["range_ft"], "units": "ft",
+                        "special": "", "override": True}
+    return aid, doc
+
+
+EMPTY_USES = {"spent": 0, "max": "", "recovery": []}
+
+
+def charge_uses(family, tier):
+    """The item's bank of charges, if this tier has one."""
+    spec = CHARGES.get((family, tier))
+    if not spec:
+        return None
+    maximum, formula, period = spec
+    return {"spent": 0, "max": str(maximum),
+            "recovery": [{"period": period, "type": "formula",
+                          "formula": formula}]}
 
 
 def activities(family, tier):
-    """-> (activities map, the item's own uses)."""
+    """-> (activities map, the item's own uses).
+
+    `system.uses` is the one pool the inventory row shows, so it goes to
+    whichever pool the item most wants on display: a bank of charges if the
+    tier has one, otherwise a lone ability's uses. Anything else carries its own
+    counter, because one `spent` cannot track two independent things.
+    """
     specs = ACTIVITIES.get((family, tier), [])
+    charges = charge_uses(family, tier)
     if not specs:
-        return {}, {"spent": 0, "max": "", "recovery": []}
-    pooled = [spec for spec in specs if spec["max"]]
-    # One pool lives on the item, which is where the inventory row reads it;
-    # two cannot share one counter, so each activity carries its own.
-    pool = "itemUses" if len(pooled) == 1 else "activityUses"
-    docs = dict(activity_doc(family, tier, spec,
-                             pool if spec["max"] else None)
-                for spec in specs)
-    item_uses = (uses_data(pooled[0]) if pooled and pool == "itemUses"
-                 else {"spent": 0, "max": "", "recovery": []})
+        return {}, charges or EMPTY_USES
+    if charges:
+        # The charges are the item's uses, so every per-rest limit alongside
+        # them has to live on its own activity.
+        pool = "activityUses"
+        item_uses = charges
+    else:
+        pooled = [spec for spec in specs if spec["max"]]
+        pool = "itemUses" if len(pooled) == 1 else "activityUses"
+        item_uses = (uses_data(pooled[0]) if pooled and pool == "itemUses"
+                     else EMPTY_USES)
+    docs = dict(activity_doc(family, tier, spec, pool) for spec in specs)
     return docs, item_uses
 
 
