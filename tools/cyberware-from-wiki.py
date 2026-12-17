@@ -430,6 +430,25 @@ def climb(distance):
              "value": str(distance), "priority": 20}]
 
 
+def climb_walk():
+    """A climbing speed equal to the walking speed, whatever it currently is.
+
+    This is the one effect in the pack that needs DAE: core dnd5e resolves
+    `@`-references only for the eleven keys in ActiveEffect5e.FORMULA_FIELDS,
+    and movement is not among them, so the value would cast to NaN. Worse,
+    `movement.climb` starts as null and dnd5e turns an UPGRADE on a null into
+    an OVERRIDE, so without DAE the NaN is *written* and the sheet shows a
+    broken climbing speed. That is why module.json requires DAE rather than
+    merely suggesting it.
+
+    The priority sits above the walk bonuses (which ride at 20, the default
+    `mode * 10` for ADD) so that DAE resolves this after they have landed:
+    Hydraulic Jacks' own +10 must be in the walking speed before it is copied.
+    """
+    return [{"key": "system.attributes.movement.climb", "mode": 4,
+             "value": "@attributes.movement.walk", "priority": 40}]
+
+
 def sense(kind, distance):
     return [{"key": f"system.attributes.senses.{kind}", "mode": 4,
              "value": str(distance), "priority": 20}]
@@ -821,8 +840,11 @@ CONFIG = {
         "tiers": (2, 3), "category": "natural", "properties": ("fin",),
         "damage": (1, 6, "bludgeoning", ""),
     }, "effects": {
-        t: [{"key": "system.attributes.movement.walk", "mode": 2, "value": "10",
-             "priority": 20}]
+        # Tier 3 also climbs at its walking speed, which by then includes the
+        # +10 this same item grants -- see climb_walk() on the ordering.
+        t: ([{"key": "system.attributes.movement.walk", "mode": 2,
+              "value": "10", "priority": 20}]
+            + (climb_walk() if t == 3 else []))
         for t in (1, 2, 3)
     }},
     "Integrated Grapple Gun": {"batch": 2, "icon": "integrated_grapple_gun"},

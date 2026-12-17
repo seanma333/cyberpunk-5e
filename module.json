@@ -205,6 +205,18 @@
           "maximum": "4.9.99"
         }
       }
+    ],
+    "requires": [
+      {
+        "id": "dae",
+        "type": "module",
+        "manifest": "https://gitlab.com/tposney/dae/raw/dndv4/package/module.json",
+        "compatibility": {
+          "minimum": "12.0.29",
+          "verified": "12.0.29",
+          "maximum": "12.999"
+        }
+      }
     ]
   },
   "id": "cyberpunk-5e"

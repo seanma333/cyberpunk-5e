@@ -17,6 +17,12 @@
           "mode": 2,
           "value": "10",
           "priority": 20
+        },
+        {
+          "key": "system.attributes.movement.climb",
+          "mode": 4,
+          "value": "@attributes.movement.walk",
+          "priority": 40
         }
       ],
       "disabled": false,

@@ -217,10 +217,17 @@ What the generator decides, and what it leaves alone:
   implants both adding to Strength saves would otherwise read `"12"`. dnd5e's
   `ActiveEffect5e.FORMULA_FIELDS` covers `system.attributes.ac.bonus`, which is
   not in the schema proper.
-- A speed that equals another speed (Jet Boosters' flight, Hydraulic Jacks' tier
-  3 climb) is **not** automated. Those are plain number fields on the actor and
-  nothing resolves `@attributes.movement.walk` outside a formula field, so the
-  value would cast to NaN.
+- A speed that **equals another speed** (Hydraulic Jacks' tier 3 climb) is
+  written as `@attributes.movement.walk`, which works only because DAE is
+  installed — hence `relationships.requires` in `module.json`. Core dnd5e
+  substitutes roll data for just the eleven keys in
+  `ActiveEffect5e.FORMULA_FIELDS` and movement is not among them, so without DAE
+  the value casts to NaN; and because `movement.climb` starts as `null` and
+  dnd5e turns an UPGRADE on a null into an OVERRIDE, that NaN gets *written*
+  rather than ignored. The change rides at priority 40, above the walk bonuses
+  at 20, so DAE copies the speed after those have landed. Jet Boosters' flight
+  follows the same wording but is still manual, because flight is limited to
+  4 hours of capability and an always-on flying speed would read as unlimited.
 
 Higher tiers are the one place the generator rewrites rather than copies. The
 wiki writes them as deltas ("Previous tier applies, except ..."), which a
