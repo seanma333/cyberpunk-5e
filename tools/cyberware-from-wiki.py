@@ -690,15 +690,68 @@ CHARGES = {
 }
 
 
-def mimic(spell, cost):
-    """A hologram of a spell. Not magic, so it is a utility, not a cast."""
-    return use(f"Mimic {spell}", "action", cost=cost)
+# The SRD spells these implants reproduce, from the system's own pack, so no
+# module is needed to resolve them. The wiki was reworded to stay inside the
+# SRD; anything added here that is not in dnd5e.spells brings a dependency with
+# it, which is why the ids are pinned rather than looked up by name.
+SPELLS = {
+    "Blink": "GSvLWcdCZLQkilXT",
+    "Blur": "UDUnlfPsOAbq2RSE",
+    "Dimension Door": "A4RsPuSvB9wFtz1j",
+    "Disguise Self": "A3q2gTNqG6fvNGrv",
+    "Major Image": "nslx2nT3p4lNkmdp",
+    "Mirror Image": "X4c8xCkmF8U9HUMz",
+    "Misty Step": "wqfAVANuQonNBgnL",
+    "Programmed Illusion": "bA2sk9eMKBeY7EPD",
+    "Silent Image": "BrBZdCCrJRIVg7YX",
+}
+
+
+def spell_cast(label, spell, cost=None, activation="action", *, save_dc=None,
+               **kw):
+    """Cast a real spell from the item, spending charges rather than a slot.
+
+    dnd5e wires this up through the item: using the cached spell finds this
+    activity again by its `cachedFor` flag, applies *this* activity's
+    consumption, and -- because a linked activity exists -- skips spell slot
+    consumption entirely. So the charges come off the bank and the wearer's own
+    spellcasting is untouched, which is what cyberware should do.
+
+    `label` is the button's name and wins over the spell's: the activity reads
+    `this._source.name || spell.name`, so a hologram can stay a "Mimic" while
+    still running the real spell. The default `properties` strip the verbal,
+    somatic and material components, since an implant has none.
+    """
+    return act("cast", label, activation, cost=cost, payload={
+        "spell": {
+            "ability": "",
+            "challenge": {"attack": None, "save": save_dc,
+                          "override": save_dc is not None},
+            "level": None,
+            "properties": ["vocal", "somatic", "material"],
+            # The implant is not a spellcaster, so the spell does not belong in
+            # the wearer's spellbook -- it is reached from the item alone.
+            "spellbook": False,
+            "uuid": f"Compendium.dnd5e.spells.Item.{SPELLS[spell]}",
+        },
+    }, **kw)
+
+
+def mimic(spell, cost=None, **kw):
+    """A hologram of a spell: the real spell's effects, under an honest name.
+
+    The wiki is firm that these are not magic -- counterspell and dispel magic
+    do nothing to them -- so the button says "Mimic", and remembering what that
+    means at the table is the GM's job, not the sheet's. The holograms use a
+    fixed save DC of 15 whoever is wearing the projector.
+    """
+    return spell_cast(f"Mimic {spell}", spell, cost, save_dc=15, **kw)
 
 
 def warp(spell, cost, activation="action"):
-    return use(f"Cast {spell}", activation, cost=cost,
-               condition="Attacks against you have disadvantage until the end "
-                         "of your next turn.")
+    return spell_cast(f"Cast {spell}", spell, cost, activation,
+                      condition="Attacks against you have disadvantage until "
+                                "the end of your next turn.")
 
 
 # Internal Battery's two staples, identical at both tiers.
@@ -805,6 +858,13 @@ ACTIVITIES = {
         mimic("Blur", 2),
         mimic("Mirror Image", 2),
         mimic("Major Image", 3),
+        # No charge cost in the rules: it runs off a removed limb instead, and
+        # lasts 48 hours rather than the spell's own duration.
+        mimic("Programmed Illusion",
+              condition="Requires an arm, leg, eye, or ear of yours that has "
+                        "been removed, set down within 120 feet of the target. "
+                        "Lasts 48 hours, and ends if the limb is moved out of "
+                        "range or sight of the target. Costs no charges."),
     ],
     ("Internal Battery", 2): [DASH, SHOCK],
     ("Internal Battery", 3): [DASH, SHOCK, rider(
@@ -909,7 +969,8 @@ def activity_doc(family, tier, spec, pool):
             "targets": consumption_targets(spec, pool),
         },
         "description": {"chatFlavor": ""},
-        "effects": [],
+        # CastActivityData deletes `effects` from the schema, so do not emit it.
+        **({} if spec["kind"] == "cast" else {"effects": []}),
         **template_fields(spec),
         "uses": (uses_data(spec) if own_pool
                  else {"spent": 0, "max": "", "recovery": []}),

@@ -226,6 +226,19 @@ What the generator decides, and what it leaves alone:
   that no document defines is silently ignored — which is what used to happen
   here, with all 52 items claiming a folder id that existed nowhere and landing
   at the root.
+- An ability that **reproduces a real spell** is a `cast` activity pointing at
+  `Compendium.dnd5e.spells.Item.<id>` (pinned in `SPELLS`; the system's own pack,
+  so no module is needed — the wiki was reworded to stay inside the SRD). Using
+  the cached spell finds the activity again through its `cachedFor` flag, applies
+  *that* activity's consumption, and skips spell slot consumption because a
+  linked activity exists, so charges come off the bank and the wearer's own
+  spellcasting is untouched. The activity's own `name` wins over the spell's
+  (`this._source.name || spell.name`), which is what lets the Hologram
+  Projector's buttons stay "Mimic X" while running the real spell — the wiki
+  insists holograms are not magic, and the sheet does not enforce that. Default
+  `properties` strip the verbal, somatic and material components, `spellbook` is
+  false, and `CastActivityData` deletes `effects` from the schema, so no
+  `effects` key is emitted.
 - A **flat save DC** leaves `save.dc.calculation` empty and puts the number in
   `save.dc.formula`: dnd5e reads the formula only when no calculation is named,
   so the DC stays put instead of tracking the wearer's spellcasting.

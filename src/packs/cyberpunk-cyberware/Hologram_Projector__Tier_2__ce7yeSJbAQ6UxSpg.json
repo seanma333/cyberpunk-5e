@@ -47,7 +47,7 @@
     "activities": {
       "EfeuuTsXren9DzJ8": {
         "_id": "EfeuuTsXren9DzJ8",
-        "type": "utility",
+        "type": "cast",
         "name": "Mimic Silent Image",
         "sort": 0,
         "activation": {
@@ -77,22 +77,31 @@
         "description": {
           "chatFlavor": ""
         },
-        "effects": [],
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.BrBZdCCrJRIVg7YX"
         }
       },
       "GnvWaaVOR0PeNSUp": {
         "_id": "GnvWaaVOR0PeNSUp",
-        "type": "utility",
+        "type": "cast",
         "name": "Mimic Disguise Self",
         "sort": 0,
         "activation": {
@@ -122,22 +131,31 @@
         "description": {
           "chatFlavor": ""
         },
-        "effects": [],
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.A3q2gTNqG6fvNGrv"
         }
       },
       "sSb2lXY0oeo7N53e": {
         "_id": "sSb2lXY0oeo7N53e",
-        "type": "utility",
+        "type": "cast",
         "name": "Mimic Blur",
         "sort": 0,
         "activation": {
@@ -167,22 +185,31 @@
         "description": {
           "chatFlavor": ""
         },
-        "effects": [],
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.UDUnlfPsOAbq2RSE"
         }
       },
       "VIXIhw5LQUABxRm4": {
         "_id": "VIXIhw5LQUABxRm4",
-        "type": "utility",
+        "type": "cast",
         "name": "Mimic Mirror Image",
         "sort": 0,
         "activation": {
@@ -212,22 +239,31 @@
         "description": {
           "chatFlavor": ""
         },
-        "effects": [],
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.X4c8xCkmF8U9HUMz"
         }
       },
       "h0kJDl0f9l0IfzWA": {
         "_id": "h0kJDl0f9l0IfzWA",
-        "type": "utility",
+        "type": "cast",
         "name": "Mimic Major Image",
         "sort": 0,
         "activation": {
@@ -257,17 +293,70 @@
         "description": {
           "chatFlavor": ""
         },
-        "effects": [],
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.nslx2nT3p4lNkmdp"
+        }
+      },
+      "0o530LTeWaryfPBM": {
+        "_id": "0o530LTeWaryfPBM",
+        "type": "cast",
+        "name": "Mimic Programmed Illusion",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "Requires an arm, leg, eye, or ear of yours that has been removed, set down within 120 feet of the target. Lasts 48 hours, and ends if the limb is moved out of range or sight of the target. Costs no charges.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": 15,
+            "override": true
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.bA2sk9eMKBeY7EPD"
         }
       }
     },

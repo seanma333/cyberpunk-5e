@@ -47,7 +47,7 @@
     "activities": {
       "Kqcmm85HZFjI33js": {
         "_id": "Kqcmm85HZFjI33js",
-        "type": "utility",
+        "type": "cast",
         "name": "Cast Misty Step",
         "sort": 0,
         "activation": {
@@ -77,22 +77,31 @@
         "description": {
           "chatFlavor": ""
         },
-        "effects": [],
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": null,
+            "override": false
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.wqfAVANuQonNBgnL"
         }
       },
       "ok3Je1qu4dbzmIPh": {
         "_id": "ok3Je1qu4dbzmIPh",
-        "type": "utility",
+        "type": "cast",
         "name": "Cast Blink",
         "sort": 0,
         "activation": {
@@ -122,22 +131,31 @@
         "description": {
           "chatFlavor": ""
         },
-        "effects": [],
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": null,
+            "override": false
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.GSvLWcdCZLQkilXT"
         }
       },
       "gSraZRqqRg1tJnL8": {
         "_id": "gSraZRqqRg1tJnL8",
-        "type": "utility",
+        "type": "cast",
         "name": "Cast Dimension Door",
         "sort": 0,
         "activation": {
@@ -167,17 +185,26 @@
         "description": {
           "chatFlavor": ""
         },
-        "effects": [],
         "uses": {
           "spent": 0,
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "spell": {
+          "ability": "",
+          "challenge": {
+            "attack": null,
+            "save": null,
+            "override": false
+          },
+          "level": null,
+          "properties": [
+            "vocal",
+            "somatic",
+            "material"
+          ],
+          "spellbook": false,
+          "uuid": "Compendium.dnd5e.spells.Item.A4RsPuSvB9wFtz1j"
         }
       },
       "ljDLCvaHHG1snm1R": {
