@@ -264,6 +264,84 @@ COMPOSED = {
         carry(1, "You can use this ability a number of times"),
         carry(3, "Additionally, as an action, you can exude a cloud"),
     ],
+    # ---- batch 2 --------------------------------------------------------
+    ("Cyberarms", 2): [
+        carry(1, "When you hit a creature with an unarmed strike"),
+        "Your unarmed strikes made with your cyberarms count as magical for "
+        "the purpose of overcoming resistance and immunity to nonmagical "
+        "attacks and damage, and you gain a +1 bonus to attack and damage "
+        "rolls with them.",
+    ],
+    ("Cyberarms", 3): [
+        carry(1, "When you hit a creature with an unarmed strike"),
+        "Your unarmed strikes made with your cyberarms count as magical for "
+        "the purpose of overcoming resistance and immunity to nonmagical "
+        "attacks and damage, and you gain a +2 bonus to attack and damage "
+        "rolls with them.",
+        "In addition, your cyberarms have 5 charges. When you hit a "
+        "creature with an unarmed strike made with your cyberarms, you "
+        "can expend 1 charge to deal an extra 2d6 thunder damage to "
+        "it and push it up to 10 feet away from you. The "
+        "cyberarms regain 1d4 + 1 expended charges daily at dawn.",
+    ],
+    ("Cyberarms", 4): [
+        carry(1, "When you hit a creature with an unarmed strike"),
+        "Your unarmed strikes made with your cyberarms count as magical for "
+        "the purpose of overcoming resistance and immunity to nonmagical "
+        "attacks and damage, and you gain a +3 bonus to attack and damage "
+        "rolls with them.",
+        "In addition, your cyberarms have 5 charges. When you hit a "
+        "creature with an unarmed strike made with your cyberarms, you "
+        "can expend 1 charge to deal an extra 4d6 thunder damage to "
+        "it, push it up to 20 feet away from you, and knock it prone. The "
+        "cyberarms regain 1d4 + 1 expended charges daily at dawn.",
+    ],
+    ("Cyberclaws", 2): [
+        carry(1, "Unless you have these weapons drawn"),
+        carry(1, "While you have both claws drawn"),
+        "The claws are enhanced with magic reinforced steel, and count "
+        "as magical weapons with +1 to attack and damage rolls.",
+    ],
+    ("Cyberclaws", 3): [
+        carry(1, "Unless you have these weapons drawn"),
+        carry(1, "While you have both claws drawn"),
+        "The claws are enhanced with magic reinforced steel, and count "
+        "as magical weapons with +2 to attack and damage rolls.",
+        "The weapon has 5 charges. When you hit a creature with the "
+        "claws, you can expend one charge to deal 2d6 poison damage "
+        "to the creature. The claws regain 1d4 + 1 expended charges at "
+        "the end of a long rest.",
+    ],
+    ("Cyberclaws", 4): [
+        carry(1, "Unless you have these weapons drawn"),
+        carry(1, "While you have both claws drawn"),
+        "The claws are enhanced with magic reinforced steel, and count "
+        "as magical weapons with +3 to attack and damage rolls.",
+        "The weapon has 5 charges. When you hit a creature with the "
+        "claws, you can expend one charge to deal 4d6 poison damage "
+        "to the creature. The claws regain 1d4 + 1 expended charges at "
+        "the end of a long rest.",
+    ],
+    ("Hydraulic Jacks", 2): [
+        carry(1, "Your movement speed increases by 10 feet"),
+        "Additionally, your legs become natural weapons with the finesse "
+        "property, which you can use to make unarmed strikes. If you hit "
+        "with it, you deal bludgeoning damage equal to 1d6 + your Strength "
+        "or Dexterity modifier (your choice).",
+        carry(2, "When you use your reaction to take no damage from falling"),
+    ],
+    ("Hydraulic Jacks", 3): [
+        carry(1, "Your movement speed increases by 10 feet"),
+        "Additionally, your legs become natural weapons with the finesse "
+        "property, which you can use to make unarmed strikes. If you hit "
+        "with it, you deal bludgeoning damage equal to 1d6 + your Strength "
+        "or Dexterity modifier (your choice).",
+        carry(2, "When you use your reaction to take no damage from falling"),
+        "Difficult terrain doesn't cost you extra movement, and you can "
+        "move up, down, and across vertical surfaces and upside down along "
+        "ceilings, while leaving your hands free. You have a climbing speed "
+        "equal to your walking speed.",
+    ],
 }
 
 DEFERS = re.compile(r"[Pp]revious tiers? appl")
@@ -341,6 +419,17 @@ def darkvision(base, floor):
     ]
 
 
+def climb(distance):
+    """A climbing speed, raised to at least `distance`.
+
+    The effect is suppressed unless the item is equipped and attuned, which for
+    a weapon means drawn -- close enough to the wiki's "while you have both
+    claws drawn".
+    """
+    return [{"key": "system.attributes.movement.climb", "mode": 4,
+             "value": str(distance), "priority": 20}]
+
+
 def sense(kind, distance):
     return [{"key": f"system.attributes.senses.{kind}", "mode": 4,
              "value": str(distance), "priority": 20}]
@@ -364,22 +453,70 @@ def immunity(*conditions):
 # reads it from; an item with two independent pools gives each activity its own,
 # because one counter cannot serve both.
 
-def use(name, activation, max_uses=None, period=None, *, condition="",
-        scaling_max=None, cone=None, radius=None):
+def act(kind, name, activation, max_uses=None, period=None, *, condition="",
+        scaling_max=None, cone=None, radius=None, recover=None, payload=None):
     """One activated ability.
 
-    `max_uses` is the pool; None means the ability has no pool to track and the
-    activity is there for its area or its chat card alone. `period` is a key of
-    DND5E.limitedUsePeriods ("sr", "lr", "dawn"); None means nothing restores it
-    automatically. `scaling_max` allows a single activation to spend several
-    uses at once. `cone` and `radius` give the activity a measured template in
-    feet, originating on the user.
+    `kind` is the activity type: "utility" for a card and a pool, "attack" for
+    something that rolls to hit, "damage" for a rider on a hit that is already
+    rolled. `max_uses` is the pool; None means the ability has no pool to track
+    and the activity is there for its attack, its area or its card alone.
+    `period` is a key of DND5E.limitedUsePeriods ("sr", "lr", "dawn"); None
+    means nothing restores it automatically, and `recover` makes recovery roll
+    that formula instead of refilling the pool. `scaling_max` allows a single
+    activation to spend several uses at once. `cone` and `radius` give the
+    activity a measured template in feet, originating on the user.
     """
-    return {"name": name, "activation": activation, "max": max_uses,
-            "period": period, "condition": condition,
-            "scaling_max": scaling_max,
+    return {"kind": kind, "name": name, "activation": activation,
+            "max": max_uses, "period": period, "condition": condition,
+            "scaling_max": scaling_max, "recover": recover,
+            "payload": payload or {},
             "template": (("cone", cone) if cone else
                          ("radius", radius) if radius else None)}
+
+
+def use(name, activation, max_uses=None, period=None, **kw):
+    return act("utility", name, activation, max_uses, period, **kw)
+
+
+def dmg(number, denomination, damage_type, bonus=""):
+    """One damage part."""
+    return {"number": number, "denomination": denomination, "bonus": bonus,
+            "types": [damage_type] if damage_type else [],
+            "custom": {"enabled": False, "formula": ""},
+            "scaling": {"mode": "", "number": 1, "formula": ""}}
+
+
+def strike(name, activation="action", max_uses=None, period=None, *,
+           parts=(), include_base=True, attack_type=("", ""), range_ft=None,
+           **kw):
+    """An attack roll. On a weapon, include_base rolls the weapon's own damage.
+
+    `attack_type` is (melee|ranged, weapon|unarmed|spell); left blank, the item
+    decides, which only works for a weapon. `range_ft` is needed for a ranged
+    attack on an item that carries no range of its own.
+    """
+    payload = {
+        "attack": {"ability": "", "bonus": "", "critical": {"threshold": None},
+                   "flat": False,
+                   "type": {"value": attack_type[0],
+                            "classification": attack_type[1]}},
+        "damage": {"critical": {"bonus": ""}, "includeBase": include_base,
+                   "parts": list(parts)},
+    }
+    if range_ft:
+        payload["range"] = {"value": range_ft, "units": "ft", "special": "",
+                            "override": True}
+    return act("attack", name, activation, max_uses, period, payload=payload,
+               **kw)
+
+
+def rider(name, activation, max_uses=None, period=None, *, parts=(), **kw):
+    """Extra damage on a hit that has already been rolled."""
+    return act("damage", name, activation, max_uses, period, payload={
+        "damage": {"critical": {"allow": False, "bonus": ""},
+                   "parts": list(parts)},
+    }, **kw)
 
 
 # Reused verbatim across the tiers that restate an earlier tier's ability.
@@ -402,6 +539,32 @@ BARRIER = use("Deploy or Aim the Barrier", "bonus", cone=90,
               condition="Retracting it is also a bonus action. At the end of "
                         "each of your turns you decide which way the cone "
                         "faces and whether it is active.")
+
+
+CYBERARM = strike("Cyberarm Unarmed Strike",
+                  attack_type=("melee", "unarmed"))
+CLAWS = strike("Claws")
+PISTON_KICK = strike("Piston Kick", attack_type=("melee", "unarmed"))
+FALLING_SLAM = strike(
+    "Falling Slam", "reaction", "1", "sr", attack_type=("melee", "unarmed"),
+    condition="When you use your reaction to take no damage from falling. Add "
+              "1d6 to the damage for every 10 feet you fell.")
+
+
+def piston_strike(dice, feet):
+    return rider(
+        "Piston Strike", "special", "5", "dawn", recover="1d4 + 1",
+        parts=[dmg(int(dice[0]), 6, "thunder")],
+        condition=f"When you hit with an unarmed strike made with your "
+                  f"cyberarms. Also pushes the target up to {feet} feet away"
+                  f"{', and knocks it prone' if feet == 20 else ''}.")
+
+
+def poison_charge(dice):
+    return rider(
+        "Poison Charge", "special", "5", "lr", recover="1d4 + 1",
+        parts=[dmg(dice, 6, "poison")],
+        condition="When you hit a creature with the claws.")
 
 
 def invisibility(minutes):
@@ -462,12 +625,41 @@ ACTIVITIES = {
                                      radius=15)],
     ("Wired Reflexes", 1): [REACTION],
     ("Wired Reflexes", 3): [REACTION, use("Muscle Memory", "bonus", "1", "lr")],
+
+    # ---- batch 2 --------------------------------------------------------
+    ("Cyberarms", 1): [CYBERARM],
+    ("Cyberarms", 2): [CYBERARM],
+    ("Cyberarms", 3): [CYBERARM, piston_strike("2d6", 10)],
+    ("Cyberarms", 4): [CYBERARM, piston_strike("4d6", 20)],
+    ("Cyberclaws", 1): [CLAWS],
+    ("Cyberclaws", 2): [CLAWS],
+    ("Cyberclaws", 3): [CLAWS, poison_charge(2)],
+    ("Cyberclaws", 4): [CLAWS, poison_charge(4)],
+    ("Hydraulic Jacks", 2): [PISTON_KICK, FALLING_SLAM],
+    ("Hydraulic Jacks", 3): [PISTON_KICK, FALLING_SLAM],
+    ("Integrated Grapple Gun", 1): [
+        use("Launch the Grappling Hook", "action",
+            condition="An action or a bonus action. Up to 200 feet, and it "
+                      "needs a free hand."),
+        strike("Hook and Pull", "action", include_base=False, range_ft=30,
+               attack_type=("ranged", "weapon"),
+               condition="Replaces one attack of the Attack action. On a hit, "
+                         "contest your Strength (Athletics) against the "
+                         "target's Strength (Athletics) or Dexterity "
+                         "(Acrobatics)."),
+    ],
 }
 
 
 def uses_data(spec):
-    recovery = ([{"period": spec["period"], "type": "recoverAll", "formula": ""}]
-                if spec["period"] else [])
+    if spec["period"] and spec["recover"]:
+        recovery = [{"period": spec["period"], "type": "formula",
+                     "formula": spec["recover"]}]
+    elif spec["period"]:
+        recovery = [{"period": spec["period"], "type": "recoverAll",
+                     "formula": ""}]
+    else:
+        recovery = []
     return {"spent": 0, "max": spec["max"], "recovery": recovery}
 
 
@@ -501,7 +693,7 @@ def activity_doc(family, tier, spec, pool):
     scaling = spec["scaling_max"]
     return aid, {
         "_id": aid,
-        "type": "utility",
+        "type": spec["kind"],
         "name": spec["name"],
         "sort": 0,
         "activation": {"type": spec["activation"], "value": None,
@@ -519,7 +711,9 @@ def activity_doc(family, tier, spec, pool):
         **template_fields(spec),
         "uses": (uses_data(spec) if pool == "activityUses"
                  else {"spent": 0, "max": "", "recovery": []}),
-        "roll": {"formula": "", "name": "", "prompt": False, "visible": False},
+        **({"roll": {"formula": "", "name": "", "prompt": False,
+                     "visible": False}} if spec["kind"] == "utility" else {}),
+        **spec["payload"],
     }
 
 
@@ -606,11 +800,27 @@ CONFIG = {
     }},
 
     # ---- batch 2: anything that makes an attack --------------------------
-    "Cyberarms": {"batch": 2, "icon": "cyberarm"},
-    "Cyberclaws": {"batch": 2, "icon": "cyberclaws"},
+    # The arms are a natural weapon: the attack is an unarmed strike, so its
+    # damage is the strike's own 1 plus the cyberarms' 1d4, and the tier 2+
+    # bonus to attack and damage is a real magicalBonus.
+    "Cyberarms": {"batch": 2, "icon": "cyberarm", "weapon": {
+        "tiers": (1, 2, 3, 4), "category": "natural", "properties": (),
+        "damage": (1, 4, "bludgeoning", "1"),
+        "magical": {2: 1, 3: 2, 4: 3},
+    }},
+    "Cyberclaws": {"batch": 2, "icon": "cyberclaws", "weapon": {
+        "tiers": (1, 2, 3, 4), "category": "simpleM",
+        "properties": ("fin", "lgt", "sil"),
+        "damage": (1, 8, "slashing", ""),
+        "magical": {2: 1, 3: 2, 4: 3},
+    }, "effects": {t: climb(20) for t in (1, 2, 3, 4)}},
     # Walking speed is a NumberField, so +10 adds cleanly. The tier 3 climbing
-    # speed equals the walking speed and has to be set by hand, as above.
-    "Hydraulic Jacks": {"batch": 2, "icon": "hydraulic_jacks", "effects": {
+    # speed equals the walking speed and has to be set by hand, as above. From
+    # tier 2 the legs themselves are a natural weapon.
+    "Hydraulic Jacks": {"batch": 2, "icon": "hydraulic_jacks", "weapon": {
+        "tiers": (2, 3), "category": "natural", "properties": ("fin",),
+        "damage": (1, 6, "bludgeoning", ""),
+    }, "effects": {
         t: [{"key": "system.attributes.movement.walk", "mode": 2, "value": "10",
              "priority": 20}]
         for t in (1, 2, 3)
@@ -654,6 +864,71 @@ def effect_doc(item_id, name, img, changes):
     }
 
 
+def item_system(family, page, tier, cfg, acts, item_uses):
+    """The system data, which differs by item type.
+
+    Most cyberware is `equipment`, a trinket that occupies an attunement slot.
+    A family the wiki describes as a weapon in its own right -- Cyberclaws, and
+    the limbs that become natural weapons -- is a `weapon` instead, so that the
+    attack activity rolls the item's own damage, proficiency applies, and a
+    magical bonus to attack and damage is `system.magicalBonus` rather than a
+    hand-written formula.
+    """
+    shared = {
+        "description": {"value": description(family, page, tier), "chat": ""},
+        "source": {"custom": "Cyberware", "book": "", "page": "",
+                   "license": "", "revision": 1, "rules": "2014"},
+        "quantity": 1,
+        "weight": {"value": 0, "units": "lb"},
+        "price": {"value": page["cost"][tier], "denomination": "cp"},
+        "rarity": "common",
+        "identified": True,
+        # Installing cyberware takes an attunement slot -- see the wiki's
+        # "Installing Cyberware".
+        "attunement": "required",
+        "attuned": False,
+        "equipped": True,
+        "hp": {"value": 0, "max": 0, "dt": None, "conditions": ""},
+        "speed": {"value": None, "conditions": ""},
+        "strength": None,
+        "activities": acts,
+        "uses": item_uses,
+        "crewed": False,
+        "cover": None,
+        "unidentified": {"description": ""},
+    }
+
+    weapon = cfg.get("weapon")
+    if not weapon or tier not in weapon["tiers"]:
+        return {
+            **shared,
+            "type": {"value": "trinket", "baseItem": ""},
+            "armor": {"value": None, "dex": None, "magicalBonus": None},
+            "proficient": None,
+            "properties": [],
+        }
+
+    number, denomination, damage_type, bonus = weapon["damage"]
+    magical = weapon.get("magical", {}).get(tier)
+    return {
+        **shared,
+        "type": {"value": weapon["category"], "baseItem": ""},
+        # A magical weapon needs the property as well as the bonus: dnd5e only
+        # applies `magicalBonus` when "mgc" is set and the item is attuned.
+        "properties": sorted(set(weapon["properties"]) | ({"mgc"} if magical else set())),
+        "proficient": 1,
+        "damage": {
+            "base": dmg(number, denomination, damage_type, bonus),
+            "versatile": dmg(None, None, "", ""),
+        },
+        "magicalBonus": magical,
+        "mastery": "",
+        "ammunition": {"type": ""},
+        "armor": {"value": None},
+        "range": {"value": None, "long": None, "reach": None, "units": ""},
+    }
+
+
 def build(family, page, tier, cfg):
     name = f"{page['name']} (Tier {tier})"
     item_id = doc_id(family, tier)
@@ -663,40 +938,15 @@ def build(family, page, tier, cfg):
 
     return {
         "name": name,
-        "type": "equipment",
+        "type": ("weapon" if tier in cfg.get("weapon", {}).get("tiers", ())
+                 else "equipment"),
         "img": img,
         "folder": FOLDER,
         "sort": 0,
         "_id": item_id,
         "effects": ([effect_doc(item_id, f"{page['name']} (Tier {tier})", img,
                                 changes)] if changes else []),
-        "system": {
-            "description": {"value": description(family, page, tier), "chat": ""},
-            "source": {"custom": "Cyberware", "book": "", "page": "",
-                       "license": "", "revision": 1, "rules": "2014"},
-            "quantity": 1,
-            "weight": {"value": 0, "units": "lb"},
-            "price": {"value": page["cost"][tier], "denomination": "cp"},
-            "rarity": "common",
-            "identified": True,
-            # Installing cyberware takes an attunement slot -- see the wiki's
-            # "Installing Cyberware".
-            "attunement": "required",
-            "attuned": False,
-            "equipped": True,
-            "type": {"value": "trinket", "baseItem": ""},
-            "armor": {"value": None, "dex": None, "magicalBonus": None},
-            "hp": {"value": 0, "max": 0, "dt": None, "conditions": ""},
-            "speed": {"value": None, "conditions": ""},
-            "strength": None,
-            "proficient": None,
-            "properties": [],
-            "activities": acts,
-            "uses": item_uses,
-            "crewed": False,
-            "cover": None,
-            "unidentified": {"description": ""},
-        },
+        "system": item_system(family, page, tier, cfg, acts, item_uses),
         "ownership": {"default": 0},
         "flags": {},
         "_stats": {"systemId": "dnd5e", "systemVersion": "4.4.4",

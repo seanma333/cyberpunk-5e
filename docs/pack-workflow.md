@@ -201,6 +201,15 @@ What the generator decides, and what it leaves alone:
 - An ability with an **area** gets an activity even when it has no pool, so the
   sheet can place the measured template: Dermal Barrier's 90-foot cone is the
   reason the activity exists at all.
+- A family the wiki describes as a **weapon in its own right** — Cyberclaws, and
+  the limbs that become natural weapons — is a `weapon` item rather than a
+  trinket, so the attack activity rolls the item's own damage, proficiency
+  applies, and a bonus to attack and damage is `system.magicalBonus` instead of
+  a hand-written formula. A magical bonus needs the `mgc` property too: dnd5e
+  only applies it when the item is attuned.
+- Extra damage on a hit you have already rolled (Cyberarms' piston, Cyberclaws'
+  poison) is a **damage** activity, not an attack, and a pool that recharges by
+  dice uses recovery type `formula`.
 - A **cooldown measured in turns** (Laser Designator) has no matching recovery
   period, and anything else conditional stays in the description.
 - Effect values on a **formula field** are written signed (`"+2"`, not `"2"`),

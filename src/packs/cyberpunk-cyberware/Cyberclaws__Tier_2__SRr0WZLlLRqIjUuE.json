@@ -1,0 +1,225 @@
+{
+  "name": "Cyberclaws (Tier 2)",
+  "type": "weapon",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/cyberclaws.png",
+  "folder": "U8qX7xmDNSmDiplL",
+  "sort": 0,
+  "_id": "SRr0WZLlLRqIjUuE",
+  "effects": [
+    {
+      "_id": "Bn4TpcxE4SvaZ6zV",
+      "name": "Cyberclaws (Tier 2)",
+      "img": "modules/cyberpunk-5e/assets/cyberware_icons/cyberclaws.png",
+      "type": "base",
+      "changes": [
+        {
+          "key": "system.attributes.movement.climb",
+          "mode": 4,
+          "value": "20",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!SRr0WZLlLRqIjUuE.Bn4TpcxE4SvaZ6zV"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "<p>Razor blades are implanted into your hands that extend from under your fingernails, from along the edge of hand, or from between your knuckles. They allow for climbing and cutting with equal ease. At higher tiers, the claws are further enhanced with more powerful magic and your body has been adjusted to produce poison for the blades.</p><p><strong>Tier 2. </strong>Unless you have these weapons drawn, they are concealed. You can draw or stow one or both sets of claws at the same time. You have proficiency with your claws, and they have the finesse, light, and silvered properties. They deal 1d8 slashing damage. When you roll a 20 for the d20 on your attack roll with these claws, you can make one additional melee weapon attack against the target.</p><p>While you have both claws drawn, you can use them for two-weapon fighting, and you gain a climbing speed of 20 feet. If you fall, and at any point during the fall you are within 5 feet of a solid wall, you can use your reaction to stop falling and catch onto the wall's surface.</p><p>The claws are enhanced with magic reinforced steel, and count as magical weapons with +1 to attack and damage rolls.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 175000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "n0oVvuBxgkh3NhIQ": {
+        "_id": "n0oVvuBxgkh3NhIQ",
+        "type": "attack",
+        "name": "Claws",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "attack": {
+          "ability": "",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "",
+            "classification": ""
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "simpleM",
+      "baseItem": ""
+    },
+    "properties": [
+      "fin",
+      "lgt",
+      "mgc",
+      "sil"
+    ],
+    "proficient": 1,
+    "damage": {
+      "base": {
+        "number": 1,
+        "denomination": 8,
+        "bonus": "",
+        "types": [
+          "slashing"
+        ],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": 1,
+          "formula": ""
+        }
+      },
+      "versatile": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": 1,
+          "formula": ""
+        }
+      }
+    },
+    "magicalBonus": 1,
+    "mastery": "",
+    "ammunition": {
+      "type": ""
+    },
+    "armor": {
+      "value": null
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "reach": null,
+      "units": ""
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!SRr0WZLlLRqIjUuE"
+}
