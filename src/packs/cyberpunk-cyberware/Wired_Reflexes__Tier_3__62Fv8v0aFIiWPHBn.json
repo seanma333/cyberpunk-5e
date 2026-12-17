@@ -1,0 +1,237 @@
+{
+  "name": "Wired Reflexes (Tier 3)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/wired_reflexes.png",
+  "folder": "U8qX7xmDNSmDiplL",
+  "sort": 0,
+  "_id": "62Fv8v0aFIiWPHBn",
+  "effects": [
+    {
+      "_id": "i9M6G1asm6a8Qsvw",
+      "name": "Wired Reflexes (Tier 3)",
+      "img": "modules/cyberpunk-5e/assets/cyberware_icons/wired_reflexes.png",
+      "type": "base",
+      "changes": [
+        {
+          "key": "system.abilities.dex.bonuses.check",
+          "mode": 2,
+          "value": "+4",
+          "priority": 20
+        },
+        {
+          "key": "system.abilities.dex.bonuses.save",
+          "mode": 2,
+          "value": "+4",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!62Fv8v0aFIiWPHBn.i9M6G1asm6a8Qsvw"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "<p>Your nervous system is rewired to replace the slower, more organic processes with lightning-fast optical fibers, leaving almost no lag time between brain and muscle. This allows you to react and move in ways that seem superhuman. At tier 3, you can pre-program your body with muscle memory, so it responds to a given situation without requiring active thought.</p><p><strong>Tier 3. </strong>You gain a +4 bonus to Dexterity ability checks and Dexterity saving throws. You roll for initiative with advantage, and opportunity attacks against you have disadvantage.</p><p>You can take an additional reaction, and when you do so, you gain a +2 bonus to your AC until the end of your next turn. You can't use this ability again until you finish a long rest.</p><p>Additionally, you can activate your pre-programmed muscle memory as a bonus action. For 1 minute, you have advantage on Dexterity checks and saving throws, and you gain an additional action on each of your turns. That action can be used only to take the Attack (one weapon attack only), Dash, Disengage, Hide, or Use an Object action. You can't use this ability again until you finish a long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 875000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "proficient": null,
+    "properties": [],
+    "activities": {
+      "QaA3AxGIzopbAcxS": {
+        "_id": "QaA3AxGIzopbAcxS",
+        "type": "utility",
+        "name": "Take an Additional Reaction",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "7NGPDaTb8b3AqAHm": {
+        "_id": "7NGPDaTb8b3AqAHm",
+        "type": "utility",
+        "name": "Muscle Memory",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!62Fv8v0aFIiWPHBn"
+}

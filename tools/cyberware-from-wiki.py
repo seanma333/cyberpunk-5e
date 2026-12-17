@@ -1,0 +1,746 @@
+#!/usr/bin/env python3
+"""
+Generate cyberpunk-cyberware item JSON from the Obsidian wiki.
+
+The wiki is the ruleset authority, so every description, tier split and price
+here is read out of content/System Updates/Cyberware/*.md rather than retyped.
+Mechanics that are a flat, always-on number become an Active Effect, and every
+ability with a pool of uses becomes a Utility activity carrying that pool;
+everything else stays in the description, to be applied at the table.
+
+Batches group the families by item shape, so a pattern can be reviewed in
+Foundry before it is applied to all 52 items:
+
+  1  passive implants -- no attack, no charge pool
+  2  anything that makes an attack
+  3  anything with a charge pool to track
+
+Usage:  python3 tools/cyberware-from-wiki.py <batch>    batch in {1,2,3,all}
+
+Re-running is safe: ids are derived from the family and tier, so a regeneration
+overwrites in place rather than creating new documents.
+"""
+
+import hashlib, html, json, pathlib, re, sys
+
+WIKI = pathlib.Path(
+    "/Users/seanma/code-repos/cyberpunk-dnd5e-wiki/content/System Updates/Cyberware")
+OUT = pathlib.Path("/Users/seanma/code-repos/cyberpunk-5e/src/packs/cyberpunk-cyberware")
+ICONS = "modules/cyberpunk-5e/assets/cyberware_icons"
+FOLDER = "U8qX7xmDNSmDiplL"          # matches the nine items already in the pack
+
+# Ids of the items already in the pack, so a regeneration keeps them stable.
+# Changing an _id makes Foundry treat the document as new and breaks every
+# actor sheet and compendium link that referenced the old one.
+EXISTING = {
+    ("Cyberclaws", 1): "1YAv7SVzF5DTkc04",
+    ("Encephalon", 1): "uC2Y3jKnuAICLrO0",
+    ("Hydraulic Jacks", 1): "j7v5cw7XIu1XPqCQ",
+    ("Immune System Booster", 1): "nzQIwwNItZYLxexz",
+    ("Integrated Grapple Gun", 1): "m9zB7s27GIf8lr37",
+    ("Muscle Reinforcement", 1): "hQYce9wKQoKEUQ0c",
+    ("Sensory Enhancement", 1): "HETXVFQqO2c0b2Sd",
+    ("Smartgun Augment", 1): "I89RVqMwf2pkcSTq",
+    ("Subdermal Plating", 1): "f1CKEYlJ0JhOQtAW",
+}
+
+ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+
+
+def doc_id(family, tier):
+    """A stable 16-character Foundry id, so reruns do not churn ids."""
+    if (family, tier) in EXISTING:
+        return EXISTING[(family, tier)]
+    digest = hashlib.sha256(f"cyberware|{family}|{tier}".encode()).digest()
+    n = int.from_bytes(digest, "big")
+    out = []
+    for _ in range(16):
+        n, r = divmod(n, len(ALPHABET))
+        out.append(ALPHABET[r])
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- markdown
+
+def inline(text):
+    """Wiki markdown inline -> the HTML the pack stores."""
+    # [[Page#Anchor|Display]] / [[Page]] -> plain text; the pack carries no links
+    def link(m):
+        target, _, display = m.group(1).partition("|")
+        if display:
+            return display
+        return target.split("#")[-1].split("/")[-1]
+    text = re.sub(r"\[\[([^\]]+)\]\]", link, text)
+    # Escape first, then put the emphasis tags back in.
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", text)
+    return text
+
+
+def paragraphs(block):
+    return [p.strip() for p in re.split(r"\n\s*\n", block.strip()) if p.strip()]
+
+
+def parse(path):
+    """-> {"name", "intro": [p], "tiers": {n: [p]}, "cost": {n: int}}"""
+    raw = path.read_text()
+    body = re.sub(r"\A---\n.*?\n---\n", "", raw, flags=re.S)
+    # Most pages quote the title; a couple do not.
+    name = re.search(r'^title:\s*"?(.+?)"?\s*$', raw, re.M).group(1)
+
+    cost = {}
+    cost_block = re.search(r"^## Cost\b(.*)\Z", body, re.S | re.M)
+    if cost_block:
+        for tier, amount in re.findall(r"^\|\s*(\d)\s*\|\s*([\d,]+) cp\s*\|",
+                                       cost_block.group(1), re.M):
+            cost[int(tier)] = int(amount.replace(",", ""))
+    body = re.sub(r"^## Cost\b.*\Z", "", body, flags=re.S | re.M)
+
+    # Split on the tier headings, keeping the heading with its block.
+    parts = re.split(r"(?m)^(?=\*\*Tier \d\.\*\*)", body)
+    intro = paragraphs(parts[0])
+    tiers = {}
+    for part in parts[1:]:
+        tier = int(re.match(r"\*\*Tier (\d)\.\*\*", part).group(1))
+        tiers[tier] = paragraphs(part)
+    return {"name": name, "intro": intro, "tiers": tiers, "cost": cost}
+
+
+class carry:
+    """A composed paragraph that is a verbatim copy of another tier's.
+
+    Written out by hand, such a copy goes stale the moment the wiki rewords the
+    paragraph it was copied from -- which is how Encephalon tier 3 ended up
+    still carrying the old wording of tier 1's ability. A carry() is resolved
+    from the page at build time instead, so a reword flows through.
+
+    The paragraph is found by its opening words rather than its position, so
+    inserting a paragraph above it does not silently swap in the wrong one. If
+    the prefix stops matching exactly one paragraph the build fails, which is
+    the right outcome: somebody has to re-read the tier.
+    """
+
+    def __init__(self, tier, prefix):
+        self.tier = tier
+        self.prefix = prefix
+
+    def resolve(self, family, page):
+        label = re.compile(rf"^\*\*Tier {self.tier}\.\*\*\s*")
+        found = [label.sub("", p) for p in page["tiers"].get(self.tier, [])
+                 if label.sub("", p).startswith(self.prefix)]
+        if len(found) != 1:
+            raise SystemExit(
+                f"{family} carries a paragraph from tier {self.tier} starting "
+                f"{self.prefix!r}, but {len(found)} paragraphs there match. "
+                f"The wiki reworded it -- re-read the tier and update COMPOSED.")
+        return found[0]
+
+
+# Tiers the wiki writes as a delta, restated so the item stands on its own.
+# Each entry is the tier's paragraphs in order, without the "Tier N." label;
+# the earlier tier's wording is carried over verbatim except where this tier
+# changes it, and a rule an "except" clause removes is simply left out.
+COMPOSED = {
+    ("Chameleon Skin", 3): [
+        carry(2, "As an action, you can turn invisible."),
+        "The invisibility ends early if you take damage or start your turn in "
+        "an area with strong wind; when it ends this way, you become visible, "
+        "and the cyberware doesn't work again until the end of your next turn.",
+    ],
+    ("Chameleon Skin", 4): [
+        "As an action or a bonus action, you can turn invisible. Anything you "
+        "are wearing or carrying is invisible with you. The cyberware can keep "
+        "you invisible for up to 1 hour, all at once or in several shorter "
+        "periods, each using a minimum of 1 minute of the duration. You can end "
+        "the invisibility early as a bonus action. The cyberware regains all of "
+        "its duration daily at dawn.",
+        "Nothing ends the invisibility early: neither attacking, nor casting a "
+        "spell, nor taking damage, nor starting your turn in an area with "
+        "strong wind.",
+    ],
+    ("Dermal Barrier", 3): [
+        "You can deploy or retract your barrier as a bonus action. While the "
+        "barrier is deployed your speed is reduced by 10 feet, and at the end "
+        "of each of your turns, you decide which way a 90-foot cone faces and "
+        "whether the cone is active. You have three-quarters cover against "
+        "attacks and effects from creatures and [[Vehicles|vehicles]] in the "
+        "cone. Creatures of your choice within 5 feet of you also benefit from "
+        "this cover.",
+    ],
+    ("Encephalon", 3): [
+        "You gain a +4 bonus to Intelligence ability checks and Intelligence "
+        "saving throws. While you have this [[System Updates/Cyberware/index|"
+        "cyberware]] installed, you gain proficiency with one skill. When you "
+        "roll initiative, you can make an Intelligence check instead of a "
+        "Dexterity check.",
+        carry(1, "When you make an ability check or saving throw"),
+        carry(3, "Additionally, you can activate your AI's prediction"),
+    ],
+    ("Jet Boosters", 3): [
+        carry(2, "You have a flying speed equal to your walking speed."),
+        "As a bonus action, you can double your flying speed for 1 minute, "
+        "without using any of your flying capability. You can't use this "
+        "ability again until you finish a short or long rest.",
+        "You can hover, and you have advantage on any ability check or saving "
+        "throw you make to avoid being knocked prone while flying.",
+    ],
+    ("Limbic Regulator", 3): [
+        "You gain a +4 bonus to Wisdom ability checks and Wisdom saving "
+        "throws, and you are immune to the charmed and frightened conditions. "
+        "While you have half your hit points or fewer, you gain temporary hit "
+        "points equal to twice your proficiency bonus at the start of each of "
+        "your turns. Because you can't feel much through this "
+        "[[System Updates/Cyberware/index|cyberware]], you have disadvantage "
+        "on Wisdom (Perception) checks that rely on touch.",
+        carry(3, "Additionally, when you fail an Intelligence, Wisdom, or "
+                 "Charisma saving throw"),
+    ],
+    ("Platelet Factory", 3): [
+        "When you take damage, you can use your reaction to gain temporary hit "
+        "points equal to the damage taken. These temporary hit points last for "
+        "1 hour. You can use this ability a number of times equal to your "
+        "proficiency bonus, and you regain all expended uses when you finish a "
+        "long rest.",
+    ],
+    ("Sensory Enhancement", 2): [
+        "You have darkvision out to a range of 120 feet. If you already have "
+        "darkvision, the range increases by 90 feet. You have advantage on "
+        "saving throws against effects which would blind you. You have "
+        "advantage on Wisdom (Perception) checks that rely on sight. You see "
+        "invisible creatures and objects as if they were visible. You can't be "
+        "surprised while you are conscious.",
+    ],
+    ("Sensory Enhancement", 3): [
+        "You have darkvision out to a range of 120 feet. If you already have "
+        "darkvision, the range increases by 90 feet. You have blindsight out "
+        "to a range of 120 feet. You have advantage on saving throws against "
+        "effects which would blind you. You have advantage on Wisdom "
+        "(Perception) checks that rely on sight or hearing. You see invisible "
+        "creatures and objects as if they were visible. You can't be surprised "
+        "while you are conscious.",
+    ],
+    ("Sensory Enhancement", 4): [
+        "You have darkvision out to a range of 120 feet. If you already have "
+        "darkvision, the range increases by 90 feet. You have blindsight and "
+        "truesight out to a range of 120 feet. You have advantage on saving "
+        "throws against effects which would blind you. You have advantage on "
+        "Wisdom (Perception) checks that rely on sight or hearing. You see "
+        "invisible creatures and objects as if they were visible. You can't be "
+        "surprised while you are conscious.",
+        "In addition, as an action, you gain the ability to see through solid "
+        "objects (except lead) to a range of 30 feet for 1 minute. During that "
+        "time, you perceive objects and creatures as transparent outlines. Once "
+        "you use the cyberware in this manner, you can't use it again until you "
+        "finish a short or long rest.",
+    ],
+    ("Subdermal Plating", 2): [
+        carry(1, "You gain a +1 bonus to AC."),
+        "In addition, when you take damage of a type other than psychic damage, "
+        "you can use your reaction to gain resistance to the damage type for 1 "
+        "minute. You can't use this ability again until you finish a short or "
+        "long rest.",
+    ],
+    ("Subdermal Plating", 3): [
+        carry(1, "You gain a +1 bonus to AC."),
+        "In addition, when you take damage of a type other than psychic damage, "
+        "you can use your reaction to gain resistance to the damage type for 1 "
+        "minute. You can't use this ability again until you finish a short or "
+        "long rest.",
+        "Additionally, at the start of each of your turns, you regain hit points "
+        "equal to your proficiency bonus if you have at least 1 hit point.",
+    ],
+    ("Tailored Pheromones", 3): [
+        "You gain a +4 bonus to Charisma ability checks and Charisma saving "
+        "throws.",
+        "As an action, you can target one humanoid of your choice within 5 feet "
+        "of you with your pheromones, forcing it to make a DC 15 Wisdom saving "
+        "throw. It must breathe air to be affected. The target can be hostile, "
+        "though it has advantage on the saving throw if you or your companions "
+        "are fighting it. If it fails the saving throw, it is charmed by you "
+        "for one hour or until you or your companions do anything harmful to "
+        "it. The charmed creature regards you as a friendly acquaintance.",
+        carry(1, "If a creature's saving throw is successful"),
+        carry(1, "You can use this ability a number of times"),
+        carry(3, "Additionally, as an action, you can exude a cloud"),
+    ],
+}
+
+DEFERS = re.compile(r"[Pp]revious tiers? appl")
+
+
+def tier_text(family, tier, page):
+    """This tier's paragraphs, with no tier label on the first one.
+
+    The wiki writes higher tiers as deltas -- "Previous tier applies, except
+    ..." -- which reads fine on a page where tier 1 is directly above, but a
+    compendium item is read on its own. So any tier that defers to an earlier
+    one is rewritten in COMPOSED below to state its own rules in full, and a
+    tier that defers without an entry there is a hard error rather than an item
+    that silently ships half its rules.
+    """
+    composed = COMPOSED.get((family, tier))
+    if composed:
+        composed = [p.resolve(family, page) if isinstance(p, carry) else p
+                    for p in composed]
+    paragraphs_ = composed if composed else [
+        re.sub(rf"^\*\*Tier {tier}\.\*\*\s*", "", p)
+        for p in page["tiers"][tier]
+    ]
+    if not composed and any(DEFERS.search(p) for p in paragraphs_):
+        raise SystemExit(
+            f"{family} tier {tier} defers to an earlier tier and has no entry "
+            f"in COMPOSED; a compendium item has to carry its own rules.")
+    return paragraphs_
+
+
+def description(family, page, tier):
+    """Intro prose plus this tier's own paragraphs, as stored HTML."""
+    out = [f"<p>{inline(p)}</p>" for p in page["intro"]]
+    for i, p in enumerate(tier_text(family, tier, page)):
+        text = inline(p)
+        if i == 0:
+            # The label's trailing space sits inside the <strong>, as Foundry's
+            # own editor writes it.
+            text = f"<strong>Tier {tier}. </strong>{text}"
+        out.append(f"<p>{text}</p>")
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- effects
+
+# Formula fields hold a string, and ADD mode concatenates rather than summing.
+# A bare "2" and a bare "1" from two attuned implants would read "21", so every
+# formula bonus is written signed: "+2" and "+1" concatenate to "+2+1", which
+# simplifyBonus() evaluates to 3. dnd5e's own FORMULA_FIELDS set covers
+# system.attributes.ac.bonus, which is not in the schema proper.
+def formula(key, amount, priority=20):
+    return {"key": key, "mode": 2, "value": f"{amount:+d}", "priority": priority}
+
+
+def ability_bonus(ability, amount):
+    """A flat bonus to one ability's checks and saves."""
+    return [
+        formula(f"system.abilities.{ability}.bonuses.check", amount),
+        formula(f"system.abilities.{ability}.bonuses.save", amount),
+    ]
+
+
+def save_bonus(abilities, amount):
+    return [formula(f"system.abilities.{a}.bonuses.save", amount)
+            for a in abilities]
+
+
+def darkvision(base, floor):
+    """Add `base`, then raise to at least `floor` -- the pack's existing idiom."""
+    return [
+        {"key": "system.attributes.senses.darkvision", "mode": 2,
+         "value": str(base), "priority": 10},
+        {"key": "system.attributes.senses.darkvision", "mode": 4,
+         "value": str(floor), "priority": 20},
+    ]
+
+
+def sense(kind, distance):
+    return [{"key": f"system.attributes.senses.{kind}", "mode": 4,
+             "value": str(distance), "priority": 20}]
+
+
+def immunity(*conditions):
+    return [{"key": "system.traits.ci.value", "mode": 2, "value": c,
+             "priority": 20} for c in conditions]
+
+
+# ------------------------------------------------------------- activities
+
+# Every ability with a pool to track becomes a Utility activity, so the sheet
+# shows a button with the uses on it instead of asking the player to remember.
+# Only pools dnd5e can actually recover are modelled: a rest period, a daily
+# recharge, or a fixed count the player resets by hand. A cooldown measured in
+# turns (Laser Designator) has no matching recovery period and stays in the
+# description.
+#
+# An item with one pool keeps it on the item, which is where the inventory row
+# reads it from; an item with two independent pools gives each activity its own,
+# because one counter cannot serve both.
+
+def use(name, activation, max_uses=None, period=None, *, condition="",
+        scaling_max=None, cone=None, radius=None):
+    """One activated ability.
+
+    `max_uses` is the pool; None means the ability has no pool to track and the
+    activity is there for its area or its chat card alone. `period` is a key of
+    DND5E.limitedUsePeriods ("sr", "lr", "dawn"); None means nothing restores it
+    automatically. `scaling_max` allows a single activation to spend several
+    uses at once. `cone` and `radius` give the activity a measured template in
+    feet, originating on the user.
+    """
+    return {"name": name, "activation": activation, "max": max_uses,
+            "period": period, "condition": condition,
+            "scaling_max": scaling_max,
+            "template": (("cone", cone) if cone else
+                         ("radius", radius) if radius else None)}
+
+
+# Reused verbatim across the tiers that restate an earlier tier's ability.
+SHOVE = use("Hydraulic Shove", "special", "1", "sr",
+            condition="When you hit a creature with a melee attack.")
+CLOTTING = use("Rapid Clotting", "reaction", "@prof", "lr",
+               condition="When you take damage.")
+RESISTANCE = use("Adaptive Resistance", "reaction", "1", "sr",
+                 condition="When you take damage of a type other than psychic.")
+SUBSTITUTE = use("Substitute Intelligence", "special", "1", "sr",
+                 condition="When you make an ability check or saving throw that "
+                           "uses an ability other than Intelligence.")
+CHARM = use("Pheromone Charm", "action", "@prof", "lr")
+REACTION = use("Take an Additional Reaction", "special", "1", "lr")
+DOUBLE_SPEED = use("Double Your Flying Speed", "bonus", "1", "sr")
+# No pool, but the cover it grants depends on which way a 90-foot cone faces,
+# so the activity is worth having for the measured template alone. Using it
+# again re-places the cone, which is the end-of-turn decision the rule asks for.
+BARRIER = use("Deploy or Aim the Barrier", "bonus", cone=90,
+              condition="Retracting it is also a bonus action. At the end of "
+                        "each of your turns you decide which way the cone "
+                        "faces and whether it is active.")
+
+
+def invisibility(minutes):
+    return use(
+        "Turn Invisible", "action", str(minutes), "dawn",
+        condition=f"Each use spends 1 minute of the {minutes} minutes of "
+                  "duration; the cyberware regains all of it daily at dawn.",
+        scaling_max=str(minutes))
+
+
+ACTIVITIES = {
+    ("Auto-Injector", 1): [use(
+        "Inject a Dose", "bonus", "3",
+        condition="No action required when you roll initiative. Loading a dose "
+                  "takes an action; reset the uses by hand when you reload.",
+        scaling_max="3")],
+    ("Bone Lacing", 1): [use(
+        "Deflect a Critical Hit", "reaction", "1", "sr",
+        condition="When you suffer a critical hit from an attack.")],
+    ("Bone Lacing", 3): [use(
+        "Cling to Life", "special", "1", "lr",
+        condition="When you are reduced to 0 hit points and are not killed "
+                  "outright.")],
+    ("Chameleon Skin", 2): [invisibility(10)],
+    ("Chameleon Skin", 3): [invisibility(10)],
+    ("Chameleon Skin", 4): [invisibility(60)],
+    ("Dermal Barrier", 2): [BARRIER],
+    ("Dermal Barrier", 3): [BARRIER],
+    ("Elastic Joints", 2): [use(
+        "Succeed on a Dexterity Save", "reaction", "1", "sr",
+        condition="When you fail a Dexterity saving throw.")],
+    ("Encephalon", 1): [SUBSTITUTE],
+    ("Encephalon", 3): [SUBSTITUTE,
+                        use("Prediction Algorithm", "bonus", "1", "lr")],
+    ("Immune System Booster", 1): [use(
+        "Flush Your System", "reaction", "1", "sr",
+        condition="When you take poison damage.")],
+    ("Jet Boosters", 2): [use(
+        "Double Your Flying Speed", "bonus", "1", "sr",
+        condition="Spends 1 hour of your flying capability.")],
+    ("Jet Boosters", 3): [DOUBLE_SPEED],
+    ("Limbic Regulator", 3): [use(
+        "Succeed on a Mental Save", "reaction", "1", "sr",
+        condition="When you fail an Intelligence, Wisdom, or Charisma saving "
+                  "throw.")],
+    ("Muscle Reinforcement", 1): [SHOVE],
+    ("Muscle Reinforcement", 3): [SHOVE,
+                                  use("Release the Limiters", "bonus", "1", "lr")],
+    ("Neural Burst", 4): [use("Neural Burst", "reaction", "1", "sr")],
+    ("Platelet Factory", 1): [CLOTTING],
+    ("Platelet Factory", 3): [CLOTTING],
+    ("Sensory Enhancement", 4): [use("See Through Objects", "action", "1", "sr")],
+    ("Subdermal Plating", 2): [RESISTANCE],
+    ("Subdermal Plating", 3): [RESISTANCE],
+    ("Tailored Pheromones", 1): [CHARM],
+    ("Tailored Pheromones", 3): [CHARM,
+                                 use("Pheromone Cloud", "action", "1", "lr",
+                                     radius=15)],
+    ("Wired Reflexes", 1): [REACTION],
+    ("Wired Reflexes", 3): [REACTION, use("Muscle Memory", "bonus", "1", "lr")],
+}
+
+
+def uses_data(spec):
+    recovery = ([{"period": spec["period"], "type": "recoverAll", "formula": ""}]
+                if spec["period"] else [])
+    return {"spent": 0, "max": spec["max"], "recovery": recovery}
+
+
+def template_fields(spec):
+    """Range and target for an activity that places a measured template."""
+    if not spec["template"]:
+        return {}
+    kind, size = spec["template"]
+    return {
+        "range": {"value": None, "units": "self", "special": "",
+                  "override": True},
+        "target": {
+            "template": {"count": "1", "contiguous": False, "type": kind,
+                         "size": str(size), "width": "", "height": "",
+                         "units": "ft"},
+            "affects": {"count": "", "type": "", "choice": False,
+                        "special": ""},
+            "override": True, "prompt": True,
+        },
+    }
+
+
+def activity_doc(family, tier, spec, pool):
+    """A Utility activity: a button that posts the rule and spends a use.
+
+    `pool` is the consumption type -- "itemUses" when the item carries the only
+    pool, "activityUses" when the activity carries its own, and None when the
+    ability has no pool at all.
+    """
+    aid = doc_id(f"activity|{family}|{spec['name']}", tier)
+    scaling = spec["scaling_max"]
+    return aid, {
+        "_id": aid,
+        "type": "utility",
+        "name": spec["name"],
+        "sort": 0,
+        "activation": {"type": spec["activation"], "value": None,
+                       "condition": spec["condition"], "override": False},
+        "consumption": {
+            "scaling": {"allowed": bool(scaling), "max": scaling or ""},
+            "spellSlot": False,
+            "targets": ([] if pool is None else [{
+                "type": pool, "target": "", "value": "1",
+                "scaling": {"mode": "amount" if scaling else "", "formula": ""},
+            }]),
+        },
+        "description": {"chatFlavor": ""},
+        "effects": [],
+        **template_fields(spec),
+        "uses": (uses_data(spec) if pool == "activityUses"
+                 else {"spent": 0, "max": "", "recovery": []}),
+        "roll": {"formula": "", "name": "", "prompt": False, "visible": False},
+    }
+
+
+def activities(family, tier):
+    """-> (activities map, the item's own uses)."""
+    specs = ACTIVITIES.get((family, tier), [])
+    if not specs:
+        return {}, {"spent": 0, "max": "", "recovery": []}
+    pooled = [spec for spec in specs if spec["max"]]
+    # One pool lives on the item, which is where the inventory row reads it;
+    # two cannot share one counter, so each activity carries its own.
+    pool = "itemUses" if len(pooled) == 1 else "activityUses"
+    docs = dict(activity_doc(family, tier, spec,
+                             pool if spec["max"] else None)
+                for spec in specs)
+    item_uses = (uses_data(pooled[0]) if pooled and pool == "itemUses"
+                 else {"spent": 0, "max": "", "recovery": []})
+    return docs, item_uses
+
+
+# Per-family item shape. "effects" maps a tier to its Active Effect changes;
+# a tier absent from it gets no effect. Tiers that restate an earlier tier's
+# numbers ("previous tier applies") repeat the changes, because only one tier
+# of a given cyberware can be attuned at a time.
+CONFIG = {
+    # ---- batch 1: passive implants, no attack and no charge pool ----------
+    "Auto-Injector": {"batch": 1, "icon": "auto_injector"},
+    "Bone Lacing": {"batch": 1, "icon": "bone_lacing", "effects": {
+        1: ability_bonus("con", 2) + [
+            formula("system.attributes.hp.bonuses.level", 1)],
+        3: ability_bonus("con", 4) + [
+            formula("system.attributes.hp.bonuses.level", 2)],
+    }},
+    "Chameleon Skin": {"batch": 1, "icon": "chameleon_skin"},
+    "Dermal Barrier": {"batch": 1, "icon": "dermal_barrier"},
+    "Elastic Joints": {"batch": 1, "icon": "elastic_joints"},
+    "Encephalon": {"batch": 1, "icon": "encephalon", "effects": {
+        1: ability_bonus("int", 2),
+        3: ability_bonus("int", 4),
+    }},
+    "Immune System Booster": {"batch": 1, "icon": "immune_system_booster",
+                              "effects": {1: immunity("poisoned", "diseased")}},
+    # Flying speed equals the walking speed, which no Active Effect can express
+    # against a NumberField -- the GM sets it. Hover is a real boolean.
+    "Jet Boosters": {"batch": 1, "icon": "jet_boosters", "effects": {
+        3: [{"key": "system.attributes.movement.hover", "mode": 5,
+             "value": "true", "priority": 20}],
+    }},
+    "Laser Designator": {"batch": 1, "icon": "laser_designator"},
+    "Limbic Regulator": {"batch": 1, "icon": "limbic_regulator", "effects": {
+        1: ability_bonus("wis", 2),
+        3: ability_bonus("wis", 4) + immunity("charmed", "frightened"),
+    }},
+    "Muscle Reinforcement": {"batch": 1, "icon": "muscle_reinforcement",
+                             "effects": {1: ability_bonus("str", 2),
+                                         3: ability_bonus("str", 4)}},
+    "Neural Burst": {"batch": 1, "icon": "neural_burst"},
+    "Platelet Factory": {"batch": 1, "icon": "platelet_factory"},
+    "Sensory Enhancement": {"batch": 1, "icon": "sensory_enhancement", "effects": {
+        1: darkvision(90, 120),
+        2: darkvision(90, 120),
+        3: darkvision(90, 120) + sense("blindsight", 120),
+        4: darkvision(90, 120) + sense("blindsight", 120) + sense("truesight", 120),
+    }},
+    "Smartgun Augment": {"batch": 1, "icon": "smartgun_augment"},
+    "Subdermal Plating": {"batch": 1, "icon": "subdermal_plating", "effects": {
+        t: [formula("system.attributes.ac.bonus", 1)]
+           + save_bonus(("str", "dex", "con"), 1)
+        for t in (1, 2, 3)
+    }},
+    "Suprathyroid": {"batch": 1, "icon": "suprathyroid", "effects": {
+        4: [c for a in ("str", "dex", "con") for c in (
+            {"key": f"system.abilities.{a}.value", "mode": 2, "value": "2",
+             "priority": 20},
+            {"key": f"system.abilities.{a}.max", "mode": 5, "value": "22",
+             "priority": 30})],
+    }},
+    "Tailored Pheromones": {"batch": 1, "icon": "tailored_pheromones",
+                            "effects": {1: ability_bonus("cha", 2),
+                                        3: ability_bonus("cha", 4)}},
+    "Wired Reflexes": {"batch": 1, "icon": "wired_reflexes", "effects": {
+        1: ability_bonus("dex", 2),
+        3: ability_bonus("dex", 4),
+    }},
+
+    # ---- batch 2: anything that makes an attack --------------------------
+    "Cyberarms": {"batch": 2, "icon": "cyberarm"},
+    "Cyberclaws": {"batch": 2, "icon": "cyberclaws"},
+    # Walking speed is a NumberField, so +10 adds cleanly. The tier 3 climbing
+    # speed equals the walking speed and has to be set by hand, as above.
+    "Hydraulic Jacks": {"batch": 2, "icon": "hydraulic_jacks", "effects": {
+        t: [{"key": "system.attributes.movement.walk", "mode": 2, "value": "10",
+             "priority": 20}]
+        for t in (1, 2, 3)
+    }},
+    "Integrated Grapple Gun": {"batch": 2, "icon": "integrated_grapple_gun"},
+
+    # ---- batch 3: an explicit charge pool to track -----------------------
+    "EMP Projector": {"batch": 3, "icon": "emp_projector"},
+    "Hologram Projector": {"batch": 3, "icon": "hologram_projector"},
+    "Internal Battery": {"batch": 3, "icon": "internal_battery"},
+    "Warp Cortex": {"batch": 3, "icon": "warp_cortex"},
+}
+
+
+# ---------------------------------------------------------------- documents
+
+def effect_doc(item_id, name, img, changes):
+    eid = doc_id(name + "|effect", 0)
+    return {
+        "_id": eid,
+        "name": name,
+        "img": img,
+        "type": "base",
+        "changes": changes,
+        "disabled": False,
+        "duration": {"startTime": None, "seconds": None, "combat": None,
+                     "rounds": None, "turns": None, "startRound": None,
+                     "startTurn": None},
+        "description": "",
+        "origin": None,
+        "tint": "#ffffff",
+        "transfer": True,
+        "statuses": [],
+        "sort": 0,
+        "flags": {},
+        "_stats": {"coreVersion": "12.343", "systemId": "dnd5e",
+                   "systemVersion": "4.4.4", "createdTime": None,
+                   "modifiedTime": None, "lastModifiedBy": None,
+                   "compendiumSource": None, "duplicateSource": None},
+        "_key": f"!items.effects!{item_id}.{eid}",
+    }
+
+
+def build(family, page, tier, cfg):
+    name = f"{page['name']} (Tier {tier})"
+    item_id = doc_id(family, tier)
+    img = f"{ICONS}/{cfg['icon']}.png"
+    changes = cfg.get("effects", {}).get(tier)
+    acts, item_uses = activities(family, tier)
+
+    return {
+        "name": name,
+        "type": "equipment",
+        "img": img,
+        "folder": FOLDER,
+        "sort": 0,
+        "_id": item_id,
+        "effects": ([effect_doc(item_id, f"{page['name']} (Tier {tier})", img,
+                                changes)] if changes else []),
+        "system": {
+            "description": {"value": description(family, page, tier), "chat": ""},
+            "source": {"custom": "Cyberware", "book": "", "page": "",
+                       "license": "", "revision": 1, "rules": "2014"},
+            "quantity": 1,
+            "weight": {"value": 0, "units": "lb"},
+            "price": {"value": page["cost"][tier], "denomination": "cp"},
+            "rarity": "common",
+            "identified": True,
+            # Installing cyberware takes an attunement slot -- see the wiki's
+            # "Installing Cyberware".
+            "attunement": "required",
+            "attuned": False,
+            "equipped": True,
+            "type": {"value": "trinket", "baseItem": ""},
+            "armor": {"value": None, "dex": None, "magicalBonus": None},
+            "hp": {"value": 0, "max": 0, "dt": None, "conditions": ""},
+            "speed": {"value": None, "conditions": ""},
+            "strength": None,
+            "proficient": None,
+            "properties": [],
+            "activities": acts,
+            "uses": item_uses,
+            "crewed": False,
+            "cover": None,
+            "unidentified": {"description": ""},
+        },
+        "ownership": {"default": 0},
+        "flags": {},
+        "_stats": {"systemId": "dnd5e", "systemVersion": "4.4.4",
+                   "coreVersion": "12.343", "createdTime": None,
+                   "modifiedTime": None, "lastModifiedBy": None,
+                   "compendiumSource": None, "duplicateSource": None},
+        "_key": f"!items!{item_id}",
+    }
+
+
+def filename(name, item_id):
+    # `fvtt package unpack` names files <Document_Name>_<id>.json, replacing each
+    # non-alphanumeric character with a single underscore and collapsing nothing.
+    # Match it exactly, or the next unpack renames every file in the pack.
+    slug = re.sub(r"[^A-Za-z0-9]", "_", name)
+    return f"{slug}_{item_id}.json"
+
+
+def main():
+    want = sys.argv[1] if len(sys.argv) > 1 else "all"
+    written = []
+    for path in sorted(WIKI.glob("*.md")):
+        if path.name == "index.md":
+            continue
+        page = parse(path)
+        family = page["name"]
+        cfg = CONFIG.get(family)
+        if cfg is None:
+            print(f"!! no config for {family}")
+            continue
+        if want != "all" and str(cfg["batch"]) != want:
+            continue
+        for tier in sorted(page["tiers"]):
+            if tier not in page["cost"]:
+                print(f"!! {family} tier {tier} has no cost in the wiki")
+                continue
+            doc = build(family, page, tier, cfg)
+            out = OUT / filename(doc["name"], doc["_id"])
+            out.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+            written.append((doc["name"], out.name, len(doc["effects"])))
+    for name, fn, n in written:
+        print(f"{name:36} effects={n}  {fn}")
+    print(f"\n{len(written)} items written")
+
+
+if __name__ == "__main__":
+    main()

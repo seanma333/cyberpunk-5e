@@ -1,0 +1,137 @@
+{
+  "name": "Elastic Joints (Tier 2)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/elastic_joints.png",
+  "folder": "U8qX7xmDNSmDiplL",
+  "sort": 0,
+  "_id": "ESbEvNDtnCWWjmos",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>Cartilage and connective tissue are old news. This cyberware replaces all of that with extremely flexible synthetic materials that can be crushed, cramped, and contorted without lasting injury to the user. May cause nausea to those who view it in action.</p><p><strong>Tier 2. </strong>If you are grappled or restrained, you can spend half your movement to automatically escape. As a reaction, when you would be knocked prone by an effect, you can instead choose not to be. You can move through spaces that are half as wide as you normally can without squeezing, and you can move through spaces as narrow as your head.</p><p>Additionally, when you fail on a Dexterity saving throw, you can use your reaction to succeed instead. You can't use this ability again until you finish a short or long rest.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 150000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "proficient": null,
+    "properties": [],
+    "activities": {
+      "7HuJtI1zaKZUQDV0": {
+        "_id": "7HuJtI1zaKZUQDV0",
+        "type": "utility",
+        "name": "Succeed on a Dexterity Save",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": null,
+          "condition": "When you fail a Dexterity saving throw.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!ESbEvNDtnCWWjmos"
+}

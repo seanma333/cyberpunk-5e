@@ -1,0 +1,137 @@
+{
+  "name": "Chameleon Skin (Tier 2)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/chameleon_skin.png",
+  "folder": "U8qX7xmDNSmDiplL",
+  "sort": 0,
+  "_id": "ZDuAT1DnCeWDoqSr",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>This cyberware allows your skin to expel clouds of nanoparticles that refract light away from you, making you seem invisible to the casual observer. At higher tiers, the nanoparticles can follow and mask you in fast-paced combat.</p><p><strong>Tier 2. </strong>As an action, you can turn invisible. Anything you are wearing or carrying is invisible with you. The cyberware can keep you invisible for up to 10 minutes, all at once or in several shorter periods, each using a minimum of 1 minute of the duration. You can end the invisibility early as a bonus action. The cyberware regains all of its duration daily at dawn.</p><p>The invisibility ends early if you attack or cast a spell. It also ends early if you take damage or start your turn in an area with strong wind; when it ends this way, you become visible, and the cyberware doesn't work again until the end of your next turn.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 200000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "proficient": null,
+    "properties": [],
+    "activities": {
+      "WAmgcTRyvDTmuFNw": {
+        "_id": "WAmgcTRyvDTmuFNw",
+        "type": "utility",
+        "name": "Turn Invisible",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "Each use spends 1 minute of the 10 minutes of duration; the cyberware regains all of it daily at dawn.",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "10"
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "effects": [],
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "10",
+      "recovery": [
+        {
+          "period": "dawn",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!ZDuAT1DnCeWDoqSr"
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Laser Designator (Tier 1)",
+  "type": "equipment",
+  "img": "modules/cyberpunk-5e/assets/cyberware_icons/laser_designator.png",
+  "folder": "U8qX7xmDNSmDiplL",
+  "sort": 0,
+  "_id": "tlPZO6UstIKQKVQw",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>A targeting laser is installed in one of your eyes, letting you paint enemies for your allies' weapons. The laser is invisible to the naked eye, but your allies' optics and targeting systems pick it up instantly.</p><p><strong>Tier 1. </strong>As a bonus action, you can paint a creature you can see within 120 feet of you. Until the start of your next turn, attack rolls against the painted creature have a +2 bonus, and ranged attacks against it ignore half cover. Only one creature can be painted by this cyberware at a time, and multiple designators painting the same creature don't increase the bonus. Once you use this ability, you can't use it again until the end of your next turn.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Cyberware",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 25000,
+      "denomination": "cp"
+    },
+    "rarity": "common",
+    "identified": true,
+    "attunement": "required",
+    "attuned": false,
+    "equipped": true,
+    "type": {
+      "value": "trinket",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "proficient": null,
+    "properties": [],
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!tlPZO6UstIKQKVQw"
+}

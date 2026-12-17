@@ -171,6 +171,61 @@ and drag a **fresh** copy from the compendium. An item already on an actor never
 updates from the compendium, so testing an owned copy will show you the old
 numbers no matter how many times you repack.
 
+## Cyberware is generated from the wiki
+
+`cyberpunk-cyberware` is not hand-authored in Foundry like the other packs. The
+wiki holds 27 families across 52 tier items, with the per-tier rules text and
+two independent cost tables, so `tools/cyberware-from-wiki.py` reads
+`content/System Updates/Cyberware/*.md` and writes the item JSON directly:
+
+```bash
+python3 tools/cyberware-from-wiki.py 1     # batch: 1, 2, 3 or all
+npm run pack -- cyberpunk-cyberware
+```
+
+Item ids are derived from the family name and tier, so re-running overwrites in
+place instead of creating new documents — safe to run again whenever the wiki
+changes. The nine items that predate the generator keep their original ids
+through an explicit table in the script; do not renumber them.
+
+What the generator decides, and what it leaves alone:
+
+- A mechanic that is an **always-on number** becomes an Active Effect.
+- An ability with a **pool of uses** becomes a Utility activity carrying that
+  pool, so the sheet shows a button with the uses on it. Only a pool dnd5e can
+  recover is modelled — a rest period (`sr`, `lr`), a daily recharge (`dawn`),
+  or a fixed count the player resets by hand. An item with one pool keeps it in
+  `system.uses`, which is what the inventory row reads; an item with two
+  independent pools (Encephalon tier 3, say) gives each activity its own
+  `uses` and consumes `activityUses`, because one counter cannot serve both.
+- An ability with an **area** gets an activity even when it has no pool, so the
+  sheet can place the measured template: Dermal Barrier's 90-foot cone is the
+  reason the activity exists at all.
+- A **cooldown measured in turns** (Laser Designator) has no matching recovery
+  period, and anything else conditional stays in the description.
+- Effect values on a **formula field** are written signed (`"+2"`, not `"2"`),
+  because ADD mode concatenates strings rather than summing them: two attuned
+  implants both adding to Strength saves would otherwise read `"12"`. dnd5e's
+  `ActiveEffect5e.FORMULA_FIELDS` covers `system.attributes.ac.bonus`, which is
+  not in the schema proper.
+- A speed that equals another speed (Jet Boosters' flight, Hydraulic Jacks' tier
+  3 climb) is **not** automated. Those are plain number fields on the actor and
+  nothing resolves `@attributes.movement.walk` outside a formula field, so the
+  value would cast to NaN.
+
+Higher tiers are the one place the generator rewrites rather than copies. The
+wiki writes them as deltas ("Previous tier applies, except ..."), which a
+compendium item read on its own cannot use, so the `COMPOSED` table restates
+each such tier in full and the build refuses any deferring tier that is missing
+from it. Within an entry, a paragraph that is a *verbatim* copy of another
+tier's is written as `carry(tier, "opening words")` instead of being retyped:
+it is resolved from the page at build time, so a reword on the wiki flows
+through. If the opening words stop matching exactly one paragraph the build
+fails, which is deliberate — somebody has to re-read the tier.
+
+Because the wiki is the ruleset authority, a description that looks wrong is
+fixed on the wiki and regenerated, not edited in Foundry and unpacked.
+
 ## Filenames and ids
 
 `unpack` names files `<Document_Name>_<id>.json` and the JSON carries `_id` and
