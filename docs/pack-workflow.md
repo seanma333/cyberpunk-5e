@@ -220,6 +220,12 @@ What the generator decides, and what it leaves alone:
   step. An ability that spends charges *and* is capped per rest (Internal
   Battery's defibrillator) carries two consumption targets, the second against
   its own `uses`.
+- The pack is **foldered by tier**: four `!folders!` documents named Tier 1 to
+  Tier 4, written on every run whichever batch was asked for, and each item is
+  filed by its own tier. A folder is an ordinary document in the pack, so one
+  that no document defines is silently ignored — which is what used to happen
+  here, with all 52 items claiming a folder id that existed nowhere and landing
+  at the root.
 - A **flat save DC** leaves `save.dc.calculation` empty and puts the number in
   `save.dc.formula`: dnd5e reads the formula only when no calculation is named,
   so the DC stays put instead of tracking the wearer's spellcasting.

@@ -27,7 +27,11 @@ WIKI = pathlib.Path(
     "/Users/seanma/code-repos/cyberpunk-dnd5e-wiki/content/System Updates/Cyberware")
 OUT = pathlib.Path("/Users/seanma/code-repos/cyberpunk-5e/src/packs/cyberpunk-cyberware")
 ICONS = "modules/cyberpunk-5e/assets/cyberware_icons"
-FOLDER = "U8qX7xmDNSmDiplL"          # matches the nine items already in the pack
+# One compendium folder per tier. The pack previously pointed every item at a
+# single folder id that no folder document ever defined, so Foundry quietly
+# showed all 52 at the root -- the folders are generated here now, which is what
+# makes the compendium readable.
+TIERS = (1, 2, 3, 4)
 
 # Ids of the items already in the pack, so a regeneration keeps them stable.
 # Changing an _id makes Foundry treat the document as new and breaks every
@@ -1068,6 +1072,32 @@ CONFIG = {
 
 # ---------------------------------------------------------------- documents
 
+def folder_id(tier):
+    return doc_id("folder|tier", tier)
+
+
+def folder_doc(tier):
+    fid = folder_id(tier)
+    return {
+        "name": f"Tier {tier}",
+        "sorting": "a",
+        "folder": None,
+        "type": "Item",
+        "_id": fid,
+        "description": "",
+        # Foundry orders folders by sort before name, so space them out rather
+        # than relying on "Tier 10" never existing.
+        "sort": tier * 100000,
+        "color": None,
+        "flags": {},
+        "_stats": {"compendiumSource": None, "duplicateSource": None,
+                   "coreVersion": "12.343", "systemId": "dnd5e",
+                   "systemVersion": "4.4.4", "createdTime": None,
+                   "modifiedTime": None, "lastModifiedBy": None},
+        "_key": f"!folders!{fid}",
+    }
+
+
 def effect_doc(item_id, seed, name, img, changes, disabled=False):
     eid = doc_id(seed + "|effect", 0)
     return {
@@ -1191,7 +1221,7 @@ def build(family, page, tier, cfg):
         "type": ("weapon" if tier in cfg.get("weapon", {}).get("tiers", ())
                  else "equipment"),
         "img": img,
-        "folder": FOLDER,
+        "folder": folder_id(tier),
         "sort": 0,
         "_id": item_id,
         "effects": effect_docs(item_id, name, img, changes),
@@ -1236,6 +1266,13 @@ def main():
             out = OUT / filename(doc["name"], doc["_id"])
             out.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
             written.append((doc["name"], out.name, len(doc["effects"])))
+    # Written on every run, not per batch: a batch's items are useless without
+    # the folder they claim to be in.
+    for tier in TIERS:
+        doc = folder_doc(tier)
+        out = OUT / filename(doc["name"], doc["_id"])
+        out.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+
     for name, fn, n in written:
         print(f"{name:36} effects={n}  {fn}")
     print(f"\n{len(written)} items written")
