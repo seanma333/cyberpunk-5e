@@ -106,7 +106,7 @@ const CyberpunkConditions = (() => {
      * world running legacy rules, and describes a burning condition this
      * ruleset replaces outright: 1d4 and an action to put it out, against
      * three levels and a damage table. So both of these point at the module's
-     * own pages, built from the wiki by tools/conditions-from-wiki.py.
+     * own pages, built from the wiki by tmp/conditions-from-wiki.py.
      */
     const RULES = "Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.1G1FgUf9hJffUYlD.JournalEntryPage";
     const LEVELED = {
