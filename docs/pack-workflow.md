@@ -312,6 +312,12 @@ Things to know:
   dotted underline linking to a page, and those five have no rule to link to.
   So the rule here is simply that anything in `conditionTypes` has a page in
   this pack, and anything without one belongs in `MARKERS` instead.
+- A page whose full text is too tall for a hover gets an entry in `TOOLTIPS`,
+  which builds a condensed `system.tooltip` from the same parsed blocks — a
+  named lead paragraph plus the table cut to chosen columns. Irradiated has one
+  (713px of tooltip became 329px at dnd5e's 450px width); burning does not need
+  one. The lead is matched by phrase and the columns by name, and a miss fails
+  the run rather than quietly shipping a tooltip missing the thing it was for.
 - Wiki links (`[[Gear|Fire Extinguisher]]`) render as their label only. There
   is no journal here for them to point at, and a dead link reads worse than
   plain text.

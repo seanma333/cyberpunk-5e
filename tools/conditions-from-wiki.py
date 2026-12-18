@@ -40,6 +40,19 @@ ENTRY_NAME = "Conditions"
 # silently shipped, because its reference would have to be wired up by hand.
 PAGES = ("Burning", "Irradiated")
 
+# Pages whose full text is too much for a hover. dnd5e shows the whole page
+# when `system.tooltip` is empty, which is fine for its own conditions -- the
+# longest is 955 characters -- but irradiated's runs to 2,880 and goes off the
+# screen. `lead` names the paragraph worth keeping by a distinctive phrase, and
+# `columns` the table columns: Cure is reference material, not something you
+# need while hovering a token's condition.
+TOOLTIPS = {
+    "Irradiated": {
+        "lead": "suffers the effects of its current level",
+        "columns": ("Level", "Effect"),
+    },
+}
+
 
 def doc_id(seed):
     """A stable 16-character Foundry id, so re-running never renames a page."""
@@ -65,30 +78,46 @@ def inline(text):
     return text
 
 
-def table(rows):
-    head, *body = [r for r in rows if not re.fullmatch(r"\|[\s:|-]+\|", r.strip())]
-    def cells(row, tag):
-        parts = [c.strip() for c in row.strip().strip("|").split("|")]
-        return "".join(f"<{tag}>{inline(c)}</{tag}>" for c in parts)
+def table_rows(rows):
+    """Header cells and body cells of a markdown table, text not yet escaped."""
+    kept = [r for r in rows if not re.fullmatch(r"\|[\s:|-]+\|", r.strip())]
+    split = [[c.strip() for c in r.strip().strip("|").split("|")] for r in kept]
+    return split[0], split[1:]
+
+
+def table(rows, columns=None):
+    """Render a table, optionally keeping only the named columns.
+
+    `columns` is how the irradiated tooltip sheds its Cure column without the
+    page itself losing it.
+    """
+    head, body = table_rows(rows)
+    if columns:
+        missing = [c for c in columns if c not in head]
+        if missing:
+            raise SystemExit(
+                f"table has no {', '.join(missing)} column; it has {', '.join(head)}")
+        keep = [head.index(c) for c in columns]
+        head = [head[i] for i in keep]
+        body = [[row[i] for i in keep] for row in body]
+    cells = lambda row, tag: "".join(f"<{tag}>{inline(c)}</{tag}>" for c in row)
     return ("<table><thead><tr>" + cells(head, "th") + "</tr></thead><tbody>"
             + "".join("<tr>" + cells(r, "td") + "</tr>" for r in body)
             + "</tbody></table>")
 
 
-def to_html(lines):
+def parse_blocks(lines):
+    """Markdown lines to a list of ("paragraph"|"list"|"table"|"h3", payload).
+
+    Parsed once, rendered twice: whole for the page, a chosen few for the
+    tooltip.
+    """
     out, buffer, kind = [], [], None
 
     def flush():
         nonlocal buffer, kind
-        if not buffer:
-            return
-        if kind == "table":
-            out.append(table(buffer))
-        elif kind == "list":
-            out.append("<ul>" + "".join(
-                f"<li>{inline(l.lstrip('- ').strip())}</li>" for l in buffer) + "</ul>")
-        else:
-            out.append(f"<p>{inline(' '.join(l.strip() for l in buffer))}</p>")
+        if buffer:
+            out.append((kind, buffer))
         buffer, kind = [], None
 
     for line in lines:
@@ -97,7 +126,7 @@ def to_html(lines):
             flush()
         elif stripped.startswith("### "):
             flush()
-            out.append(f"<h3>{inline(stripped[4:])}</h3>")
+            out.append(("h3", stripped[4:]))
         elif stripped.startswith("|"):
             if kind != "table":
                 flush()
@@ -114,7 +143,44 @@ def to_html(lines):
             kind = "paragraph"
             buffer.append(line)
     flush()
-    return "".join(out)
+    return out
+
+
+def render(kind, payload, columns=None):
+    if kind == "h3":
+        return f"<h3>{inline(payload)}</h3>"
+    if kind == "table":
+        return table(payload, columns)
+    if kind == "list":
+        return "<ul>" + "".join(
+            f"<li>{inline(l.lstrip('- ').strip())}</li>" for l in payload) + "</ul>"
+    return f"<p>{inline(' '.join(l.strip() for l in payload))}</p>"
+
+
+def to_html(blocks):
+    return "".join(render(kind, payload) for kind, payload in blocks)
+
+
+def to_tooltip(blocks, spec, name):
+    """The short version shown on hover, built from the same parsed blocks.
+
+    A page's full text is what dnd5e shows when `system.tooltip` is empty, and
+    for irradiated that is the whole six-level table plus four paragraphs --
+    enough to run off the screen. So a spec picks the parts worth seeing on
+    hover: the paragraph containing `lead`, then the section's table reduced to
+    `columns`. Both are matched rather than indexed, and a miss fails the run,
+    because a tooltip that silently loses the thing it was meant to show is
+    worse than no tooltip.
+    """
+    lead = next((b for b in blocks if b[0] == "paragraph"
+                 and spec["lead"] in " ".join(b[1])), None)
+    if not lead:
+        raise SystemExit(f"{name}: no paragraph contains {spec['lead']!r}")
+    table_block = next((b for b in blocks if b[0] == "table"), None)
+    if not table_block:
+        raise SystemExit(f"{name}: no table to condense")
+    return (render(*lead)
+            + render(*table_block, columns=spec["columns"]))
 
 
 def stats():
@@ -147,6 +213,8 @@ def main():
     pages = []
     for n, name in enumerate(PAGES):
         pid = doc_id(f"page|{name}")
+        blocks = parse_blocks(sections[name])
+        spec = TOOLTIPS.get(name)
         pages.append({
             # `rule`, not `text`. RuleJournalPageData is the only journal page
             # model in dnd5e that implements richTooltip(), and
@@ -160,8 +228,9 @@ def main():
             # An empty `tooltip` makes richTooltip() fall back to the page's own
             # text, which is what dnd5e's condition pages all do. `type` keys
             # into CONFIG.DND5E.ruleTypes and sets the tooltip's header.
-            "system": {"tooltip": "", "type": "condition"},
-            "text": {"format": 1, "content": to_html(sections[name]),
+            "system": {"tooltip": to_tooltip(blocks, spec, name) if spec else "",
+                       "type": "condition"},
+            "text": {"format": 1, "content": to_html(blocks),
                      "markdown": None},
             "sort": (n + 1) * 100000, "ownership": {"default": -1},
             "flags": {}, "_stats": stats(),
