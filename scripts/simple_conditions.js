@@ -87,13 +87,26 @@ const CyberpunkConditions = (() => {
      * `base` is the unlevelled icon, the one a condition list shows. Burning
      * borrows dnd5e's, since burning is native there and only its levels are
      * new; irradiated has no native counterpart, so its base is drawn here too.
+     *
+     * `reference` is the journal page dnd5e links a condition to -- what draws
+     * the dotted underline on a sheet and fills the hover tooltip. Burning's
+     * native reference points into `content24`, the 2024 PHB appendix, on a
+     * world running legacy rules, and describes a burning condition this
+     * ruleset replaces outright: 1d4 and an action to put it out, against
+     * three levels and a damage table. So both of these point at the module's
+     * own pages, built from the wiki by tools/conditions-from-wiki.py.
      */
+    const RULES = "Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.1G1FgUf9hJffUYlD.JournalEntryPage";
     const LEVELED = {
         burning: {
             name: "Burning", levels: 3, art: "burning",
-            base: "systems/dnd5e/icons/svg/statuses/burning.svg"
+            base: "systems/dnd5e/icons/svg/statuses/burning.svg",
+            reference: `${RULES}.thx3GErFjFZ0ETTC`
         },
-        irradiated: { name: "Irradiated", levels: 6, art: "irradiated" }
+        irradiated: {
+            name: "Irradiated", levels: 6, art: "irradiated",
+            reference: `${RULES}.THSOtjAA0mc7YtfR`
+        }
     };
 
     /**
@@ -275,7 +288,8 @@ const CyberpunkConditions = (() => {
             CONFIG.DND5E.conditionTypes[id] = foundry.utils.mergeObject(existing, {
                 label: config.name,
                 icon,
-                levels: config.levels
+                levels: config.levels,
+                reference: config.reference
             });
             registerStatus(id, { name: config.name, img: icon });
         }
@@ -285,12 +299,42 @@ const CyberpunkConditions = (() => {
         CONFIG.statusEffects.sort((a, b) => String(a.name).localeCompare(String(b.name), game.i18n.lang));
     }
 
+    /**
+     * Stop the condition rows that have no rule page showing a spinner forever.
+     *
+     * dnd5e's `active-effects2.hbs` gives *every* condition row the same
+     * placeholder tooltip -- a spinner in a `.loading` section -- and relies on
+     * `_onTooltipActivate()` to swap it for the real thing. That swap has three
+     * ways in: the row carries the `content-link` class, or the `.loading`
+     * section carries a `data-uuid`, or it carries `data-passive`. A condition
+     * with no `reference` gets none of them, so nothing ever replaces the
+     * placeholder and the spinner turns until the pointer leaves.
+     *
+     * Five conditions here have no reference on purpose: the wiki does not
+     * define Confused, Disarmed, Hexed, Slashed or Weakened as conditions with
+     * rules of their own, so there is no page to point at and none should be
+     * invented. They just want no tooltip at all.
+     *
+     * They also, correctly, draw without the dotted underline, which the
+     * template puts on `content-link` rows only -- there is no rule to open.
+     *
+     * @param {Application} app   The sheet being rendered.
+     * @param {jQuery|HTMLElement} html  Its rendered markup.
+     */
+    function onRenderSheet(app, html) {
+        const root = html instanceof HTMLElement ? html : html?.[0];
+        for (const row of root?.querySelectorAll(".conditions-list .condition") ?? []) {
+            if (!row.dataset.uuid) row.removeAttribute("data-tooltip");
+        }
+    }
+
     // HOOKS
     // `setup` rather than `init`: dnd5e builds `CONFIG.statusEffects` during
     // its own `init`, and nothing fixes the order two `init` listeners run in.
     Hooks.once("setup", () => {
         configureConditions();
         Hooks.on("renderTokenHUD", onTokenHUDRender);
+        Hooks.on("renderActorSheet", onRenderSheet);
         document.addEventListener("click", onClickTokenHUD, { capture: true });
         document.addEventListener("contextmenu", onClickTokenHUD, { capture: true });
     });

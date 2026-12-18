@@ -280,6 +280,41 @@ fails, which is deliberate — somebody has to re-read the tier.
 Because the wiki is the ruleset authority, a description that looks wrong is
 fixed on the wiki and regenerated, not edited in Foundry and unpacked.
 
+## The rules journal is generated from the wiki too
+
+`cyberpunk-rules` holds one journal entry, **Conditions**, with a page each for
+Burning and Irradiated. `tools/conditions-from-wiki.py` builds it from
+`content/System Updates/Conditions.md`:
+
+```bash
+python3 tools/conditions-from-wiki.py
+npm run pack -- cyberpunk-rules
+```
+
+It exists because dnd5e hangs a rule reference off every condition — a UUID
+pointing at a journal page, which is what draws the dotted underline on a
+character sheet and fills the hover tooltip. Burning is native to dnd5e, so it
+arrived carrying dnd5e's reference, and that points into `content24`, the 2024
+PHB appendix, on a world running legacy rules, describing a burning condition
+this ruleset replaces outright. Irradiated had no reference at all.
+
+Things to know:
+
+- Page ids are a hash of the page name, so they are stable across runs but a
+  **renamed page gets a new id**. The tool checks that
+  `scripts/simple_conditions.js` still references the ids it just produced and
+  fails if not, because a dead reference breaks quietly, in a tooltip.
+- A new `##` heading on the wiki page also fails the run rather than shipping
+  silently — its reference has to be wired up by hand.
+- The other five conditions this module adds (Confused, Disarmed, Hexed,
+  Slashed, Weakened) deliberately have **no** page. The wiki does not define
+  them as conditions with rules of their own, so there is nothing to point at,
+  and the module strips the tooltip from those rows instead. See
+  `onRenderSheet` in `scripts/simple_conditions.js`.
+- Wiki links (`[[Gear|Fire Extinguisher]]`) render as their label only. There
+  is no journal here for them to point at, and a dead link reads worse than
+  plain text.
+
 ## Filenames and ids
 
 `unpack` names files `<Document_Name>_<id>.json` and the JSON carries `_id` and
