@@ -89,33 +89,14 @@
     },
     "weaponType": "martialM",
     "baseItem": "rapier",
-    "properties": {
-      "fin": true,
-      "ada": false,
-      "amm": false,
-      "fir": false,
-      "foc": false,
-      "hvy": false,
-      "lgt": false,
-      "lod": false,
-      "mgc": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "sil": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "fin"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "rapier"
+    }
   },
   "ownership": {
     "default": 0,

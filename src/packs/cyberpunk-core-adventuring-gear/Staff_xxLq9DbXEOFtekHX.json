@@ -104,32 +104,10 @@
     },
     "weaponType": "simpleM",
     "baseItem": "",
-    "properties": {
-      "foc": true,
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "lgt": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false,
-      "mgc": true,
-      "ada": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
+    "properties": [
+      "foc",
+      "mgc"
+    ],
     "proficient": false
   },
   "ownership": {

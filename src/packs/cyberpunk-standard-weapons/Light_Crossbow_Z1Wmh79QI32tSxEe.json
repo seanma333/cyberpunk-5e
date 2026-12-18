@@ -89,33 +89,16 @@
     },
     "weaponType": "simpleR",
     "baseItem": "lightcrossbow",
-    "properties": {
-      "lgt": false,
-      "two": true,
-      "amm": true,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "ver": false,
-      "lod": true,
-      "ada": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "amm",
+      "lod",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleR",
+      "baseItem": "lightcrossbow"
+    }
   },
   "ownership": {
     "default": 0,

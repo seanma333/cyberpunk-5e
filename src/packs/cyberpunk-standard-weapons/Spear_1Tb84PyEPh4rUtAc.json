@@ -89,33 +89,15 @@
     },
     "weaponType": "simpleM",
     "baseItem": "spear",
-    "properties": {
-      "thr": true,
-      "ver": true,
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "two": false,
-      "ada": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "thr",
+      "ver"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleM",
+      "baseItem": "spear"
+    }
   },
   "ownership": {
     "default": 0,

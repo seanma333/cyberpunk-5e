@@ -89,33 +89,15 @@
     },
     "weaponType": "martialM",
     "baseItem": "maul",
-    "properties": {
-      "hvy": true,
-      "two": true,
-      "ada": false,
-      "amm": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "mgc": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "sil": false,
-      "spc": false,
-      "thr": false,
-      "ver": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "hvy",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "maul"
+    }
   },
   "ownership": {
     "default": 0,

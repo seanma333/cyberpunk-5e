@@ -89,22 +89,16 @@
     },
     "weaponType": "martialR",
     "baseItem": "longbow",
-    "properties": {
-      "amm": true,
-      "hvy": true,
-      "two": true,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "ver": false
-    },
-    "proficient": false
+    "properties": [
+      "amm",
+      "hvy",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialR",
+      "baseItem": "longbow"
+    }
   },
   "ownership": {
     "default": 0,

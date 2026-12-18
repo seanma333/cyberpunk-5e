@@ -89,22 +89,12 @@
     },
     "weaponType": "martialM",
     "baseItem": "morningstar",
-    "properties": {
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false
-    },
-    "proficient": false
+    "properties": [],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "morningstar"
+    }
   },
   "ownership": {
     "default": 0,

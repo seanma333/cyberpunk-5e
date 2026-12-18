@@ -89,11 +89,15 @@
     },
     "weaponType": "martialM",
     "baseItem": "greatsword",
-    "properties": {
-      "hvy": true,
-      "two": true
-    },
-    "proficient": false
+    "properties": [
+      "hvy",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "greatsword"
+    }
   },
   "ownership": {
     "default": 0,

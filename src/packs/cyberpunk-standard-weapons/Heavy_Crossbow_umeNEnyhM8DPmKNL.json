@@ -89,33 +89,17 @@
     },
     "weaponType": "martialR",
     "baseItem": "heavycrossbow",
-    "properties": {
-      "amm": true,
-      "hvy": true,
-      "two": true,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "ver": false,
-      "lod": true,
-      "ada": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "amm",
+      "hvy",
+      "lod",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialR",
+      "baseItem": "heavycrossbow"
+    }
   },
   "ownership": {
     "default": 0,

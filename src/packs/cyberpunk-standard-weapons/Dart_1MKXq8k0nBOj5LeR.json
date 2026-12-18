@@ -89,33 +89,15 @@
     },
     "weaponType": "simpleR",
     "baseItem": "dart",
-    "properties": {
-      "fin": true,
-      "thr": true,
-      "amm": false,
-      "hvy": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "two": false,
-      "ver": false,
-      "ada": false,
-      "lod": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "fin",
+      "thr"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleR",
+      "baseItem": "dart"
+    }
   },
   "ownership": {
     "default": 0,

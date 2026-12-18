@@ -84,23 +84,15 @@
     },
     "weaponType": "martialR",
     "baseItem": "net",
-    "properties": {
-      "spc": true,
-      "thr": true,
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "two": false,
-      "ver": false,
-      "lod": false
-    },
-    "proficient": false
+    "properties": [
+      "spc",
+      "thr"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialR",
+      "baseItem": "net"
+    }
   },
   "ownership": {
     "default": 0,

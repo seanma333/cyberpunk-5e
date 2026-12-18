@@ -120,32 +120,9 @@
     },
     "weaponType": "simpleM",
     "baseItem": "",
-    "properties": {
-      "ada": false,
-      "amm": false,
-      "fin": true,
-      "fir": false,
-      "foc": false,
-      "hvy": false,
-      "lgt": false,
-      "lod": false,
-      "mgc": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "sil": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
+    "properties": [
+      "fin"
+    ],
     "proficient": true,
     "activities": {
       "dnd5eactivity000": {
