@@ -94,7 +94,11 @@
       "lgt",
       "rel"
     ],
-    "proficient": false
+    "proficient": null,
+    "type": {
+      "value": "simpleR",
+      "baseItem": ""
+    }
   },
   "ownership": {
     "default": 0,

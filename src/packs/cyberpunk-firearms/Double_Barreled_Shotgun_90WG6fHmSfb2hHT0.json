@@ -113,7 +113,7 @@
       "sighted": false,
       "actionreload": false
     },
-    "proficient": false,
+    "proficient": null,
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
@@ -194,6 +194,10 @@
           "parts": []
         }
       }
+    },
+    "type": {
+      "value": "simpleR",
+      "baseItem": ""
     }
   },
   "ownership": {

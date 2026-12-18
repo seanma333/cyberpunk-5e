@@ -114,7 +114,11 @@
       "sighted": false,
       "actionreload": true
     },
-    "proficient": false
+    "proficient": null,
+    "type": {
+      "value": "martialR",
+      "baseItem": ""
+    }
   },
   "ownership": {
     "default": 0,

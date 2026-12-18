@@ -114,7 +114,11 @@
       "sighted": false,
       "actionreload": false
     },
-    "proficient": false
+    "proficient": null,
+    "type": {
+      "value": "simpleR",
+      "baseItem": ""
+    }
   },
   "ownership": {
     "default": 0,
