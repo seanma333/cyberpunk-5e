@@ -189,6 +189,17 @@
         "ASSISTANT": "OWNER"
       },
       "system": "dnd5e"
+    },
+    {
+      "name": "cyberpunk-rules",
+      "label": "Cyberpunk Rules",
+      "path": "packs/cyberpunk-rules",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "system": "dnd5e"
     }
   ],
   "manifest": "https://github.com/seanma333/cyberpunk-5e/releases/latest/download/module.json",

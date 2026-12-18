@@ -8,6 +8,12 @@
  * be picked in an actor's condition-immunity trait, because that trait's
  * choices are read straight off `conditionTypes`.
  *
+ * That immunity trait is also why so little ends up in `conditionTypes` here.
+ * Only burning and irradiated do: a condition there advertises a rule, which
+ * dnd5e draws as a dotted underline linking to a journal page, and those two
+ * are the only states the wiki defines rules for. Everything else this ruleset
+ * marks is a status, registered below in MARKERS.
+ *
  * This file used to write 53 entries into `CONFIG.DND5E.statusEffects` on the
  * `ready` hook. That registry is consumed by the system's own
  * `_configureStatusEffects()`, which runs inside dnd5e's `init` and rebuilds
@@ -17,12 +23,17 @@
  * module and the system happen to load in, and writes to `CONFIG.statusEffects`
  * directly.
  *
- * So, three jobs:
+ * So, two jobs:
  *
- *   1. re-skin the native entries with this module's art;
- *   2. register the statuses this ruleset adds that dnd5e has no equivalent
+ *   1. register the statuses this ruleset adds that dnd5e has no equivalent
  *      for;
- *   3. give burning and irradiated their levels.
+ *   2. give burning and irradiated their levels.
+ *
+ * The native entries are left exactly as dnd5e ships them. This file used to
+ * re-skin all 28 of them with PNGs from this module; the system's own SVGs read
+ * better at token size, and every one of those ids has one, so the re-skin was
+ * subtraction waiting to happen. What this ruleset adds is drawn to match them
+ * rather than the other way round.
  *
  * Nothing here automates what a condition does. Per the wiki, burning's 1d6 of
  * fire per level and irradiated's d4 penalties are read off the condition and
@@ -30,72 +41,38 @@
  * visible on the token and settable from the HUD, the way exhaustion's is.
  */
 const CyberpunkConditions = (() => {
-    const ART = "modules/cyberpunk-5e/assets/condition_icons";
+    // The SVGs, drawn to sit beside the system's own. The PNGs one folder up
+    // are what this module used before it deferred to the native art.
+    const ART = "modules/cyberpunk-5e/assets/condition_icons/svg";
 
     /**
-     * Native ids, mapped to the module's art for them. Keeping the artwork is
-     * the whole reason this is a re-skin rather than a deletion: the native
-     * behaviour comes along for free, and the icons still look like the rest of
-     * the set. Left alone deliberately: `dead`, which has no art here and keeps
-     * Foundry's skull, and the pseudo-conditions this ruleset never uses
-     * (cursed, dehydration, diseased, falling, malnutrition, silenced,
-     * suffocation, transformed).
-     */
-    const RESKIN = {
-        bleeding: "bleeding",
-        blinded: "blinded",
-        burrowing: "burrowing",
-        charmed: "charmed",
-        concentrating: "concentrating",
-        coverHalf: "cover_half",
-        coverThreeQuarters: "cover_three_quarters",
-        coverTotal: "cover_full",
-        deafened: "deafened",
-        dodging: "dodging",
-        ethereal: "ethereal",
-        flying: "flying",
-        frightened: "frightened",
-        grappled: "grappled",
-        hiding: "hidden",
-        incapacitated: "incapacitated",
-        invisible: "invisible",
-        marked: "marked",
-        paralyzed: "paralyzed",
-        petrified: "petrified",
-        poisoned: "poisoned",
-        prone: "prone",
-        restrained: "restrained",
-        sleeping: "sleeping",
-        stable: "stabilized",
-        stunned: "stunned",
-        surprised: "surprised",
-        unconscious: "unconscious"
-    };
-
-    /**
-     * Conditions this ruleset adds. These go in `conditionTypes`, so they list
-     * on a sheet and can be selected as an immunity — the test for membership
-     * is whether being immune to it is a thing a creature could plausibly be.
-     */
-    const CONDITIONS = {
-        confused: "Confused",
-        disarmed: "Disarmed",
-        hexed: "Hexed",
-        slashed: "Slashed",
-        weakened: "Weakened"
-    };
-
-    /**
-     * Statuses this ruleset adds. Buffs and tactical markers rather than
-     * conditions: nothing is ever immune to being inspired, so they stay out of
-     * `conditionTypes` and off the immunity list, exactly as dnd5e keeps
-     * `dodging` and `flying` out of it.
+     * Statuses this ruleset adds. Every one of them is a marker: a state worth
+     * a badge on a token, whose rules live in whatever imposed it rather than
+     * here. They go in `statusEffects` and deliberately *not* in
+     * `conditionTypes`, which keeps them off the sheet's condition list and off
+     * the immunity list, exactly as dnd5e keeps `dodging` and `flying` off it.
+     *
+     * Five of these — confused, disarmed, hexed, slashed and weakened — were
+     * conditions until v1.2.3. The reason they are not is that a condition in
+     * `conditionTypes` advertises a rule: dnd5e draws it with a dotted
+     * underline linking to a journal page. These have no rule to link to.
+     * Confused is the *confusion* spell's state and hexed is *hex*'s, so their
+     * rules are in the spell; disarmed, slashed and weakened are not defined
+     * anywhere in this ruleset at all. Writing pages for them would have put
+     * invented rules in a compendium that reads as authoritative, so they are
+     * markers now, which is what they always were in practice.
+     *
+     * Burning and irradiated are the only conditions this ruleset adds, and
+     * they are in LEVELED below: the wiki defines both, at length.
      */
     const MARKERS = {
         bardicInspired: ["Bardic Inspired", "bardic_inspired"],
         blessed: ["Blessed", "blessed"],
         bolstered: ["Bolstered", "bolstered"],
+        confused: ["Confused", "confused"],
+        disarmed: ["Disarmed", "disarmed"],
         hasted: ["Hasted", "hasted"],
+        hexed: ["Hexed", "hexed"],
         inspired: ["Inspired", "inspired"],
         mirrored: ["Mirrored", "mirrored"],
         mounted: ["Mounted", "mounted"],
@@ -103,7 +80,9 @@ const CyberpunkConditions = (() => {
         raging: ["Raging", "raging"],
         shielding: ["Shielding", "shielding"],
         shifting: ["Shifting", "shifting"],
-        truesighted: ["Truesighted", "truesighted"]
+        slashed: ["Slashed", "slashed"],
+        truesighted: ["Truesighted", "truesighted"],
+        weakened: ["Weakened", "weakened"]
     };
 
     /**
@@ -111,14 +90,35 @@ const CyberpunkConditions = (() => {
      * which keeps it off the sheet's condition list, so that flag comes off.
      * `irradiated` is ours entirely.
      *
-     * `levels` is the same key dnd5e reads for exhaustion, and `icon` the same
-     * one `_getExhaustionImage()` splits on, so a level's art is
-     * `<path>-<level>.<ext>` — which is why the icons are `burning-1.png` and
-     * not `burning_1.png`.
+     * `levels` is the same key dnd5e reads for exhaustion, and a level's art
+     * follows the same `<path>-<level>.<ext>` shape its `_getExhaustionImage()`
+     * builds — which is why the files are `burning-1.svg` and not
+     * `burning_1.svg`. The levels are drawn here to match the look of the
+     * system's own `exhaustion-1` … `exhaustion-6`.
+     *
+     * `base` is the unlevelled icon, the one a condition list shows. Burning
+     * borrows dnd5e's, since burning is native there and only its levels are
+     * new; irradiated has no native counterpart, so its base is drawn here too.
+     *
+     * `reference` is the journal page dnd5e links a condition to -- what draws
+     * the dotted underline on a sheet and fills the hover tooltip. Burning's
+     * native reference points into `content24`, the 2024 PHB appendix, on a
+     * world running legacy rules, and describes a burning condition this
+     * ruleset replaces outright: 1d4 and an action to put it out, against
+     * three levels and a damage table. So both of these point at the module's
+     * own pages, built from the wiki by tools/conditions-from-wiki.py.
      */
+    const RULES = "Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.1G1FgUf9hJffUYlD.JournalEntryPage";
     const LEVELED = {
-        burning: { name: "Burning", levels: 3, art: "burning" },
-        irradiated: { name: "Irradiated", levels: 6, art: "irradiated" }
+        burning: {
+            name: "Burning", levels: 3, art: "burning",
+            base: "systems/dnd5e/icons/svg/statuses/burning.svg",
+            reference: `${RULES}.thx3GErFjFZ0ETTC`
+        },
+        irradiated: {
+            name: "Irradiated", levels: 6, art: "irradiated",
+            reference: `${RULES}.THSOtjAA0mc7YtfR`
+        }
     };
 
     /**
@@ -136,7 +136,14 @@ const CyberpunkConditions = (() => {
      * @param {number} level  The level.
      * @returns {string}      A path into the module's icons.
      */
-    const levelImage = (art, level) => `${ART}/${art}-${level}.png`;
+    const levelImage = (art, level) => `${ART}/${art}-${level}.svg`;
+
+    /**
+     * The unlevelled art for a levelled condition.
+     * @param {object} config  An entry of LEVELED.
+     * @returns {string}       The icon path.
+     */
+    const baseImage = config => config.base ?? `${ART}/${config.art}.svg`;
 
     /**
      * Add a status to `CONFIG.statusEffects`, or merge into the native entry if
@@ -267,36 +274,19 @@ const CyberpunkConditions = (() => {
      * Everything above, applied to CONFIG.
      */
     function configureConditions() {
-        // 1. The native entries keep their behaviour and take the module's art.
-        for (const [id, art] of Object.entries(RESKIN)) {
-            registerStatus(id, { img: `${ART}/${art}.png` });
-        }
-
-        // Exhaustion is native, levelled natively, and has art here under its
-        // own name. `icon` is the key `_getExhaustionImage()` splits, and the
-        // entry in `CONFIG.statusEffects` is a clone made before this point, so
-        // both want setting.
-        if (CONFIG.DND5E.conditionTypes.exhaustion) {
-            CONFIG.DND5E.conditionTypes.exhaustion.icon = `${ART}/exhausted.png`;
-            registerStatus("exhaustion", { img: `${ART}/exhausted.png` });
-        }
-
-        // 2. What this ruleset adds.
-        for (const [id, name] of Object.entries(CONDITIONS)) {
-            CONFIG.DND5E.conditionTypes[id] = { label: name, icon: `${ART}/${id}.png` };
-            registerStatus(id, { name, img: `${ART}/${id}.png` });
-        }
+        // 1. What this ruleset adds. Everything native -- exhaustion and its
+        // six levels included -- is left with the art dnd5e ships.
         for (const [id, [name, art]] of Object.entries(MARKERS)) {
             // The system's own registry is written for consistency's sake —
             // `actor.mjs` reads two of its entries at runtime — but it is
             // `registerStatus` that puts these in front of anybody.
-            CONFIG.DND5E.statusEffects[id] = { name, img: `${ART}/${art}.png` };
-            registerStatus(id, { name, img: `${ART}/${art}.png` });
+            CONFIG.DND5E.statusEffects[id] = { name, img: `${ART}/${art}.svg` };
+            registerStatus(id, { name, img: `${ART}/${art}.svg` });
         }
 
-        // 3. Burning and irradiated, with levels.
+        // 2. Burning and irradiated, with levels.
         for (const [id, config] of Object.entries(LEVELED)) {
-            const icon = `${ART}/${config.art}.png`;
+            const icon = baseImage(config);
             const existing = CONFIG.DND5E.conditionTypes[id] ?? {};
 
             // Native burning is `pseudo: true`, which filters it out of the
@@ -306,7 +296,8 @@ const CyberpunkConditions = (() => {
             CONFIG.DND5E.conditionTypes[id] = foundry.utils.mergeObject(existing, {
                 label: config.name,
                 icon,
-                levels: config.levels
+                levels: config.levels,
+                reference: config.reference
             });
             registerStatus(id, { name: config.name, img: icon });
         }

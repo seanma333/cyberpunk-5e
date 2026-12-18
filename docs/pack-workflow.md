@@ -280,6 +280,48 @@ fails, which is deliberate — somebody has to re-read the tier.
 Because the wiki is the ruleset authority, a description that looks wrong is
 fixed on the wiki and regenerated, not edited in Foundry and unpacked.
 
+## The rules journal is generated from the wiki too
+
+`cyberpunk-rules` holds one journal entry, **Conditions**, with a page each for
+Burning and Irradiated. `tools/conditions-from-wiki.py` builds it from
+`content/System Updates/Conditions.md`:
+
+```bash
+python3 tools/conditions-from-wiki.py
+npm run pack -- cyberpunk-rules
+```
+
+It exists because dnd5e hangs a rule reference off every condition — a UUID
+pointing at a journal page, which is what draws the dotted underline on a
+character sheet and fills the hover tooltip. Burning is native to dnd5e, so it
+arrived carrying dnd5e's reference, and that points into `content24`, the 2024
+PHB appendix, on a world running legacy rules, describing a burning condition
+this ruleset replaces outright. Irradiated had no reference at all.
+
+Things to know:
+
+- Page ids are a hash of the page name, so they are stable across runs but a
+  **renamed page gets a new id**. The tool checks that
+  `scripts/simple_conditions.js` still references the ids it just produced and
+  fails if not, because a dead reference breaks quietly, in a tooltip.
+- A new `##` heading on the wiki page also fails the run rather than shipping
+  silently — its reference has to be wired up by hand.
+- Burning and irradiated are the **only** conditions this module adds. Confused,
+  Disarmed, Hexed, Slashed and Weakened were conditions until v1.2.3 and are
+  markers now: a condition in `conditionTypes` advertises a rule, drawn as a
+  dotted underline linking to a page, and those five have no rule to link to.
+  So the rule here is simply that anything in `conditionTypes` has a page in
+  this pack, and anything without one belongs in `MARKERS` instead.
+- A page whose full text is too tall for a hover gets an entry in `TOOLTIPS`,
+  which builds a condensed `system.tooltip` from the same parsed blocks — a
+  named lead paragraph plus the table cut to chosen columns. Irradiated has one
+  (713px of tooltip became 329px at dnd5e's 450px width); burning does not need
+  one. The lead is matched by phrase and the columns by name, and a miss fails
+  the run rather than quietly shipping a tooltip missing the thing it was for.
+- Wiki links (`[[Gear|Fire Extinguisher]]`) render as their label only. There
+  is no journal here for them to point at, and a dead link reads worse than
+  plain text.
+
 ## Filenames and ids
 
 `unpack` names files `<Document_Name>_<id>.json` and the JSON carries `_id` and

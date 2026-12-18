@@ -1,0 +1,98 @@
+{
+  "_id": "1G1FgUf9hJffUYlD",
+  "name": "Conditions",
+  "pages": [
+    {
+      "_id": "thx3GErFjFZ0ETTC",
+      "name": "Burning",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "condition"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>A burning creature or object is on fire. Burning is measured in three levels. An effect that causes a target to start burning gives it one or more levels of burning, as specified in the effect, to a maximum of 3 levels.</p><table><thead><tr><th>Level</th><th>Fire Damage per Turn</th></tr></thead><tbody><tr><td>1</td><td>1d6</td></tr><tr><td>2</td><td>2d6</td></tr><tr><td>3</td><td>3d6</td></tr></tbody></table><ul><li>At the start of each of its turns, a burning creature takes 1d6 fire damage for each level of burning it has. A creature that is grappling a burning creature, or carrying a burning object, takes the same amount of fire damage at the start of each of its turns.</li><li>A burning creature or object sheds bright light in a 10-foot radius and dim light for an additional 10 feet.</li><li>A creature can use its action to put out the flames on itself, or on a creature or object within 5 feet of it, ending all levels of burning on that target. Burning also ends if a gallon of water is splashed on the target, if the target is submerged in water, or if the flames are extinguished by an effect such as a Fire Extinguisher.</li><li>A creature that is immune to fire damage can't gain levels of burning.</li><li>A burning object or vehicle takes its burning damage on initiative count 0 (losing initiative ties).</li></ul>",
+        "markdown": null
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!1G1FgUf9hJffUYlD.thx3GErFjFZ0ETTC"
+    },
+    {
+      "_id": "THSOtjAA0mc7YtfR",
+      "name": "Irradiated",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "<p>A creature suffers the effects of its current level of irradiated as well as all lower levels. A creature that is immune to poison damage is immune to the irradiated condition.</p><table><thead><tr><th>Level</th><th>Effect</th></tr></thead><tbody><tr><td>1</td><td>When the creature makes an ability check, it rolls a d4 and subtracts the number rolled from the check.</td></tr><tr><td>2</td><td>When the creature makes an attack roll or a saving throw, it rolls a d4 and subtracts the number rolled from the roll.</td></tr><tr><td>3</td><td>The creature can't take reactions.</td></tr><tr><td>4</td><td>At the start of its first turn in any combat, the creature must succeed on a DC 16 Constitution saving throw, or it spends its action that turn retching and reeling.</td></tr><tr><td>5</td><td>When another creature spends a total of 1 hour within 30 feet of the irradiated creature, that creature must succeed on a DC 12 Constitution saving throw or gain 1 level of irradiated, to a maximum of level 5.</td></tr><tr><td>6</td><td>The creature dies. For 1 week, any creature that spends a total of 1 hour within 30 feet of its corpse must succeed on a DC 15 Constitution saving throw or gain 1 level of irradiated.</td></tr></tbody></table>",
+        "type": "condition"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Certain areas, objects, and creatures are irradiated, and touching or standing near them can be harmful to a creature's health. Irradiated is measured in six levels. An effect can give a creature one or more levels of irradiated, as specified in the effect's description. If an already irradiated creature suffers another effect that causes irradiation, its current level of irradiated increases by the amount specified in the effect.</p><p>A creature suffers the effects of its current level of irradiated as well as all lower levels. A creature that is immune to poison damage is immune to the irradiated condition.</p><table><thead><tr><th>Level</th><th>Effect</th><th>Cure</th></tr></thead><tbody><tr><td>1</td><td>When the creature makes an ability check, it rolls a d4 and subtracts the number rolled from the check.</td><td>Long rest, <em>lesser restoration</em></td></tr><tr><td>2</td><td>When the creature makes an attack roll or a saving throw, it rolls a d4 and subtracts the number rolled from the roll.</td><td>Long rest, <em>lesser restoration</em></td></tr><tr><td>3</td><td>The creature can't take reactions.</td><td><em>Lesser restoration</em></td></tr><tr><td>4</td><td>At the start of its first turn in any combat, the creature must succeed on a DC 16 Constitution saving throw, or it spends its action that turn retching and reeling.</td><td><em>Greater restoration</em></td></tr><tr><td>5</td><td>When another creature spends a total of 1 hour within 30 feet of the irradiated creature, that creature must succeed on a DC 12 Constitution saving throw or gain 1 level of irradiated, to a maximum of level 5.</td><td><em>Greater restoration</em></td></tr><tr><td>6</td><td>The creature dies. For 1 week, any creature that spends a total of 1 hour within 30 feet of its corpse must succeed on a DC 15 Constitution saving throw or gain 1 level of irradiated.</td><td><em>Raise dead</em> or similar magic</td></tr></tbody></table><p>A creature's level of irradiated is reduced by 1 when it finishes a long rest, but only if its level is 1 or 2. A spell listed in the Cure column for the creature's current level also reduces its level by 1. All effects of irradiation end when a creature's level is reduced below 1.</p><h3>Avoiding Radiation</h3><p>When an effect lists an amount of time that a creature can spend within a certain distance of a radioactive source before having to make a saving throw, the radiation is spreading through the air. This radiation is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt. It's also blocked by a Hazmat Suit, which counts as a thin sheet of lead.</p><p>Attacks and creature abilities that force a saving throw against irradiation are harder to avoid. A creature wearing a Hazmat Suit has advantage on the saving throw, but the suit doesn't automatically protect it.</p>",
+        "markdown": null
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!1G1FgUf9hJffUYlD.THSOtjAA0mc7YtfR"
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "categories": [],
+  "_key": "!journal!1G1FgUf9hJffUYlD"
+}
