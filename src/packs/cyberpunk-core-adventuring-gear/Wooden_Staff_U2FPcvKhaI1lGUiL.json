@@ -104,23 +104,11 @@
     },
     "weaponType": "simpleM",
     "baseItem": "",
-    "properties": {
-      "foc": true,
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "lgt": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": true,
-      "mgc": true
-    },
+    "properties": [
+      "foc",
+      "mgc",
+      "ver"
+    ],
     "proficient": false
   },
   "ownership": {

@@ -89,33 +89,12 @@
     },
     "weaponType": "martialM",
     "baseItem": "warpick",
-    "properties": {
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false,
-      "ada": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "warpick"
+    }
   },
   "ownership": {
     "default": 0,

@@ -89,11 +89,15 @@
     },
     "weaponType": "martialM",
     "baseItem": "scimitar",
-    "properties": {
-      "fin": true,
-      "lgt": true
-    },
-    "proficient": false
+    "properties": [
+      "fin",
+      "lgt"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "scimitar"
+    }
   },
   "ownership": {
     "default": 0,

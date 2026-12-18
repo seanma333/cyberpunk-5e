@@ -12,7 +12,14 @@
       "chat": "",
       "unidentified": ""
     },
-    "source": "",
+    "source": {
+      "custom": "",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
     "quantity": 1,
     "weight": 1,
     "price": {
@@ -111,13 +118,9 @@
     "createdTime": 1665350777481,
     "modifiedTime": 1676095661498,
     "lastModifiedBy": "35XmDJHnBMPCEkei",
-    "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-items-explosives.bJj7f9IPqdmOMfon",
+    "compendiumSource": null,
     "duplicateSource": null
   },
-  "flags": {
-    "core": {
-      "sourceId": "Compendium.cyberpunk-5e.cyberpunk-items-explosives.bJj7f9IPqdmOMfon"
-    }
-  },
+  "flags": {},
   "_key": "!items!b8dXvWiZq6SATQHz"
 }

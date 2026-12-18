@@ -89,23 +89,15 @@
     },
     "weaponType": "martialM",
     "baseItem": "greataxe",
-    "properties": {
-      "hvy": true,
-      "two": true,
-      "amm": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "ver": false
-    },
-    "proficient": false
+    "properties": [
+      "hvy",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "greataxe"
+    }
   },
   "ownership": {
     "default": 0,

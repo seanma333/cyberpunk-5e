@@ -12,7 +12,14 @@
       "chat": "",
       "unidentified": ""
     },
-    "source": "PHB pg. 145",
+    "source": {
+      "custom": "",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
     "quantity": 1,
     "weight": 65,
     "price": {
@@ -104,13 +111,10 @@
     "createdTime": 1665262255717,
     "modifiedTime": 1676095691289,
     "lastModifiedBy": "35XmDJHnBMPCEkei",
-    "compendiumSource": "Compendium.dnd5e.items.OjkIqlW2UpgFcjZa",
+    "compendiumSource": null,
     "duplicateSource": null
   },
   "flags": {
-    "core": {
-      "sourceId": "Compendium.dnd5e.items.OjkIqlW2UpgFcjZa"
-    },
     "betterRolls5e": {
       "critRange": {
         "type": "String",

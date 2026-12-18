@@ -89,33 +89,15 @@
     },
     "weaponType": "martialR",
     "baseItem": "blowgun",
-    "properties": {
-      "amm": true,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false,
-      "lod": true,
-      "ada": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "amm",
+      "lod"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialR",
+      "baseItem": "blowgun"
+    }
   },
   "ownership": {
     "default": 0,

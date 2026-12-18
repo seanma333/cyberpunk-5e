@@ -89,33 +89,16 @@
     },
     "weaponType": "martialM",
     "baseItem": "glaive",
-    "properties": {
-      "hvy": true,
-      "two": true,
-      "rch": true,
-      "ada": false,
-      "amm": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "mgc": false,
-      "rel": false,
-      "ret": false,
-      "sil": false,
-      "spc": false,
-      "thr": false,
-      "ver": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "hvy",
+      "rch",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "glaive"
+    }
   },
   "ownership": {
     "default": 0,

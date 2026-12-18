@@ -89,23 +89,15 @@
     },
     "weaponType": "martialM",
     "baseItem": "shortsword",
-    "properties": {
-      "fin": true,
-      "lgt": true,
-      "amm": false,
-      "hvy": false,
-      "fir": false,
-      "foc": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false
-    },
-    "proficient": false
+    "properties": [
+      "fin",
+      "lgt"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "shortsword"
+    }
   },
   "ownership": {
     "default": 0,

@@ -89,23 +89,15 @@
     },
     "weaponType": "martialM",
     "baseItem": "whip",
-    "properties": {
-      "fin": true,
-      "rch": true,
-      "amm": false,
-      "hvy": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false
-    },
-    "proficient": false
+    "properties": [
+      "fin",
+      "rch"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "whip"
+    }
   },
   "ownership": {
     "default": 0,

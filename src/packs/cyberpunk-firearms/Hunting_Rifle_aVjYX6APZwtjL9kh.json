@@ -12,7 +12,14 @@
       "chat": "",
       "unidentified": ""
     },
-    "source": "",
+    "source": {
+      "custom": "",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
     "quantity": 1,
     "weight": 8,
     "price": {
@@ -88,33 +95,17 @@
     },
     "weaponType": "simpleR",
     "baseItem": "",
-    "properties": {
-      "amm": true,
-      "lgt": false,
-      "hvy": false,
-      "fin": false,
-      "fir": true,
-      "foc": false,
-      "rch": false,
-      "rel": true,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": true,
-      "ver": false,
-      "lod": false,
-      "ada": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "strreq": false,
-      "scatter": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "amm",
+      "fir",
+      "rel",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleR",
+      "baseItem": ""
+    }
   },
   "ownership": {
     "default": 0,
@@ -127,13 +118,10 @@
     "createdTime": 1665477247188,
     "modifiedTime": 1676095653423,
     "lastModifiedBy": "35XmDJHnBMPCEkei",
-    "compendiumSource": "Compendium.dnd5e.items.qaSro7kFhxD6INbZ",
+    "compendiumSource": null,
     "duplicateSource": null
   },
   "flags": {
-    "core": {
-      "sourceId": "Compendium.dnd5e.items.qaSro7kFhxD6INbZ"
-    },
     "betterRolls5e": {
       "critRange": {
         "type": "String",

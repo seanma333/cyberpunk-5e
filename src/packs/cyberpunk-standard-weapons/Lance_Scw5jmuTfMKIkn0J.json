@@ -89,33 +89,15 @@
     },
     "weaponType": "martialM",
     "baseItem": "lance",
-    "properties": {
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "rch": true,
-      "rel": false,
-      "ret": false,
-      "spc": true,
-      "thr": false,
-      "two": false,
-      "ver": false,
-      "ada": false,
-      "mgc": false,
-      "sil": false,
-      "automatic": false,
-      "foregrip": false,
-      "mounted": false,
-      "scatter": false,
-      "strreq": false,
-      "sighted": false,
-      "actionreload": false
-    },
-    "proficient": false
+    "properties": [
+      "rch",
+      "spc"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "lance"
+    }
   },
   "ownership": {
     "default": 0,

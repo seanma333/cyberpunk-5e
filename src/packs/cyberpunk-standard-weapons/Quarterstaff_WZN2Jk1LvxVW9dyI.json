@@ -89,23 +89,14 @@
     },
     "weaponType": "simpleM",
     "baseItem": "quarterstaff",
-    "properties": {
-      "ver": true,
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false
-    },
-    "proficient": false
+    "properties": [
+      "ver"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleM",
+      "baseItem": "quarterstaff"
+    }
   },
   "ownership": {
     "default": 0,

@@ -14,6 +14,7 @@
   },
   "scripts": [
     "scripts/common.js",
+    "scripts/cyberpunk_advancements.js",
     "scripts/cyberpunk_weapon_props.js",
     "scripts/cyberpunk_tools.js",
     "scripts/simple_conditions.js",
@@ -42,6 +43,11 @@
       "path": "packs/cyberpunk-explosives",
       "type": "Item",
       "system": "dnd5e",
+      "flags": {
+        "dnd5e": {
+          "sourceBook": "Cyberpunk 5e"
+        }
+      },
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -53,6 +59,11 @@
       "path": "packs/cyberpunk-armor",
       "type": "Item",
       "system": "dnd5e",
+      "flags": {
+        "dnd5e": {
+          "sourceBook": "Cyberpunk 5e"
+        }
+      },
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -64,6 +75,11 @@
       "path": "packs/cyberpunk-firearms",
       "type": "Item",
       "system": "dnd5e",
+      "flags": {
+        "dnd5e": {
+          "sourceBook": "Cyberpunk 5e"
+        }
+      },
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"

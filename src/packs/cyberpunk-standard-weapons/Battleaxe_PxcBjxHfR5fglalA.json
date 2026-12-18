@@ -89,10 +89,14 @@
     },
     "weaponType": "martialM",
     "baseItem": "battleaxe",
-    "properties": {
-      "ver": true
-    },
-    "proficient": false
+    "properties": [
+      "ver"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "martialM",
+      "baseItem": "battleaxe"
+    }
   },
   "ownership": {
     "default": 0,

@@ -89,23 +89,15 @@
     },
     "weaponType": "simpleR",
     "baseItem": "shortbow",
-    "properties": {
-      "two": true,
-      "amm": true,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "ver": false,
-      "lod": false
-    },
-    "proficient": false
+    "properties": [
+      "amm",
+      "two"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleR",
+      "baseItem": "shortbow"
+    }
   },
   "ownership": {
     "default": 0,

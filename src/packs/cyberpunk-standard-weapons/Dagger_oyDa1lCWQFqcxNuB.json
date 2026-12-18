@@ -89,23 +89,16 @@
     },
     "weaponType": "simpleM",
     "baseItem": "dagger",
-    "properties": {
-      "fin": true,
-      "lgt": true,
-      "thr": true,
-      "amm": false,
-      "hvy": false,
-      "fir": false,
-      "foc": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "two": false,
-      "ver": false
-    },
-    "proficient": false
+    "properties": [
+      "fin",
+      "lgt",
+      "thr"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleM",
+      "baseItem": "dagger"
+    }
   },
   "ownership": {
     "default": 0,

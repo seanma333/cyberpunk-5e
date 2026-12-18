@@ -89,23 +89,14 @@
     },
     "weaponType": "simpleM",
     "baseItem": "sickle",
-    "properties": {
-      "lgt": true,
-      "amm": false,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false
-    },
-    "proficient": false
+    "properties": [
+      "lgt"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleM",
+      "baseItem": "sickle"
+    }
   },
   "ownership": {
     "default": 0,

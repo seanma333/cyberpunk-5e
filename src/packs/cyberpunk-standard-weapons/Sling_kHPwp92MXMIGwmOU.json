@@ -89,23 +89,14 @@
     },
     "weaponType": "simpleR",
     "baseItem": "sling",
-    "properties": {
-      "amm": true,
-      "hvy": false,
-      "fin": false,
-      "fir": false,
-      "foc": false,
-      "lgt": false,
-      "lod": false,
-      "rch": false,
-      "rel": false,
-      "ret": false,
-      "spc": false,
-      "thr": false,
-      "two": false,
-      "ver": false
-    },
-    "proficient": false
+    "properties": [
+      "amm"
+    ],
+    "proficient": null,
+    "type": {
+      "value": "simpleR",
+      "baseItem": "sling"
+    }
   },
   "ownership": {
     "default": 0,
