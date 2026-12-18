@@ -171,15 +171,32 @@ and drag a **fresh** copy from the compendium. An item already on an actor never
 updates from the compendium, so testing an owned copy will show you the old
 numbers no matter how many times you repack.
 
+## The generators live in `tmp/`, which git ignores
+
+`cyberware-from-wiki.py`, `conditions-from-wiki.py` and `foundryify-svg.py` sit
+in `tmp/` and are **not tracked**. They read the wiki from an absolute path on
+one machine, so they were never portable, and keeping them out of the repository
+says so plainly.
+
+What this costs is worth knowing. The packs they produce *are* tracked, under
+`src/packs/`, so nothing a release ships depends on these files existing. What
+is not backed up is the ability to **re**generate: if `tmp/` is cleared, the
+52-item cyberware pack can still be edited by hand or unpacked from Foundry, but
+rebuilding it from the wiki would mean writing the generator again. Worth a copy
+somewhere durable if the wiki is still moving.
+
+They resolve the repository as `__file__`'s grandparent, so `tmp/` and the old
+`tools/` are interchangeable — moving one back needs no edit.
+
 ## Cyberware is generated from the wiki
 
 `cyberpunk-cyberware` is not hand-authored in Foundry like the other packs. The
 wiki holds 27 families across 52 tier items, with the per-tier rules text and
-two independent cost tables, so `tools/cyberware-from-wiki.py` reads
+two independent cost tables, so `tmp/cyberware-from-wiki.py` reads
 `content/System Updates/Cyberware/*.md` and writes the item JSON directly:
 
 ```bash
-python3 tools/cyberware-from-wiki.py 1     # batch: 1, 2, 3 or all
+python3 tmp/cyberware-from-wiki.py 1     # batch: 1, 2, 3 or all
 npm run pack -- cyberpunk-cyberware
 ```
 
@@ -283,11 +300,11 @@ fixed on the wiki and regenerated, not edited in Foundry and unpacked.
 ## The rules journal is generated from the wiki too
 
 `cyberpunk-rules` holds one journal entry, **Conditions**, with a page each for
-Burning and Irradiated. `tools/conditions-from-wiki.py` builds it from
+Burning and Irradiated. `tmp/conditions-from-wiki.py` builds it from
 `content/System Updates/Conditions.md`:
 
 ```bash
-python3 tools/conditions-from-wiki.py
+python3 tmp/conditions-from-wiki.py
 npm run pack -- cyberpunk-rules
 ```
 
