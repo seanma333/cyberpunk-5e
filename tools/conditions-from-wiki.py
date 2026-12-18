@@ -148,10 +148,19 @@ def main():
     for n, name in enumerate(PAGES):
         pid = doc_id(f"page|{name}")
         pages.append({
-            "_id": pid, "name": name, "type": "text",
-            "title": {"show": True, "level": 1},
+            # `rule`, not `text`. RuleJournalPageData is the only journal page
+            # model in dnd5e that implements richTooltip(), and
+            # _onHoverContentLink() bails when that returns nothing -- which
+            # leaves the sheet's placeholder spinner turning forever. A plain
+            # text page gets the dotted underline and never resolves.
+            "_id": pid, "name": name, "type": "rule",
+            "title": {"show": True, "level": 2},
             "image": {}, "video": {"controls": True, "volume": 0.5},
-            "src": None, "system": {},
+            "src": None,
+            # An empty `tooltip` makes richTooltip() fall back to the page's own
+            # text, which is what dnd5e's condition pages all do. `type` keys
+            # into CONFIG.DND5E.ruleTypes and sets the tooltip's header.
+            "system": {"tooltip": "", "type": "condition"},
             "text": {"format": 1, "content": to_html(sections[name]),
                      "markdown": None},
             "sort": (n + 1) * 100000, "ownership": {"default": -1},
