@@ -2,7 +2,7 @@
   "name": "Vehicle Ace",
   "type": "feat",
   "_id": "MXIlMk0chFrdkiXV",
-  "img": "modules/cyberpunk-5e/assets/feat_icons/vehicle_ace.png",
+  "img": "icons/commodities/tech/dial-meter-gauge-blue.webp",
   "system": {
     "description": {
       "value": "<p><em>Prerequisite: Proficiency with at least one type of vehicle</em></p><ul><li><p>Increase your Dexterity score by 1, to a maximum of 20.</p></li><li><p>You gain proficiency with all vehicles.</p></li><li><p>You can maintain control of a vehicle without having a free hand for the vehicle’s controls, though you must still be sitting in it.</p></li><li><p>When you are driving a vehicle and your vehicle or anyone inside the vehicle is hit with an attack, you can use your reaction to add your proficiency bonus to the AC of the target against that attack, potentially causing it to miss.</p></li><li><p>If a vehicle you are driving is subjected to an effect that allows it to make a Dexterity save to take only half damage, it takes no damage if it succeeds and only half damage if it fails.</p></li></ul>",
@@ -82,81 +82,131 @@
     "recharge": {
       "value": null,
       "charged": false
+    },
+    "advancement": [
+      {
+        "type": "AbilityScoreImprovement",
+        "_id": "W8MOqP0r2eBtJ0DS",
+        "configuration": {
+          "cap": null,
+          "fixed": {
+            "str": 0,
+            "dex": 1,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "locked": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ],
+          "points": 0
+        },
+        "value": {
+          "type": "asi"
+        },
+        "level": 0,
+        "title": "",
+        "hint": ""
+      },
+      {
+        "type": "Trait",
+        "_id": "xU0tShEkNfFeuUDp",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "tool:vehicle"
+          ],
+          "mode": "default"
+        },
+        "value": {
+          "chosen": []
+        },
+        "level": 0,
+        "title": "",
+        "hint": ""
+      }
+    ],
+    "activities": {
+      "3FwcuwEImwIDISH4": {
+        "type": "utility",
+        "_id": "3FwcuwEImwIDISH4",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
+      }
     }
   },
-  "effects": [
-    {
-      "name": "Vehicle Ace",
-      "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.MXIlMk0chFrdkiXV",
-      "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
-      },
-      "disabled": false,
-      "flags": {
-        "dnd5e": {},
-        "dae": {
-          "disableCondition": "",
-          "stackable": "multi",
-          "showIcon": false,
-          "durationExpression": "",
-          "specialDuration": []
-        },
-        "core": {
-          "overlay": false
-        }
-      },
-      "img": "modules/cyberpunk-5e/assets/feat_icons/vehicle_ace.png",
-      "_id": "aXwFZHFEriYiAAYa",
-      "type": "base",
-      "system": {},
-      "changes": [
-        {
-          "key": "system.abilities.dex.value",
-          "mode": 2,
-          "value": "1",
-          "priority": 20
-        }
-      ],
-      "description": "",
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "12.343",
-        "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
-        "createdTime": 1796090418452,
-        "modifiedTime": 1796090432574,
-        "lastModifiedBy": "r6YOkilXu6N98TFX"
-      },
-      "_key": "!items.effects!MXIlMk0chFrdkiXV.aXwFZHFEriYiAAYa"
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 400000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
   },
-  "flags": {},
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    }
+  },
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
     "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "createdTime": 1751520377356,
-    "modifiedTime": 1796090486920,
-    "lastModifiedBy": "r6YOkilXu6N98TFX"
+    "modifiedTime": 1797621733665,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_key": "!items!MXIlMk0chFrdkiXV"
 }

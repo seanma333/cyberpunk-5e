@@ -105,6 +105,10 @@
     "type": {
       "value": "simpleR",
       "baseItem": "handgun"
+    },
+    "mastery": "",
+    "ammunition": {
+      "type": ""
     }
   },
   "ownership": {
@@ -113,11 +117,11 @@
   },
   "_stats": {
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "coreVersion": "12.343",
     "createdTime": 1665477247197,
-    "modifiedTime": 1796073391511,
-    "lastModifiedBy": "r6YOkilXu6N98TFX",
+    "modifiedTime": 1797635970843,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q",
     "compendiumSource": null,
     "duplicateSource": null
   },

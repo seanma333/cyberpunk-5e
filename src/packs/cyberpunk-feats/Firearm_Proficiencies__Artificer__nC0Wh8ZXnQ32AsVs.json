@@ -1,0 +1,93 @@
+{
+  "folder": "kzg66Ul3Rb1V2nr6",
+  "name": "Firearm Proficiencies (Artificer)",
+  "type": "feat",
+  "img": "icons/weapons/guns/gun-double-barrel.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>As an artificer, you gain all firearm proficiencies.</p>",
+      "chat": ""
+    },
+    "identifier": "firearm-proficiencies",
+    "source": {
+      "revision": 1,
+      "rules": "2014",
+      "book": "Cyberpunk 5e",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "advancement": [
+      {
+        "type": "Trait",
+        "_id": "U9k30CxTtSfCahWF",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "weapon:sim:doublebarreledshotgun",
+            "weapon:sim:handgun",
+            "weapon:sim:huntingrifle",
+            "weapon:sim:machinepistol",
+            "weapon:sim:revolver",
+            "weapon:sim:sawedoffshotgun",
+            "weapon:sim:submachinegun",
+            "weapon:mar:assaultrifle",
+            "weapon:mar:flamethrower",
+            "weapon:mar:gatlinggun",
+            "weapon:mar:lightmachinegun",
+            "weapon:mar:magnum",
+            "weapon:mar:pumpshotgun",
+            "weapon:mar:rocketlauncher",
+            "weapon:mar:sniperrifle"
+          ],
+          "mode": "default"
+        },
+        "value": {
+          "chosen": []
+        },
+        "level": 0,
+        "title": "",
+        "hint": "All firearms"
+      }
+    ],
+    "cover": null,
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": null,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Artificer",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "createdTime": 1797614855590,
+    "modifiedTime": 1797630779632,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
+  },
+  "_id": "nC0Wh8ZXnQ32AsVs",
+  "sort": 100000,
+  "ownership": {
+    "default": 0,
+    "JCiQB23Znf5pwd3Q": 3
+  },
+  "_key": "!items!nC0Wh8ZXnQ32AsVs"
+}

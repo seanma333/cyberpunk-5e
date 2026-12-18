@@ -2,14 +2,18 @@
   "name": "Demolitionist",
   "type": "feat",
   "_id": "UEi4sQGPlefZof0x",
-  "img": "modules/cyberpunk-5e/assets/feat_icons/demolitionist.png",
+  "img": "icons/skills/ranged/bomb-grenade-thrown-yellow.webp",
   "system": {
     "description": {
       "value": "<p><em>Prerequisite: Proficiency with Demolitionist's Toolkit</em></p><p>You are a master at making things explode. You gain the following benefits:</p><ul><li><p>Increase your Dexterity score by 1, to a maximum of 20.</p></li><li><p>When you use or arm an explosive, you may add your proficiency bonus to all saving throw DCs of that explosive.</p></li><li><p>You gain the ability to quickly craft effective explosives. If you have a Demolitionist's Toolkit on hand during a short or long rest, you may craft one explosive up to a maximum tier of half your proficiency bonus (rounded down) by spending one hour crafting. This explosive is makeshift and will not work 24 hours after being completed, and this explosive cannot be sold.</p></li></ul>",
       "chat": ""
     },
     "source": {
-      "custom": ""
+      "custom": "",
+      "book": "Cyberpunk 5e",
+      "page": "",
+      "license": "",
+      "rules": "2014"
     },
     "activation": {
       "type": "",
@@ -84,81 +88,125 @@
     "recharge": {
       "value": null,
       "charged": false
+    },
+    "advancement": [
+      {
+        "type": "AbilityScoreImprovement",
+        "_id": "VCYbv0LBpErU3Hki",
+        "configuration": {
+          "cap": 1,
+          "fixed": {
+            "str": 0,
+            "dex": 1,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "locked": [
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ],
+          "points": 0
+        },
+        "value": {
+          "type": "asi"
+        },
+        "level": 0,
+        "title": "",
+        "hint": ""
+      }
+    ],
+    "activities": {
+      "ETKJm0UWm8inaIqc": {
+        "type": "utility",
+        "_id": "ETKJm0UWm8inaIqc",
+        "sort": 0,
+        "activation": {
+          "type": "shortRest",
+          "value": null,
+          "override": false,
+          "condition": "If you have a Demolitionist's Toolkit on hand, you may craft one explosive up to a maximum tier of half your proficiency bonus (rounded down)."
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "name": "Craft Explosive",
+        "img": "",
+        "appliedEffects": []
+      }
     }
   },
-  "effects": [
-    {
-      "name": "Demolitionist (DEX +1)",
-      "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.UEi4sQGPlefZof0x",
-      "duration": {
-        "rounds": null,
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
-      },
-      "disabled": false,
-      "flags": {
-        "dnd5e": {},
-        "dae": {
-          "disableCondition": "",
-          "stackable": "multi",
-          "showIcon": false,
-          "durationExpression": "",
-          "specialDuration": []
-        },
-        "core": {
-          "overlay": false
-        }
-      },
-      "img": "modules/cyberpunk-5e/assets/feat_icons/demolitionist.png",
-      "_id": "o1xpGHPDTDUxGgYk",
-      "type": "base",
-      "system": {},
-      "changes": [
-        {
-          "key": "system.abilities.dex.value",
-          "mode": 2,
-          "value": "1",
-          "priority": 20
-        }
-      ],
-      "description": "",
-      "tint": "#ffffff",
-      "transfer": true,
-      "statuses": [],
-      "sort": 0,
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "12.343",
-        "systemId": "dnd5e",
-        "systemVersion": "3.3.1",
-        "createdTime": 1751520308075,
-        "modifiedTime": 1796086066916,
-        "lastModifiedBy": "r6YOkilXu6N98TFX"
-      },
-      "_key": "!items.effects!UEi4sQGPlefZof0x.o1xpGHPDTDUxGgYk"
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 600000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
   },
-  "flags": {},
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    }
+  },
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
     "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "createdTime": 1751520120927,
-    "modifiedTime": 1796086104997,
-    "lastModifiedBy": "r6YOkilXu6N98TFX"
+    "modifiedTime": 1797630361731,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_key": "!items!UEi4sQGPlefZof0x"
 }
