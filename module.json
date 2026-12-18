@@ -43,6 +43,11 @@
       "path": "packs/cyberpunk-explosives",
       "type": "Item",
       "system": "dnd5e",
+      "flags": {
+        "dnd5e": {
+          "sourceBook": "Cyberpunk 5e"
+        }
+      },
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -54,6 +59,11 @@
       "path": "packs/cyberpunk-armor",
       "type": "Item",
       "system": "dnd5e",
+      "flags": {
+        "dnd5e": {
+          "sourceBook": "Cyberpunk 5e"
+        }
+      },
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"

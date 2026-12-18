@@ -8,11 +8,18 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p dir=\"ltr\">This black canister has gray marks tracing holes that will produce large quantities of smoke in a short period of time.</p>\n<p dir=\"ltr\"> </p>\n<p dir=\"ltr\">As an action, you can throw the grenade to a point on the ground you can see within 60 feet of you. Where the grenade lands, a 20-foot-radius sphere of smoke will appear. The smoke spreads around corners, and its area is heavily obscured. It lasts for one minute, or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it.</p>",
+      "value": "<p dir=\"ltr\">This black canister has gray marks tracing holes that will produce large quantities of smoke in a short period of time.</p>\n<p dir=\"ltr\">\u00a0</p>\n<p dir=\"ltr\">As an action, you can throw the grenade to a point on the ground you can see within 60 feet of you. Where the grenade lands, a 20-foot-radius sphere of smoke will appear. The smoke spreads around corners, and its area is heavily obscured. It lasts for one minute, or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it.</p>",
       "chat": "",
       "unidentified": ""
     },
-    "source": "",
+    "source": {
+      "custom": "",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
     "quantity": 1,
     "weight": 1,
     "price": {
@@ -87,13 +94,9 @@
     "createdTime": 1665350777495,
     "modifiedTime": 1676095661487,
     "lastModifiedBy": "35XmDJHnBMPCEkei",
-    "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-items-explosives.bqx33nvr3newUDwb",
+    "compendiumSource": null,
     "duplicateSource": null
   },
-  "flags": {
-    "core": {
-      "sourceId": "Compendium.cyberpunk-5e.cyberpunk-items-explosives.bqx33nvr3newUDwb"
-    }
-  },
+  "flags": {},
   "_key": "!items!gtjybUv3g3gdSSeI"
 }
