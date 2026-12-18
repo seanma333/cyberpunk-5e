@@ -306,11 +306,12 @@ Things to know:
   fails if not, because a dead reference breaks quietly, in a tooltip.
 - A new `##` heading on the wiki page also fails the run rather than shipping
   silently — its reference has to be wired up by hand.
-- The other five conditions this module adds (Confused, Disarmed, Hexed,
-  Slashed, Weakened) deliberately have **no** page. The wiki does not define
-  them as conditions with rules of their own, so there is nothing to point at,
-  and the module strips the tooltip from those rows instead. See
-  `onRenderSheet` in `scripts/simple_conditions.js`.
+- Burning and irradiated are the **only** conditions this module adds. Confused,
+  Disarmed, Hexed, Slashed and Weakened were conditions until v1.2.3 and are
+  markers now: a condition in `conditionTypes` advertises a rule, drawn as a
+  dotted underline linking to a page, and those five have no rule to link to.
+  So the rule here is simply that anything in `conditionTypes` has a page in
+  this pack, and anything without one belongs in `MARKERS` instead.
 - Wiki links (`[[Gear|Fire Extinguisher]]`) render as their label only. There
   is no journal here for them to point at, and a dead link reads worse than
   plain text.

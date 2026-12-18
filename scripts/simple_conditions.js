@@ -8,6 +8,12 @@
  * be picked in an actor's condition-immunity trait, because that trait's
  * choices are read straight off `conditionTypes`.
  *
+ * That immunity trait is also why so little ends up in `conditionTypes` here.
+ * Only burning and irradiated do: a condition there advertises a rule, which
+ * dnd5e draws as a dotted underline linking to a journal page, and those two
+ * are the only states the wiki defines rules for. Everything else this ruleset
+ * marks is a status, registered below in MARKERS.
+ *
  * This file used to write 53 entries into `CONFIG.DND5E.statusEffects` on the
  * `ready` hook. That registry is consumed by the system's own
  * `_configureStatusEffects()`, which runs inside dnd5e's `init` and rebuilds
@@ -40,29 +46,33 @@ const CyberpunkConditions = (() => {
     const ART = "modules/cyberpunk-5e/assets/condition_icons/svg";
 
     /**
-     * Conditions this ruleset adds. These go in `conditionTypes`, so they list
-     * on a sheet and can be selected as an immunity — the test for membership
-     * is whether being immune to it is a thing a creature could plausibly be.
-     */
-    const CONDITIONS = {
-        confused: "Confused",
-        disarmed: "Disarmed",
-        hexed: "Hexed",
-        slashed: "Slashed",
-        weakened: "Weakened"
-    };
-
-    /**
-     * Statuses this ruleset adds. Buffs and tactical markers rather than
-     * conditions: nothing is ever immune to being inspired, so they stay out of
-     * `conditionTypes` and off the immunity list, exactly as dnd5e keeps
-     * `dodging` and `flying` out of it.
+     * Statuses this ruleset adds. Every one of them is a marker: a state worth
+     * a badge on a token, whose rules live in whatever imposed it rather than
+     * here. They go in `statusEffects` and deliberately *not* in
+     * `conditionTypes`, which keeps them off the sheet's condition list and off
+     * the immunity list, exactly as dnd5e keeps `dodging` and `flying` off it.
+     *
+     * Five of these — confused, disarmed, hexed, slashed and weakened — were
+     * conditions until v1.2.3. The reason they are not is that a condition in
+     * `conditionTypes` advertises a rule: dnd5e draws it with a dotted
+     * underline linking to a journal page. These have no rule to link to.
+     * Confused is the *confusion* spell's state and hexed is *hex*'s, so their
+     * rules are in the spell; disarmed, slashed and weakened are not defined
+     * anywhere in this ruleset at all. Writing pages for them would have put
+     * invented rules in a compendium that reads as authoritative, so they are
+     * markers now, which is what they always were in practice.
+     *
+     * Burning and irradiated are the only conditions this ruleset adds, and
+     * they are in LEVELED below: the wiki defines both, at length.
      */
     const MARKERS = {
         bardicInspired: ["Bardic Inspired", "bardic_inspired"],
         blessed: ["Blessed", "blessed"],
         bolstered: ["Bolstered", "bolstered"],
+        confused: ["Confused", "confused"],
+        disarmed: ["Disarmed", "disarmed"],
         hasted: ["Hasted", "hasted"],
+        hexed: ["Hexed", "hexed"],
         inspired: ["Inspired", "inspired"],
         mirrored: ["Mirrored", "mirrored"],
         mounted: ["Mounted", "mounted"],
@@ -70,7 +80,9 @@ const CyberpunkConditions = (() => {
         raging: ["Raging", "raging"],
         shielding: ["Shielding", "shielding"],
         shifting: ["Shifting", "shifting"],
-        truesighted: ["Truesighted", "truesighted"]
+        slashed: ["Slashed", "slashed"],
+        truesighted: ["Truesighted", "truesighted"],
+        weakened: ["Weakened", "weakened"]
     };
 
     /**
@@ -264,10 +276,6 @@ const CyberpunkConditions = (() => {
     function configureConditions() {
         // 1. What this ruleset adds. Everything native -- exhaustion and its
         // six levels included -- is left with the art dnd5e ships.
-        for (const [id, name] of Object.entries(CONDITIONS)) {
-            CONFIG.DND5E.conditionTypes[id] = { label: name, icon: `${ART}/${id}.svg` };
-            registerStatus(id, { name, img: `${ART}/${id}.svg` });
-        }
         for (const [id, [name, art]] of Object.entries(MARKERS)) {
             // The system's own registry is written for consistency's sake —
             // `actor.mjs` reads two of its entries at runtime — but it is
@@ -299,42 +307,12 @@ const CyberpunkConditions = (() => {
         CONFIG.statusEffects.sort((a, b) => String(a.name).localeCompare(String(b.name), game.i18n.lang));
     }
 
-    /**
-     * Stop the condition rows that have no rule page showing a spinner forever.
-     *
-     * dnd5e's `active-effects2.hbs` gives *every* condition row the same
-     * placeholder tooltip -- a spinner in a `.loading` section -- and relies on
-     * `_onTooltipActivate()` to swap it for the real thing. That swap has three
-     * ways in: the row carries the `content-link` class, or the `.loading`
-     * section carries a `data-uuid`, or it carries `data-passive`. A condition
-     * with no `reference` gets none of them, so nothing ever replaces the
-     * placeholder and the spinner turns until the pointer leaves.
-     *
-     * Five conditions here have no reference on purpose: the wiki does not
-     * define Confused, Disarmed, Hexed, Slashed or Weakened as conditions with
-     * rules of their own, so there is no page to point at and none should be
-     * invented. They just want no tooltip at all.
-     *
-     * They also, correctly, draw without the dotted underline, which the
-     * template puts on `content-link` rows only -- there is no rule to open.
-     *
-     * @param {Application} app   The sheet being rendered.
-     * @param {jQuery|HTMLElement} html  Its rendered markup.
-     */
-    function onRenderSheet(app, html) {
-        const root = html instanceof HTMLElement ? html : html?.[0];
-        for (const row of root?.querySelectorAll(".conditions-list .condition") ?? []) {
-            if (!row.dataset.uuid) row.removeAttribute("data-tooltip");
-        }
-    }
-
     // HOOKS
     // `setup` rather than `init`: dnd5e builds `CONFIG.statusEffects` during
     // its own `init`, and nothing fixes the order two `init` listeners run in.
     Hooks.once("setup", () => {
         configureConditions();
         Hooks.on("renderTokenHUD", onTokenHUDRender);
-        Hooks.on("renderActorSheet", onRenderSheet);
         document.addEventListener("click", onClickTokenHUD, { capture: true });
         document.addEventListener("contextmenu", onClickTokenHUD, { capture: true });
     });

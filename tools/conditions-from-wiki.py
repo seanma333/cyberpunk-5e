@@ -17,10 +17,12 @@ the wiki is the authority and a page copied by hand drifts from it.
     python3 tools/conditions-from-wiki.py
     npm run pack cyberpunk-rules     # Foundry must be closed
 
-The other five conditions this module adds -- Confused, Disarmed, Hexed,
-Slashed, Weakened -- deliberately get no page. The wiki does not define them as
-conditions; they are markers for effects that carry their own rules text, and
-inventing rules for them here would make this file an authority it is not.
+Burning and irradiated are the only conditions this module adds, which is the
+other half of the same decision: Confused, Disarmed, Hexed, Slashed and
+Weakened were conditions until v1.2.3 and are plain markers now. A condition
+advertises a rule -- dnd5e draws it with a dotted underline linking to a page --
+and those five had none to link to. Inventing rules for them here would have
+made this file an authority it is not.
 """
 import hashlib
 import html
