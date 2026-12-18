@@ -65,6 +65,11 @@
       "path": "packs/cyberpunk-firearms",
       "type": "Item",
       "system": "dnd5e",
+      "flags": {
+        "dnd5e": {
+          "sourceBook": "Cyberpunk 5e"
+        }
+      },
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
