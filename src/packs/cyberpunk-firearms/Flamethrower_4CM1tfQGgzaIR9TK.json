@@ -106,7 +106,7 @@
     },
     "type": {
       "value": "martialR",
-      "baseItem": ""
+      "baseItem": "flamethrower"
     },
     "magicalBonus": null,
     "properties": [

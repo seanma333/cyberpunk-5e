@@ -186,7 +186,7 @@
     },
     "type": {
       "value": "simpleR",
-      "baseItem": ""
+      "baseItem": "doublebarreledshotgun"
     }
   },
   "ownership": {

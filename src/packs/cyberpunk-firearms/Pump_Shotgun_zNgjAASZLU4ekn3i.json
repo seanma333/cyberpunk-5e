@@ -186,7 +186,7 @@
     },
     "type": {
       "value": "martialR",
-      "baseItem": ""
+      "baseItem": "pumpshotgun"
     }
   },
   "ownership": {

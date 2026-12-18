@@ -110,7 +110,7 @@
     },
     "type": {
       "value": "martialR",
-      "baseItem": ""
+      "baseItem": "rocketlauncher"
     },
     "magicalBonus": null,
     "properties": [

@@ -16,6 +16,7 @@
     "scripts/common.js",
     "scripts/cyberpunk_advancements.js",
     "scripts/cyberpunk_weapon_props.js",
+    "scripts/cyberpunk_weapon_ids.js",
     "scripts/cyberpunk_tools.js",
     "scripts/simple_conditions.js",
     "scripts/cyberpunk_magazine.js",
