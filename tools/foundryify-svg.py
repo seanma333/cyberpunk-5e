@@ -40,6 +40,10 @@ def path_id(stem):
                    if not word.isdigit()) or "Icon"
 
 
+def transform_attr(transform):
+    return f' transform="{transform}"' if transform else ""
+
+
 def already_foundry(text):
     return (text.lstrip().startswith("<?xml")
             and re.search(r"<svg[^>]*\swidth=", text)
@@ -53,7 +57,15 @@ def convert(text, stem):
         raise SystemExit(f"{stem}: no viewBox, so there is no way to size it")
 
     # Path data is copied verbatim -- this rewrites the wrapper, never the art.
-    paths = re.findall(r'<path\b[^>]*?\bd="([^"]+)"', text, re.S)
+    # A transform on the path is art too: bolstered.svg is the weakened arrow
+    # flipped, and rebuilding it from `d` alone would quietly turn it back over.
+    tags = re.findall(r"<path\b[^>]*?/?>", text, re.S)
+    paths = []
+    for tag in tags:
+        d = re.search(r'\bd="([^"]+)"', tag)
+        transform = re.search(r'\btransform="([^"]+)"', tag)
+        if d:
+            paths.append((d.group(1), transform.group(1) if transform else None))
     if not paths:
         raise SystemExit(f"{stem}: no <path d=...> to carry over")
 
@@ -63,8 +75,9 @@ def convert(text, stem):
 
     name = path_id(stem)
     glyphs = "".join(
-        f'<path id="{name}{"" if len(paths) == 1 else n + 1}" d="{d}" {CANONICAL_FILL}/>'
-        for n, d in enumerate(paths))
+        f'<path id="{name}{"" if len(paths) == 1 else n + 1}"'
+        f'{transform_attr(transform)} d="{d}" {CANONICAL_FILL}/>'
+        for n, (d, transform) in enumerate(paths))
 
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
