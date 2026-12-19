@@ -2,7 +2,7 @@
   "_id": "ya2KrrcYs6CQDSjq",
   "name": "Motorcycle",
   "type": "vehicle",
-  "img": "icons/commodities/tech/wheel.webp",
+  "img": "modules/cyberpunk-5e/assets/vehicles/motorcycle.webp",
   "folder": null,
   "sort": 100000,
   "system": {
@@ -301,7 +301,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/commodities/tech/wheel.webp",
+      "src": "modules/cyberpunk-5e/assets/vehicles/motorcycle.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "offsetX": 0,

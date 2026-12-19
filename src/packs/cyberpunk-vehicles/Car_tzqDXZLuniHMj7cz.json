@@ -2,7 +2,7 @@
   "_id": "tzqDXZLuniHMj7cz",
   "name": "Car",
   "type": "vehicle",
-  "img": "icons/commodities/tech/wheel.webp",
+  "img": "modules/cyberpunk-5e/assets/vehicles/car.webp",
   "folder": null,
   "sort": 200000,
   "system": {
@@ -301,7 +301,7 @@
     "width": 2,
     "height": 2,
     "texture": {
-      "src": "icons/commodities/tech/wheel.webp",
+      "src": "modules/cyberpunk-5e/assets/vehicles/car.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "offsetX": 0,
