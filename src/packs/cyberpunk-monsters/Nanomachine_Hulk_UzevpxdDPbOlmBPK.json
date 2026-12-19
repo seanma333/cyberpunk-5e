@@ -1,6 +1,5 @@
 {
   "_id": "UzevpxdDPbOlmBPK",
-  "_key": "!actors!UzevpxdDPbOlmBPK",
   "name": "Nanomachine Hulk",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1630,5 +1629,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!UzevpxdDPbOlmBPK"
 }

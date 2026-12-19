@@ -1,0 +1,82 @@
+{
+  "folder": "kzg66Ul3Rb1V2nr6",
+  "name": "Firearm Proficiencies (Wizard)",
+  "type": "feat",
+  "img": "icons/weapons/guns/gun-purple.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>As a wizard, you gain the following firearm proficiencies: Handgun, Hunting Rifle, Machine Pistol, Revolver</p>",
+      "chat": ""
+    },
+    "identifier": "firearm-proficiencies",
+    "source": {
+      "revision": 1,
+      "rules": "2014",
+      "book": "Cyberpunk 5e",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "advancement": [
+      {
+        "type": "Trait",
+        "_id": "U9k30CxTtSfCahWF",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "weapon:sim:handgun",
+            "weapon:sim:huntingrifle",
+            "weapon:sim:machinepistol",
+            "weapon:sim:revolver"
+          ],
+          "mode": "default"
+        },
+        "value": {
+          "chosen": []
+        },
+        "level": 0,
+        "title": "",
+        "hint": ""
+      }
+    ],
+    "cover": null,
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": null,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Wizard",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "createdTime": 1797614865429,
+    "modifiedTime": 1797630864312,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
+  },
+  "_id": "4KN4UvFjqYIwVp85",
+  "sort": 168750,
+  "ownership": {
+    "default": 0,
+    "JCiQB23Znf5pwd3Q": 3
+  },
+  "_key": "!items!4KN4UvFjqYIwVp85"
+}

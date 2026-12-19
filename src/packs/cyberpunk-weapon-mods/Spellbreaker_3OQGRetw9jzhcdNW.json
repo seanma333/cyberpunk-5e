@@ -15,7 +15,15 @@
       "disabled": false,
       "transfer": false,
       "description": "",
-      "duration": {},
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
       "statuses": [],
       "flags": {
         "cyberpunk5e": {
@@ -24,22 +32,36 @@
           }
         }
       },
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
       "_key": "!items.effects!3OQGRetw9jzhcdNW.cpSpellbre2e0ac8"
     }
   ],
   "_stats": {
     "systemId": "dnd5e",
-    "systemVersion": "2.1.4",
+    "systemVersion": "4.4.4",
     "coreVersion": "12.343",
     "createdTime": 1667803499856,
-    "modifiedTime": 1681883502598,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1797644908186,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q",
     "compendiumSource": "Compendium.cyberpunk-5e.cyberpunk-weapon-mods.5cfg2aCOJtKyFNkU",
     "duplicateSource": null
   },
   "system": {
     "description": {
-      "value": "<p><strong>Weapon Modification (requires non-magical weapon)</strong></p><p><strong>Ammunition Modification (requires 20 pieces of non-magical ammunition)</strong></p><p>Spellbreaker technology refers to a special kind of non-magical tech that bypasses the defenses of magic users. If you make an attack with a weapon with the Spellbreaker modification, it ignores AC bonuses, resistances, and immunities from spells (examples: Shield, Blade Ward, Mage Armor, and Stoneskin). Also, when a creature that is concentrating on a spell is damaged by a weapon attack using a spellbreaker weapon or ammunition, it has disadvantage on the saving throw that it makes to maintain its concentration. Attacks with a Spellbreaker weapon count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.</p><p>Once a weapon is modified with spellbreaker tech, it cannot be enchanted or infused (such as through the Artificer's Item Infusions), or be used as a material component for a spell. A Spellbreaker weapon cannot also have the Mana Capacitor modification.</p>",
+      "value": "<p><strong>Weapon Modification (requires non-magical weapon)</strong></p><p>Spellbreaker technology refers to a special kind of non-magical tech that bypasses the defenses of magic users. Attacks with a Spellbreaker weapon gain the following benefits:</p><ul><li><strong>Spell Piercing.</strong> The attack ignores AC bonuses, resistances, and immunities granted by spells, such as <em>shield</em>, <em>blade ward</em>, <em>mage armor</em>, and <em>stoneskin</em>.</li><li><strong>Barrier Piercing.</strong> The attack passes through barriers made purely of magical energy, such as <em>wall of force</em>, <em>forcecage</em>, <em>resilient sphere</em>, or <em>tiny hut</em>, as if the barrier weren't there, without affecting the barrier. Barriers made of a physical substance, such as <em>wall of stone</em> or <em>wall of ice</em>, block the attack normally.</li><li><strong>Disruption.</strong> When the attack damages a creature that is concentrating on a spell, the creature has disadvantage on the saving throw it makes to maintain concentration.</li><li><strong>Magical.</strong> The attack counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.</li></ul><p>Once a weapon is modified with spellbreaker tech, it cannot be enchanted or infused (such as through the Artificer's Item Infusions), or be used as a material component for a spell. A Spellbreaker weapon cannot also have the Mana Capacitor modification.</p>",
       "chat": "",
       "unidentified": ""
     },

@@ -1,0 +1,193 @@
+{
+  "name": "Gunner",
+  "type": "feat",
+  "system": {
+    "source": {
+      "custom": "",
+      "book": "Cyberpunk 5e",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "description": {
+      "value": "<p><em>This feat replaces the Gunner feat from Tasha's Cauldron of Everything.</em></p><p>You have a quick hand and keen eye when employing firearms, granting you the following benefits:</p><ul><li>Increase your Strength or Dexterity score by 1, to a maximum of 20.</li><li>You gain proficiency with all firearms.</li><li>Being within 5 feet of a hostile creature doesn’t impose disadvantage on your ranged attack rolls.</li><li>You do not need a free hand to reload a firearm.</li></ul>",
+      "chat": ""
+    },
+    "requirements": "",
+    "uses": {
+      "max": "",
+      "recovery": [],
+      "spent": 0
+    },
+    "type": {
+      "value": "feat",
+      "subtype": ""
+    },
+    "properties": [],
+    "cover": null,
+    "crewed": false,
+    "prerequisites": {
+      "level": null,
+      "repeatable": false
+    },
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "utility",
+        "activation": {
+          "type": "",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "inst",
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": ""
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "sort": 0
+      }
+    },
+    "identifier": "gunner",
+    "advancement": [
+      {
+        "configuration": {
+          "cap": 1,
+          "points": 1,
+          "fixed": {
+            "dex": 0,
+            "str": 0,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "locked": [
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "level": 0,
+        "_id": "90fMpFPitfTtRhTH",
+        "type": "AbilityScoreImprovement",
+        "value": {
+          "type": "asi"
+        },
+        "title": "",
+        "hint": ""
+      },
+      {
+        "type": "Trait",
+        "_id": "RhgBX3fjzt8HYJdY",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "weapon:sim:doublebarreledshotgun",
+            "weapon:sim:handgun",
+            "weapon:sim:huntingrifle",
+            "weapon:sim:machinepistol",
+            "weapon:sim:revolver",
+            "weapon:sim:sawedoffshotgun",
+            "weapon:sim:submachinegun",
+            "weapon:mar:assaultrifle",
+            "weapon:mar:gatlinggun",
+            "weapon:mar:lightmachinegun",
+            "weapon:mar:magnum",
+            "weapon:mar:pumpshotgun",
+            "weapon:mar:rocketlauncher",
+            "weapon:mar:sniperrifle"
+          ],
+          "mode": "default"
+        },
+        "value": {
+          "chosen": []
+        },
+        "level": 0,
+        "title": "",
+        "hint": ""
+      }
+    ],
+    "enchant": {}
+  },
+  "img": "icons/weapons/guns/gun-blunderbuss-gold.webp",
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "createdTime": 1797613701111,
+    "modifiedTime": 1797643835062,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
+  },
+  "_id": "QT2fjVkMOAh03uZ6",
+  "sort": 500000,
+  "ownership": {
+    "default": 0,
+    "JCiQB23Znf5pwd3Q": 3
+  },
+  "_key": "!items!QT2fjVkMOAh03uZ6"
+}

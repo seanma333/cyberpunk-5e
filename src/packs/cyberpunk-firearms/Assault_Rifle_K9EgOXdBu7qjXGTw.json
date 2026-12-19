@@ -105,7 +105,11 @@
     "proficient": null,
     "type": {
       "value": "martialR",
-      "baseItem": ""
+      "baseItem": "assaultrifle"
+    },
+    "mastery": "",
+    "ammunition": {
+      "type": ""
     }
   },
   "ownership": {
@@ -114,11 +118,11 @@
   },
   "_stats": {
     "systemId": "dnd5e",
-    "systemVersion": "2.1.4",
+    "systemVersion": "4.4.4",
     "coreVersion": "12.343",
     "createdTime": 1665477247194,
-    "modifiedTime": 1676095653416,
-    "lastModifiedBy": "35XmDJHnBMPCEkei",
+    "modifiedTime": 1797635957062,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q",
     "compendiumSource": null,
     "duplicateSource": null
   },

@@ -1,6 +1,5 @@
 {
   "_id": "XsIMwnovaI4NGuiU",
-  "_key": "!actors!XsIMwnovaI4NGuiU",
   "name": "Cyberninja",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1422,7 +1421,12 @@
           "chat": ""
         },
         "source": {
-          "custom": "PHB pg. 144"
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -1477,5 +1481,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!XsIMwnovaI4NGuiU"
 }

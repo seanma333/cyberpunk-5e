@@ -1,6 +1,5 @@
 {
   "_id": "1pNuucmA79JdYxXF",
-  "_key": "!actors!1pNuucmA79JdYxXF",
   "name": "Mage Hunter",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -524,7 +523,7 @@
       "img": "icons/weapons/swords/greatsword-crossguard-steel.webp",
       "system": {
         "description": {
-          "value": "<p>Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands.</p><p><strong>Spellbreaker.</strong> This attack ignores AC bonuses, resistances, and immunities granted by spells, and counts as magical. A creature concentrating on a spell that takes damage from it has disadvantage on the saving throw to maintain concentration.</p>",
+          "value": "<p>Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage, or 9 (1d10 + 4) slashing damage if used with two hands.</p><p><strong>Spellbreaker.</strong> This attack ignores AC bonuses, resistances, and immunities granted by spells, and counts as magical. It passes through barriers made purely of magical energy, such as <em>wall of force</em>, <em>forcecage</em>, <em>resilient sphere</em>, or <em>tiny hut</em>, as if they weren't there, without affecting them; barriers made of a physical substance, such as <em>wall of stone</em> or <em>wall of ice</em>, block it normally. A creature concentrating on a spell that takes damage from it has disadvantage on the saving throw to maintain concentration.</p>",
           "chat": ""
         },
         "source": {
@@ -702,7 +701,7 @@
       "img": "modules/cyberpunk-5e/assets/weapon_icons/firearm_icons/sniper_rifle.png",
       "system": {
         "description": {
-          "value": "<p>Ranged Weapon Attack: +7 to hit, range 200/800 ft., one target. Hit: 11 (2d8 + 2) piercing damage. This weapon has the heavy, reload (6), sighted, two-handed properties.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's DEX modifier (rounded up) to damage.</p><p><strong>Spellbreaker.</strong> This attack ignores AC bonuses, resistances, and immunities granted by spells, and counts as magical. A creature concentrating on a spell that takes damage from it has disadvantage on the saving throw to maintain concentration.</p>",
+          "value": "<p>Ranged Weapon Attack: +7 to hit, range 200/800 ft., one target. Hit: 11 (2d8 + 2) piercing damage. This weapon has the heavy, reload (6), sighted, two-handed properties.</p><p><strong>Power Shot.</strong> The weapon adds half the wielder's DEX modifier (rounded up) to damage.</p><p><strong>Spellbreaker.</strong> This attack ignores AC bonuses, resistances, and immunities granted by spells, and counts as magical. It passes through barriers made purely of magical energy, such as <em>wall of force</em>, <em>forcecage</em>, <em>resilient sphere</em>, or <em>tiny hut</em>, as if they weren't there, without affecting them; barriers made of a physical substance, such as <em>wall of stone</em> or <em>wall of ice</em>, block it normally. A creature concentrating on a spell that takes damage from it has disadvantage on the saving throw to maintain concentration.</p>",
           "chat": ""
         },
         "source": {
@@ -1127,7 +1126,12 @@
           "chat": ""
         },
         "source": {
-          "custom": "PHB pg. 145"
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -1184,5 +1188,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!1pNuucmA79JdYxXF"
 }

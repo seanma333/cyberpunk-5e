@@ -1,6 +1,5 @@
 {
   "_id": "oG4ny61dY4f30g3K",
-  "_key": "!actors!oG4ny61dY4f30g3K",
   "name": "Street Shaman",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -4890,7 +4889,12 @@
           "chat": ""
         },
         "source": {
-          "custom": "PHB pg. 145"
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -4947,5 +4951,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!oG4ny61dY4f30g3K"
 }

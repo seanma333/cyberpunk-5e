@@ -16,6 +16,7 @@
     "scripts/common.js",
     "scripts/cyberpunk_advancements.js",
     "scripts/cyberpunk_weapon_props.js",
+    "scripts/cyberpunk_weapon_ids.js",
     "scripts/cyberpunk_tools.js",
     "scripts/simple_conditions.js",
     "scripts/cyberpunk_magazine.js",
@@ -43,14 +44,14 @@
       "path": "packs/cyberpunk-explosives",
       "type": "Item",
       "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
       "flags": {
         "dnd5e": {
           "sourceBook": "Cyberpunk 5e"
         }
-      },
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
       }
     },
     {
@@ -59,14 +60,14 @@
       "path": "packs/cyberpunk-armor",
       "type": "Item",
       "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
       "flags": {
         "dnd5e": {
           "sourceBook": "Cyberpunk 5e"
         }
-      },
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
       }
     },
     {
@@ -75,14 +76,14 @@
       "path": "packs/cyberpunk-firearms",
       "type": "Item",
       "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
       "flags": {
         "dnd5e": {
           "sourceBook": "Cyberpunk 5e"
         }
-      },
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
       }
     },
     {
@@ -200,17 +201,28 @@
       "label": "Cyberpunk Monsters",
       "path": "packs/cyberpunk-monsters",
       "type": "Actor",
+      "system": "dnd5e",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
-      },
-      "system": "dnd5e"
+      }
     },
     {
       "name": "cyberpunk-rules",
       "label": "Cyberpunk Rules",
       "path": "packs/cyberpunk-rules",
       "type": "JournalEntry",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "cyberpunk-drones",
+      "label": "Cyberpunk Drones",
+      "path": "packs/cyberpunk-drones",
+      "type": "Actor",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"

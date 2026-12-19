@@ -1,6 +1,5 @@
 {
   "_id": "3boU0G4kgPWyouSq",
-  "_key": "!actors!3boU0G4kgPWyouSq",
   "name": "Technomancer",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -2308,11 +2307,13 @@
           "affects": {
             "type": "creature",
             "count": "1",
-            "choice": false
+            "choice": false,
+            "special": ""
           },
           "template": {
             "units": "touch",
-            "contiguous": false
+            "contiguous": false,
+            "type": ""
           }
         },
         "range": {
@@ -4127,5 +4128,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!3boU0G4kgPWyouSq"
 }

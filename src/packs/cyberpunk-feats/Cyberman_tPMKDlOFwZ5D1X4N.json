@@ -2,14 +2,18 @@
   "name": "Cyberman",
   "type": "feat",
   "_id": "tPMKDlOFwZ5D1X4N",
-  "img": "modules/cyberpunk-5e/assets/feat_icons/cyberman.png",
+  "img": "modules/cyberpunk-5e/assets/feat_icons/cyberman.webp",
   "system": {
     "description": {
       "value": "<p>Your body becomes more acclimated to artificial body parts and enhancements. You gain the following benefits.</p><ul><li><p>You may attune to one cyberware without using an attunement slot.</p></li><li><p>You may select this feat multiple times.</p></li></ul>",
       "chat": ""
     },
     "source": {
-      "custom": ""
+      "custom": "",
+      "book": "Cyberpunk 5e",
+      "page": "",
+      "license": "",
+      "rules": "2014"
     },
     "activation": {
       "type": "",
@@ -75,7 +79,8 @@
       "subtype": ""
     },
     "prerequisites": {
-      "level": null
+      "level": null,
+      "repeatable": true
     },
     "properties": [],
     "requirements": "",
@@ -111,7 +116,7 @@
           "overlay": false
         }
       },
-      "img": "modules/cyberpunk-5e/assets/feat_icons/cyberman.png",
+      "img": "modules/cyberpunk-5e/assets/feat_icons/cyberman.webp",
       "_id": "NOZEhNsJ5cjeX18G",
       "type": "base",
       "system": {},
@@ -142,7 +147,7 @@
     }
   ],
   "folder": null,
-  "sort": 700000,
+  "sort": 1300000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
@@ -153,10 +158,10 @@
     "duplicateSource": null,
     "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "createdTime": 1751519884820,
-    "modifiedTime": 1796084555748,
-    "lastModifiedBy": "r6YOkilXu6N98TFX"
+    "modifiedTime": 1797643835062,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_key": "!items!tPMKDlOFwZ5D1X4N"
 }

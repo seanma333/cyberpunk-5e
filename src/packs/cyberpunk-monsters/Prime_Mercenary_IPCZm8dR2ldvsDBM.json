@@ -1,6 +1,5 @@
 {
   "_id": "IPCZm8dR2ldvsDBM",
-  "_key": "!actors!IPCZm8dR2ldvsDBM",
   "name": "Prime Mercenary",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1336,7 +1335,12 @@
           "chat": ""
         },
         "source": {
-          "custom": "PHB pg. 145"
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -1383,17 +1387,10 @@
     {
       "effects": [
         {
-          "duration": {
-            "startTime": null,
-            "seconds": null,
-            "combat": null,
-            "rounds": null,
-            "turns": null,
-            "startRound": null,
-            "startTurn": null
-          },
-          "disabled": false,
-          "_id": "EJt2FI7jQwVrkTbe",
+          "_id": "21GstcX2Y7Y4brxU",
+          "name": "Subdermal Plating (Tier 1)",
+          "img": "modules/cyberpunk-5e/assets/cyberware_icons/subdermal_plating.png",
+          "type": "base",
           "changes": [
             {
               "key": "system.attributes.ac.bonus",
@@ -1420,39 +1417,34 @@
               "priority": 20
             }
           ],
+          "disabled": false,
+          "duration": {
+            "startTime": null,
+            "seconds": null,
+            "combat": null,
+            "rounds": null,
+            "turns": null,
+            "startRound": null,
+            "startTurn": null
+          },
+          "description": "",
           "tint": "#ffffff",
           "transfer": true,
-          "flags": {
-            "dae": {
-              "selfTarget": false,
-              "selfTargetAlways": false,
-              "stackable": "none",
-              "durationExpression": "",
-              "specialDuration": []
-            },
-            "core": {
-              "statusId": ""
-            }
-          },
+          "statuses": [],
+          "sort": 0,
+          "flags": {},
           "_stats": {
             "coreVersion": "12.343",
-            "systemId": null,
-            "systemVersion": null,
+            "systemId": "dnd5e",
+            "systemVersion": "4.4.4",
             "createdTime": null,
             "modifiedTime": null,
             "lastModifiedBy": null,
             "compendiumSource": null,
             "duplicateSource": null
           },
-          "name": "Subdermal Plating",
-          "img": "modules/cyberpunk-5e/assets/cyberware_icons/subdermal_plating.png",
-          "type": "base",
-          "system": {},
-          "description": "",
-          "statuses": [],
-          "sort": 0,
           "origin": null,
-          "_key": "!actors.items.effects!IPCZm8dR2ldvsDBM.53eoHqTOQcVRKy9W.EJt2FI7jQwVrkTbe"
+          "_key": "!actors.items.effects!IPCZm8dR2ldvsDBM.53eoHqTOQcVRKy9W.21GstcX2Y7Y4brxU"
         }
       ],
       "flags": {},
@@ -1472,11 +1464,16 @@
       "img": "modules/cyberpunk-5e/assets/cyberware_icons/subdermal_plating.png",
       "system": {
         "description": {
-          "value": "<p>Armored plates sculpted to fit your body are fused with your skin. When these are installed, they can be customized for appearance and stylistic purposes, potentially making them difficult to detect or immediately obvious at a glance. At tier 2, the plating becomes reactive, and you can cause it to harden against certain attacks.</p><p><strong style=\"font-weight:normal\" id=\"docs-internal-guid-4404d26e-7fff-ef63-768a-3c3252f6c11b\"><br /></strong><strong>Tier 1. </strong>You gain a +1 bonus to AC. You also gain +1 to Strength, Dexterity, and Constitution saving throws.</p>",
+          "value": "<p>Armored plates sculpted to fit your body are fused with your skin. When these are installed, they can be customized for appearance and stylistic purposes, potentially making them difficult to detect or immediately obvious at a glance. At tier 2, the plating becomes reactive, and you can cause it to harden against certain attacks. At tier 3, the plating is bonded to a cross-dermal sheath of cultured tissue that knits wounds closed in seconds.</p><p><strong>Tier 1. </strong>You gain a +1 bonus to AC. You also gain +1 to Strength, Dexterity, and Constitution saving throws.</p>",
           "chat": ""
         },
         "source": {
-          "custom": ""
+          "custom": "Cyberware",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -1531,5 +1528,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!IPCZm8dR2ldvsDBM"
 }

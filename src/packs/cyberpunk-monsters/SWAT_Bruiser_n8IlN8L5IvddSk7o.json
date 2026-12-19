@@ -1,6 +1,5 @@
 {
   "_id": "n8IlN8L5IvddSk7o",
-  "_key": "!actors!n8IlN8L5IvddSk7o",
   "name": "SWAT Bruiser",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1129,7 +1128,12 @@
           "chat": ""
         },
         "source": {
-          "custom": "PHB pg. 145"
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -1196,7 +1200,12 @@
           "chat": ""
         },
         "source": {
-          "custom": "PHB pg. 144"
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -1251,5 +1260,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!n8IlN8L5IvddSk7o"
 }

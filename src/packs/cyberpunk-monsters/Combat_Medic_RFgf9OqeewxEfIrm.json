@@ -1,6 +1,5 @@
 {
   "_id": "RFgf9OqeewxEfIrm",
-  "_key": "!actors!RFgf9OqeewxEfIrm",
   "name": "Combat Medic",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1270,7 +1269,12 @@
           "chat": ""
         },
         "source": {
-          "custom": "PHB pg. 145"
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -1325,5 +1329,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!RFgf9OqeewxEfIrm"
 }

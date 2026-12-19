@@ -1,0 +1,300 @@
+{
+  "name": "Sharpshooter",
+  "type": "feat",
+  "system": {
+    "source": {
+      "custom": "",
+      "book": "Cyberpunk 5e",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "description": {
+      "value": "<p><em>This feat replaces the Sharpshooter feat from the Player's Handbook.</em></p><p>You have mastered ranged weapons and can make shots that others find difficult. You gain the following benefits:</p><ul><li>The normal range and long range of ranged weapons you are proficient with each increase by 30 feet. This increase applies after any other changes to the weapon's range.</li><li>When you make a ranged weapon attack, a target with three-quarters cover is treated as having half cover instead.</li><li>Before you make an attack with a ranged weapon that you are proficient with, you can choose to take a -5 penalty to the attack roll. If the attack hits, you add +10 to the attack's damage.</li></ul>",
+      "chat": ""
+    },
+    "requirements": "",
+    "uses": {
+      "max": "",
+      "recovery": [],
+      "spent": 0
+    },
+    "type": {
+      "value": "feat",
+      "subtype": ""
+    },
+    "properties": [],
+    "cover": null,
+    "crewed": false,
+    "prerequisites": {
+      "level": null,
+      "repeatable": false
+    },
+    "activities": {
+      "zRgjAwIBcY6A1tFk": {
+        "type": "attack",
+        "_id": "zRgjAwIBcY6A1tFk",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "attack": {
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          },
+          "ability": "",
+          "bonus": "-5"
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": null,
+              "denomination": 0,
+              "bonus": "10",
+              "types": [],
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "name": "Attack (-5/+10)",
+        "img": "modules/cyberpunk-5e/assets/action_icons/sharpshooter.svg"
+      },
+      "Ky7dTIeC0nRZ2VgK": {
+        "type": "enchant",
+        "_id": "Ky7dTIeC0nRZ2VgK",
+        "sort": -100000,
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "JoBkVZZi3yvPMeBc",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "riders": {
+              "activity": [
+                "zRgjAwIBcY6A1tFk"
+              ],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "enchant": {
+          "identifier": ""
+        },
+        "restrictions": {
+          "allowMagical": false,
+          "categories": [
+            "simpleR",
+            "martialR"
+          ],
+          "properties": [],
+          "type": "weapon"
+        },
+        "name": "Apply"
+      }
+    },
+    "identifier": "sharpshooter",
+    "advancement": [],
+    "enchant": {}
+  },
+  "img": "icons/skills/ranged/arrow-flying-white-blue.webp",
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [
+          "zRgjAwIBcY6A1tFk"
+        ],
+        "effect": []
+      }
+    }
+  },
+  "effects": [
+    {
+      "type": "enchantment",
+      "name": "Sharpshooter",
+      "img": "icons/skills/ranged/arrow-flying-white-blue.webp",
+      "disabled": true,
+      "_id": "JoBkVZZi3yvPMeBc",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.range.value",
+          "mode": 2,
+          "value": "30",
+          "priority": 20
+        },
+        {
+          "key": "system.range.long",
+          "mode": 2,
+          "value": "30",
+          "priority": 20
+        }
+      ],
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "multi",
+          "showIcon": false,
+          "durationExpression": "",
+          "specialDuration": []
+        },
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "12.343",
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      },
+      "_key": "!items.effects!H7aIyfNe6FYmjPfC.JoBkVZZi3yvPMeBc"
+    }
+  ],
+  "folder": null,
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "12.343",
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "createdTime": 1797613702997,
+    "modifiedTime": 1797643835062,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
+  },
+  "_id": "H7aIyfNe6FYmjPfC",
+  "sort": 700000,
+  "ownership": {
+    "default": 0,
+    "JCiQB23Znf5pwd3Q": 3
+  },
+  "_key": "!items!H7aIyfNe6FYmjPfC"
+}
