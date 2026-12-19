@@ -47,10 +47,10 @@
         "_id": "H61ZzI8qrbzLDCzJ",
         "sort": 0,
         "activation": {
-          "type": "action",
+          "type": "special",
           "value": null,
-          "override": false,
-          "condition": ""
+          "override": true,
+          "condition": "When you hit a creature with a Spellbreaker weapon while it is concentrating on a spell or has cast a spell since the end of your last turn."
         },
         "consumption": {
           "scaling": {
