@@ -11,7 +11,7 @@
       "rules": "2014"
     },
     "description": {
-      "value": "<p><em>This feat replaces the Mage Slayer feat from the Player's Handbook.</em></p><p>You have practiced techniques for hunting down and taking out spellcasters. You gain the following benefits:</p><ul><li><strong>Witchsight.</strong> You know the location of any creature within 30 feet of you that is concentrating on a spell, even if it is invisible or hidden. You also have advantage on saving throws against spells cast by creatures within 30 feet of you.</li><li><strong>Spell Counterstrike.</strong> When a creature you can see within 30 feet of you casts a spell, you can use your reaction to either make one ranged weapon attack against it, or move up to half your speed toward it without provoking opportunity attacks and then make one melee weapon attack against it if it's within your reach.</li><li><strong>Mana Burn.</strong> When you hit a creature with a Spellbreaker weapon while it is concentrating on a spell or has cast a spell since the end of your last turn, it takes extra force damage equal to your proficiency bonus.</li></ul>",
+      "value": "<p><em>This feat replaces the Mage Slayer feat from the Player's Handbook.</em></p><p>You have practiced techniques for hunting down and taking out spellcasters. You gain the following benefits:</p><ul><li>Increase your Strength or Dexterity score by 1, to a maximum of 20.</li><li><strong>Witchsight.</strong> You know the location of any creature within 30 feet of you that is concentrating on a spell, even if it is invisible or hidden. You also have advantage on saving throws against spells cast by creatures within 30 feet of you.</li><li><strong>Spell Counterstrike.</strong> When a creature you can see within 30 feet of you casts a spell, you can use your reaction to either make one ranged weapon attack against it, or move up to half your speed toward it without provoking opportunity attacks and then make one melee weapon attack against it if it's within your reach.</li><li><strong>Mana Burn.</strong> When you hit a creature with a Spellbreaker weapon while it is concentrating on a spell or has cast a spell since the end of your last turn, it takes extra force damage equal to your proficiency bonus.</li></ul>",
       "chat": ""
     },
     "requirements": "",
@@ -117,7 +117,36 @@
       }
     },
     "identifier": "mage-slayer",
-    "advancement": [],
+    "advancement": [
+      {
+        "type": "AbilityScoreImprovement",
+        "_id": "iaNLNXpMViZLvCRm",
+        "configuration": {
+          "cap": 1,
+          "points": 1,
+          "fixed": {
+            "str": 0,
+            "dex": 0,
+            "con": 0,
+            "int": 0,
+            "wis": 0,
+            "cha": 0
+          },
+          "locked": [
+            "con",
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        "value": {
+          "type": "asi"
+        },
+        "level": 0,
+        "title": "",
+        "hint": ""
+      }
+    ],
     "enchant": {}
   },
   "img": "icons/weapons/polearms/halberd-crescent-glowing.webp",
