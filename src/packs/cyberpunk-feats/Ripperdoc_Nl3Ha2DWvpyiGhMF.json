@@ -141,7 +141,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 0,
+  "sort": 100000,
   "ownership": {
     "default": 0,
     "r6YOkilXu6N98TFX": 3
@@ -161,7 +161,7 @@
     "systemId": "dnd5e",
     "systemVersion": "4.4.4",
     "createdTime": 1796090847609,
-    "modifiedTime": 1797631190557,
+    "modifiedTime": 1797643835062,
     "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_key": "!items!Nl3Ha2DWvpyiGhMF"

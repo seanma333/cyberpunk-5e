@@ -1,6 +1,5 @@
 {
   "_id": "No3WYAzaFiodeb5N",
-  "_key": "!actors!No3WYAzaFiodeb5N",
   "name": "Walking Inferno",
   "type": "npc",
   "img": "icons/svg/mystery-man.svg",
@@ -1543,7 +1542,12 @@
           "chat": ""
         },
         "source": {
-          "custom": "PHB pg. 145"
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
         },
         "quantity": 1,
         "weight": {
@@ -1600,5 +1604,6 @@
     "lastModifiedBy": null,
     "compendiumSource": null,
     "duplicateSource": null
-  }
+  },
+  "_key": "!actors!No3WYAzaFiodeb5N"
 }

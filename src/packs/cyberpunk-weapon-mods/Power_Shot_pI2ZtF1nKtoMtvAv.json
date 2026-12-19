@@ -15,7 +15,15 @@
       "disabled": false,
       "transfer": false,
       "description": "",
-      "duration": {},
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
       "statuses": [],
       "flags": {
         "cyberpunk5e": {
@@ -24,6 +32,20 @@
           }
         }
       },
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "system": {},
+      "origin": null,
+      "tint": "#ffffff",
+      "sort": 0,
       "_key": "!items.effects!pI2ZtF1nKtoMtvAv.cpPowerShotEnch0"
     }
   ],

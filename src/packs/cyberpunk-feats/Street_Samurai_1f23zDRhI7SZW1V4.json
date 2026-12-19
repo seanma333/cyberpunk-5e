@@ -144,12 +144,83 @@
           ]
         },
         "appliedEffects": []
+      },
+      "6evJ4BNuO0vH1rdy": {
+        "type": "damage",
+        "_id": "6evJ4BNuO0vH1rdy",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": false,
+          "condition": "The first time you draw a melee weapon in combat, you gain advantage on the first attack with that weapon, and if that attack hits, it deals extra damage"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "critical": {
+            "allow": true,
+            "bonus": ""
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 1,
+              "denomination": "8",
+              "bonus": "@prof",
+              "types": []
+            }
+          ]
+        },
+        "name": "Extra Damage",
+        "img": "",
+        "appliedEffects": []
       }
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 100000,
+  "sort": 600000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
@@ -169,7 +240,7 @@
     "systemId": "dnd5e",
     "systemVersion": "4.4.4",
     "createdTime": 1751520761771,
-    "modifiedTime": 1797631139322,
+    "modifiedTime": 1797643835062,
     "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_key": "!items!1f23zDRhI7SZW1V4"

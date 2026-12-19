@@ -194,8 +194,8 @@
   },
   "effects": [
     {
-      "name": "Rigger",
-      "img": "icons/commodities/tech/levers-colored.webp",
+      "name": "Attack Bonus",
+      "img": "icons/commodities/tech/tube-chamber-lightning.webp",
       "origin": "Compendium.cyberpunk-5e.cyberpunk-feats.Item.FKWsWLojjzGnCo0F",
       "transfer": false,
       "_id": "4tAE3Sc4jA41g2NZ",
@@ -248,14 +248,14 @@
         "systemId": "dnd5e",
         "systemVersion": "4.4.4",
         "createdTime": 1797630485544,
-        "modifiedTime": 1797630576218,
+        "modifiedTime": 1797638285826,
         "lastModifiedBy": "JCiQB23Znf5pwd3Q"
       },
       "_key": "!items.effects!FKWsWLojjzGnCo0F.4tAE3Sc4jA41g2NZ"
     }
   ],
   "folder": null,
-  "sort": 300000,
+  "sort": 900000,
   "ownership": {
     "default": 0,
     "fuLxZwZsNcCilPoh": 3
@@ -275,7 +275,7 @@
     "systemId": "dnd5e",
     "systemVersion": "4.4.4",
     "createdTime": 1751520592327,
-    "modifiedTime": 1797630655138,
+    "modifiedTime": 1797643835062,
     "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_key": "!items!FKWsWLojjzGnCo0F"
