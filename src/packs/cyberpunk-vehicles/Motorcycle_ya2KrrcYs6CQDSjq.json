@@ -258,6 +258,141 @@
   },
   "items": [
     {
+      "_id": "z9lQXhtyVWkqY0hV",
+      "name": "Explosion",
+      "type": "feat",
+      "img": "icons/magic/fire/explosion-fireball-large-purple-orange.webp",
+      "system": {
+        "description": {
+          "value": "<p>When the vehicle's hit points reach 0, it explodes. Each creature within 10 feet of the vehicle must make a DC 11 Dexterity saving throw, taking 3d6 fire damage on a failed save, or half as much damage on a successful one.</p><p>The vehicle can no longer be used until it is repaired at a shop.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "",
+          "subtype": ""
+        },
+        "source": {
+          "custom": "",
+          "book": "",
+          "page": "",
+          "license": "",
+          "revision": 1,
+          "rules": "2014"
+        },
+        "activities": {
+          "YjjgMgWRVOZSOcfn": {
+            "_id": "YjjgMgWRVOZSOcfn",
+            "type": "save",
+            "name": "",
+            "sort": 0,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "condition": "When the vehicle's hit points reach 0.",
+              "override": true
+            },
+            "consumption": {
+              "targets": [],
+              "scaling": {
+                "allowed": false,
+                "max": ""
+              },
+              "spellSlot": true
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "concentration": false,
+              "value": "",
+              "units": "",
+              "special": "",
+              "override": false
+            },
+            "effects": [],
+            "range": {
+              "units": "self",
+              "special": "",
+              "override": true
+            },
+            "target": {
+              "template": {
+                "count": "",
+                "contiguous": false,
+                "type": "radius",
+                "size": "10",
+                "width": "",
+                "height": "",
+                "units": "ft"
+              },
+              "affects": {
+                "count": "",
+                "type": "creature",
+                "choice": false,
+                "special": ""
+              },
+              "prompt": true,
+              "override": true
+            },
+            "uses": {
+              "spent": 0,
+              "max": "",
+              "recovery": []
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 3,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "fire"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "mode": "",
+                    "number": null,
+                    "formula": ""
+                  }
+                }
+              ]
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "",
+                "formula": "11"
+              }
+            }
+          }
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "flags": {},
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!ya2KrrcYs6CQDSjq.z9lQXhtyVWkqY0hV"
+    },
+    {
       "_id": "5yF4AWm0Ibistl94",
       "name": "Agile",
       "type": "feat",
@@ -283,7 +418,7 @@
       },
       "effects": [],
       "folder": null,
-      "sort": 100000,
+      "sort": 200000,
       "flags": {},
       "ownership": {
         "default": 0
