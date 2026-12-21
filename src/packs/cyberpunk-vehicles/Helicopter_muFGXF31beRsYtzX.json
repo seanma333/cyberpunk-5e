@@ -2,7 +2,7 @@
   "_id": "muFGXF31beRsYtzX",
   "name": "Helicopter",
   "type": "vehicle",
-  "img": "icons/commodities/tech/fan-ventilator-copper.webp",
+  "img": "modules/cyberpunk-5e/assets/vehicles/helicopter.webp",
   "folder": null,
   "sort": 900000,
   "system": {
@@ -184,9 +184,9 @@
         "stations": false,
         "value": 0,
         "thresholds": {
-          "2": null,
+          "0": null,
           "1": null,
-          "0": null
+          "2": null
         }
       },
       "capacity": {
@@ -259,7 +259,6 @@
   "items": [
     {
       "_id": "b6ZzcjZVsZ8YO2aL",
-      "_key": "!actors.items!muFGXF31beRsYtzX.b6ZzcjZVsZ8YO2aL",
       "name": "Covered",
       "type": "feat",
       "img": "icons/svg/upgrade.svg",
@@ -288,11 +287,21 @@
       "flags": {},
       "ownership": {
         "default": 0
-      }
+      },
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!muFGXF31beRsYtzX.b6ZzcjZVsZ8YO2aL"
     },
     {
       "_id": "SI6ZSe8qV5Ru4wxS",
-      "_key": "!actors.items!muFGXF31beRsYtzX.SI6ZSe8qV5Ru4wxS",
       "name": "Hover",
       "type": "feat",
       "img": "icons/svg/upgrade.svg",
@@ -321,11 +330,21 @@
       "flags": {},
       "ownership": {
         "default": 0
-      }
+      },
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!muFGXF31beRsYtzX.SI6ZSe8qV5Ru4wxS"
     },
     {
       "_id": "67kXZnuyYUriAFkl",
-      "_key": "!actors.items!muFGXF31beRsYtzX.67kXZnuyYUriAFkl",
       "name": "Stable Flight",
       "type": "feat",
       "img": "icons/svg/upgrade.svg",
@@ -354,7 +373,18 @@
       "flags": {},
       "ownership": {
         "default": 0
-      }
+      },
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!muFGXF31beRsYtzX.67kXZnuyYUriAFkl"
     }
   ],
   "effects": [],
@@ -367,7 +397,7 @@
     "width": 2,
     "height": 2,
     "texture": {
-      "src": "icons/commodities/tech/fan-ventilator-copper.webp",
+      "src": "modules/cyberpunk-5e/assets/vehicles/helicopter.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "offsetX": 0,
@@ -387,7 +417,64 @@
     "bar2": {
       "attribute": null
     },
-    "flags": {}
+    "flags": {},
+    "hexagonalShape": 0,
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": [],
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "randomImg": false
   },
   "ownership": {
     "default": 0
@@ -408,7 +495,10 @@
     "duplicateSource": null,
     "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "4.4.4"
+    "systemVersion": "4.4.4",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
   },
   "_key": "!actors!muFGXF31beRsYtzX"
 }

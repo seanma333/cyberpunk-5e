@@ -184,9 +184,9 @@
         "stations": false,
         "value": 0,
         "thresholds": {
-          "2": null,
+          "0": null,
           "1": null,
-          "0": null
+          "2": null
         }
       },
       "capacity": {
@@ -259,7 +259,6 @@
   "items": [
     {
       "_id": "MN5gZWS6kO8LUqPU",
-      "_key": "!actors.items!WHhKbSj5CUSLbTrG.MN5gZWS6kO8LUqPU",
       "name": "Covered",
       "type": "feat",
       "img": "icons/svg/upgrade.svg",
@@ -288,11 +287,21 @@
       "flags": {},
       "ownership": {
         "default": 0
-      }
+      },
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!WHhKbSj5CUSLbTrG.MN5gZWS6kO8LUqPU"
     },
     {
       "_id": "Ee2Yqa8ixRNKdY7D",
-      "_key": "!actors.items!WHhKbSj5CUSLbTrG.Ee2Yqa8ixRNKdY7D",
       "name": "Cargo Hauler",
       "type": "feat",
       "img": "icons/svg/upgrade.svg",
@@ -321,7 +330,18 @@
       "flags": {},
       "ownership": {
         "default": 0
-      }
+      },
+      "_stats": {
+        "coreVersion": "12.343",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!WHhKbSj5CUSLbTrG.Ee2Yqa8ixRNKdY7D"
     }
   ],
   "effects": [],
@@ -354,7 +374,64 @@
     "bar2": {
       "attribute": null
     },
-    "flags": {}
+    "flags": {},
+    "hexagonalShape": 0,
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": [],
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "randomImg": false
   },
   "ownership": {
     "default": 0
@@ -375,7 +452,10 @@
     "duplicateSource": null,
     "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "4.4.4"
+    "systemVersion": "4.4.4",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null
   },
   "_key": "!actors!WHhKbSj5CUSLbTrG"
 }
