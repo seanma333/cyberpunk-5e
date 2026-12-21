@@ -219,6 +219,22 @@
       }
     },
     {
+      "name": "cyberpunk-vehicles",
+      "label": "Cyberpunk Vehicles",
+      "path": "packs/cyberpunk-vehicles",
+      "type": "Actor",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "dnd5e": {
+          "sourceBook": "Cyberpunk 5e"
+        }
+      },
+      "system": "dnd5e"
+    },
+    {
       "name": "cyberpunk-drones",
       "label": "Cyberpunk Drones",
       "path": "packs/cyberpunk-drones",
