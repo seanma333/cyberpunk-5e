@@ -261,7 +261,7 @@
       "_id": "YbHu669Ei9ylCRJj",
       "name": "Covered",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "modules/cyberpunk-5e/assets/vehicles/feature-icons/covered.webp",
       "system": {
         "description": {
           "value": "<p>The vehicle has an enclosed cabin. Its riders have half cover against attacks from outside the vehicle, or three-quarters cover if they are Small or smaller. While the vehicle has hit points, its riders also have advantage on saving throws against spells that originate outside the vehicle, and take half damage from them (see Damage to Riders).</p>",
@@ -304,7 +304,7 @@
       "_id": "0xqrFR32avEv1Zzl",
       "name": "Living Quarters",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "icons/tools/cooking/pot-camping-iron-black.webp",
       "system": {
         "description": {
           "value": "<p>The cruiser's cabin has bunks, a galley, and a washroom. With the DM's approval, it can serve as a safe location for a long rest.</p>",

@@ -261,7 +261,7 @@
       "_id": "ZOqDGkCq5tjJmMNO",
       "name": "Covered",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "modules/cyberpunk-5e/assets/vehicles/feature-icons/covered.webp",
       "system": {
         "description": {
           "value": "<p>The vehicle has an enclosed cabin. Its riders have half cover against attacks from outside the vehicle, or three-quarters cover if they are Small or smaller. While the vehicle has hit points, its riders also have advantage on saving throws against spells that originate outside the vehicle, and take half damage from them (see Damage to Riders).</p>",
@@ -304,7 +304,7 @@
       "_id": "ZCIDkT4xvz9cA6Ev",
       "name": "Airspeed",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "modules/cyberpunk-5e/assets/vehicles/feature-icons/airspeed.webp",
       "system": {
         "description": {
           "value": "<p>While flying, the jet must move at least half its flying speed each turn, or it begins to fall.</p>",
@@ -347,7 +347,7 @@
       "_id": "JKSo23ZD624yTA8k",
       "name": "Runway",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "modules/cyberpunk-5e/assets/vehicles/feature-icons/runway.webp",
       "system": {
         "description": {
           "value": "<p>The jet needs at least 120 feet of straight, clear ground to take off or land.</p>",

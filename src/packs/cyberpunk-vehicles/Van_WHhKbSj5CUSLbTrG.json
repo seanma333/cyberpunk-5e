@@ -261,7 +261,7 @@
       "_id": "MN5gZWS6kO8LUqPU",
       "name": "Covered",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "modules/cyberpunk-5e/assets/vehicles/feature-icons/covered.webp",
       "system": {
         "description": {
           "value": "<p>The vehicle has an enclosed cabin. Its riders have half cover against attacks from outside the vehicle, or three-quarters cover if they are Small or smaller. While the vehicle has hit points, its riders also have advantage on saving throws against spells that originate outside the vehicle, and take half damage from them (see Damage to Riders).</p>",
@@ -304,7 +304,7 @@
       "_id": "Ee2Yqa8ixRNKdY7D",
       "name": "Cargo Hauler",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "modules/cyberpunk-5e/assets/vehicles/feature-icons/cargo-hauler.webp",
       "system": {
         "description": {
           "value": "<p>Riders seated in the van's cargo area don't count as squeezing while the van is over its seat capacity.</p>",

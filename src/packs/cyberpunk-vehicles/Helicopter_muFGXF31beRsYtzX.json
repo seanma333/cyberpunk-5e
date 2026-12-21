@@ -261,7 +261,7 @@
       "_id": "b6ZzcjZVsZ8YO2aL",
       "name": "Covered",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "modules/cyberpunk-5e/assets/vehicles/feature-icons/covered.webp",
       "system": {
         "description": {
           "value": "<p>The vehicle has an enclosed cabin. Its riders have half cover against attacks from outside the vehicle, or three-quarters cover if they are Small or smaller. While the vehicle has hit points, its riders also have advantage on saving throws against spells that originate outside the vehicle, and take half damage from them (see Damage to Riders).</p>",
@@ -301,53 +301,10 @@
       "_key": "!actors.items!muFGXF31beRsYtzX.b6ZzcjZVsZ8YO2aL"
     },
     {
-      "_id": "SI6ZSe8qV5Ru4wxS",
-      "name": "Hover",
-      "type": "feat",
-      "img": "icons/svg/upgrade.svg",
-      "system": {
-        "description": {
-          "value": "<p>The helicopter can remain in the air without moving.</p>",
-          "chat": ""
-        },
-        "type": {
-          "value": "",
-          "subtype": ""
-        },
-        "source": {
-          "custom": "",
-          "book": "",
-          "page": "",
-          "license": "",
-          "revision": 1,
-          "rules": "2014"
-        },
-        "activities": {}
-      },
-      "effects": [],
-      "folder": null,
-      "sort": 200000,
-      "flags": {},
-      "ownership": {
-        "default": 0
-      },
-      "_stats": {
-        "coreVersion": "12.343",
-        "systemId": null,
-        "systemVersion": null,
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "compendiumSource": null,
-        "duplicateSource": null
-      },
-      "_key": "!actors.items!muFGXF31beRsYtzX.SI6ZSe8qV5Ru4wxS"
-    },
-    {
       "_id": "67kXZnuyYUriAFkl",
       "name": "Stable Flight",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "modules/cyberpunk-5e/assets/vehicles/feature-icons/stable-flight.webp",
       "system": {
         "description": {
           "value": "<p>Whenever the helicopter makes an ability check or saving throw to avoid being knocked prone, it can treat a d20 roll of 7 or lower as an 8.</p>",

@@ -261,7 +261,7 @@
       "_id": "5yF4AWm0Ibistl94",
       "name": "Agile",
       "type": "feat",
-      "img": "icons/svg/upgrade.svg",
+      "img": "icons/magic/movement/trail-streak-zigzag-yellow.webp",
       "system": {
         "description": {
           "value": "<p>The motorcycle can move through the space of a Large or larger vehicle as if it were difficult terrain, and it has advantage on Dexterity saving throws against road hazards.</p>",
