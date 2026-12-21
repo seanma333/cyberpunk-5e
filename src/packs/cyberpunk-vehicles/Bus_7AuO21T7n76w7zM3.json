@@ -206,7 +206,10 @@
         "bypasses": []
       },
       "dr": {
-        "value": [],
+        "value": [
+          "piercing",
+          "slashing"
+        ],
         "custom": "",
         "bypasses": []
       },

@@ -1,0 +1,86 @@
+{
+  "name": "Weapon Mount",
+  "type": "equipment",
+  "img": "icons/weapons/guns/gun-topbarrel.webp",
+  "folder": null,
+  "sort": 600000,
+  "_id": "T1HoGquoayi8f3NN",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>A reinforced bracket, swivel, or roof turret bolted to the vehicle's frame, built to steady a heavy weapon that would be impossible to aim by hand.</p><p>A Weapon Mount holds one weapon with the Mounted property or one firearm with the heavy property; the weapon is purchased separately. A vehicle can have more than one Weapon Mount, each counting as a separate mod. When the mod is installed, choose one of the following types:</p><ul><li><strong>Fixed Mount.</strong> The weapon faces the direction the vehicle is facing, and can only target creatures and objects in front of the vehicle. The driver can attack with it while keeping one hand on the controls.</li><li><strong>Turret.</strong> The weapon can fire in any direction. A passenger can attack with it as the gunner, but the driver can't. A gunner operating a turret on a covered vehicle has only half cover from the vehicle, regardless of their size. A Turret can only be attached to a vehicle that is Large or larger.</li></ul><p>Attacks with a mounted weapon use the attacker's normal attack bonus, and the weapon is reloaded as normal.</p><p><strong>Note the chosen type in the item's name</strong>, e.g. \"Weapon Mount (Turret)\", and drop the weapon itself onto the vehicle alongside it.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": {
+      "custom": "Vehicle Upgrades",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 5000,
+      "denomination": "cp"
+    },
+    "rarity": "",
+    "identified": true,
+    "attunement": "",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "vehicle",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "magicalBonus": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!T1HoGquoayi8f3NN"
+}

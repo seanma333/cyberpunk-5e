@@ -1,0 +1,86 @@
+{
+  "name": "Turbocharger",
+  "type": "equipment",
+  "img": "icons/commodities/tech/fan-ventilator-copper.webp",
+  "folder": null,
+  "sort": 500000,
+  "_id": "PAfV7QGNZE2x0a7S",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>A turbine driven by the exhaust forces extra air into the engine for more power and a higher top speed.</p><p>Each of the vehicle's speeds that is higher than 0 feet increases by 20 feet.</p><p><strong>Raise each of the vehicle's speeds by 20 feet by hand.</strong> The rule is conditional on a speed already being above 0, which an active effect can't express -- it would hand a car a 20-foot fly speed.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": {
+      "custom": "Vehicle Upgrades",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 10000,
+      "denomination": "cp"
+    },
+    "rarity": "",
+    "identified": true,
+    "attunement": "",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "vehicle",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "magicalBonus": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!PAfV7QGNZE2x0a7S"
+}

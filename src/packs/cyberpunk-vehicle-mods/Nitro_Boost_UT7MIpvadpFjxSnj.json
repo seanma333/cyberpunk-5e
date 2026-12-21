@@ -1,0 +1,163 @@
+{
+  "name": "Nitro Boost",
+  "type": "equipment",
+  "img": "icons/commodities/tech/cylinder-blue.webp",
+  "folder": null,
+  "sort": 300000,
+  "_id": "UT7MIpvadpFjxSnj",
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>A bottle of nitrous oxide plumbed into the engine. One push of a button, and the vehicle leaps forward.</p><p>A Nitro Boost has one charge. As a bonus action, the driver can expend the charge to increase the vehicle's speed by 30 feet until the start of the driver's next turn, and the vehicle doesn't provoke opportunity attacks until then. A vehicle can have up to 3 Nitro Boosts, each counting as a separate mod. An expended Nitro Boost can be refilled at a garage, marina, or hangar for 1,000 cp.</p><p><strong>The charge is tracked here; apply the +30 feet by hand.</strong> It lasts until the start of the driver's next turn, which an active effect on the vehicle can't scope to the driver's turn.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": {
+      "custom": "Vehicle Upgrades",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "cp"
+    },
+    "rarity": "",
+    "identified": true,
+    "attunement": "",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {
+      "IELlgVYft6piYrt1": {
+        "_id": "IELlgVYft6piYrt1",
+        "type": "utility",
+        "name": "Expend the Charge",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "The driver only.",
+          "override": true
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "concentration": false,
+          "value": "",
+          "units": "special",
+          "special": "Until the start of the driver's next turn.",
+          "override": true
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": true
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": ""
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": []
+    },
+    "crewed": false,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "vehicle",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "magicalBonus": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!UT7MIpvadpFjxSnj"
+}
