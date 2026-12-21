@@ -382,7 +382,7 @@
         "ring": null,
         "background": null
       },
-      "effects": 0,
+      "effects": 1,
       "subject": {
         "scale": 1,
         "texture": null
@@ -411,8 +411,8 @@
     "systemId": "dnd5e",
     "systemVersion": "4.4.4",
     "createdTime": null,
-    "modifiedTime": 1797883421401,
-    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
+    "modifiedTime": null,
+    "lastModifiedBy": null
   },
   "_key": "!actors!htjdbZgDeQDNZ5D3"
 }

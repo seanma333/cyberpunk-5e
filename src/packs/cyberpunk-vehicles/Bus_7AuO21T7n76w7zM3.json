@@ -2,7 +2,7 @@
   "_id": "7AuO21T7n76w7zM3",
   "name": "Bus",
   "type": "vehicle",
-  "img": "modules/cyberpunk-5e/assets/vehicles/bus.webp",
+  "img": "modules/cyberpunk-5e/assets/vehicles/city-bus.webp",
   "folder": null,
   "sort": 500000,
   "system": {
@@ -397,7 +397,7 @@
     "width": 4,
     "height": 4,
     "texture": {
-      "src": "modules/cyberpunk-5e/assets/vehicles/bus.webp",
+      "src": "modules/cyberpunk-5e/assets/vehicles/city-bus.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "offsetX": 0,

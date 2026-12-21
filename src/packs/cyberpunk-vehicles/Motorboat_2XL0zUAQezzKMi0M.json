@@ -2,7 +2,7 @@
   "_id": "2XL0zUAQezzKMi0M",
   "name": "Motorboat",
   "type": "vehicle",
-  "img": "icons/tools/nautical/steering-wheel-blue.webp",
+  "img": "modules/cyberpunk-5e/assets/vehicles/motorboat.webp",
   "folder": null,
   "sort": 700000,
   "system": {
@@ -311,7 +311,7 @@
     "width": 2,
     "height": 2,
     "texture": {
-      "src": "icons/tools/nautical/steering-wheel-blue.webp",
+      "src": "modules/cyberpunk-5e/assets/vehicles/motorboat.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "offsetX": 0,

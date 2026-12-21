@@ -2,7 +2,7 @@
   "_id": "PyK7rc8C5sJ5LeRz",
   "name": "Cruiser",
   "type": "vehicle",
-  "img": "icons/tools/nautical/steering-wheel-blue.webp",
+  "img": "modules/cyberpunk-5e/assets/vehicles/cruiser.webp",
   "folder": null,
   "sort": 800000,
   "system": {
@@ -354,7 +354,7 @@
     "width": 3,
     "height": 3,
     "texture": {
-      "src": "icons/tools/nautical/steering-wheel-blue.webp",
+      "src": "modules/cyberpunk-5e/assets/vehicles/cruiser.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "offsetX": 0,
