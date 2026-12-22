@@ -8,7 +8,7 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p>A large rifle meant to accurately fire at targets over long distances.</p><p>Ammo Type: Bullets</p><p>Reload: 6 shots</p><p>Damage: 2d8 piercing</p><p>Range: 200/800 ft</p><p><strong>Heavy:</strong> A heavy weapon's size make it too large for a small creature to use effectively. Small creatures have disadvantage on attack rolls with heavy weapons.</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p><p><strong>Sighted:</strong> This weapon has disadvantage on ranged attack rolls made against targets within 20 ft.</p>",
+      "value": "<p>A large rifle meant to accurately fire at targets over long distances.</p><p><b>Ammo Type:</b> Bullets</p><p><b>Reload:</b> 6 shots</p><p><b>Damage:</b> 2d8 piercing</p><p><b>Range:</b> 200/800 ft</p><p><strong>Heavy:</strong> A heavy weapon's size make it too large for a small creature to use effectively. Small creatures have disadvantage on attack rolls with heavy weapons.</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p><p><strong>Sighted:</strong> This weapon has disadvantage on ranged attack rolls made against targets within 20 ft.</p>",
       "chat": "",
       "unidentified": ""
     },
