@@ -206,7 +206,10 @@
         "bypasses": []
       },
       "dr": {
-        "value": [],
+        "value": [
+          "piercing",
+          "slashing"
+        ],
         "custom": "",
         "bypasses": []
       },
@@ -232,7 +235,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>A rotorcraft that can take off and land almost anywhere, used by corporate executives, security forces, and news crews alike.</p><p>Seat Capacity: 6</p><p>Crash DC: 13</p><p>Explosion Damage: 4d6 fire</p><p>Cargo Capacity: 200 lbs</p>",
+        "value": "<p>A rotorcraft that can take off and land almost anywhere, used by corporate executives, security forces, and news crews alike.</p><p><b>Seat Capacity:</b> 6</p><p><b>Crash DC:</b> 13</p><p><b>Explosion Damage:</b> 4d6 fire</p><p><b>Cargo Capacity:</b> 200 lbs</p><p><b>Mod Slots:</b> 3</p>",
         "public": ""
       }
     },

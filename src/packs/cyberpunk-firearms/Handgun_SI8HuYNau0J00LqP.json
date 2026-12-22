@@ -8,7 +8,7 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p>A standard but reliable handgun. The most common firearm in the world.</p><p>Ammo Type: Bullets</p><p>Reload: 10 shots</p><p>Damage: 2d4 piercing</p><p>Range: 60/180 ft</p><p><strong>Light:</strong> A light weapon is small and easy to handle, making it ideal for use when fighting with two weapons.</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p>",
+      "value": "<p>A standard but reliable handgun. The most common firearm in the world.</p><p><b>Ammo Type:</b> Bullets</p><p><b>Reload:</b> 10 shots</p><p><b>Damage:</b> 2d4 piercing</p><p><b>Range:</b> 60/180 ft</p><p><strong>Light:</strong> A light weapon is small and easy to handle, making it ideal for use when fighting with two weapons.</p><p><strong>Reload:</strong> A reloadable weapon can be used to make a number of attacks before it must be reloaded. Reloading requires a free hand, and takes a bonus action or an action (character's choice).</p>",
       "chat": "",
       "unidentified": ""
     },

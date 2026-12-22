@@ -206,7 +206,10 @@
         "bypasses": []
       },
       "dr": {
-        "value": [],
+        "value": [
+          "piercing",
+          "slashing"
+        ],
         "custom": "",
         "bypasses": []
       },
@@ -232,7 +235,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>A propeller plane fitted with floats instead of wheels, able to take off from and land on any calm stretch of water. A favorite of smugglers who need to reach places without an airport.</p><p>Seat Capacity: 7</p><p>Crash DC: 14</p><p>Explosion Damage: 6d6 fire</p><p>Cargo Capacity: 2,000 lbs</p>",
+        "value": "<p>A propeller plane fitted with floats instead of wheels, able to take off from and land on any calm stretch of water. A favorite of smugglers who need to reach places without an airport.</p><p><b>Seat Capacity:</b> 7</p><p><b>Crash DC:</b> 14</p><p><b>Explosion Damage:</b> 6d6 fire</p><p><b>Cargo Capacity:</b> 2,000 lbs</p><p><b>Mod Slots:</b> 4</p>",
         "public": ""
       }
     },

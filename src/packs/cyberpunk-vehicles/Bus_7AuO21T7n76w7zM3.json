@@ -206,7 +206,10 @@
         "bypasses": []
       },
       "dr": {
-        "value": [],
+        "value": [
+          "piercing",
+          "slashing"
+        ],
         "custom": "",
         "bypasses": []
       },
@@ -232,7 +235,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>A massive public transit vehicle that hauls dozens of passengers through the city's streets. Slow to start and slower to turn, but once it gets moving, almost nothing can stop it.</p><p>Seat Capacity: 50</p><p>Crash DC: 14</p><p>Explosion Damage: 8d6 fire</p><p>Cargo Capacity: 10,000 lbs</p>",
+        "value": "<p>A massive public transit vehicle that hauls dozens of passengers through the city's streets. Slow to start and slower to turn, but once it gets moving, almost nothing can stop it.</p><p><b>Seat Capacity:</b> 50</p><p><b>Crash DC:</b> 14</p><p><b>Explosion Damage:</b> 8d6 fire</p><p><b>Cargo Capacity:</b> 10,000 lbs</p><p><b>Mod Slots:</b> 5</p>",
         "public": ""
       }
     },

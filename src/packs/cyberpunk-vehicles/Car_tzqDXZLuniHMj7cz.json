@@ -206,7 +206,10 @@
         "bypasses": []
       },
       "dr": {
-        "value": [],
+        "value": [
+          "piercing",
+          "slashing"
+        ],
         "custom": "",
         "bypasses": []
       },
@@ -232,7 +235,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>The everyday workhorse of the city's streets, from beat-up sedans to sleek sports cars. A car has no special tricks, but it's cheap, reliable, and has plenty of room for mods, making it the most common starting point for a custom ride.</p><p>Seat Capacity: 5</p><p>Crash DC: 13</p><p>Explosion Damage: 4d6 fire</p><p>Cargo Capacity: 500 lbs</p>",
+        "value": "<p>The everyday workhorse of the city's streets, from beat-up sedans to sleek sports cars. A car has no special tricks, but it's cheap, reliable, and has plenty of room for mods, making it the most common starting point for a custom ride.</p><p><b>Seat Capacity:</b> 5</p><p><b>Crash DC:</b> 13</p><p><b>Explosion Damage:</b> 4d6 fire</p><p><b>Cargo Capacity:</b> 500 lbs</p><p><b>Mod Slots:</b> 3</p>",
         "public": ""
       }
     },

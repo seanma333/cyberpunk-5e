@@ -206,7 +206,10 @@
         "bypasses": []
       },
       "dr": {
-        "value": [],
+        "value": [
+          "piercing",
+          "slashing"
+        ],
         "custom": "",
         "bypasses": []
       },
@@ -232,7 +235,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>Built for hauling heavy loads, a truck trades speed and comfort for a heavy frame and a lot of raw power, which makes it the vehicle of choice for anyone who expects to drive through things rather than around them.</p><p>Seat Capacity: 3</p><p>Crash DC: 13</p><p>Explosion Damage: 4d6 fire</p><p>Cargo Capacity: 2,000 lbs</p>",
+        "value": "<p>Built for hauling heavy loads, a truck trades speed and comfort for a heavy frame and a lot of raw power, which makes it the vehicle of choice for anyone who expects to drive through things rather than around them.</p><p><b>Seat Capacity:</b> 3</p><p><b>Crash DC:</b> 13</p><p><b>Explosion Damage:</b> 4d6 fire</p><p><b>Cargo Capacity:</b> 2,000 lbs</p><p><b>Mod Slots:</b> 3</p>",
         "public": ""
       }
     },

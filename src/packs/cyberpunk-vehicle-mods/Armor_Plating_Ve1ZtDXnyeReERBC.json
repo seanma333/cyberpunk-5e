@@ -1,0 +1,261 @@
+{
+  "name": "Armor Plating",
+  "type": "equipment",
+  "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
+  "folder": null,
+  "sort": 100000,
+  "_id": "Ve1ZtDXnyeReERBC",
+  "effects": [
+    {
+      "_id": "LxSSrBJ4b65glm17",
+      "name": "Armor Plating",
+      "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.ac.flat",
+          "mode": 4,
+          "value": "19",
+          "priority": 40
+        },
+        {
+          "key": "system.attributes.hp.dt",
+          "mode": 2,
+          "value": "10",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "acid",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "bludgeoning",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "cold",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "fire",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "lightning",
+          "priority": 20
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "value": "thunder",
+          "priority": 20
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!Ve1ZtDXnyeReERBC.LxSSrBJ4b65glm17"
+    },
+    {
+      "_id": "Q5G8BOISErMC8UT6",
+      "name": "Armor Plating: Walk -10 ft",
+      "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "mode": 2,
+          "value": "-10",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!Ve1ZtDXnyeReERBC.Q5G8BOISErMC8UT6"
+    },
+    {
+      "_id": "LZNhldgN3GntSFaS",
+      "name": "Armor Plating: Swim -10 ft",
+      "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.swim",
+          "mode": 2,
+          "value": "-10",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!Ve1ZtDXnyeReERBC.LZNhldgN3GntSFaS"
+    },
+    {
+      "_id": "XVvSHHXGqAbs8R1O",
+      "name": "Armor Plating: Fly -10 ft",
+      "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.fly",
+          "mode": 2,
+          "value": "-10",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!Ve1ZtDXnyeReERBC.XVvSHHXGqAbs8R1O"
+    }
+  ],
+  "system": {
+    "description": {
+      "value": "<p>Thick composite plates are bolted over the body panels and the windows are swapped for ballistic glass, turning the vehicle into a rolling bunker at the cost of a lot of extra weight.</p><p><b>Effect:</b> The vehicle's AC becomes 19 if it was lower, and its damage threshold increases by 10. It also gains resistance to acid, bludgeoning, cold, fire, lightning, and thunder damage. All of the vehicle's speeds are reduced by 10 feet.</p><p><b>Mod Slots:</b> 1</p><p><b>Speed penalty:</b> ships as three suspended effects, one per speed. Enable the one this vehicle actually uses.</p><p><b>Price:</b> 12,000 cp for a Medium or Large vehicle. Double for a Huge vehicle, quadruple for a Gargantuan one.</p>",
+      "chat": "",
+      "unidentified": ""
+    },
+    "source": {
+      "custom": "Vehicle Upgrades",
+      "book": "",
+      "page": "",
+      "license": "",
+      "revision": 1,
+      "rules": "2014"
+    },
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 12000,
+      "denomination": "cp"
+    },
+    "rarity": "",
+    "identified": true,
+    "attunement": "",
+    "attuned": false,
+    "equipped": true,
+    "hp": {
+      "value": 0,
+      "max": 0,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "conditions": ""
+    },
+    "strength": null,
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "crewed": true,
+    "cover": null,
+    "unidentified": {
+      "description": ""
+    },
+    "type": {
+      "value": "vehicle",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "magicalBonus": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": []
+  },
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!items!Ve1ZtDXnyeReERBC"
+}

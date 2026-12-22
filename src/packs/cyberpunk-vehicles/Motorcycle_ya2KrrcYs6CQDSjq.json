@@ -206,7 +206,10 @@
         "bypasses": []
       },
       "dr": {
-        "value": [],
+        "value": [
+          "piercing",
+          "slashing"
+        ],
         "custom": "",
         "bypasses": []
       },
@@ -232,7 +235,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>The motorcycle is an icon of the cyberpunk world: fast, loud, and nimble enough to weave through traffic that would stop anything else in its tracks. That speed comes at a price, since nothing stands between the rider and everything trying to kill them.</p><p>Seat Capacity: 1</p><p>Crash DC: 11</p><p>Explosion Damage: 3d6 fire</p><p>Cargo Capacity: 200 lbs</p>",
+        "value": "<p>The motorcycle is an icon of the cyberpunk world: fast, loud, and nimble enough to weave through traffic that would stop anything else in its tracks. That speed comes at a price, since nothing stands between the rider and everything trying to kill them.</p><p><b>Seat Capacity:</b> 1</p><p><b>Crash DC:</b> 11</p><p><b>Explosion Damage:</b> 3d6 fire</p><p><b>Cargo Capacity:</b> 200 lbs</p><p><b>Mod Slots:</b> 2</p>",
         "public": ""
       }
     },

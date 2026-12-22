@@ -206,7 +206,10 @@
         "bypasses": []
       },
       "dr": {
-        "value": [],
+        "value": [
+          "piercing",
+          "slashing"
+        ],
         "custom": "",
         "bypasses": []
       },
@@ -232,7 +235,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>A small personal watercraft that skims across canals and harbors at high speed, perfect for slipping through narrow waterways where larger boats can't follow.</p><p>Seat Capacity: 1</p><p>Crash DC: 11</p><p>Explosion Damage: 2d6 fire</p><p>Cargo Capacity: 100 lbs</p>",
+        "value": "<p>A small personal watercraft that skims across canals and harbors at high speed, perfect for slipping through narrow waterways where larger boats can't follow.</p><p><b>Seat Capacity:</b> 1</p><p><b>Crash DC:</b> 11</p><p><b>Explosion Damage:</b> 2d6 fire</p><p><b>Cargo Capacity:</b> 100 lbs</p><p><b>Mod Slots:</b> 2</p>",
         "public": ""
       }
     },
