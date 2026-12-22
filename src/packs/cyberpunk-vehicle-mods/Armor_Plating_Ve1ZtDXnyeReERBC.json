@@ -183,7 +183,7 @@
   ],
   "system": {
     "description": {
-      "value": "<p>Thick composite plates are bolted over the body panels and the windows are swapped for ballistic glass, turning the vehicle into a rolling bunker at the cost of a lot of extra weight.</p><p>The vehicle's AC becomes 19 if it was lower, and its damage threshold increases by 10. It also gains resistance to acid, bludgeoning, cold, fire, lightning, and thunder damage. All of the vehicle's speeds are reduced by 10 feet.</p><p><strong>The speed penalty ships as three suspended effects</strong> -- Walk, Swim and Fly. Enable the one this vehicle actually uses. They are separate because adding to a speed the vehicle does not have would invent it.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "value": "<p>Thick composite plates are bolted over the body panels and the windows are swapped for ballistic glass, turning the vehicle into a rolling bunker at the cost of a lot of extra weight.</p><p><b>Effect:</b> The vehicle's AC becomes 19 if it was lower, and its damage threshold increases by 10. It also gains resistance to acid, bludgeoning, cold, fire, lightning, and thunder damage. All of the vehicle's speeds are reduced by 10 feet.</p><p><b>Mod Slots:</b> 1</p><p><b>Speed penalty:</b> ships as three suspended effects, one per speed. Enable the one this vehicle actually uses.</p><p><b>Price:</b> 12,000 cp for a Medium or Large vehicle. Double for a Huge vehicle, quadruple for a Gargantuan one.</p>",
       "chat": "",
       "unidentified": ""
     },

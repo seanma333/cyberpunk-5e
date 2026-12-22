@@ -8,7 +8,7 @@
   "effects": [],
   "system": {
     "description": {
-      "value": "<p>Stiffer springs, adjustable shocks, and sway bars keep the vehicle planted through hard turns and rough roads.</p><p>While the vehicle is controlled by a driver, it has advantage on Dexterity checks. This mod can only be installed on land vehicles.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "value": "<p>Stiffer springs, adjustable shocks, and sway bars keep the vehicle planted through hard turns and rough roads.</p><p><b>Effect:</b> While the vehicle is controlled by a driver, it has advantage on Dexterity checks.</p><p><b>Mod Slots:</b> 1</p><p><b>Restriction:</b> land vehicles only.</p><p><b>Price:</b> 8,000 cp for a Medium or Large vehicle. Double for a Huge vehicle, quadruple for a Gargantuan one.</p>",
       "chat": "",
       "unidentified": ""
     },

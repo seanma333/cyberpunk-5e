@@ -42,7 +42,7 @@
   ],
   "system": {
     "description": {
-      "value": "<p>The frame is welded with extra cross-bracing and high-strength steel, letting the vehicle take a beating that would fold a stock model in half.</p><p>The vehicle's hit point maximum increases by half.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "value": "<p>The frame is welded with extra cross-bracing and high-strength steel, letting the vehicle take a beating that would fold a stock model in half.</p><p><b>Effect:</b> The vehicle's hit point maximum increases by half.</p><p><b>Mod Slots:</b> 1</p><p><b>Price:</b> 6,000 cp for a Medium or Large vehicle. Double for a Huge vehicle, quadruple for a Gargantuan one.</p>",
       "chat": "",
       "unidentified": ""
     },

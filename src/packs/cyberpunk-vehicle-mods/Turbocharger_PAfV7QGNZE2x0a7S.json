@@ -108,7 +108,7 @@
   ],
   "system": {
     "description": {
-      "value": "<p>A turbine driven by the exhaust forces extra air into the engine for more power and a higher top speed.</p><p>Each of the vehicle's speeds that is higher than 0 feet increases by 20 feet.</p><p><strong>Ships as three suspended effects</strong> -- Walk, Swim and Fly. Enable the one this vehicle actually uses. The rule only applies to a speed already above 0, so enabling the wrong one would hand a car a fly speed.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "value": "<p>A turbine driven by the exhaust forces extra air into the engine for more power and a higher top speed.</p><p><b>Effect:</b> Each of the vehicle's speeds that is higher than 0 feet increases by 20 feet.</p><p><b>Mod Slots:</b> 1</p><p><b>Speed bonus:</b> ships as three suspended effects, one per speed. Enable only the one this vehicle actually uses -- the rule applies to a speed already above 0, so the wrong one would invent a speed.</p><p><b>Price:</b> 10,000 cp for a Medium or Large vehicle. Double for a Huge vehicle, quadruple for a Gargantuan one.</p>",
       "chat": "",
       "unidentified": ""
     },

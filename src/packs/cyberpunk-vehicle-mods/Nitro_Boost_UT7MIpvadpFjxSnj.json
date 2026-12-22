@@ -7,7 +7,7 @@
   "_id": "UT7MIpvadpFjxSnj",
   "effects": [
     {
-      "_id": "txCjL40AEJbX1M64",
+      "_id": "ZFd3KYoJZqFaX3VY",
       "name": "Nitro Boost: Walk +30 ft",
       "img": "icons/commodities/tech/cylinder-blue.webp",
       "type": "base",
@@ -20,27 +20,27 @@
           "priority": 20
         }
       ],
-      "disabled": true,
-      "transfer": true,
+      "disabled": false,
+      "transfer": false,
       "duration": {
         "startTime": null,
         "seconds": null,
         "combat": null,
-        "rounds": null,
+        "rounds": 1,
         "turns": null,
         "startRound": null,
         "startTurn": null
       },
-      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "description": "<p>Applied by the Expend a Charge activity. Apply the one matching this vehicle's movement.</p>",
       "origin": null,
       "tint": "#ffffff",
       "statuses": [],
       "sort": 0,
       "flags": {},
-      "_key": "!items.effects!UT7MIpvadpFjxSnj.txCjL40AEJbX1M64"
+      "_key": "!items.effects!UT7MIpvadpFjxSnj.ZFd3KYoJZqFaX3VY"
     },
     {
-      "_id": "sJDI8OkquG2nm3AE",
+      "_id": "eTMA1Kfosvgy173W",
       "name": "Nitro Boost: Swim +30 ft",
       "img": "icons/commodities/tech/cylinder-blue.webp",
       "type": "base",
@@ -53,27 +53,27 @@
           "priority": 20
         }
       ],
-      "disabled": true,
-      "transfer": true,
+      "disabled": false,
+      "transfer": false,
       "duration": {
         "startTime": null,
         "seconds": null,
         "combat": null,
-        "rounds": null,
+        "rounds": 1,
         "turns": null,
         "startRound": null,
         "startTurn": null
       },
-      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "description": "<p>Applied by the Expend a Charge activity. Apply the one matching this vehicle's movement.</p>",
       "origin": null,
       "tint": "#ffffff",
       "statuses": [],
       "sort": 0,
       "flags": {},
-      "_key": "!items.effects!UT7MIpvadpFjxSnj.sJDI8OkquG2nm3AE"
+      "_key": "!items.effects!UT7MIpvadpFjxSnj.eTMA1Kfosvgy173W"
     },
     {
-      "_id": "Q3hrekxRLvDkdNfS",
+      "_id": "vBIrwEmYzeReMxB2",
       "name": "Nitro Boost: Fly +30 ft",
       "img": "icons/commodities/tech/cylinder-blue.webp",
       "type": "base",
@@ -86,29 +86,29 @@
           "priority": 20
         }
       ],
-      "disabled": true,
-      "transfer": true,
+      "disabled": false,
+      "transfer": false,
       "duration": {
         "startTime": null,
         "seconds": null,
         "combat": null,
-        "rounds": null,
+        "rounds": 1,
         "turns": null,
         "startRound": null,
         "startTurn": null
       },
-      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "description": "<p>Applied by the Expend a Charge activity. Apply the one matching this vehicle's movement.</p>",
       "origin": null,
       "tint": "#ffffff",
       "statuses": [],
       "sort": 0,
       "flags": {},
-      "_key": "!items.effects!UT7MIpvadpFjxSnj.Q3hrekxRLvDkdNfS"
+      "_key": "!items.effects!UT7MIpvadpFjxSnj.vBIrwEmYzeReMxB2"
     }
   ],
   "system": {
     "description": {
-      "value": "<p>A bottle of nitrous oxide plumbed into the engine. One push of a button, and the vehicle leaps forward.</p><p>A Nitro Boost has one charge. As a bonus action, the driver can expend the charge to increase the vehicle's speed by 30 feet until the start of the driver's next turn, and the vehicle doesn't provoke opportunity attacks until then. A vehicle can have up to 3 Nitro Boosts, each counting as a separate mod. An expended Nitro Boost can be refilled at a garage, marina, or hangar for 1,000 cp.</p><p><strong>The charge is tracked here, and the +30 feet ships as three suspended effects</strong> -- Walk, Swim and Fly. Enable the one this vehicle uses when the boost fires, then suspend it again at the start of the driver's next turn; an effect on the vehicle can't scope itself to the driver's turn.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "value": "<p>A bottle of nitrous oxide plumbed into the engine. One push of a button, and the vehicle leaps forward.</p><p><b>Effect:</b> A Nitro Boost has one charge. As a bonus action, the driver can expend the charge to increase the vehicle's speed by 30 feet until the start of the driver's next turn, and the vehicle doesn't provoke opportunity attacks until then.</p><p><b>Mod Slots:</b> 1 each, up to 3 per vehicle</p><p><b>Refill:</b> 1,000 cp at a garage, marina, or hangar.</p><p><b>Using it:</b> Expend a Charge offers the three speed boosts on its chat card. Apply the one this vehicle uses; it lasts one round. Opportunity attacks are not tracked here.</p><p><b>Price:</b> 4,000 cp for a Medium or Large vehicle. Double for a Huge vehicle, quadruple for a Gargantuan one.</p>",
       "chat": "",
       "unidentified": ""
     },
@@ -149,7 +149,7 @@
       "IELlgVYft6piYrt1": {
         "_id": "IELlgVYft6piYrt1",
         "type": "utility",
-        "name": "Expend the Charge",
+        "name": "Expend a Charge",
         "sort": 0,
         "activation": {
           "type": "bonus",
@@ -180,12 +180,22 @@
         },
         "duration": {
           "concentration": false,
-          "value": "",
-          "units": "special",
-          "special": "Until the start of the driver's next turn.",
+          "value": "1",
+          "units": "round",
+          "special": "",
           "override": true
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "ZFd3KYoJZqFaX3VY"
+          },
+          {
+            "_id": "eTMA1Kfosvgy173W"
+          },
+          {
+            "_id": "vBIrwEmYzeReMxB2"
+          }
+        ],
         "range": {
           "units": "self",
           "special": "",
