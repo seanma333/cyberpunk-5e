@@ -1,0 +1,60 @@
+{
+  "_id": "cp5eCurrency0001",
+  "name": "Currency",
+  "pages": [
+    {
+      "_id": "3PKuq8NlrFaW3JzO",
+      "name": "Currency",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>The main unit of currency in the game is a universally accepted decentralized cryptocurrency called <strong>cryptopoints</strong> (abbreviated <strong>cp</strong>, and colloquially shortened to <strong>crips</strong>). These can be stored in an owner's bank account which is commonly accessible in machines based on biometrics. They can also be stored on <strong>crypto sticks</strong> (colloquially shortened to <strong>cripsticks</strong>) to be transferred, or directly on any smartphone without a bank account. All purchases accept this currency. For the sake of comparison to real world currency, a cryptopoint is about the equivalent to a dollar.</p><p>For ease of 5e conversion, a cryptopoint is the equivalent of a <strong>copper piece</strong> in terms of value.</p><p>Since it is a digital currency, cryptopoints have no physical weight.</p>",
+        "markdown": null
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eCurrency0001.3PKuq8NlrFaW3JzO"
+    }
+  ],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "categories": [],
+  "_key": "!journal!cp5eCurrency0001"
+}

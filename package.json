@@ -6,7 +6,9 @@
     "pack": "node tools/packs.mjs pack",
     "unpack": "node tools/packs.mjs unpack",
     "pack:all": "npm run pack",
-    "unpack:all": "npm run unpack"
+    "unpack:all": "npm run unpack",
+    "journals": "node tools/journals-from-wiki.mjs",
+    "journals:check": "node tools/journals-from-wiki.mjs --check"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^3.0.3"

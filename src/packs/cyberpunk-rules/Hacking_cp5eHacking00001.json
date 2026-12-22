@@ -1,0 +1,212 @@
+{
+  "_id": "cp5eHacking00001",
+  "name": "Hacking",
+  "pages": [
+    {
+      "_id": "EFVveXC4jgOPV9H6",
+      "name": "Hacking",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>While some might dip their toes in the pool of the internet, others embrace it as a tool, a career, or a weapon. Hackers are skilled at computer programming and traveling the data streams of the telecommunications grid. They use their hacking tools to search for important files, control remote computer systems, and tap phone calls.</p><p>With <strong>Hacker's Tools</strong>, a hacker can attempt to hack an electronic device (such as a digital lock, a computer terminal, a camera, or a server) within 5 feet of them as an action if they are able to connect to it either wirelessly or through a data port. If the hacker also has a <strong>Wireless Transceiver</strong>, they can wirelessly connect to the device from 60 feet away, as long as they can see it.</p>",
+        "markdown": null
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eHacking00001.EFVveXC4jgOPV9H6"
+    },
+    {
+      "_id": "Cgw6ueUVJ1fmTS6E",
+      "name": "Hacker's Tools Proficiency",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>When your class gives you proficiency with thieves' tools, such as the rogue's or artificer's starting proficiencies (including when you multiclass into one of those classes), you can choose to gain proficiency with Hacker's Tools instead. You make this choice when you gain the proficiency. This option doesn't apply to proficiency with thieves' tools gained from a background.</p>",
+        "markdown": null
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eHacking00001.Cgw6ueUVJ1fmTS6E"
+    },
+    {
+      "_id": "SGfnhZx9Ja78wkaE",
+      "name": "Security Layers",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Most systems worth hacking are protected by one or more <strong>security layers</strong>, much like the multi-factor authentication on a corporate account. To gain access to a system, you must get past each of its layers, one at a time and in order.</p><p>Gaining access to a system gives you control of <strong>that system only</strong>. Facilities split their security into separate systems, so the lobby doors, the camera grid, the elevators, and the vault are each their own system, with their own layers. Looping the cameras doesn't open the vault.</p><p>Each layer has a <strong>type</strong> and a <strong>DC</strong>, which the DM sets based on the quality of the security. Getting past a layer with Hacker's Tools requires a successful check against its DC, which takes an action in combat, or about a minute otherwise.</p><table><thead><tr><th>Layer Quality</th><th>DC</th><th>Typical Systems</th></tr></thead><tbody><tr><td>Weak</td><td>10</td><td>Cheap consumer tech, old terminals</td></tr><tr><td>Standard</td><td>15</td><td>Businesses, apartment buildings, city services</td></tr><tr><td>Hardened</td><td>20</td><td>Corporate offices, security firms, gang data vaults</td></tr><tr><td>Military</td><td>25</td><td>Megacorp black sites, military networks</td></tr></tbody></table><h3>Layer Types</h3><p>Instead of hacking a layer, you can bypass it without a check by getting your hands on whatever it's checking for. This is where the rest of the crew comes in.</p><table><thead><tr><th>Layer Type</th><th>What It Checks</th><th>Bypass</th></tr></thead><tbody><tr><td><strong>Passcode</strong></td><td>Something you know</td><td>Learn the passcode from a person, a note, or a file</td></tr><tr><td><strong>Token</strong></td><td>Something you have</td><td>Steal, copy, or forge the keycard or authenticator</td></tr><tr><td><strong>Biometric</strong></td><td>Something you are</td><td>Bring a fingerprint, a retina scan, or the authorized person</td></tr><tr><td><strong>Firewall</strong></td><td>Where you're connecting from</td><td>Connect from inside the network, such as through a terminal or data port inside the facility, or with a trusted device</td></tr></tbody></table><p>Firewalls are built to keep outsiders out. When you hack a Firewall from outside the network, such as wirelessly from across the street, its DC is 5 higher than normal for its quality. Getting someone inside to plug in is often the safer option, if the crew can get them there.</p><h3>Air-Gapped Systems</h3><p>Some systems, usually the most sensitive ones, aren't connected to any outside network at all. An <strong>air-gapped</strong> system can't be hacked wirelessly or from outside the facility, no matter how skilled the hacker is: you must connect directly through one of its terminals or data ports.</p><h3>Example Systems</h3><p>Some example systems (Firewall DCs shown for hacking from outside):</p><ul><li><strong>Apartment Door:</strong> Passcode (DC 10)</li><li><strong>Office Server:</strong> Passcode (DC 15), Firewall (DC 20)</li><li><strong>Corporate Vault:</strong> Token (DC 20), Biometric (DC 20), Firewall (DC 25)</li><li><strong>Black Site:</strong> Passcode (DC 20), Token (DC 25), Biometric (DC 25), Firewall (DC 30)</li></ul>",
+        "markdown": null
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eHacking00001.SGfnhZx9Ja78wkaE"
+    },
+    {
+      "_id": "oxSgfozo2r6q6Ryu",
+      "name": "Trace",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Each time you fail a check to get past a layer, the system's <strong>Trace</strong> increases by 1, or by 2 if you fail by 5 or more. All of the systems in the same facility share a single Trace, so a failed check against any of them brings the whole facility closer to raising the alarm. As Trace increases, the facility's security becomes aware of your intrusion and responds:</p><ul><li><strong>Trace 1 (Alert).</strong> The DCs of all remaining layers in the facility increase by 2.</li><li><strong>Trace 2 (Alarm).</strong> The system alerts its security to the intrusion and its physical location.</li><li><strong>Trace 3 (Lockout).</strong> You are locked out of the system until it resets, usually after about an hour. If the system is protected by <strong>ICE</strong> (<em>Intrusion Countermeasures Electronics</em>, security software built to actively attack intruders), it also strikes back: you must make a Constitution saving throw against the DC of the layer you failed, taking lightning damage on a failed save, or half as much on a successful one. The damage depends on the layer's quality: 2d10 for Standard, 4d10 for Hardened, or 6d10 for Military.</li></ul>",
+        "markdown": null
+      },
+      "sort": 400000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eHacking00001.oxSgfozo2r6q6Ryu"
+    },
+    {
+      "_id": "UO0O4K7xhRddwitM",
+      "name": "Ping",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>While you have Hacker's Tools and a Wireless Transceiver, you can use an action to ping the devices and implants around you. You learn the location of each humanoid and construct within 60 feet of you, even through walls, until the end of your turn.</p><p>Pinging a secured network is noisy. If you ping while inside an area monitored by a secured system, such as a corporate building, that facility's Trace increases by 1, as if you had failed a check against it.</p>",
+        "markdown": null
+      },
+      "sort": 500000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eHacking00001.UO0O4K7xhRddwitM"
+    }
+  ],
+  "folder": null,
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "categories": [],
+  "_key": "!journal!cp5eHacking00001"
+}

@@ -188,6 +188,11 @@ somewhere durable if the wiki is still moving.
 They resolve the repository as `__file__`'s grandparent, so `tmp/` and the old
 `tools/` are interchangeable — moving one back needs no edit.
 
+`tools/journals-from-wiki.mjs` is the exception and the pattern to follow: it is
+tracked, it takes the wiki's location as an argument instead of hard-coding one
+machine's path, and it can read the published repo over HTTPS when there is no
+local checkout at all. Any generator worth keeping should move to that shape.
+
 ## Cyberware is generated from the wiki
 
 `cyberpunk-cyberware` is not hand-authored in Foundry like the other packs. The
@@ -297,11 +302,83 @@ fails, which is deliberate — somebody has to re-read the tier.
 Because the wiki is the ruleset authority, a description that looks wrong is
 fixed on the wiki and regenerated, not edited in Foundry and unpacked.
 
-## The rules journal is generated from the wiki too
+## The rules journals are generated from the wiki too
 
-`cyberpunk-rules` holds one journal entry, **Conditions**, with a page each for
-Burning and Irradiated. `tmp/conditions-from-wiki.py` builds it from
-`content/System Updates/Conditions.md`:
+`cyberpunk-rules` holds three kinds of entry, built three different ways:
+
+| Entry | Built by | Tracked |
+|---|---|---|
+| Conditions | `tmp/conditions-from-wiki.py` | no |
+| Vehicles | a one-off script, since deleted | no |
+| System Updates, Currency, Armor, Firearms, Hacking, Drugs | `tools/journals-from-wiki.mjs` | **yes** |
+
+### `tools/journals-from-wiki.mjs`
+
+The newest generator is the first one that is tracked, and the first that runs
+on a machine with no local wiki. Both of those are deliberate — see *The
+generators live in `tmp/`* above for what the untracked ones cost.
+
+```bash
+npm run journals                      # ../cyberpunk-dnd5e-wiki, or $CP5E_WIKI
+npm run journals -- --wiki ../elsewhere
+npm run journals -- --from-github     # read the public repo instead
+npm run journals:check                # report drift, write nothing, exit 1 if any
+npm run pack -- cyberpunk-rules
+```
+
+The wiki is a **source-time** dependency, never a build-time one. The generated
+JSON is committed and `npm run pack` and the release workflow read only that, so
+a clone without the wiki builds and ships the module exactly as before — it just
+cannot regenerate these entries. That is why there is no `prepack` hook wiring
+this into the build, and there should not be one.
+
+`--from-github` reads `raw.githubusercontent.com` on branch `v5`. The wiki repo
+is public and its `private/` folder is gitignored, so nothing unpublished can
+reach a journal that way. It reads the branch rather than your working copy,
+which matters while you are mid-edit, which is why a local path stays the
+default.
+
+What it decides:
+
+- **Rules prose only.** The wiki's catalog pages — Gear, Explosives, Feats,
+  Cyberware, Backgrounds, the weapon and vehicle mods, every equipment table —
+  are deliberately absent, because each already ships as a compendium item
+  carrying the same description text. Adding one is a decision to maintain that
+  duplication, not an oversight to correct. The stat tables are left out for the
+  same reason: nothing warns you when an item's price changes underneath a
+  table.
+- **Entry ids are literals** in `MANIFEST` so they can be grepped for; **page
+  ids are hashed** from the entry id and the page name, so they are stable
+  across runs but a renamed page gets a new id. Nothing outside the pack
+  references them today, unlike the condition pages.
+- **A wikilink resolves only if its target is in this compendium.** Links among
+  the generated pages, and into the Conditions and Vehicles entries, become real
+  `@UUID` enrichers; everything else — compendium items, House Rules, the
+  district and city pages in Setting and Lore — flattens to bold text, because a
+  broken enricher renders as a red "unknown document" chip and reads worse than
+  plain text.
+- **Heading anchors cannot survive.** A Foundry UUID resolves to a page, not to
+  a heading inside one, so `[[Vehicles#Damage to Riders]]` lands at the top of
+  the Vehicles page. Same-page anchors are resolved against the entry being
+  built, which is how the Drugs pages link to each other.
+- **Emphasis is matched on a delimiter stack**, not with regexes. `Weapons.md`
+  carries a malformed `***ranged weapons**,*`, which any open/close regex pair
+  turns into overlapping tags and therefore invalid HTML; a stack closes the
+  inner run first and produces well-formed markup from it. Every page is checked
+  for balanced tags before it is written, because Foundry stores page text as
+  raw HTML and does not repair it — a broken tag silently swallows the rest of
+  the page, which is invisible in a diff and obvious only at the table.
+- **The markdown subset is narrow on purpose.** Headings, tables, flat bullet
+  lists, bold, italic, inline code and wikilinks, and nothing else. A construct
+  outside that throws rather than guessing, so a new one on the wiki fails
+  loudly here instead of rendering wrong in Foundry.
+- A table cell holding only a dash becomes an em dash; the wiki writes blanks as
+  `--`, which otherwise renders as a stray double hyphen.
+
+### `tmp/conditions-from-wiki.py`
+
+`tmp/conditions-from-wiki.py` builds the **Conditions** entry, with a page each
+for Burning and Irradiated, from `content/System Updates/Conditions.md`:
 
 ```bash
 python3 tmp/conditions-from-wiki.py

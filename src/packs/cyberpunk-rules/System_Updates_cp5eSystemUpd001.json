@@ -1,0 +1,98 @@
+{
+  "_id": "cp5eSystemUpd001",
+  "name": "System Updates",
+  "pages": [
+    {
+      "_id": "d3CXYQa9VBS56myc",
+      "name": "System Updates",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>This section outlines the changes and additions to the general rules of 5th edition D&amp;D for a futuristic Cyberpunk-like setting, but keeping to the fantasy roots. Magic exists, but for the common people of the world, it is supplanted by modern-style technology.</p><p>Anyone that has played 5th edition Dungeons &amp; Dragons should be able to play with these rules without much help, since much thought and care was made to have the updates still fit within the design principles of 5th edition, adding minimal crunch to character building and game time.</p>",
+        "markdown": null
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eSystemUpd001.d3CXYQa9VBS56myc"
+    },
+    {
+      "_id": "2HAsPcbwcSD0eUJ7",
+      "name": "Setting Design",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>The setting that results from these changes is a blend of classic fantasy (keeping the D&amp;D races and magic system), and futuristic cyberpunk (technology has been updated to fit with the modern sci-fi subgenre). Similar to games like Shadowrun or Cyberpunk 2020, the setting is meant to be a futuristic dystopia where the world is run by powerful megacorporations. However, the D&amp;D setting is also populated by classic fantasy races who have long since had to adapt to the new world.</p><p>With this blending of genres, the majority of character creation and play does not change at all: there are no updates to character races, classes (apart from every class gaining some weapon proficiencies for firearms), attributes, or skills. This means you can, for the most part, use the same character sheet as you would for the base game. Spellcasting also works exactly as it did before. Instead, most of the changes to the game are either re-flavoring (armor, currency), items (new weapons, gear, and tools), or new sub-systems (hacking, cybernetics, vehicles). There are also custom cyberpunk-specific backgrounds to make the character fit into the world.</p>",
+        "markdown": null
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eSystemUpd001.2HAsPcbwcSD0eUJ7"
+    }
+  ],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "categories": [],
+  "_key": "!journal!cp5eSystemUpd001"
+}
