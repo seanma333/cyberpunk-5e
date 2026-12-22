@@ -5,10 +5,110 @@
   "folder": null,
   "sort": 300000,
   "_id": "UT7MIpvadpFjxSnj",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "txCjL40AEJbX1M64",
+      "name": "Nitro Boost: Walk +30 ft",
+      "img": "icons/commodities/tech/cylinder-blue.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "mode": 2,
+          "value": "30",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!UT7MIpvadpFjxSnj.txCjL40AEJbX1M64"
+    },
+    {
+      "_id": "sJDI8OkquG2nm3AE",
+      "name": "Nitro Boost: Swim +30 ft",
+      "img": "icons/commodities/tech/cylinder-blue.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.swim",
+          "mode": 2,
+          "value": "30",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!UT7MIpvadpFjxSnj.sJDI8OkquG2nm3AE"
+    },
+    {
+      "_id": "Q3hrekxRLvDkdNfS",
+      "name": "Nitro Boost: Fly +30 ft",
+      "img": "icons/commodities/tech/cylinder-blue.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.fly",
+          "mode": 2,
+          "value": "30",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!UT7MIpvadpFjxSnj.Q3hrekxRLvDkdNfS"
+    }
+  ],
   "system": {
     "description": {
-      "value": "<p>A bottle of nitrous oxide plumbed into the engine. One push of a button, and the vehicle leaps forward.</p><p>A Nitro Boost has one charge. As a bonus action, the driver can expend the charge to increase the vehicle's speed by 30 feet until the start of the driver's next turn, and the vehicle doesn't provoke opportunity attacks until then. A vehicle can have up to 3 Nitro Boosts, each counting as a separate mod. An expended Nitro Boost can be refilled at a garage, marina, or hangar for 1,000 cp.</p><p><strong>The charge is tracked here; apply the +30 feet by hand.</strong> It lasts until the start of the driver's next turn, which an active effect on the vehicle can't scope to the driver's turn.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "value": "<p>A bottle of nitrous oxide plumbed into the engine. One push of a button, and the vehicle leaps forward.</p><p>A Nitro Boost has one charge. As a bonus action, the driver can expend the charge to increase the vehicle's speed by 30 feet until the start of the driver's next turn, and the vehicle doesn't provoke opportunity attacks until then. A vehicle can have up to 3 Nitro Boosts, each counting as a separate mod. An expended Nitro Boost can be refilled at a garage, marina, or hangar for 1,000 cp.</p><p><strong>The charge is tracked here, and the +30 feet ships as three suspended effects</strong> -- Walk, Swim and Fly. Enable the one this vehicle uses when the boost fires, then suspend it again at the start of the driver's next turn; an effect on the vehicle can't scope itself to the driver's turn.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
       "chat": "",
       "unidentified": ""
     },
@@ -128,7 +228,7 @@
       "max": "1",
       "recovery": []
     },
-    "crewed": false,
+    "crewed": true,
     "cover": null,
     "unidentified": {
       "description": ""

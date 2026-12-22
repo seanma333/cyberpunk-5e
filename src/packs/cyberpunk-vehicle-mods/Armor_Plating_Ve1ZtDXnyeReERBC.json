@@ -80,11 +80,110 @@
       "sort": 0,
       "flags": {},
       "_key": "!items.effects!Ve1ZtDXnyeReERBC.LxSSrBJ4b65glm17"
+    },
+    {
+      "_id": "Q5G8BOISErMC8UT6",
+      "name": "Armor Plating: Walk -10 ft",
+      "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "mode": 2,
+          "value": "-10",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!Ve1ZtDXnyeReERBC.Q5G8BOISErMC8UT6"
+    },
+    {
+      "_id": "LZNhldgN3GntSFaS",
+      "name": "Armor Plating: Swim -10 ft",
+      "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.swim",
+          "mode": 2,
+          "value": "-10",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!Ve1ZtDXnyeReERBC.LZNhldgN3GntSFaS"
+    },
+    {
+      "_id": "XVvSHHXGqAbs8R1O",
+      "name": "Armor Plating: Fly -10 ft",
+      "img": "icons/equipment/chest/breastplate-banded-steel-grey.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.fly",
+          "mode": 2,
+          "value": "-10",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!Ve1ZtDXnyeReERBC.XVvSHHXGqAbs8R1O"
     }
   ],
   "system": {
     "description": {
-      "value": "<p>Thick composite plates are bolted over the body panels and the windows are swapped for ballistic glass, turning the vehicle into a rolling bunker at the cost of a lot of extra weight.</p><p>The vehicle's AC becomes 19 if it was lower, and its damage threshold increases by 10. It also gains resistance to acid, bludgeoning, cold, fire, lightning, and thunder damage. All of the vehicle's speeds are reduced by 10 feet.</p><p><strong>Reduce each of the vehicle's speeds by 10 feet by hand.</strong> An active effect can't do it: a vehicle only has the speeds it actually uses, and adding to the empty ones would give a car a fly speed.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "value": "<p>Thick composite plates are bolted over the body panels and the windows are swapped for ballistic glass, turning the vehicle into a rolling bunker at the cost of a lot of extra weight.</p><p>The vehicle's AC becomes 19 if it was lower, and its damage threshold increases by 10. It also gains resistance to acid, bludgeoning, cold, fire, lightning, and thunder damage. All of the vehicle's speeds are reduced by 10 feet.</p><p><strong>The speed penalty ships as three suspended effects</strong> -- Walk, Swim and Fly. Enable the one this vehicle actually uses. They are separate because adding to a speed the vehicle does not have would invent it.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
       "chat": "",
       "unidentified": ""
     },
@@ -127,7 +226,7 @@
       "max": "",
       "recovery": []
     },
-    "crewed": false,
+    "crewed": true,
     "cover": null,
     "unidentified": {
       "description": ""

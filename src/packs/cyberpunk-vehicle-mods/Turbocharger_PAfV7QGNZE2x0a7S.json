@@ -5,10 +5,110 @@
   "folder": null,
   "sort": 500000,
   "_id": "PAfV7QGNZE2x0a7S",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "0ZxEjlSycrW3amdn",
+      "name": "Turbocharger: Walk +20 ft",
+      "img": "icons/commodities/tech/fan-ventilator-copper.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "mode": 2,
+          "value": "20",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!PAfV7QGNZE2x0a7S.0ZxEjlSycrW3amdn"
+    },
+    {
+      "_id": "ecGoiHxZIg8wLVHB",
+      "name": "Turbocharger: Swim +20 ft",
+      "img": "icons/commodities/tech/fan-ventilator-copper.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.swim",
+          "mode": 2,
+          "value": "20",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!PAfV7QGNZE2x0a7S.ecGoiHxZIg8wLVHB"
+    },
+    {
+      "_id": "LIp2befQ4DQJj0KX",
+      "name": "Turbocharger: Fly +20 ft",
+      "img": "icons/commodities/tech/fan-ventilator-copper.webp",
+      "type": "base",
+      "system": {},
+      "changes": [
+        {
+          "key": "system.attributes.movement.fly",
+          "mode": 2,
+          "value": "20",
+          "priority": 20
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "<p>Suspended by default. Enable the one that matches this vehicle's own movement.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_key": "!items.effects!PAfV7QGNZE2x0a7S.LIp2befQ4DQJj0KX"
+    }
+  ],
   "system": {
     "description": {
-      "value": "<p>A turbine driven by the exhaust forces extra air into the engine for more power and a higher top speed.</p><p>Each of the vehicle's speeds that is higher than 0 feet increases by 20 feet.</p><p><strong>Raise each of the vehicle's speeds by 20 feet by hand.</strong> The rule is conditional on a speed already being above 0, which an active effect can't express -- it would hand a car a 20-foot fly speed.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
+      "value": "<p>A turbine driven by the exhaust forces extra air into the engine for more power and a higher top speed.</p><p>Each of the vehicle's speeds that is higher than 0 feet increases by 20 feet.</p><p><strong>Ships as three suspended effects</strong> -- Walk, Swim and Fly. Enable the one this vehicle actually uses. The rule only applies to a speed already above 0, so enabling the wrong one would hand a car a fly speed.</p><p><em>Price is for a Medium or Large vehicle. Double it for a Huge vehicle and quadruple it for a Gargantuan one.</em></p>",
       "chat": "",
       "unidentified": ""
     },
@@ -51,7 +151,7 @@
       "max": "",
       "recovery": []
     },
-    "crewed": false,
+    "crewed": true,
     "cover": null,
     "unidentified": {
       "description": ""

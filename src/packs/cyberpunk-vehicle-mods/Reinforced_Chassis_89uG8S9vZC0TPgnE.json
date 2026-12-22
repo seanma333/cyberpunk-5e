@@ -85,7 +85,7 @@
       "max": "",
       "recovery": []
     },
-    "crewed": false,
+    "crewed": true,
     "cover": null,
     "unidentified": {
       "description": ""
