@@ -81,7 +81,8 @@
         "title": "Feature",
         "hint": ""
       }
-    ]
+    ],
+    "wealth": ""
   },
   "effects": [],
   "folder": null,
@@ -94,12 +95,12 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "createdTime": 1751299750948,
-    "modifiedTime": 1751299952704,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1798503777750,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_key": "!items!IvYLAi52MatJgyK8"
 }

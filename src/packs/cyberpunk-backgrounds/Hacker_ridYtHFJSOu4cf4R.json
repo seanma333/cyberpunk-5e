@@ -53,7 +53,7 @@
             {
               "count": 1,
               "pool": [
-                "tool:game"
+                "tool:game:*"
               ]
             }
           ]
@@ -83,7 +83,8 @@
         "title": "Feature",
         "hint": ""
       }
-    ]
+    ],
+    "wealth": ""
   },
   "effects": [],
   "folder": null,
@@ -96,12 +97,12 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "createdTime": 1751164670703,
-    "modifiedTime": 1751313251378,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1798503815098,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_key": "!items!ridYtHFJSOu4cf4R"
 }
