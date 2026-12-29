@@ -26,12 +26,18 @@
  * their ids are referenced from scripts/simple_conditions.js, so this leaves
  * their files untouched.
  *
- * SCOPE. Rules prose only. The wiki's catalog pages (Gear, Explosives, Feats,
- * Cyberware, Backgrounds, the weapon and vehicle mods, the equipment tables)
- * are deliberately absent: every one of those already ships as a compendium
- * item carrying the same description text, and a journal copy would be a
- * second copy to keep in sync. Adding one of those here is a decision to
- * maintain that duplication, not an oversight to correct.
+ * SCOPE. Rules prose and the reference tables. What stays out is the catalog
+ * *descriptions* -- the paragraph explaining what a Hazmat Suit does, each
+ * weapon mod's effect, the per-vehicle write-ups, Feats, Cyberware and
+ * Backgrounds. Every one of those already ships as a compendium item carrying
+ * that same text, so a journal copy would be a second copy to keep in sync.
+ * Adding one of those here is a decision to maintain that duplication, not an
+ * oversight to correct.
+ *
+ * The tables are the exception, and deliberately so: a table is for comparing
+ * rows, which is the one thing a compendium list of items cannot do. It
+ * duplicates no prose -- only numbers that the generator re-reads from the
+ * wiki on every run -- and each row links back to the item it describes.
  *
  * Flags:
  *   --wiki <path>    Local wiki checkout. Default $CP5E_WIKI, then ../cyberpunk-dnd5e-wiki.
@@ -42,12 +48,13 @@
  */
 
 import { createHash } from "node:crypto";
-import { readFile, writeFile, access } from "node:fs/promises";
+import { readdir, readFile, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = path.join(ROOT, "src", "packs", "cyberpunk-rules");
+const PACKS_DIR = path.join(ROOT, "src", "packs");
 
 const REPO = "seanma333/cyberpunk-dnd5e-wiki";
 const SECTION = "content/System Updates";
@@ -86,6 +93,108 @@ const STATS = {
  * the entry id and page name, which keeps them stable across runs without
  * needing fourteen more literals here.
  */
+/**
+ * The Reference Tables entry: every price and stat table in one place.
+ *
+ * This is the shopping list. The topic entries above carry the prose that
+ * explains a rule; a table of thirty weapon mods is not prose, and reading it
+ * means wanting to compare rows, which is exactly what a compendium list of
+ * items cannot do. So the tables live together here, each page cut from
+ * whichever wiki file holds it -- hence the per-page `source`.
+ *
+ * `items` points a page at the packs its rows name, and the first column of
+ * every body row becomes an @UUID enricher for the matching item: a click
+ * opens the sheet, a drag adds it to a sheet. `allowUnlinked` is the list of
+ * rows that name no item -- group headers, size and tier rows -- and anything
+ * unlinked and not on that list is an error, so a renamed item cannot quietly
+ * demote a row back to plain text.
+ */
+const REFERENCE_TABLES = [
+    {
+        name: "Armor Table",
+        source: "Armor.md",
+        take: [
+            { section: "Armor Table" },
+            { section: "Armor Grades", tablesOnly: true, keepHeading: true }
+        ],
+        items: ["cyberpunk-armor"],
+        allowUnlinked: ["Light Armor", "Medium Armor", "Heavy Armor", "Shield",
+            "Standard", "Military", "Spec-Ops", "Prototype"]
+    },
+    {
+        name: "Weapons Table",
+        source: "Weapons.md",
+        take: [
+            { section: "Simple Melee Weapons", tablesOnly: true, keepHeading: true },
+            { section: "Simple Ranged Weapons", tablesOnly: true, keepHeading: true },
+            { section: "Martial Melee Weapons", tablesOnly: true, keepHeading: true },
+            { section: "Martial Ranged Weapons", tablesOnly: true, keepHeading: true }
+        ],
+        items: ["cyberpunk-standard-weapons"]
+    },
+    {
+        name: "Firearms Table",
+        source: "Weapons.md",
+        take: [
+            { section: "Firearms Table", tablesOnly: true },
+            { section: "Military Weapons", tablesOnly: true, keepHeading: true }
+        ],
+        items: ["cyberpunk-firearms"]
+    },
+    {
+        name: "Weapon Mods Table",
+        source: "Weapon Upgrades.md",
+        take: [
+            { section: "Attachments", tablesOnly: true, keepHeading: true },
+            { section: "Modifications", tablesOnly: true, keepHeading: true }
+        ],
+        items: ["cyberpunk-weapon-mods"]
+    },
+    {
+        name: "Explosives Table",
+        source: "Explosives.md",
+        take: { all: true, tablesOnly: true },
+        items: ["cyberpunk-explosives"],
+        allowUnlinked: ["Claymore", "EMP Grenade", "Flashbang", "Fragmentation Grenade",
+            "Napalm Grenade", "Pipe Bomb", "Plastic Explosive", "Spellbreaker Grenade",
+            "Tear Gas", "1", "2", "3"]
+    },
+    {
+        name: "Gear Table",
+        source: "Gear.md",
+        take: { section: "Gear Table" },
+        items: ["cyberpunk-gear", "cyberpunk-core-adventuring-gear"]
+    },
+    {
+        name: "Tools Table",
+        source: "Tools.md",
+        take: { intro: true, tablesOnly: true },
+        items: ["cyberpunk-tools", "cyberpunk-core-tools"],
+        allowUnlinked: ["Artisan's Tools", "Musical Instruments", "Gaming Set"]
+    },
+    {
+        name: "Drugs Table",
+        source: "Drugs.md",
+        take: { section: "Street Drugs", tablesOnly: true }
+    },
+    {
+        name: "Vehicles Table",
+        source: "Vehicle List.md",
+        take: { section: "Vehicles Table", tablesOnly: true },
+        items: ["cyberpunk-vehicles"]
+    },
+    {
+        name: "Vehicle Mods Table",
+        source: "Vehicle Upgrades.md",
+        take: [
+            { section: "Installing Mods", tablesOnly: true, keepHeading: true },
+            { section: "List of Mods", tablesOnly: true, keepHeading: true }
+        ],
+        items: ["cyberpunk-vehicle-mods"],
+        allowUnlinked: ["Medium", "Large", "Huge", "Gargantuan"]
+    }
+];
+
 const MANIFEST = [
     {
         id: "cp5eSystemUpd001",
@@ -148,8 +257,25 @@ const MANIFEST = [
         pages: [
             { name: "Drugs", take: { intro: true } },
             { name: "In General", take: { section: "In General" } },
+            // One page per drug, in the wiki's order, so the Street Drugs
+            // table in Reference Tables has somewhere to point. There are no
+            // drug items in any pack -- a drug is a rules effect, not a thing
+            // on a sheet -- so unlike the other tables these rows link to
+            // prose rather than to a compendium item.
+            { name: "Bliss", take: { section: "Bliss" } },
+            { name: "Amp", take: { section: "Amp" } },
+            { name: "Grind", take: { section: "Grind" } },
+            { name: "Jazz", take: { section: "Jazz" } },
+            { name: "Sharp", take: { section: "Sharp" } },
+            { name: "Muse", take: { section: "Muse" } },
             { name: "Drug Dependency", take: { section: "Drug Dependency" } }
         ]
+    },
+    {
+        id: "cp5eRefTables001",
+        name: "Reference Tables",
+        sort: 200000,
+        pages: REFERENCE_TABLES
     }
 ];
 
@@ -165,6 +291,71 @@ const EXTERNAL = {
 };
 
 const PACK = "Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry";
+
+/* -------------------------------------------- */
+/*  Item links                                  */
+/* -------------------------------------------- */
+
+/**
+ * Where a table's name differs from the compendium item's.
+ *
+ * Keyed by the wiki's spelling, lowercased. These are spelling and word-order
+ * differences only -- never a mapping from one thing to a different thing. If
+ * a row stops matching and the answer is not a typo on one side or the other,
+ * rename the item rather than adding an entry here.
+ */
+const ITEM_ALIASES = {
+    "armored trench coat": "Armored Trenchcoat",
+    "crossbow, hand": "Hand Crossbow",
+    "crossbow, heavy": "Heavy Crossbow",
+    "crossbow, light": "Light Crossbow",
+    "double-barrel shotgun": "Double-Barreled Shotgun",
+    "first-aid kit": "First Aid Kit",
+    "universal cable (30 ft)": "Universal Cable"
+};
+
+/**
+ * Index the named packs by item name, so a table row can point at the thing it
+ * describes.
+ *
+ * Reading src/packs rather than the compiled LevelDB keeps this consistent
+ * with everything else here: src is the source of truth, and a name that only
+ * exists in a half-packed database should not satisfy a link. The document
+ * class comes from module.json, so a pack of Actors (the vehicles) resolves to
+ * `.Actor.` without this file having to know which packs those are.
+ *
+ * @param {string[]} packs  Pack names, in precedence order for a tied name.
+ * @returns {Promise<Map<string,string>>}  Lowercased name to full UUID.
+ */
+async function buildItemIndex(packs) {
+    const manifest = JSON.parse(await readFile(path.join(ROOT, "module.json"), "utf8"));
+    const classOf = new Map(manifest.packs.map(p => [p.name, p.type]));
+
+    const index = new Map();
+    for (const pack of packs) {
+        const cls = classOf.get(pack);
+        if (!cls) throw new Error(`pack "${pack}" is not declared in module.json`);
+        for (const file of await readdir(path.join(PACKS_DIR, pack))) {
+            if (!file.endsWith(".json")) continue;
+            const doc = JSON.parse(await readFile(path.join(PACKS_DIR, pack, file), "utf8"));
+            if (!doc.name || !doc._id) continue;
+            const key = doc.name.toLowerCase();
+            if (!index.has(key)) index.set(key, `Compendium.cyberpunk-5e.${pack}.${cls}.${doc._id}`);
+        }
+    }
+    return index;
+}
+
+/**
+ * Look one name up, through the alias table.
+ * @param {Map<string,string>} index  From buildItemIndex.
+ * @param {string} name               The name as the wiki writes it.
+ * @returns {string|null}             The UUID, or null if there is no such item.
+ */
+function findItem(index, name) {
+    const key = name.toLowerCase();
+    return index.get((ITEM_ALIASES[key] ?? name).toLowerCase()) ?? null;
+}
 
 /* -------------------------------------------- */
 /*  Ids                                         */
@@ -213,38 +404,88 @@ function stripFrontmatter(md) {
     return end === -1 ? md : md.slice(md.indexOf("\n", end + 1) + 1);
 }
 
+const heading = line => line.match(/^(#{1,6}) +(.*?)\s*$/);
+
 /**
- * Cut the requested slice out of a source page.
+ * Keep only the tables, and the headings that introduce one.
+ *
+ * A reference page wants the numbers, not the prose that explains them -- that
+ * prose already has a home in the topic entries. A heading survives only if a
+ * table follows it before the next heading of any level, so the per-explosive
+ * sections that carry a tier table keep their names while Smoke Bomb, which
+ * has only prose, drops out instead of leaving a bare heading behind.
+ *
+ * @param {string} md  The slice.
+ * @returns {string}   The slice with everything but tables and their headings gone.
+ */
+function tablesOnly(md) {
+    const lines = md.split("\n");
+    const keep = [];
+    for (let i = 0; i < lines.length; i++) {
+        if (lines[i].trimStart().startsWith("|")) { keep.push(lines[i]); continue; }
+        if (!heading(lines[i])) continue;
+
+        let table = false;
+        for (let j = i + 1; j < lines.length && !heading(lines[j]); j++) {
+            if (lines[j].trimStart().startsWith("|")) { table = true; break; }
+        }
+        if (table) keep.push("", lines[i], "");
+    }
+    return keep.join("\n").trim();
+}
+
+/**
+ * Cut one slice out of a source page.
  * @param {string} md     The markdown, frontmatter already stripped.
- * @param {object} take   The manifest's `take` for this page.
+ * @param {object} take   One of the manifest's `take` descriptors.
  * @param {string} where  Describes the page, for error messages.
  * @returns {string}      The slice.
  */
-function slice(md, take, where) {
+function sliceOne(md, take, where) {
     const lines = md.split("\n");
-    const heading = line => line.match(/^(#{1,6}) +(.*?)\s*$/);
+    let cut;
 
-    if (take.intro) {
+    if (take.all) {
+        cut = lines;
+    } else if (take.intro) {
         const end = lines.findIndex(l => heading(l));
-        return (end === -1 ? lines : lines.slice(0, end)).join("\n").trim();
+        cut = end === -1 ? lines : lines.slice(0, end);
+    } else {
+        const wanted = take.section;
+        let start = -1;
+        let level = 0;
+        for (let i = 0; i < lines.length; i++) {
+            const m = heading(lines[i]);
+            if (m && m[2] === wanted) { start = i; level = m[1].length; break; }
+        }
+        if (start === -1) throw new Error(`${where}: no "${wanted}" heading in the source`);
+
+        const stopAt = take.introOnly ? 6 : level;
+        let end = lines.length;
+        for (let i = start + 1; i < lines.length; i++) {
+            const m = heading(lines[i]);
+            if (m && m[1].length <= stopAt) { end = i; break; }
+        }
+        // The heading is normally dropped because the page title replaces it.
+        // A page stitched from several sections needs them back, otherwise the
+        // tables run together with nothing saying which is which.
+        cut = lines.slice(take.keepHeading ? start : start + 1, end);
     }
 
-    const wanted = take.section;
-    let start = -1;
-    let level = 0;
-    for (let i = 0; i < lines.length; i++) {
-        const m = heading(lines[i]);
-        if (m && m[2] === wanted) { start = i; level = m[1].length; break; }
-    }
-    if (start === -1) throw new Error(`${where}: no "## ${wanted}" heading in the source`);
+    const out = cut.join("\n").trim();
+    return take.tablesOnly ? tablesOnly(out) : out;
+}
 
-    const stopAt = take.introOnly ? 6 : level;
-    let end = lines.length;
-    for (let i = start + 1; i < lines.length; i++) {
-        const m = heading(lines[i]);
-        if (m && m[1].length <= stopAt) { end = i; break; }
-    }
-    return lines.slice(start + 1, end).join("\n").trim();
+/**
+ * Cut the requested slice, or slices, out of a source page.
+ * @param {string} md            The markdown, frontmatter already stripped.
+ * @param {object|object[]} take  The manifest's `take` for this page.
+ * @param {string} where         Describes the page, for error messages.
+ * @returns {string}             The slice.
+ */
+function slice(md, take, where) {
+    const takes = Array.isArray(take) ? take : [take];
+    return takes.map(t => sliceOne(md, t, where)).filter(Boolean).join("\n\n");
 }
 
 /* -------------------------------------------- */
@@ -272,8 +513,10 @@ function slice(md, take, where) {
  * @returns {string}            HTML.
  */
 function resolveLink(target, label, pageIndex, entryName) {
-    const bold = `<strong>${label}</strong>`;
-    if (!target) return bold;
+    // Lazily, because an anchor's label is rewritten below and the fallback
+    // has to use the rewritten one -- `[[#Bliss]]` reads "Bliss", not "#Bliss".
+    const bold = () => `<strong>${label}</strong>`;
+    if (!target) return bold();
 
     // Same-page anchor: "#Drug Dependency". The "#" is addressing, not part of
     // the label, so an unlabelled anchor link reads as the page name.
@@ -283,8 +526,18 @@ function resolveLink(target, label, pageIndex, entryName) {
     const page = rawPage.split("/").pop().trim();          // "System Updates/Cyberware/index" -> "index"
     const sub = (rawHeading ?? "").trim();
 
-    const hit = pageIndex.get(`${page}#${sub}`) ?? pageIndex.get(page) ?? EXTERNAL[page];
-    if (!hit) return bold;
+    // An anchor names a page or it names nothing.
+    //
+    // It is written as same-page, so the entry being built is tried first, but
+    // a page of that name in another entry counts too: the Street Drugs table
+    // lives in Reference Tables and its `[[#Bliss]]` rows point at the Drugs
+    // entry's per-drug pages. What an anchor must never do is fall back to the
+    // *entry*, which means whichever page sorts first -- that is how those six
+    // rows once all landed on the Armor Table, looking like working links.
+    const hit = anchor === null
+        ? pageIndex.get(`${page}#${sub}`) ?? pageIndex.get(page) ?? EXTERNAL[page]
+        : pageIndex.get(`${page}#${sub}`) ?? pageIndex.get(sub);
+    if (!hit) return bold();
 
     const uuid = hit.page ? `${PACK}.${hit.entry}.JournalEntryPage.${hit.page}` : `${PACK}.${hit.entry}`;
     return `@UUID[${uuid}]{${label}}`;
@@ -388,8 +641,76 @@ function inline(text, ctx) {
  */
 const cell = (text, ctx) => /^-{1,2}$/.test(text.trim()) ? "&mdash;" : inline(text.trim(), ctx);
 
-/** Split a markdown table row into its cells. */
-const cells = row => row.trim().replace(/^\||\|$/g, "").split("|");
+/**
+ * Split a markdown table row into its cells.
+ *
+ * A pipe inside a cell is escaped, which is how the wiki writes a wikilink
+ * with a label in a table: `[[#Bayonet\|Bayonet]]`. Splitting on every pipe
+ * tears that link in half, so only unescaped pipes divide cells, and the
+ * escape comes off once the cell is its own string.
+ */
+const cells = row => row.trim().replace(/^\||\|$/g, "")
+    .split(/(?<!\\)\|/)
+    .map(c => c.replace(/\\\|/g, "|"));
+
+/**
+ * The bare text of a cell: wikilinks reduced to their label, emphasis and the
+ * wiki's escaping gone. This is what gets matched against the pack, so the
+ * row's markup -- `[[#Bayonet\|Bayonet]]`, `***Light Armor***` -- does not
+ * have to be understood twice.
+ * @param {string} text  The raw cell.
+ * @returns {string}     The name.
+ */
+function plainName(text) {
+    return text
+        .replace(/\[\[([^\]|]*?)\\?\|([^\]]*)\]\]/g, "$2")
+        .replace(/\[\[#?([^\]]*?)\\?\]\]/g, "$1")
+        .replace(/\*+/g, "")
+        .replace(/\\/g, "")
+        .trim();
+}
+
+/**
+ * Render one body cell of a table, pointing it at a compendium item where
+ * there is one.
+ *
+ * Two shapes of link, both driven by the data rather than by a list of
+ * exceptions:
+ *
+ *   The first column is the row's own name, so it links to that item. A row
+ *   that names no item -- the `***Light Armor***` group headers, the size and
+ *   tier rows -- finds nothing and renders as written.
+ *
+ *   A tiered item is three items in the pack, one per tier, and the table
+ *   carries one cost column each. So for a column headed "Cost (Tier 2)" the
+ *   cost itself is what points at the tier 2 item. Smoke Bomb, which has only
+ *   a tier 1, finds nothing in the other two columns and keeps its em dash.
+ *
+ * @param {string} text  The raw cell.
+ * @param {number} j     Its column.
+ * @param {string[]} row The whole row.
+ * @param {string[]} head The header row.
+ * @param {object} ctx   { pageIndex, entryName, items, linked, unlinked }.
+ * @returns {string}     HTML.
+ */
+function itemCell(text, j, row, head, ctx) {
+    const name = ctx.items ? plainName(row[0] ?? "") : "";
+    if (!name) return cell(text, ctx);
+
+    if (j === 0) {
+        const uuid = findItem(ctx.items, name);
+        if (!uuid) { ctx.unlinked.add(name); return cell(text, ctx); }
+        ctx.linked.add(name);
+        return `@UUID[${uuid}]{${escapeHtml(name)}}`;
+    }
+
+    const tier = plainName(head[j] ?? "").match(/\btier (\d+)/i);
+    if (!tier) return cell(text, ctx);
+    const uuid = findItem(ctx.items, `${name} (Tier ${tier[1]})`);
+    if (!uuid) return cell(text, ctx);
+    ctx.linked.add(name);
+    return `@UUID[${uuid}]{${escapeHtml(plainName(text))}}`;
+}
 
 /**
  * Block-level markdown to HTML.
@@ -436,7 +757,7 @@ function toHtml(md, ctx) {
                 "<table><thead><tr>"
                 + head.map(c => `<th>${cell(c, ctx)}</th>`).join("")
                 + "</tr></thead><tbody>"
-                + body.map(r => `<tr>${r.map(c => `<td>${cell(c, ctx)}</td>`).join("")}</tr>`).join("")
+                + body.map(r => `<tr>${r.map((c, j) => `<td>${itemCell(c, j, r, head, ctx)}</td>`).join("")}</tr>`).join("")
                 + "</tbody></table>"
             );
             continue;
@@ -495,20 +816,57 @@ function assertBalanced(html, where) {
 /* -------------------------------------------- */
 
 /**
- * Build one journal entry document.
- * @param {object} entry   A MANIFEST entry.
- * @param {string} md      Its source markdown, frontmatter stripped.
- * @param {Map} pageIndex  The link index.
- * @returns {object}       The document.
+ * Check that every table row which named no item was expected to name none.
+ *
+ * Group headers, size rows and tier rows legitimately point at nothing, and
+ * each page lists its own. Anything else is a row that used to resolve and no
+ * longer does -- a renamed item, or a new row -- and it fails here rather than
+ * shipping as plain text that looks deliberate.
+ *
+ * @param {object} page    The manifest page.
+ * @param {Set<string>} unlinked  Names that found no item.
+ * @param {string} where   Describes the page, for the error.
+ * @param {function} warn  Called with a note about stale allowances.
  */
-function buildEntry(entry, md, pageIndex) {
-    const ctx = { pageIndex, entryName: entry.name };
+function assertLinked(page, unlinked, where, warn) {
+    const allowed = new Set(page.allowUnlinked ?? []);
+    const surprises = [...unlinked].filter(n => !allowed.has(n));
+    if (surprises.length) {
+        throw new Error(
+            `${where}: no compendium item for ${surprises.map(n => `"${n}"`).join(", ")}\n`
+            + `  Either the item was renamed -- add the wiki's spelling to ITEM_ALIASES --\n`
+            + `  or the row names no item, in which case list it in allowUnlinked.`
+        );
+    }
+    const stale = [...allowed].filter(n => !unlinked.has(n));
+    if (stale.length) warn(`${where}: allowUnlinked no longer needs ${stale.map(n => `"${n}"`).join(", ")}`);
+}
+
+/**
+ * Build one journal entry document.
+ * @param {object} entry    A MANIFEST entry.
+ * @param {Map<string,string>} sources  Source file name to markdown.
+ * @param {Map} pageIndex   The link index.
+ * @param {Map<string,Map>} indexes  Pack-set key to item index.
+ * @param {function} warn   Called with non-fatal notes.
+ * @returns {object}        The document.
+ */
+function buildEntry(entry, sources, pageIndex, indexes, warn) {
     const pages = entry.pages.map((page, n) => {
         const id = stableId(`${entry.id}:${page.name}`);
         const where = `${entry.name} / ${page.name}`;
+        const md = sources.get(page.source ?? entry.source);
+        const ctx = {
+            pageIndex,
+            entryName: entry.name,
+            items: page.items ? indexes.get(page.items.join(",")) : null,
+            linked: new Set(),
+            unlinked: new Set()
+        };
         const content = toHtml(slice(md, page.take, where), ctx);
         if (!content) throw new Error(`${where}: slice is empty`);
         assertBalanced(content, where);
+        if (ctx.items) assertLinked(page, ctx.unlinked, where, warn);
         return {
             _id: id,
             name: page.name,
@@ -607,17 +965,31 @@ async function main() {
         }
     }
 
-    // One read per source file, however many entries draw on it.
+    // One read per source file, however many entries and pages draw on it.
     const sources = new Map();
     for (const entry of MANIFEST) {
-        if (!sources.has(entry.source)) {
-            sources.set(entry.source, stripFrontmatter(await readSource(entry.source, { wiki, ref })));
+        for (const file of [entry.source, ...entry.pages.map(p => p.source)]) {
+            if (!file || sources.has(file)) continue;
+            sources.set(file, stripFrontmatter(await readSource(file, { wiki, ref })));
         }
     }
 
+    // One index per distinct set of packs, built from src/packs.
+    const indexes = new Map();
+    for (const entry of MANIFEST) {
+        for (const page of entry.pages) {
+            if (!page.items) continue;
+            const key = page.items.join(",");
+            if (!indexes.has(key)) indexes.set(key, await buildItemIndex(page.items));
+        }
+    }
+
+    const warnings = [];
+    const warn = msg => warnings.push(msg);
+
     let changed = 0;
     for (const entry of MANIFEST) {
-        const doc = buildEntry(entry, sources.get(entry.source), pageIndex);
+        const doc = buildEntry(entry, sources, pageIndex, indexes, warn);
         const file = path.join(OUT_DIR, `${entry.name.replace(/[^\w]+/g, "_")}_${entry.id}.json`);
         const next = `${JSON.stringify(doc, null, 2)}\n`;
         const prev = await readFile(file, "utf8").catch(() => null);
@@ -630,6 +1002,8 @@ async function main() {
         log(`  ${prev === null ? "+" : "~"} ${entry.name} (${doc.pages.length} pages)`);
         if (!opts.check) await writeFile(file, next);
     }
+
+    for (const msg of warnings) console.error(`  ! ${msg}`);
 
     if (opts.check) {
         if (changed) {

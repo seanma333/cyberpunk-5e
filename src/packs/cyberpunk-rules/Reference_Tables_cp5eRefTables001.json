@@ -1,0 +1,402 @@
+{
+  "_id": "cp5eRefTables001",
+  "name": "Reference Tables",
+  "pages": [
+    {
+      "_id": "gQ4c3lIJGkSA5BhI",
+      "name": "Armor Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<table><thead><tr><th>Armor</th><th>Cost (cp)</th><th>AC</th><th>Strength</th><th>Stealth</th><th>Weight</th><th>5e Equivalent</th></tr></thead><tbody><tr><td><em><strong>Light Armor</strong></em></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.jbsgOPt8gGvuL3zX]{Synthleather}</td><td>1000</td><td>11 + DEX</td><td>&mdash;</td><td>&mdash;</td><td>5 lbs</td><td>Leather</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.2tC3sGrF2K2yx92C]{Combat Suit}</td><td>4500</td><td>12 + DEX</td><td>&mdash;</td><td>&mdash;</td><td>8 lbs</td><td>Studded Leather</td></tr><tr><td><em><strong>Medium Armor</strong></em></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.cRU0pYwT9vIDEuhJ]{Street Armor}</td><td>1000</td><td>12 + DEX (max 2)</td><td>&mdash;</td><td>&mdash;</td><td>20 lbs</td><td>Hide</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.igEwk0ntVlnBav7D]{Combat Vest}</td><td>5000</td><td>13 + DEX (max 2)</td><td>&mdash;</td><td>&mdash;</td><td>8 lbs</td><td>Chain Shirt</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.4fa1NXHEVQhbYvt6]{Armored Jacket}</td><td>5000</td><td>14 + DEX (max 2)</td><td>&mdash;</td><td>Disadvantage</td><td>25 lbs</td><td>Scale Mail</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.pcUcv1AN61EH0L4T]{Plated Vest}</td><td>40,000</td><td>14 + DEX (max 2)</td><td>&mdash;</td><td>&mdash;</td><td>15 lbs</td><td>Breastplate</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.Xxos20UReAPouJAo]{Armored Trench Coat}</td><td>75,000</td><td>15 + DEX (max 2)</td><td>&mdash;</td><td>Disadvantage</td><td>30 lbs</td><td>Half-Plate</td></tr><tr><td><em><strong>Heavy Armor</strong></em></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.6RR2k7VPIlLZOfgt]{Security Armor}</td><td>3000</td><td>14</td><td>&mdash;</td><td>Disadvantage</td><td>40 lbs</td><td>Ring Mail</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.z0dORHFxQxWbA91R]{Shock Armor}</td><td>7500</td><td>16</td><td>STR 13</td><td>Disadvantage</td><td>45 lbs</td><td>Chain Mail</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.QzLRjN3XaiGx4Sok]{Heavy Tactical Suit}</td><td>20,000</td><td>17</td><td>STR 15</td><td>Disadvantage</td><td>60 lbs</td><td>Splint</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.iqwBrLNNGz13ZLef]{Battle Armor}</td><td>150,000</td><td>18</td><td>STR 15</td><td>Disadvantage</td><td>65 lbs</td><td>Plate</td></tr><tr><td><em><strong>Shield</strong></em></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-armor.Item.PQBnMELTjqSENXhW]{Ballistic Shield}</td><td>1000</td><td>+2</td><td>&mdash;</td><td>&mdash;</td><td>6 lbs</td><td>Shield</td></tr></tbody></table><h3>Armor Grades</h3><table><thead><tr><th>Grade</th><th>AC Bonus</th><th>Additional Cost</th></tr></thead><tbody><tr><td>Standard</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>Military</td><td>+1</td><td>150,000 cp</td></tr><tr><td>Spec-Ops</td><td>+2</td><td>600,000 cp</td></tr><tr><td>Prototype</td><td>+3</td><td>2,400,000 cp</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.gQ4c3lIJGkSA5BhI"
+    },
+    {
+      "_id": "UrGXDFUq2Fgv9Fy8",
+      "name": "Weapons Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<h3>Simple Melee Weapons</h3><table><thead><tr><th>Weapon</th><th>Cost (cp)</th><th>Damage</th><th>Weight</th><th>Properties</th><th>Modifications</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.BWVmUHTFDBe2B1gv]{Club}</td><td>10</td><td>1d4 bludgeoning</td><td>2 lb.</td><td>Light</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.oyDa1lCWQFqcxNuB]{Dagger}</td><td>200</td><td>1d4 piercing</td><td>1 lb.</td><td>Finesse, light, thrown (range 20/60)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.bFMy6cyyg85RxHRy]{Greatclub}</td><td>20</td><td>1d8 bludgeoning</td><td>10 lb.</td><td>Two-handed</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.EHCK4E5amTw520pj]{Handaxe}</td><td>500</td><td>1d6 slashing</td><td>2 lb.</td><td>Light, thrown (range 20/60)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.0mnaCIKETFNhXkoE]{Javelin}</td><td>50</td><td>1d6 piercing</td><td>2 lb.</td><td>Thrown (range 30/120)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.xNInVyXzNtPvSb2O]{Light hammer}</td><td>200</td><td>1d4 bludgeoning</td><td>2 lb.</td><td>Light, thrown (range 20/60)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.jTc8XQ4Uv1YHWctF]{Mace}</td><td>500</td><td>1d6 bludgeoning</td><td>4 lb.</td><td>&mdash;</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.WZN2Jk1LvxVW9dyI]{Quarterstaff}</td><td>20</td><td>1d6 bludgeoning</td><td>4 lb.</td><td>Versatile (1d8)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.9aqSSs4FHgtTrkca]{Sickle}</td><td>100</td><td>1d4 slashing</td><td>2 lb.</td><td>Light</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.1Tb84PyEPh4rUtAc]{Spear}</td><td>100</td><td>1d6 piercing</td><td>3 lb.</td><td>Thrown (range 20/60), versatile (1d8)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.vH77pLtFpZcJdOTH]{Stun Gun}</td><td>300</td><td>1d6 lightning</td><td>1 lb.</td><td>Special</td><td>1</td></tr></tbody></table><h3>Simple Ranged Weapons</h3><table><thead><tr><th>Weapon</th><th>Cost (cp)</th><th>Damage</th><th>Weight</th><th>Properties</th><th>Modifications</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.Z1Wmh79QI32tSxEe]{Crossbow, light}</td><td>2,500</td><td>1d8 piercing</td><td>5 lb.</td><td>Ammunition (range 80/320), loading, two-handed</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.1MKXq8k0nBOj5LeR]{Dart}</td><td>5</td><td>1d4 piercing</td><td>1/4 lb.</td><td>Finesse, thrown (range 20/60)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.EaTKqukvzGkjH71n]{Shortbow}</td><td>2,500</td><td>1d6 piercing</td><td>2 lb.</td><td>Ammunition (range 80/320), two-handed</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.kHPwp92MXMIGwmOU]{Sling}</td><td>10</td><td>1d4 bludgeoning</td><td>&mdash;</td><td>Ammunition (range 30/120)</td><td>1</td></tr></tbody></table><h3>Martial Melee Weapons</h3><table><thead><tr><th>Weapon</th><th>Cost (cp)</th><th>Damage</th><th>Weight</th><th>Properties</th><th>Modifications</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.PxcBjxHfR5fglalA]{Battleaxe}</td><td>1,000</td><td>1d8 slashing</td><td>4 lb.</td><td>Versatile (1d10)</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.YW9peswUZWgHmqJO]{Flail}</td><td>1,000</td><td>1d8 bludgeoning</td><td>2 lb.</td><td>&mdash;</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.du3hCfCHib8i5xNb]{Glaive}</td><td>2,000</td><td>1d10 slashing</td><td>6 lb.</td><td>Heavy, reach, two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.b5xb8kiTMhJmtQH7]{Greataxe}</td><td>3,000</td><td>1d12 slashing</td><td>7 lb.</td><td>Heavy, two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.ZDKAKWEJZh0Och0N]{Greatsword}</td><td>5,000</td><td>2d6 slashing</td><td>6 lb.</td><td>Heavy, two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.IvDWEe2AIJVKolOj]{Halberd}</td><td>2,000</td><td>1d10 slashing</td><td>6 lb.</td><td>Heavy, reach, two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.Scw5jmuTfMKIkn0J]{Lance}</td><td>1,000</td><td>1d12 piercing</td><td>6 lb.</td><td>Reach, special</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.uxdkYpEY8jddGX6I]{Longsword}</td><td>1,500</td><td>1d8 slashing</td><td>3 lb.</td><td>Versatile (1d10)</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.WKNsgbW4IKqvH3jM]{Maul}</td><td>1,000</td><td>2d6 bludgeoning</td><td>10 lb.</td><td>Heavy, two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.X3hB2ZtHaCxoHSqq]{Morningstar}</td><td>1,500</td><td>1d8 piercing</td><td>4 lb.</td><td>&mdash;</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.iWdcDsfy8WNcMIt8]{Pike}</td><td>500</td><td>1d10 piercing</td><td>18 lb.</td><td>Heavy, reach, two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.cieJhnFIcyACMgu7]{Rapier}</td><td>2,500</td><td>1d8 piercing</td><td>2 lb.</td><td>Finesse</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.TpQ6U7emUDfbQSTB]{Scimitar}</td><td>2,500</td><td>1d6 slashing</td><td>3 lb.</td><td>Finesse, light</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.2aOh4bLxwhwJSrGD]{Shock Baton}</td><td>800</td><td>1d8 lightning</td><td>2 lb.</td><td>Special</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.b133yD4Elit7IYNl]{Shortsword}</td><td>1,000</td><td>1d6 piercing</td><td>2 lb.</td><td>Finesse, light</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.wWQAGXaTTLyKg14a]{Trident}</td><td>500</td><td>1d6 piercing</td><td>4 lb.</td><td>Thrown (range 20/60), versatile (1d8)</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.QijL56U4StTpM6bG]{War pick}</td><td>500</td><td>1d8 piercing</td><td>2 lb.</td><td>&mdash;</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.u1Wigfmd3bn5iRsX]{Warhammer}</td><td>1,500</td><td>1d8 bludgeoning</td><td>2 lb.</td><td>Versatile (1d10)</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.w4hLzzf0CXLzPT0D]{Whip}</td><td>200</td><td>1d4 slashing</td><td>3 lb.</td><td>Finesse, reach</td><td>2</td></tr></tbody></table><h3>Martial Ranged Weapons</h3><table><thead><tr><th>Weapon</th><th>Cost (cp)</th><th>Damage</th><th>Weight</th><th>Properties</th><th>Modifications</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.2HaNGV01CFHdYTBc]{Blowgun}</td><td>1,000</td><td>1 piercing</td><td>1 lb.</td><td>Ammunition (range 25/100), loading</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.teH2aH5H3cHcsbbv]{Crossbow, hand}</td><td>7,500</td><td>1d6 piercing</td><td>3 lb.</td><td>Ammunition (range 30/120), light, loading</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.umeNEnyhM8DPmKNL]{Crossbow, heavy}</td><td>5,000</td><td>1d10 piercing</td><td>18 lb.</td><td>Ammunition (range 100/400), heavy, loading, two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.YYnr1PuHls4Jy9va]{Longbow}</td><td>5,000</td><td>1d8 piercing</td><td>2 lb.</td><td>Ammunition (range 150/600), heavy, two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-standard-weapons.Item.3QD199BeKGe7tLM9]{Net}</td><td>100</td><td>&mdash;</td><td>3 lb.</td><td>Special, thrown (range 5/15)</td><td>2</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.UrGXDFUq2Fgv9Fy8"
+    },
+    {
+      "_id": "8ZBSH9xCXcEdBIiV",
+      "name": "Firearms Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<h3><em>Simple Firearms</em></h3><table><thead><tr><th>Weapon</th><th>Cost (cp)</th><th>Damage</th><th>Weight</th><th>Ammo</th><th>Properties</th><th>Modifications</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.90WG6fHmSfb2hHT0]{Double-barrel Shotgun}</td><td>2000</td><td>2d8 piercing</td><td>8 lb.</td><td>Shells</td><td>Ammunition (range 40/120), reload (2), scatter, strength 9, two-handed</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.SI8HuYNau0J00LqP]{Handgun}</td><td>1000</td><td>2d4 piercing</td><td>3 lb.</td><td>Bullets</td><td>Ammunition (range 60/180), light, reload (10)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.aVjYX6APZwtjL9kh]{Hunting Rifle}</td><td>1700</td><td>2d6 piercing</td><td>8 lb.</td><td>Bullets</td><td>Ammunition (range 80/240), reload (6), two-handed</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.Z5w4ZzifC73rRQ85]{Machine Pistol}</td><td>1500</td><td>2d4 piercing</td><td>5 lb.</td><td>Bullets</td><td>Ammunition (range 30/90), automatic, foregrip, light, reload (10)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.qbUhl0SEAX4K8pFL]{Revolver}</td><td>1200</td><td>2d6 piercing</td><td>3 lb.</td><td>Bullets</td><td>Ammunition (range 60/180), reload (6)</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.kkAMoUM7bVy5BwfF]{Sawed-Off Shotgun}</td><td>2000</td><td>2d8 piercing</td><td>6 lb.</td><td>Shells</td><td>Ammunition (range 20/60), foregrip, reload (2), scatter, strength 9</td><td>1</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.7HbbM4MnZXDJvHMZ]{Submachine Gun}</td><td>2500</td><td>2d6 piercing</td><td>6 lb.</td><td>Bullets</td><td>Ammunition (range 40/120), automatic, reload (20), two-handed</td><td>2</td></tr></tbody></table><h3><em>Martial Firearms</em></h3><table><thead><tr><th>Weapon</th><th>Cost (cp)</th><th>Damage</th><th>Weight</th><th>Ammo</th><th>Properties</th><th>Modifications</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.K9EgOXdBu7qjXGTw]{Assault Rifle}</td><td>3000</td><td>2d6 piercing</td><td>7 lb.</td><td>Bullets</td><td>Ammunition (range 100/400), automatic, reload (20), two-handed</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.DXZM7NBVsdsvcgCn]{Gatling Gun}</td><td>30,000</td><td>2d12 piercing</td><td>85 lb.</td><td>Bullets</td><td>Ammunition (range 100/400), automatic, heavy, mounted, reload (40, action), two-handed, strength 15</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.tlAl1SKq4qumbLcU]{Light Machine Gun}</td><td>12,000</td><td>2d10 piercing</td><td>25 lb.</td><td>Bullets</td><td>Ammunition (range 100/400), automatic, heavy, reload (40, action), two-handed, strength 13</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.L5o1m2NQ0P01SLWa]{Magnum}</td><td>4000</td><td>2d8 piercing</td><td>6 lb.</td><td>Bullets</td><td>Ammunition (range 60/240), reload (8)</td><td>2</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.zNgjAASZLU4ekn3i]{Pump Shotgun}</td><td>3000</td><td>2d10 piercing</td><td>7 lb.</td><td>Shells</td><td>Ammunition (range 80/320), reload (10), scatter, two-handed, strength 11</td><td>3</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.6ABqeBCshGM2Rlfo]{Sniper Rifle}</td><td>10,000</td><td>2d8 piercing</td><td>8 lb.</td><td>Bullets</td><td>Ammunition (range 200/800), heavy, reload (6), sighted, two-handed</td><td>3</td></tr></tbody></table><h3>Military Weapons</h3><table><thead><tr><th>Weapon</th><th>Cost (cp)</th><th>Damage</th><th>Weight</th><th>Ammo</th><th>Properties</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.4CM1tfQGgzaIR9TK]{Flamethrower}</td><td>10,000</td><td>2d6 fire</td><td>25 lb.</td><td>Fuel</td><td>Ammunition (range 30/90), heavy, reload (3, action), two-handed, strength 13 (see below)</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-firearms.Item.82pveAoVLyZmEvwX]{Rocket Launcher}</td><td>15,000</td><td>3d6 piercing + 3d6 thunder</td><td>20 lb.</td><td>Rockets (1,000 cp each)</td><td>Ammunition (range 120/480), heavy, reload (1, action), two-handed, strength 13 (see below)</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.8ZBSH9xCXcEdBIiV"
+    },
+    {
+      "_id": "qNpwDUsMyr8fnjxz",
+      "name": "Weapon Mods Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<h3>Attachments</h3><table><thead><tr><th>Name</th><th>Cost</th><th>Requirements</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.Dix5WDp0VpM1JwJE]{Bayonet}</td><td>200 cp</td><td>Firearm with the two-handed property</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.k4BXrZrrNONgDZ7u]{Bipod}</td><td>500 cp</td><td>Firearm with the heavy property or a Strength requirement</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.hK3O9vXNuqFGQbAV]{Carry Strap}</td><td>100 cp</td><td>Any weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.SF9ZWo7qW3Qw6l7g]{Extended Magazine}</td><td>1,000 cp</td><td>Firearm with a reload capacity of 6 or more</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.Y13XeKchU9ZY5fEe]{Scope}</td><td>200 cp</td><td>Any ranged weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.oUNFt5B82y3ROZTu]{Silencer}</td><td>2,000 cp</td><td>Firearm without the Scatter or Mounted property</td></tr></tbody></table><h3>Modifications</h3><table><thead><tr><th>Name</th><th>Cost</th><th>Requirements</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.PnTtwyKHg8pIxqQD]{Arc Point}</td><td>20,000 cp</td><td>Melee weapon that deals piercing damage</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.Wb0jjGuAn1SHj0YX]{Ballistic Blade}</td><td>15,000 cp</td><td>Melee weapon with the heavy property</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.EWP7N3eCVRYbsOYb]{Boomerang}</td><td>5,000 cp</td><td>Weapon with the thrown property</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.HO2wmjzeHNVtb39O]{Bullet Storm}</td><td>15,000 cp</td><td>Firearm with the automatic property</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.0cQoNUznd6eAJgS2]{Collapsible Frame}</td><td>5,000 cp</td><td>Melee weapon without the heavy property</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.jFeZkRi894iCmu6m]{Deadeye Stabilizer}</td><td>15,000 cp</td><td>Any ranged weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.9CWSeVuWOIAXqgoE]{High Impact Shots}</td><td>15,000 cp</td><td>Firearm with a Strength requirement</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.x4VKxPT0qm5wiTHA]{Hypodermic Feed}</td><td>10,000 cp</td><td>Hand crossbow or blowgun</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.DpiEKlauFfKd0svP]{Kinetic Piston}</td><td>15,000 cp</td><td>Melee weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.a1FoMWnjQMkiiApH]{Lightweight Design}</td><td>10,000 cp</td><td>Any weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.xwvWG1WAEu8hdKum]{Mag-Sling}</td><td>10,000 cp</td><td>Sling</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.HeaY1wvuyPr3AYk5]{Mana Capacitor}</td><td>40,000 cp</td><td>Non-magical weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.wOfS1wSxIPsDgv1v]{Mobile Shot}</td><td>15,000 cp</td><td>Ranged weapon without the two-handed property</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.D3l8xjuYMZH3T0ej]{Momentum Flywheel}</td><td>10,000 cp</td><td>Melee weapon with the heavy property</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.As20g4MbrUpxUu10]{Mono-Edge}</td><td>20,000 cp</td><td>Melee weapon that deals slashing damage</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.CsNdGFTxR2ULyqGG]{Neurotoxin Feed}</td><td>10,000 cp</td><td>Any ranged weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.lV5sgP3KuIpKuqPw]{Parry Module}</td><td>15,000 cp</td><td>Melee weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.BkiEl71RjxQJJkRj]{Payload Launcher}</td><td>10,000 cp</td><td>Light crossbow or heavy crossbow</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.pI2ZtF1nKtoMtvAv]{Power Shot}</td><td>20,000 cp</td><td>Any firearm</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.bSYygNhI29XLw4YO]{Recoil Hilt}</td><td>20,000 cp</td><td>Finesse melee weapon without the two-handed property</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.nhJ43j7ZIPOfdiIP]{Siegetek}</td><td>20,000 cp</td><td>Melee weapon that deals bludgeoning damage</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.yeYGLTIugzil7u1A]{Silvered}</td><td>10,000 cp</td><td>Melee weapon or 20 pieces of ammunition</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.MdgOberLx7n3Dtow]{Smartgun System}</td><td>3,000 cp</td><td>Any firearm</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.3OQGRetw9jzhcdNW]{Spellbreaker}</td><td>40,000 cp</td><td>Non-magical weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.d6uP6jv9Lj4PNWzw]{Thrust Assist}</td><td>15,000 cp</td><td>Melee weapon</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.uluXl0uwkRC3CyZI]{Titanstring}</td><td>20,000 cp</td><td>Shortbow or longbow</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-weapon-mods.Item.VZ6IeYznJL3dNqwH]{Wide Sweep}</td><td>15,000 cp</td><td>Firearm with the Scatter property</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 400000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.qNpwDUsMyr8fnjxz"
+    },
+    {
+      "_id": "2bAcIiFNnV2mjLj8",
+      "name": "Explosives Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<h3>Explosives Table</h3><table><thead><tr><th>Name</th><th>Cost (Tier 1)</th><th>Cost (Tier 2)</th><th>Cost (Tier 3)</th><th>Weight</th></tr></thead><tbody><tr><td>Claymore</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.Q0dHD2Vh7U2xiopw]{1,500 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.XxVL7a8QRHyUWvkj]{7,500 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.1dL3oP51cCd0Lenq]{37,500 cp}</td><td>3 lbs</td></tr><tr><td>EMP Grenade</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.zxpZPMiHCspu66hw]{1,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.mzNSJ04dXNPNgHSR]{5,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.wIgtBQRVWdY60ZER]{25,000 cp}</td><td>1 lb</td></tr><tr><td>Flashbang</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.WfKZysUaBnWNDFiP]{750 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.8fzCG1QXxm7aj5Ts]{4,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.lECalVUgcupvOVo9]{20,000 cp}</td><td>1 lb</td></tr><tr><td>Fragmentation Grenade</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.b8dXvWiZq6SATQHz]{1,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.g6GzsDrpMMJkOnhm]{5,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.OE4fYyIpJijpg4tj]{25,000 cp}</td><td>1 lb</td></tr><tr><td>Napalm Grenade</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.qobQvNUxEOp3hoTj]{1,500 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.YHRZ8SHGZ88OvIfT]{7,500 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.QTuJ6IaZRrEi88I9]{37,500 cp}</td><td>1 lb</td></tr><tr><td>Pipe Bomb</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.1JtEEpRjAtsgZxIT]{1,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.iO8QTSkCIXKdGJ2P]{5,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.ep9DgvyE5ayKyuBr]{25,000 cp}</td><td>2 lbs</td></tr><tr><td>Plastic Explosive</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.AuKz7cwYyMoZm7hE]{8,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.r2wgqj4CbzEBADml]{40,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.biVjFrgFhZud9EdG]{200,000 cp}</td><td>2 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.gtjybUv3g3gdSSeI]{Smoke Bomb}</td><td>500 cp</td><td>&mdash;</td><td>&mdash;</td><td>1 lb</td></tr><tr><td>Spellbreaker Grenade</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.hjP8AV2g47Jxzdmg]{2,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.PDU5WkfSiNyyefbU]{10,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.5V73qjtQk8deXOXY]{50,000 cp}</td><td>1 lb</td></tr><tr><td>Tear Gas</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.8fOPnvJiVC5b1Ypj]{1,000 cp}</td><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-explosives.Item.o4SiFhjHNDRT7mao]{5,000 cp}</td><td>&mdash;</td><td>1 lb</td></tr></tbody></table><h3>Claymore</h3><table><thead><tr><th>Tier</th><th>DC</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>14</td><td>3d6 piercing + 3d6 thunder</td></tr><tr><td>2</td><td>16</td><td>5d6 piercing + 5d6 thunder</td></tr><tr><td>3</td><td>18</td><td>7d6 piercing + 7d6 thunder</td></tr></tbody></table><h3>Fragmentation Grenade</h3><table><thead><tr><th>Tier</th><th>DC</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>13</td><td>2d6 piercing + 2d6 thunder</td></tr><tr><td>2</td><td>15</td><td>4d6 piercing + 4d6 thunder</td></tr><tr><td>3</td><td>17</td><td>6d6 piercing + 6d6 thunder</td></tr></tbody></table><h3>Napalm Grenade</h3><table><thead><tr><th>Tier</th><th>DC</th><th>Damage</th><th>Levels of Burning</th></tr></thead><tbody><tr><td>1</td><td>13</td><td>3d6 fire</td><td>1</td></tr><tr><td>2</td><td>15</td><td>6d6 fire</td><td>2</td></tr><tr><td>3</td><td>17</td><td>9d6 fire</td><td>3</td></tr></tbody></table><h3>Pipe Bomb</h3><table><thead><tr><th>Tier</th><th>DC</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>14</td><td>1d6 piercing + 2d6 thunder</td></tr><tr><td>2</td><td>16</td><td>2d6 piercing + 4d6 thunder</td></tr><tr><td>3</td><td>18</td><td>3d6 piercing + 6d6 thunder</td></tr></tbody></table><h3>Plastic Explosive</h3><table><thead><tr><th>Tier</th><th>DC</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>14</td><td>8d6 thunder</td></tr><tr><td>2</td><td>16</td><td>14d6 thunder</td></tr><tr><td>3</td><td>18</td><td>20d6 thunder</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 500000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.2bAcIiFNnV2mjLj8"
+    },
+    {
+      "_id": "MA3uEsDryi8buD5L",
+      "name": "Gear Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<table><thead><tr><th>Item</th><th>Cost</th><th>Weight</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.wPTRXwPIdZGPcYJS]{Augmented Reality Gear}</td><td>450 cp</td><td>0.2 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.iNGUDrBFjfLwvulk]{Barbed Wire}</td><td>200 cp</td><td>2 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.XrQCMOvuTSqkaphW]{Bug Scanner}</td><td>1500 cp</td><td>0.5 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.PWPlVfuQqsplXGsQ]{Communication Earpiece}</td><td>200 cp</td><td>0.2 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.QKoqc3AzZpSjACNr]{Crypto Stick}</td><td>10 cp</td><td>0.1 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.4BIYDs2B2cWeAdEy]{Data Drive}</td><td>50 cp</td><td>0.1 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.IDuzzas0J9ZfqvIy]{Fire Extinguisher}</td><td>80 cp</td><td>3 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.LOKmq1vP8kne3IWn]{First-Aid Kit}</td><td>50 cp</td><td>3 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.rUgdEelOfsulsldx]{Flashlight}</td><td>40 cp</td><td>1 lb</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.9KXQT83YEAI2ixwu]{Gas Mask}</td><td>400 cp</td><td>2 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.zEcF1R0CxFkNXJvK]{Grapple Gun}</td><td>750 cp</td><td>8 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.jJ9vLnuRlmV9ysre]{Handcuffs}</td><td>200 cp</td><td>1 lb</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.vlzhlSq4oAgB7KTm]{Hazmat Suit}</td><td>2500 cp</td><td>20 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.YW47KTtknhicWVm8]{Lighter}</td><td>3 cp</td><td>0.2 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.OYHkdbik0PiPc82H]{Magi-Cuffs}</td><td>12,500 cp</td><td>1 lb</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.EjgssUzOAi0PnBMZ]{Med Serum (Tier 1)}</td><td>2,000 cp</td><td>0.1 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.nEn6VTvU8jFwj7PQ]{Med Serum (Tier 2)}</td><td>10,000 cp</td><td>0.1 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.3Wetq4YwZsdwqWZs]{Med Serum (Tier 3)}</td><td>50,000 cp</td><td>0.1 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.Ul8TjnONksF6E5Vx]{Med Serum (Tier 4)}</td><td>250,000 cp</td><td>0.1 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.dKZDJcFlDuHGqNcv]{Metal Detector}</td><td>1100 cp</td><td>3 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.ZkiDDU97cBA4sNsq]{Night Vision Goggles}</td><td>3000 cp</td><td>1 lb</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.kScNmfpB0gO3pcMd]{Pepper Spray}</td><td>60 cp</td><td>1 lb</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.ycSRChjA9y7seBgW]{Quick-Deploy Parachute}</td><td>1500 cp</td><td>12 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.23BFVTrKRchajOnI]{Ration Bar}</td><td>50 cp</td><td>0.25 lb</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.5Xm2GAvBvRDxRxwM]{Remote Controller}</td><td>5000 cp</td><td>0.1 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.lg8HbcaxjNait7TY]{Smartphone}</td><td>500 cp</td><td>1 lb</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.3MDA2I1tiHsDjIDb]{Spike Strip}</td><td>400 cp</td><td>6 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.Il6vCbKyUZaRHhQC]{Swift-Draw Holster}</td><td>600 cp</td><td>.5 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.1BvUsHD4mnpHOglJ]{Universal Cable (30 ft)}</td><td>30 cp</td><td>.5 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.9katv7Kcitd5uYTY]{Walkie Talkie}</td><td>50 cp</td><td>1 lb</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-gear.Item.jf9ueM2iXFZ3kFAE]{Wireless Transceiver}</td><td>60 cp</td><td>.2 lbs</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 600000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.MA3uEsDryi8buD5L"
+    },
+    {
+      "_id": "dI730SEeRv6l9BCg",
+      "name": "Tools Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<table><thead><tr><th>Item</th><th>Cost</th><th>Weight</th><th>Associated Ability</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.tcBRGi3sb6FytXdQ]{Cybersurgery Kit}</td><td>6000 cp</td><td>5 lbs</td><td>INT</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.3QBjLOSy8pQ6wZKP]{Hacker's Tools}</td><td>5000 cp</td><td>3 lbs</td><td>INT</td></tr><tr><td><em>Artisan's Tools</em></td><td></td><td></td><td></td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.lNg7z5p0zRYcmQwk]{Electrician's Tools}</td><td>4000 cp</td><td>5 lbs</td><td>INT</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.z97pOOKYF56UbEhD]{Mechanic's Tools}</td><td>2000 cp</td><td>10 lbs</td><td>STR</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.l4B8ojDDAnmkR7rn]{Roboticist's Tools}</td><td>5000 cp</td><td>8 lbs</td><td>INT</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.bDKixXOH5ycxNobL]{Geneticist's Supplies}</td><td>5000 cp</td><td>9 lbs</td><td>INT</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.ywq6x8tFcsV8Ha5o]{Demolitionist's Toolkit}</td><td>2500 cp</td><td>2 lbs</td><td>DEX</td></tr><tr><td><em>Musical Instruments</em></td><td></td><td></td><td></td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.8dbmEHauHoCwmB3n]{Guitar}</td><td>3000 cp</td><td>7 lbs</td><td>CHA</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.nNdwyX65WPAMoYwd]{Drum set}</td><td>5000 cp</td><td>65 lbs</td><td>CHA</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.6znq44keZTdpQZTr]{Synth Keyboard}</td><td>4000 cp</td><td>20 lbs</td><td>CHA</td></tr><tr><td><em>Gaming Set</em></td><td></td><td></td><td></td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-tools.Item.dGnJq1sqBBB7Y7Rl]{Video Game set}</td><td>500 cp</td><td>2 lbs</td><td>DEX</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 700000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.dI730SEeRv6l9BCg"
+    },
+    {
+      "_id": "iS1TF9h3gDB4pY97",
+      "name": "Drugs Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<table><thead><tr><th>Drug</th><th>Bonus</th><th>Penalty</th><th>Extra Effect</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.cp5eDrugs0000001.JournalEntryPage.5ZX0YVRzSSTlCgGy]{Bliss}</td><td>+2 CHA checks and saves</td><td>-2 INT checks and saves</td><td>Advantage on saves vs. charmed or frightened</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.cp5eDrugs0000001.JournalEntryPage.uwdu7xs1fAwyXQn7]{Amp}</td><td>+2 CON checks and saves</td><td>-2 WIS checks and saves</td><td>Advantage on next save vs. exhaustion from missed rest</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.cp5eDrugs0000001.JournalEntryPage.9yVOmCPKWdnvfi2L]{Grind}</td><td>+2 STR checks and saves</td><td>-2 CON checks and saves</td><td>+20 lb. carrying capacity</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.cp5eDrugs0000001.JournalEntryPage.xiEEbvpJRuOqcFWF]{Jazz}</td><td>+2 DEX checks and saves</td><td>-2 CHA checks and saves</td><td>+1d4 to initiative</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.cp5eDrugs0000001.JournalEntryPage.imEJBzvh0vLwLm8k]{Sharp}</td><td>+2 WIS checks and saves</td><td>-2 DEX checks and saves</td><td>+1d4 to Perception and Investigation</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.cp5eDrugs0000001.JournalEntryPage.z9E5FCPaFNa5kRH7]{Muse}</td><td>+2 INT checks and saves</td><td>-2 STR checks and saves</td><td>Perfect recall of the past month; +1d4 to Insight</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 800000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.iS1TF9h3gDB4pY97"
+    },
+    {
+      "_id": "EGBG0jPDTXv5tUza",
+      "name": "Vehicles Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<h3>Land</h3><table><thead><tr><th>Name</th><th>Price (cp)</th><th>Size</th><th>STR</th><th>DEX</th><th>CON</th><th>Covered</th><th>Seat Capacity</th><th>Speed</th><th>AC</th><th>HP</th><th>Damage Threshold</th><th>Crash DC</th><th>Explosion Damage</th><th>Cargo Capacity</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.ya2KrrcYs6CQDSjq]{Motorcycle}</td><td>7,500</td><td>Medium</td><td>12 (+1)</td><td>16 (+3)</td><td>12 (+1)</td><td>No</td><td>1</td><td>70 ft</td><td>13</td><td>50</td><td>5</td><td>11</td><td>3d6 fire</td><td>200 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.tzqDXZLuniHMj7cz]{Car}</td><td>15,000</td><td>Large</td><td>16 (+3)</td><td>12 (+1)</td><td>14 (+2)</td><td>Yes</td><td>5</td><td>60 ft</td><td>14</td><td>60</td><td>10</td><td>13</td><td>4d6 fire</td><td>500 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.WHhKbSj5CUSLbTrG]{Van}</td><td>25,000</td><td>Large</td><td>17 (+3)</td><td>10 (+0)</td><td>15 (+2)</td><td>Yes</td><td>9</td><td>50 ft</td><td>14</td><td>60</td><td>10</td><td>13</td><td>5d6 fire</td><td>1000 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.84TvPqSCv6pODaM1]{Truck}</td><td>20,000</td><td>Large</td><td>19 (+4)</td><td>9 (-1)</td><td>16 (+3)</td><td>Yes</td><td>3</td><td>60 ft</td><td>14</td><td>60</td><td>15</td><td>13</td><td>4d6 fire</td><td>2000 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.7AuO21T7n76w7zM3]{Bus}</td><td>800,000</td><td>Gargantuan</td><td>22 (+6)</td><td>6 (-2)</td><td>18 (+4)</td><td>Yes</td><td>50</td><td>40 ft</td><td>14</td><td>100</td><td>15</td><td>14</td><td>8d6 fire</td><td>10,000 lbs</td></tr></tbody></table><h3>Water</h3><table><thead><tr><th>Name</th><th>Price (cp)</th><th>Size</th><th>STR</th><th>DEX</th><th>CON</th><th>Covered</th><th>Seat Capacity</th><th>Speed</th><th>AC</th><th>HP</th><th>Damage Threshold</th><th>Crash DC</th><th>Explosion Damage</th><th>Cargo Capacity</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.htjdbZgDeQDNZ5D3]{Jet Ski}</td><td>10,000</td><td>Medium</td><td>10 (+0)</td><td>16 (+3)</td><td>10 (+0)</td><td>No</td><td>1</td><td>0 ft, swim 60 ft</td><td>13</td><td>30</td><td>5</td><td>11</td><td>2d6 fire</td><td>100 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.2XL0zUAQezzKMi0M]{Motorboat}</td><td>25,000</td><td>Large</td><td>14 (+2)</td><td>12 (+1)</td><td>13 (+1)</td><td>Yes</td><td>5</td><td>0 ft, swim 50 ft</td><td>14</td><td>60</td><td>10</td><td>13</td><td>4d6 fire</td><td>500 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.PyK7rc8C5sJ5LeRz]{Cruiser}</td><td>1,000,000</td><td>Huge</td><td>20 (+5)</td><td>8 (-1)</td><td>17 (+3)</td><td>Yes</td><td>9</td><td>0 ft, swim 40 ft</td><td>14</td><td>135</td><td>15</td><td>14</td><td>5d6 fire</td><td>1000 lbs</td></tr></tbody></table><h3>Air</h3><table><thead><tr><th>Name</th><th>Price (cp)</th><th>Size</th><th>STR</th><th>DEX</th><th>CON</th><th>Covered</th><th>Seat Capacity</th><th>Speed</th><th>AC</th><th>HP</th><th>Damage Threshold</th><th>Crash DC</th><th>Explosion Damage</th><th>Cargo Capacity</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.muFGXF31beRsYtzX]{Helicopter}</td><td>12,000,000</td><td>Large</td><td>14 (+2)</td><td>14 (+2)</td><td>13 (+1)</td><td>Yes</td><td>6</td><td>0 ft, fly 80 ft</td><td>14</td><td>75</td><td>10</td><td>13</td><td>4d6 fire</td><td>200 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.s4XXMUNfFOtAjukk]{Small Jet}</td><td>32,000,000</td><td>Gargantuan</td><td>20 (+5)</td><td>12 (+1)</td><td>17 (+3)</td><td>Yes</td><td>12</td><td>70 ft, fly 180 ft</td><td>16</td><td>180</td><td>20</td><td>14</td><td>8d6 fire</td><td>5000 lbs</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicles.Actor.BmzoaL1p27hBWHiF]{Floatplane}</td><td>22,000,000</td><td>Huge</td><td>16 (+3)</td><td>10 (+0)</td><td>15 (+2)</td><td>Yes</td><td>7</td><td>0 ft, fly 90 ft</td><td>14</td><td>155</td><td>15</td><td>14</td><td>6d6 fire</td><td>2000 lbs</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 900000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.EGBG0jPDTXv5tUza"
+    },
+    {
+      "_id": "fan64urEP6dABLLE",
+      "name": "Vehicle Mods Table",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<h3>Installing Mods</h3><table><thead><tr><th>Vehicle Size</th><th>Maximum Mods</th></tr></thead><tbody><tr><td>Medium</td><td>2</td></tr><tr><td>Large</td><td>3</td></tr><tr><td>Huge</td><td>4</td></tr><tr><td>Gargantuan</td><td>5</td></tr></tbody></table><h3>List of Mods</h3><table><thead><tr><th>Mod</th><th>Price (cp)</th></tr></thead><tbody><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicle-mods.Item.Ve1ZtDXnyeReERBC]{Armor Plating}</td><td>12,000</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicle-mods.Item.JzY05aTq0ySgmUFz]{Improved Suspension}</td><td>8,000</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicle-mods.Item.UT7MIpvadpFjxSnj]{Nitro Boost}</td><td>4,000</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicle-mods.Item.89uG8S9vZC0TPgnE]{Reinforced Chassis}</td><td>6,000</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicle-mods.Item.PAfV7QGNZE2x0a7S]{Turbocharger}</td><td>10,000</td></tr><tr><td>@UUID[Compendium.cyberpunk-5e.cyberpunk-vehicle-mods.Item.T1HoGquoayi8f3NN]{Weapon Mount}</td><td>5,000</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 1000000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eRefTables001.fan64urEP6dABLLE"
+    }
+  ],
+  "folder": null,
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "categories": [],
+  "_key": "!journal!cp5eRefTables001"
+}

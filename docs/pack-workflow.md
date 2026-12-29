@@ -310,7 +310,13 @@ fixed on the wiki and regenerated, not edited in Foundry and unpacked.
 |---|---|---|
 | Conditions | `tmp/conditions-from-wiki.py` | no |
 | Vehicles | a one-off script, since deleted | no |
-| System Updates, Currency, Armor, Firearms, Hacking, Drugs | `tools/journals-from-wiki.mjs` | **yes** |
+| System Updates, Reference Tables, Currency, Armor, Firearms, Hacking, Drugs | `tools/journals-from-wiki.mjs` | **yes** |
+
+The **Drugs** entry carries a page per street drug (Bliss, Amp, Grind, Jazz,
+Sharp, Muse). A drug is a rules effect rather than a thing on a sheet, so no
+pack holds drug items — those pages are what the Street Drugs table in
+*Reference Tables* links to, and the only rows in it that point at prose instead
+of at a compendium item.
 
 ### `tools/journals-from-wiki.mjs`
 
@@ -340,13 +346,18 @@ default.
 
 What it decides:
 
-- **Rules prose only.** The wiki's catalog pages — Gear, Explosives, Feats,
-  Cyberware, Backgrounds, the weapon and vehicle mods, every equipment table —
-  are deliberately absent, because each already ships as a compendium item
-  carrying the same description text. Adding one is a decision to maintain that
-  duplication, not an oversight to correct. The stat tables are left out for the
-  same reason: nothing warns you when an item's price changes underneath a
-  table.
+- **Rules prose and the reference tables, not the catalog descriptions.** The
+  paragraph explaining what a Hazmat Suit does, each weapon mod's effect, the
+  per-vehicle write-ups, Feats, Cyberware and Backgrounds are deliberately
+  absent, because each already ships as a compendium item carrying that same
+  text. Adding one is a decision to maintain that duplication, not an oversight
+  to correct.
+- **The tables are the exception.** A table is for comparing rows, which is the
+  one thing a compendium list of items cannot do, so the ten `Reference Tables`
+  pages collect every price and stat table in the ruleset. They duplicate no
+  prose — only numbers, re-read from the wiki on every run — and every row links
+  back to the item it describes, so the compendium stays the single place a
+  description lives.
 - **Entry ids are literals** in `MANIFEST` so they can be grepped for; **page
   ids are hashed** from the entry id and the page name, so they are stable
   across runs but a renamed page gets a new id. Nothing outside the pack
@@ -360,7 +371,25 @@ What it decides:
 - **Heading anchors cannot survive.** A Foundry UUID resolves to a page, not to
   a heading inside one, so `[[Vehicles#Damage to Riders]]` lands at the top of
   the Vehicles page. Same-page anchors are resolved against the entry being
-  built, which is how the Drugs pages link to each other.
+  built, then against every page by name, which is how the Street Drugs table in
+  Reference Tables reaches the Drugs entry's per-drug pages. What an anchor
+  never does is fall back to the *entry*, which means whichever page sorts first
+  — that is how those six rows once all resolved to the Armor Table, looking
+  like working links until you clicked one. An anchor that names no page at all
+  flattens to bold.
+- **Table rows link to their compendium item.** A page in `REFERENCE_TABLES`
+  names the packs its rows draw on, and the first column of every body row
+  becomes an `@UUID` enricher — click to open the sheet, drag to add it to a
+  character. Tiered items are one pack item per tier, so there the *cost* cell
+  of each `Cost (Tier N)` column carries the link instead. Names are matched
+  case-insensitively through `ITEM_ALIASES`, which holds spelling differences
+  only (`Crossbow, light` → `Light Crossbow`) and never maps one thing to a
+  different thing. A row that resolves to nothing and is not in the page's
+  `allowUnlinked` list **fails the run**, so a renamed item cannot quietly
+  demote a row back to plain text.
+- **A pipe inside a table cell is escaped**, which is how the wiki writes a
+  labelled wikilink in a table (`[[#Bayonet\|Bayonet]]`). Only unescaped pipes
+  divide cells.
 - **Emphasis is matched on a delimiter stack**, not with regexes. `Weapons.md`
   carries a malformed `***ranged weapons**,*`, which any open/close regex pair
   turns into overlapping tags and therefore invalid HTML; a stack closes the
