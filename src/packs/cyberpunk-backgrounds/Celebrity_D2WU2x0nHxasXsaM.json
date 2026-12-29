@@ -51,7 +51,7 @@
               "count": 1,
               "pool": [
                 "tool:game:videogame",
-                "tool:music"
+                "tool:music:*"
               ]
             }
           ]
@@ -116,12 +116,12 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "createdTime": 1751143940432,
-    "modifiedTime": 1751161650310,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1798503454700,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_id": "D2WU2x0nHxasXsaM",
   "sort": 300000,

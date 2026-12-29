@@ -1,0 +1,136 @@
+{
+  "_id": "cp5eFirearms0001",
+  "name": "Firearms",
+  "pages": [
+    {
+      "_id": "ouJcwmHLVNbBAWK2",
+      "name": "Firearms",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Firearms are the most prevalent weapon type in the cyberpunk world for their ease-of-use and mass production. Firearms are all <em><strong>ranged weapons</strong>,</em> so the rules for firearms are the same as rules for ranged weapons, with the following differences:</p><ul><li>Unlike other weapons, <strong>you do not add an ability modifier to the damage roll of a firearm unless explicitly stated.</strong></li><li>If you use the Attack action to attack with a firearm with the <em>light</em> property, you may use a bonus action to make an attack with a firearm with the <em>light</em> property in your off-hand.</li><li>When attacking a target that is underwater with a firearm, the target has resistance to the damage of the attack.</li><li>All firearms can be heard from 200 ft. away when fired.</li><li>Ammunition for firearms is unusable after being fired. The fired ammunition may be recovered as usual (for example, for forensic investigation), but the ammunition cannot be used again.</li></ul>",
+        "markdown": null
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eFirearms0001.ouJcwmHLVNbBAWK2"
+    },
+    {
+      "_id": "kq1dUDasZ2OGqum1",
+      "name": "Firearm Properties",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>There are additional properties for firearms in addition to weapon properties laid out for other weapons.</p><ul><li><strong>Automatic.</strong> When you take the Attack action to make an attack with this weapon, or use a bonus action to make an off-hand attack with this weapon, you can choose to make two attacks instead with a -5 penalty to your attack rolls, and the normal and long ranges of the weapon are halved. You cannot move between these attacks.</li><li><strong>Foregrip.</strong> This weapon can be used with one or two hands. If used in two hands, its normal and long ranges double.</li><li><strong>Mounted.</strong> This weapon is normally used while attached to a tripod, @UUID[Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.vEh1CLeRu1es0001.JournalEntryPage.i4FD06KklAh8eRbo]{vehicle}, or other bracing mount. While it is mounted, you can ignore the weapon's Strength requirement if it has one, and it can't be moved from its mount without unmounting it. You can mount or unmount this weapon as an action. It can only be used to make an attack while unmounted if held by a Medium or larger creature with a Strength score of at least 15.</li><li><strong>Reload.</strong> This weapon can be used to make a number of attacks before it must be reloaded. If you are not proficient with the weapon, reloading it takes an action. If you are proficient, you can reload it as a bonus action. Some weapons require an action to reload even if you have proficiency. This is specified in the reload property.</li><li><strong>Scatter.</strong> Being within 5 feet of a hostile creature doesn't impose disadvantage on your ranged attack rolls with this weapon. If you attack a target that is farther away than half this weapon's normal range, the attack deals half damage.</li><li><strong>Sighted.</strong> This weapon has disadvantage on attack rolls made against targets within 20 feet.</li><li><strong>Strength.</strong> Any creature using this weapon has disadvantage on attack rolls with it if its Strength score is less than the value of the strength requirement. Furthermore, you may use your Strength modifier instead of your Dexterity modifier to make ranged weapon attacks with this weapon.</li></ul>",
+        "markdown": null
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eFirearms0001.kq1dUDasZ2OGqum1"
+    },
+    {
+      "_id": "Q4o9FO5UhIGkOuwu",
+      "name": "Firearm Proficiency",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>All characters gain some firearm proficiency. If a character has proficiency with <strong>simple weapons</strong>, they also have proficiency with <strong>simple firearms</strong>. Likewise, if a character has proficiency with <strong>martial weapons</strong>, they also have proficiency with <strong>martial firearms</strong>.</p><p>In addition to the simple and martial weapon proficiencies, certain classes gain additional proficiencies:</p><table><thead><tr><th>Class</th><th>Additional Proficiencies</th></tr></thead><tbody><tr><td>Artificer</td><td>All firearms</td></tr><tr><td>Bard</td><td>Assault rifle, magnum</td></tr><tr><td>Druid</td><td>Double-barrel shotgun, hunting rifle</td></tr><tr><td>Rogue</td><td>Magnum, sniper rifle</td></tr><tr><td>Sorcerer</td><td>Handgun, hunting rifle, machine pistol, revolver</td></tr><tr><td>Wizard</td><td>Handgun, hunting rifle, machine pistol, revolver</td></tr></tbody></table>",
+        "markdown": null
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eFirearms0001.Q4o9FO5UhIGkOuwu"
+    }
+  ],
+  "folder": null,
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "categories": [],
+  "_key": "!journal!cp5eFirearms0001"
+}

@@ -75,8 +75,8 @@
         "configuration": {
           "items": [
             {
-              "optional": false,
-              "uuid": "Compendium.dnd5e-full-character-options.backgrounds.Item.iNVBCKLyJDkRYwpO"
+              "uuid": "Compendium.cyberpunk-5e.cyberpunk-backgrounds.Item.AgRGViuIvarfFqVO",
+              "optional": false
             }
           ],
           "optional": false,
@@ -110,7 +110,8 @@
         "title": "",
         "hint": ""
       }
-    ]
+    ],
+    "wealth": ""
   },
   "effects": [],
   "ownership": {
@@ -122,12 +123,12 @@
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,
-    "coreVersion": "12.331",
+    "coreVersion": "12.343",
     "systemId": "dnd5e",
-    "systemVersion": "3.3.1",
+    "systemVersion": "4.4.4",
     "createdTime": 1751161694452,
-    "modifiedTime": 1751161954418,
-    "lastModifiedBy": "fuLxZwZsNcCilPoh"
+    "modifiedTime": 1798503574694,
+    "lastModifiedBy": "JCiQB23Znf5pwd3Q"
   },
   "_id": "HshUS1QLpw24ZiaT",
   "sort": 0,

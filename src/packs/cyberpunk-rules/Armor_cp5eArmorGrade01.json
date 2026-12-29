@@ -1,0 +1,98 @@
+{
+  "_id": "cp5eArmorGrade01",
+  "name": "Armor",
+  "pages": [
+    {
+      "_id": "IdPrwxA8VJv85si3",
+      "name": "Armor",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Armor is the same as it is in D&amp;D 5th Edition in terms of stats, but the names and descriptions have been changed to reflect the new setting. Note: Padded Armor has no equivalent, since it's almost never used in the base game, and no class begins with it as starting equipment.</p>",
+        "markdown": null
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eArmorGrade01.IdPrwxA8VJv85si3"
+    },
+    {
+      "_id": "MrOwwPc3R5dkJXib",
+      "name": "Armor Grades",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Most armor sold on the street is standard grade. Higher-grade armor is built from advanced composites and precision-fitted plating, giving its wearer a bonus to AC in addition to the armor's normal AC. Armor grades are technology, not magic.</p><table><thead><tr><th>Grade</th><th>AC Bonus</th><th>Additional Cost</th></tr></thead><tbody><tr><td>Standard</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>Military</td><td>+1</td><td>150,000 cp</td></tr><tr><td>Spec-Ops</td><td>+2</td><td>600,000 cp</td></tr><tr><td>Prototype</td><td>+3</td><td>2,400,000 cp</td></tr></tbody></table><ul><li><strong>Cost.</strong> A higher-grade suit of armor costs its normal price plus the additional cost for its grade. For example, Military-grade Battle Armor costs 300,000 cp.</li><li><strong>Armor Only.</strong> Grades apply to light, medium, and heavy armor. Ballistic shields don't come in higher grades.</li><li><strong>Availability.</strong> Higher-grade armor is rarely sold openly. Finding a seller, especially for Spec-Ops or Prototype armor, is up to the DM.</li></ul>",
+        "markdown": null
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eArmorGrade01.MrOwwPc3R5dkJXib"
+    }
+  ],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "categories": [],
+  "_key": "!journal!cp5eArmorGrade01"
+}

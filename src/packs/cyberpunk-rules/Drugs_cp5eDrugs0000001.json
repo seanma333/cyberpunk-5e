@@ -1,0 +1,136 @@
+{
+  "_id": "cp5eDrugs0000001",
+  "name": "Drugs",
+  "pages": [
+    {
+      "_id": "EPNrdDEThrsWSCKO",
+      "name": "Drugs",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>While the alchemists and apothecaries of old dealt with herbal remedies and potion crafting, modern advancements in chemistry have led to the creation of potent <strong>drugs</strong>. From the gang-infested streets of <strong>Gruul</strong>, to the clubs of mob-ruled <strong>Rakdos</strong>, to the rich high rises of <strong>Orzhov</strong>, drugs are everywhere in <strong>Zeal City</strong>, as well as a multitude of drug addicts.</p><p>Lancers in Zeal City are often hired on jobs dealing with drugs, whether it be to prevent the spread of drugs in an area or stealing experimental formulas from megacorps. Lancers can expect to encounter drugs multiple times during their career, whether from dealers in the streets or at rave parties. Should anyone wish to take drugs and experience their temporary potent effects, they will have an increasing risk of addiction. The following rules apply to characters who want to take drugs during a campaign.</p>",
+        "markdown": null
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eDrugs0000001.EPNrdDEThrsWSCKO"
+    },
+    {
+      "_id": "3kAEz9i0j1LaryzJ",
+      "name": "In General",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>For the purposes of the game rules, drugs are consumable items, and the minimum amount consumed is called a <strong>dose</strong>. Taking less than a dose of a drug has no effects, positive or negative. Consuming a dose of a drug takes an action, and grants temporary effects for a period of time, usually one hour.</p><p>However, drugs are addictive. While gaining the effects of multiple drugs might be tempting, taking too many in a short period can result in addictive side effects. See @UUID[Compendium.cyberpunk-5e.cyberpunk-rules.JournalEntry.cp5eDrugs0000001.JournalEntryPage.KbcTUpAm8NmewcB5]{Drug Dependency} for how drug dependency works in the game.</p>",
+        "markdown": null
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eDrugs0000001.3kAEz9i0j1LaryzJ"
+    },
+    {
+      "_id": "KbcTUpAm8NmewcB5",
+      "name": "Drug Dependency",
+      "type": "rule",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {
+        "tooltip": "",
+        "type": "rule"
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Each character has a <strong>Dependency Number</strong>, which represents their level of addiction to drugs. A character that hasn't taken drugs before is clean and has a dependency number of 0, which is the minimum dependency number. This single number is tracked separately for each character, and any and all drugs can affect this number.</p><p>The more dependent a character is on drugs, the more doses it requires for them to feel the effects. <strong>In order to gain the effects of a drug, the character must take a number of doses equal to or greater than their dependency number.</strong> So, a character with a dependency number of 2 requires at least two doses of a single drug to feel the effects of that drug.</p><p>At the end of a 24-hour day, the following occurs.</p><h3>Addiction</h3><p>Addiction is a disease of both body and mind. At the end of a 24-hour day, if a character has consumed at least one dose of drugs, they must make both a <strong>Constitution and a Wisdom saving throw</strong>. The DC for both saving throws is <strong>10 + the character's dependency number + the number of drug doses taken during the last 24 hours</strong>. If they succeed at both saving throws, their Dependency Number remains unchanged. If they succeed at one saving throw and fail the other, their Dependency Number <strong>increases by half the number of doses taken (rounded up)</strong>. If they fail <em>both</em> saving throws, their Dependency Number <strong>increases by the number of doses taken</strong>.</p><h3>Withdrawal</h3><p>Drugs taken carefully in moderation present little risk of side effects. However, when a person becomes more dependent on drugs, they will start to feel <strong>withdrawal</strong> if they have not gotten their fix. The number of doses of drugs required for a character to not face withdrawal at the end of a 24-hour day is called the <strong>fix number</strong>, and is equal to <strong>half the character's dependency number (rounded down)</strong>. If a character does not satisfy their fix number at the end of the 24 hours, they gain <strong>one level of exhaustion</strong>. If their dependency number is 5 or greater, they instead gain <strong>two levels of exhaustion</strong>.</p><h3>Cold Turkey</h3><p>There is only one way to lower a character's dependency number, and that is for a character to take 0 drug doses in a day, in a process colloquially known as <strong>cold turkey</strong>. During the end of the day, if a character has not taken <em>any</em> drugs in the last 24 hours, they face the normal withdrawal effects if their fix number is greater than zero, but their Dependency Number is reduced by 1, to a minimum of 0.</p><h3>Overdosing</h3><p>Unless otherwise stated, the effects of drugs will stack with each other if their effect periods overlap. However, this can lead to <strong>overdosing</strong>. If a character consumes a dose of a drug while still under the effects of at least one drug, the player must make an <strong>overdosing saving throw</strong>. This is a Constitution saving throw with a DC equal to 10 + the number of doses of drugs taken within the last hour, including the one that triggered the saving throw. On a failure, the character will feel the effects of the drug, if any, but then the character immediately takes 1 level of exhaustion. On a natural 1, the character instead takes 3 levels of exhaustion.</p>",
+        "markdown": null
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "systemId": "dnd5e",
+        "systemVersion": "4.4.4",
+        "coreVersion": "12.343",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": null
+      },
+      "_key": "!journal.pages!cp5eDrugs0000001.KbcTUpAm8NmewcB5"
+    }
+  ],
+  "folder": null,
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "dnd5e",
+    "systemVersion": "4.4.4",
+    "coreVersion": "12.343",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": null
+  },
+  "categories": [],
+  "_key": "!journal!cp5eDrugs0000001"
+}
