@@ -467,6 +467,67 @@ That means the two have diverged and you need to decide which side is correct.
 Naming the pack explicitly (`npm run unpack -- <pack>`) overrides the refusal
 and takes the compiled pack's version.
 
+## Most pack source is still dnd5e 2.1.4
+
+Most of `src/packs` is 2.1.4-era source data, and works: the system's own
+`_migrateData` runs on every load and moves the old fields into place before
+anything reads them. Only documents that have been through Foundry and come back
+via `unpack` carry the 4.4.4 shape, which is why the versions are mixed within a
+single pack.
+
+| Pack | items still at 2.1.4 |
+|---|---|
+| `cyberpunk-standard-weapons` | 36 of 39 |
+| `cyberpunk-gear` | 23 of 31 |
+| `cyberpunk-firearms` | 11 of 16 |
+| `cyberpunk-tools` | 11 of 12 |
+| `cyberpunk-armor` | **0** — migrated |
+
+The cost only appears when our own code reads a pack *file* rather than a live
+document. A raw 2.x item has no `system.type.value`, so a predicate written
+against the 4.x path needs a second path for the old one forever — and a missing
+field reads as "no match" rather than as an error, which is the worst way for it
+to fail. `scripts/cyberpunk_mods.js` carries exactly those fallbacks for weapons
+(`getWeaponCategory`, `getWeaponBaseItem`, `weaponHasProperty`), each with a
+comment explaining why.
+
+### `tools/migrate-pack-4x.mjs`
+
+```bash
+npm run unpack -- cyberpunk-armor          # Foundry closed, ALWAYS first
+node tools/migrate-pack-4x.mjs --pack cyberpunk-armor --check
+node tools/migrate-pack-4x.mjs --pack cyberpunk-armor
+npm run pack -- cyberpunk-armor
+```
+
+It rewrites committed pack source only — nothing here touches an actor, an item
+on a sheet or a scene, and no world migration is involved. The unpack comes first
+because this rewrites `src` wholesale and Foundry is often ahead of it.
+
+Every transform mirrors a named dnd5e 4.4.4 function and cites it at the call
+site (`#migrateWeight` at `dnd5e.mjs:29221`, `#migrateAttunement` at 28853,
+`#migrateType` at 30312, `_migrateStealth` at 30538), so the output is what the
+system would have stored had the pack been authored at 4.4.4. Re-running is a
+no-op, and `--check` exits 0 on a pack that is already migrated.
+
+Two judgement calls are baked in:
+
+- **`proficient` becomes `null`, not `0`.** The system's own migration turns the
+  old `false` into `0`, and `EquipmentData#proficiencyMultiplier`
+  (`dnd5e.mjs:30685`) early-returns on any finite value — which hard-codes the
+  wearer as *not* proficient and never consults their armor training. Every
+  weapon pack here leaves it null; armor now does too, so the character's
+  proficiencies decide.
+- **Stealth disadvantage is written as a property, not as the shim.**
+  `_migrateStealth` sets `flags.dnd5e.migratedProperties`, which fixes a live
+  document without rewriting the pack. Writing `stealthDisadvantage` into
+  `system.properties` is what a natively-authored 4.x armor looks like, and it
+  means the shim is no longer needed.
+
+It only knows `equipment`. A weapon or tool pack needs its own type branch; it
+throws on an unsupported type rather than guessing, and it refuses an item that
+actually uses charges rather than silently dropping its recovery period.
+
 ## Pack inventory notes
 
 Every declared pack has content. `cyberpunk-backgrounds` (33) and

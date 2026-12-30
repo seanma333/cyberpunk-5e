@@ -21,68 +21,27 @@
       "rules": "2014"
     },
     "quantity": 1,
-    "weight": 8,
+    "weight": {
+      "value": 8,
+      "units": "lb"
+    },
     "price": {
       "value": 5000,
       "denomination": "cp"
     },
-    "attunement": 0,
+    "attunement": "",
     "equipped": false,
     "rarity": "common",
     "identified": true,
-    "activation": {
-      "type": "",
-      "cost": 0,
-      "condition": ""
-    },
-    "duration": {
-      "value": "",
-      "units": ""
-    },
     "cover": null,
-    "target": {
-      "value": null,
-      "width": null,
-      "units": "",
-      "type": ""
-    },
-    "range": {
-      "value": null,
-      "long": null,
-      "units": ""
-    },
     "uses": {
-      "value": 0,
+      "spent": 0,
       "max": "",
-      "per": null,
-      "recovery": ""
-    },
-    "consume": {
-      "type": "",
-      "target": null,
-      "amount": null
-    },
-    "ability": null,
-    "actionType": "",
-    "attackBonus": "",
-    "chatFlavor": "",
-    "critical": {
-      "threshold": null,
-      "damage": ""
-    },
-    "damage": {
-      "parts": [],
-      "versatile": ""
-    },
-    "formula": "",
-    "save": {
-      "ability": "",
-      "dc": null,
-      "scaling": "spell"
+      "recovery": []
     },
     "armor": {
       "value": 13,
-      "type": "medium",
+      "magicalBonus": null,
       "dex": 2
     },
     "hp": {
@@ -91,14 +50,23 @@
       "dt": null,
       "conditions": ""
     },
-    "baseItem": "",
     "speed": {
       "value": null,
       "conditions": ""
     },
     "strength": null,
-    "stealth": false,
-    "proficient": false
+    "proficient": null,
+    "attuned": false,
+    "type": {
+      "value": "medium",
+      "baseItem": ""
+    },
+    "properties": [],
+    "activities": {},
+    "unidentified": {
+      "description": ""
+    },
+    "crewed": false
   },
   "ownership": {
     "default": 0,
@@ -106,7 +74,7 @@
   },
   "_stats": {
     "systemId": "dnd5e",
-    "systemVersion": "2.1.4",
+    "systemVersion": "4.4.4",
     "coreVersion": "12.343",
     "createdTime": 1665262255715,
     "modifiedTime": 1676095691290,
